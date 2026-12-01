@@ -1,0 +1,361 @@
+# sleapi-j fork: modernisation roadmap
+
+| | |
+|---|---|
+| Fork | `Xavjer/sleapi-j` |
+| Upstream | `esa/sleapi-j`, branch `5.1` |
+| Base commit | `d683093` (Release 5.1.8, 2026-06-11) |
+| Status | Plan agreed? **No, awaiting decisions in section 5** |
+| Last update | 2026-12-01 |
+
+This file is the working plan. Every step has an ID (`P2.3` etc.), one branch and one pull request. A step is only ticked off when its acceptance criteria are met on CI.
+
+---
+
+## 1. Goals
+
+1. **Java 25** as the only build and runtime baseline.
+2. **Current best practices** in build, tests, logging, threading, packaging and CI.
+3. **Much simpler usage**: a typed, Java style API on top of the existing CCSDS API, so a RAF or CLTU client needs a few lines instead of config files, COM style interface lookups and HRESULT checks.
+4. **Nothing breaks on the wire**: PDUs stay byte identical for every service and version 5.1.8 supports, and the existing CCSDS API keeps working.
+
+---
+
+## 2. Starting point (facts from 5.1.8)
+
+Measured on the base commit. Line counts include comments.
+
+### Build and delivery
+
+| Area | Today | Problem |
+|---|---|---|
+| Build | Maven + Eclipse Tycho 2.7.0, OSGi bundles (`eclipse-plugin`), target platform Eclipse 2018-12 from `download.eclipse.org` | Tycho 2.x and a 2018 Equinox do not know Java 25; build needs an Eclipse p2 mirror |
+| Java level | `maven.compiler.source/target = 1.8`, `Bundle-RequiredExecutionEnvironment: JavaSE-1.8,JavaSE-11`, README says OpenJDK 11 | Mixed, outdated |
+| ASN.1 | `com.beanit:jasn1` 1.11.2 (last release March 2020). Successor `com.beanit:asn1bean` is maintained (release April 2026) | Unmaintained dependency |
+| Code generation | `exec-maven-plugin` calls `java` from `PATH` and writes to `src/main/generated` | Depends on the shell environment |
+| Packaging | `jasn1` **and** `jasn1-compiler` are copied to `lib/` and embedded via `Bundle-ClassPath` | Build time compiler ships in the runtime artifact; no plain jar for normal Maven/Gradle consumers |
+| Modules | 12 modules; 4 of them only serve Eclipse packaging (`feature`, `feature.p2`, `product`, `target`) | Noise for a library |
+| CI | `.gitlab-ci.cgi.yml` includes an ESA internal GitLab template; p2 publishing targets ESA internal Nexus | No usable CI on GitHub |
+| Scripts | `test_scripts/*.sh` reference jars 5.1.0 and 1.1.4 | Stale |
+
+### Code
+
+| Module | Java files | Lines |
+|---|---:|---:|
+| `esa.sle.java.api.core` (API + implementation) | 409 | 105 879 |
+| `esa.sle.java.api.core.test.harness` (interactive test tool) | 40 | 17 360 |
+| `esa.sle.java.api.core.test` (unit tests) | 28 | 3 056 |
+| SI/OSGi modules (`osgi`, `service.loader`, `si.repository`, `sicf.si.descriptors`, `sicf.si.parser.file`) | 28 | 5 126 |
+
+| Pattern | Count | Note |
+|---|---:|---|
+| `queryInterface(...)` calls | 413 | COM style port of the C++ API (CCSDS 914.0-M-2) |
+| `HRESULT` occurrences | 2 831 | Error codes instead of exceptions |
+| `EE_Reference<...>` out parameters | 357 | C++ pointer emulation |
+| `synchronized` | 948 | Fine on Java 25 with virtual threads (JEP 491, JDK 24) |
+| `Thread` subclasses | 9 | Plus `java.util.Timer` in `EE_ElapsedTimer` |
+| Static registries keyed by instance id | 19 static `Map<String, ...>`, 7 `getInstance(String)` singletons | Global state, hard to test, hard to use with DI |
+| `java.util.logging` | 195 lines | Library should use `System.Logger` |
+| `System.out/err` | 27 in core, 1 282 in harness | |
+| Wrapper constructors (`new Integer(...)` etc.) | 87 | Deprecated (no longer "for removal" since JDK 25) |
+| `Thread.getId()` | 152 | Deprecated since JDK 19, use `threadId()` |
+| `java.util.Random` for ISP1 credentials | 1 (`EE_SLE_SecAttributes`) | Should be `SecureRandom` |
+| OSGi DS components | `activate/deactivate(ComponentContext)` in 3 modules | Repo has no component descriptors (no `Service-Component` header, no `OSGI-INF`) |
+
+Not present (good news for Java 25): `finalize()`, `SecurityManager`, `sun.*` imports, `javax.xml.bind`, Java serialization.
+
+### Tests
+
+* **Unit tests:** 28 JUnit 4 classes. They cover config parsing, time, SII and some SE configuration. No test covers bind, start, transfer data, stop, unbind or peer abort.
+* **System tests:** 293 control files (`test_procedures/control-v1 … control-v51`) for the interactive harness `THApiexe`. They are run by hand, provider and user in pairs, and judged by reading console output against the test specification `doc/TP/sles-sle-svtd-1001-i2r0.pdf`.
+* **Consequence:** there is no automated safety net today. Phase 0 builds one before any production code changes.
+
+### Usage today (minimal RAF user, abbreviated)
+
+```java
+// plus two text config files (SE + proxy) and implementations of
+// ISLE_Reporter, ISLE_TimeSource (CDS byte[]) and ISLE_ServiceInform (5 callbacks)
+ESLE_APIBuilder builder = ESLE_APIBuilder.getESLEAPIBuilder();
+HRESULT rc = builder.initialise("se_user.cfg", "proxy_user.cfg", reporter,
+        SLE_BindRole.sleBR_initiator, timeSource);
+if (rc != HRESULT.S_OK) { /* ... */ }
+rc = builder.start();
+
+ISLE_SIAdmin si = builder.getSIFactory().createServiceInstance(ISLE_SIAdmin.class,
+        SLE_ApplicationIdentifier.sleAI_rtnAllFrames, 5, SLE_AppRole.sleAR_user, inform);
+ISLE_SII sii = builder.getUtilFactory().createSII(ISLE_SII.class);
+sii.setAsciiForm("sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt1");
+si.setServiceInstanceId(sii);
+si.setPeerIdentifier("SLENET1-GSX-TLM");
+si.setResponderPortIdentifier("GSX_TM1");
+si.setReturnTimeout(60);
+si.queryInterface(IRAF_SIAdmin.class).setDeliveryMode(RAF_DeliveryMode.rafDM_timelyOnline);
+si.configCompleted();
+
+ISLE_ServiceInitiate init = si.queryInterface(ISLE_ServiceInitiate.class);
+ISLE_SIOpFactory ops = si.queryInterface(ISLE_SIOpFactory.class);
+init.initiateOpInvoke(ops.createOperation(ISLE_Bind.class, SLE_OpType.sleOT_bind), seq++);
+// wait for the BIND return in inform.informOpReturn(...), check result and diagnostics
+IRAF_Start start = ops.createOperation(IRAF_Start.class, SLE_OpType.sleOT_start);
+// start.setStartTime(ISLE_Time), setStopTime(ISLE_Time), setRequestedFrameQuality(...)
+init.initiateOpInvoke(start, seq++);
+// frames arrive in inform.informOpInvoke(ISLE_Operation op, long seq):
+//   check op.getOperationType(), then op.queryInterface(IRAF_TransferData.class).getData()
+// teardown: STOP, UNBIND, destroyServiceInstance, builder.terminate(), builder.shutdown()
+```
+
+---
+
+## 3. Invariants (never broken without an explicit decision)
+
+1. **Wire compatibility.** For every service (RAF, RCF, ROCF, CLTU, FSP), every version and every operation that 5.1.8 supports, the encoded PDUs stay byte identical. Guarded by the golden PDU tests from `P0.4`.
+2. **CCSDS API compatibility.** The packages `ccsds.sle.api.*` keep their signatures. The new API is **added** on top, not swapped in.
+3. **Config compatibility.** Existing SE config, proxy config and SI files stay loadable.
+4. **One concern per step.** Build changes, Java upgrade, dependency swap, refactoring and new API never share a pull request.
+5. **CI decides.** A step is done when CI on GitHub Actions is green, not when it works on one machine.
+
+---
+
+## 4. Definition of Done for every step
+
+- [ ] Branch `pX.Y-short-name` from `main`, one pull request per step
+- [ ] Build green on CI (Temurin; Java 11 in Phase 0, Java 25 from `P2.1`)
+- [ ] Unit tests green
+- [ ] Golden PDU tests unchanged (any diff must be explained and approved)
+- [ ] In-JVM end-to-end tests green for all services
+- [ ] Harness transcripts unchanged after normalisation (from `P0.3` on)
+- [ ] Interop test green (from `P0.6` on)
+- [ ] `CHANGELOG` entry with contributor notice as the ESCL template in that file requires
+- [ ] No new compiler warnings in touched code
+
+---
+
+## 5. Open decisions (needed before Phase 1)
+
+| ID | Question | Recommendation |
+|---|---|---|
+| D1 | Build tool after Tycho: plain Maven or Gradle (Kotlin DSL)? | **Maven** with `bnd-maven-plugin`. Closest to upstream, simple ASN.1 generation step, consumable from Gradle without friction. Gradle KTS is equally viable if you prefer one build tool across your projects. |
+| D2 | What happens to OSGi? | Keep OSGi headers in the core jar (generated by bnd, almost free). Drop Eclipse feature, p2, product and target modules. Keep the SI file parser and descriptors as a plain module (useful config source). Park the three DS service modules in a separate optional module or remove them. |
+| D3 | Coordinates and naming of the fork | Own `groupId` (for example `io.github.xavjer`), artifact `sleapi-j`, version line `6.x`, new API in its own package. README states clearly that it is a fork of ESA's SLE API and not endorsed by ESA (ESCL section 2.3). Legacy packages `esa.sle.*` and `ccsds.sle.*` stay as they are. |
+| D4 | Relationship to upstream | **Soft fork** until Phase 3: no mass reformatting, no renames in legacy code, upstream fixes ported by JIRA id (`SLEAPIJ-xxx`). Reassess after Phase 3. |
+| D5 | Scope and order of the simplified API | User side first: **RAF, RCF, CLTU** (TM and TC). Then ROCF and FSP. Provider facade afterwards, mainly for simulators and tests. |
+| D6 | Branch model | `5.1` stays an untouched mirror of upstream. New default branch `main` for the fork. Tags `v6.0.0-alpha.N` while phases are in progress. |
+
+---
+
+## 6. Phases
+
+Size: S = up to one day of work, M = a few days, L = a week or more.
+
+### Phase 0: safety net and CI (no production code changes)
+
+Purpose: be able to prove later that nothing changed.
+
+- [ ] **P0.1 Repository setup** (S)
+  Branch model per D6, `upstream` remote, tag `upstream-5.1.8` on the base commit, this roadmap, contributor notice in `CHANGELOG`, remove nothing yet.
+  *Accept:* `main` exists and is the default branch; `5.1` equals `upstream/5.1`.
+
+- [ ] **P0.2 Baseline CI** (M)
+  GitHub Actions workflow that runs the **current** build unchanged (Tycho 2.7.0, Temurin 11, Maven cache), runs the 28 unit tests and uploads the built jars as artifacts.
+  *Accept:* green run on the unmodified 5.1.8 code. Known failures, if any, documented here.
+
+- [ ] **P0.3 Automate the harness** (L)
+  Script plus workflow job that runs the paired provider/user control files with `THApiexe -a <file>` (multi instance via `MTHApiexe` where needed, `LOCAL-` communication server addresses so no separate `slecs` process is needed). Capture the transcripts, normalise timestamps, ports and thread ids, store them as golden transcripts.
+  Start with `control-v5` and `control-v51`, then the older versions.
+  *Accept:* all pairs that pass manually today run unattended in CI; transcripts committed under `src/test/resources/golden/harness/`.
+
+- [ ] **P0.4 Golden PDU tests** (M)
+  For each service, version and operation (BIND, UNBIND, START, STOP, TRANSFER-DATA, SYNC-NOTIFY, ASYNC-NOTIFY, GET-PARAMETER, SCHEDULE-STATUS-REPORT, STATUS-REPORT, THROW-EVENT, PEER-ABORT, CLTU and FSP specifics) build the operation through the public API, encode it with the current translators (`EE_APIPX_Asn1*Translator`), store the bytes as hex fixtures. Decode the fixtures again and compare field by field.
+  *Accept:* fixtures committed; the test fails on a single changed byte.
+
+- [ ] **P0.5 In-JVM end-to-end tests** (L)
+  JUnit tests that start a provider instance and a user instance in the same JVM (two instance keys via `ESLE_APIBuilder.getESLEAPIBuilder(key)`, loopback TCP, free ports). Scenarios per service: bind/unbind, bind rejected (wrong peer, wrong password, wrong version), start/stop, data transfer incl. transfer buffer and latency limit, sync notify, status reports, get parameter, peer abort, heartbeat timeout, CLTU throw event and async notify, FSP.
+  *Accept:* scenarios green on the unmodified code; written against the CCSDS API only, so they keep working through all later phases.
+
+- [ ] **P0.6 Interop test against an independent implementation** (M)
+  Test only, not shipped: use `yamcs/jsle` (implements RAF, RCF, FCLTU as user and provider) as counterpart in both directions. Check its licence before adding it.
+  *Accept:* RAF, RCF and CLTU interop green in CI.
+
+- [ ] **P0.7 Coverage report** (S)
+  JaCoCo over unit, end-to-end and harness runs; publish as CI artifact.
+  *Accept:* report exists; blind spots listed in this file and either covered or accepted.
+
+### Phase 1: replace Tycho, same Java level, same dependencies
+
+Purpose: a normal library build, with zero behaviour change.
+
+- [ ] **P1.1 Plain multi-module build** (L)
+  Per D1 and D2. Proposed modules:
+  `sle-api` (CCSDS API + implementation + generated ASN.1), `sle-api-si-config` (SI descriptors + file parser), `sle-api-harness`, `sle-api-tests` (end-to-end, golden, interop), optional `sle-api-osgi`. Standard `src/main/java`, `src/test/java` layout. Eclipse `.project`, `.classpath`, `.launch` files removed.
+  *Accept:* all Phase 0 checks unchanged; diff of class lists between old and new jars contains no unexplained entry.
+
+- [ ] **P1.2 ASN.1 generation as a proper build step** (S)
+  Generator runs in-process from the build (no `java` from `PATH`), output in `target/generated-sources/asn1`, compiler only on the build classpath.
+  *Accept:* generated sources identical to the Tycho build; `jasn1-compiler` and `antlr` absent from the runtime jar and from the runtime dependency tree.
+
+- [ ] **P1.3 OSGi manifest via bnd** (S)
+  Export the same packages as today's `MANIFEST.MF`, with versions.
+  *Accept:* `Export-Package` set equals the 5.1.8 manifest.
+
+- [ ] **P1.4 Build hygiene** (S)
+  Maven wrapper, Enforcer (Maven version, dependency convergence, banned duplicate classes), reproducible builds (`project.build.outputTimestamp`), CycloneDX SBOM, Dependabot or Renovate.
+  *Accept:* two clean builds produce identical jars.
+
+### Phase 2: Java 25
+
+- [ ] **P2.1 Switch the toolchain** (S)
+  `maven.compiler.release=25`, CI on Temurin 25, Enforcer requires Java 25.
+  *Accept:* all checks green on Java 25.
+
+- [ ] **P2.2 Automated migration** (M)
+  Run OpenRewrite `org.openrewrite.java.migrate.UpgradeToJava25` in its own commit, review every hunk, revert anything that touches encoding logic. Then manual fixes: `Thread.getId()` to `threadId()` (152), wrapper constructors to `valueOf` (87), `-Xlint:all` clean.
+  *Accept:* no deprecation warnings left in core; golden tests unchanged.
+
+- [ ] **P2.3 jasn1 to asn1bean** (M)
+  Switch to the maintained `com.beanit:asn1bean` (compiler and runtime), regenerate, adapt the translators.
+  *Accept:* golden PDU tests byte identical, interop green. This step alone justifies P0.4.
+
+- [ ] **P2.4 Test stack** (M)
+  JUnit 4 tests to JUnit 6 (Jupiter), AssertJ, Awaitility for asynchronous assertions; JUnit Vintage removed afterwards.
+  *Accept:* same test count, all green.
+
+- [ ] **P2.5 Dependency and plugin refresh** (S)
+  Everything on current releases; update automation active.
+
+### Phase 3: best practices inside the implementation (behaviour preserving, small PRs)
+
+- [ ] **P3.1 Logging** (M)
+  `java.util.logging` to `System.Logger` (no dependency, works with SLF4J/Logback through the JDK bridge). Remove `System.out/err` from core. Default `ISLE_Reporter` that writes to `System.Logger`, so applications no longer have to implement one.
+
+- [ ] **P3.2 Threads and timers** (L)
+  The 9 `Thread` subclasses become `Runnable` tasks on named thread factories (`Thread.ofPlatform().name(...)`), `java.util.Timer` becomes a `ScheduledExecutorService`, clean interrupt and shutdown handling. Option for virtual threads where a thread mostly blocks on sockets.
+  *Accept:* end-to-end and harness green; new soak test (one hour RAF at high frame rate, one hour CLTU) without thread or memory leak, run nightly.
+
+- [ ] **P3.3 Resource handling** (S)
+  Sockets, streams and selectors in try-with-resources; `AutoCloseable` where an object owns a resource.
+
+- [ ] **P3.4 Remove global state** (L, highest risk in this phase)
+  Replace the 19 static registries and 7 `getInstance(String)` singletons with one context object per API instance, passed down explicitly. `ESLE_APIBuilder` keeps working as a thin adapter.
+  *Accept:* two independent API instances in one JVM without shared state; all checks green.
+
+- [ ] **P3.5 Security details** (S)
+  `SecureRandom` for ISP1 credentials. Hash algorithms stay as they are (SHA-1 up to SLE version 4, SHA-256 for version 5, see `EE_SLE_SecAttributes.buildProtected`), otherwise interop breaks.
+
+- [ ] **P3.6 Static analysis** (M)
+  Error Prone with NullAway (or SpotBugs), JSpecify annotations on public API, ArchUnit rules (new API must not expose `esa.sle.impl.*` types). Formatting rules only for new modules while D4 is "soft fork".
+
+### Phase 4: the simplified API (additive)
+
+Built only on `ccsds.sle.api.*`; no implementation changes needed. Lives in its own module `sle-client`.
+
+- [ ] **P4.1 API design document** (M)
+  README driven: write the target examples first, review them with you, then implement. Draft below in section 7.
+
+- [ ] **P4.2 Typed configuration** (M)
+  Records with builders for local identity, peers (id, password, authentication mode), responder ports (host, port, heartbeat, dead factor, buffers), service instances. Loaders: from the legacy SE/proxy files, from SI files (`sle-api-si-config`), from a flat property map (for Spring Boot or plain properties).
+  Implementation step A: render the typed config into the existing text format and feed the existing parser (no risk). Step B, later: in-memory database without files.
+
+- [ ] **P4.3 Lifecycle** (S)
+  `SleUser` (and later `SleProvider`) is `AutoCloseable` and hides `initialise/start/terminate/shutdown`, instance keys, reporter and time source.
+
+- [ ] **P4.4 Return services: RAF, RCF** (L)
+  `bind()`, `start(...)`, `stop()`, `unbind()`, `getParameter(...)`, `scheduleStatusReport(...)` return `CompletableFuture` and fail with typed exceptions carrying the SLE diagnostic. Incoming data as records (`Frame` with `Instant earthReceiveTime`, antenna id, data link continuity, quality, data, private annotation) and a sealed `RafEvent` hierarchy for sync notifications, delivered to a listener or as a `Flow.Publisher` with configurable executor.
+
+- [ ] **P4.5 Forward service: CLTU** (L)
+  `transferData(cltu, options)` returns a future per CLTU; async notifications (radiated, expired, production status, buffer empty) as sealed events; `throwEvent`, `getParameter`.
+
+- [ ] **P4.6 ROCF, FSP** (M each)
+  Same pattern, after D5.
+
+- [ ] **P4.7 Escape hatch** (S)
+  `unwrap(Class<T>)` gives access to the underlying `ISLE_*`/`IRAF_*` interfaces for anything the facade does not cover.
+
+- [ ] **P4.8 Threading contract and back pressure** (M)
+  Documented: which thread calls callbacks, what happens when a consumer is slow, how the transfer buffer maps to back pressure.
+
+*Phase acceptance:* README quick start under 30 lines for a RAF user and a CLTU user; the end-to-end scenarios from P0.5 also exist in a version written against the new API and pass.
+
+### Phase 5: provider side and test support
+
+- [ ] **P5.1 Provider facade** for RAF, RCF and CLTU (L), mainly for simulators.
+- [ ] **P5.2 `sle-test-support`** (M): JUnit extension that starts an in-JVM provider on a free port, so downstream applications can test their SLE client without a ground station.
+
+### Phase 6: integrations (optional)
+
+- [ ] **P6.1 Spring Boot starter** (M): `@ConfigurationProperties` mapped to the typed config, managed lifecycle, health indicator (association state), Micrometer metrics (frames, CLTUs, buffer fill, bind failures).
+- [ ] **P6.2 JPMS** (M): `module-info.java` for `sle-client` and, if feasible, the core.
+- [ ] **P6.3 JFR events** (S) for PDU send and receive.
+
+### Phase 7: release and documentation
+
+- [ ] **P7.1 Publishing** (S): GitHub Packages on tag, signed tags, SBOM attached, release notes generated from `CHANGELOG`.
+- [ ] **P7.2 Documentation** (M): README quick start, migration guide 5.1.x to 6.x, architecture overview (layers: wire, CCSDS API, client API), Javadoc.
+- [ ] **P7.3 Upstream contributions** (S): offer small, uncontroversial fixes found on the way back to `esa/sleapi-j` via pull request, as their `CONTRIBUTING.md` asks.
+
+---
+
+## 7. Target API (draft for P4.1, not final)
+
+```java
+var config = SleConfig.builder()
+        .local("XSAT-MCS", Secret.hex("ffdf01449809e4e5e677818892"))
+        .peer("SLENET1-GSX-TLM", Secret.hex("000102030405060708090a0b0c0d0e0f"), Authentication.BIND)
+        .responderPort("GSX_TM1", "gs.example.org", 5008)
+        .build();
+
+try (var sle = SleUser.start(config);
+     var raf = sle.raf(RafInstance.builder()
+             .sii("sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt1")
+             .peer("SLENET1-GSX-TLM")
+             .responderPort("GSX_TM1")
+             .version(5)
+             .deliveryMode(DeliveryMode.TIMELY_ONLINE)
+             .build())) {
+
+    raf.onFrame(frame -> process(frame.data(), frame.earthReceiveTime()));
+    raf.onEvent(event -> {
+        switch (event) {
+            case RafEvent.LossFrameSync l -> log(l);
+            case RafEvent.EndOfData e     -> done();
+            default                       -> { }
+        }
+    });
+
+    raf.bind().join();
+    raf.start(RafStart.allFrames()).join();
+    ...
+    raf.stop().join();
+    raf.unbind().join();
+}
+
+// CLTU
+try (var cltu = sle.cltu(cltuInstance)) {
+    cltu.bind().join();
+    cltu.start().join();
+    CltuReceipt receipt = cltu.transferData(cltuBytes).join();
+}
+```
+
+Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` instead of CDS byte arrays, records and sealed types for data and events, `AutoCloseable` everywhere, thread safe.
+
+---
+
+## 8. Risks and mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Hidden behaviour change in refactoring | Phase 0 safety net is mandatory before Phase 1; one concern per PR |
+| asn1bean encodes differently from jasn1 | Byte level golden tests (P0.4) and interop (P0.6) before and after P2.3 |
+| Harness transcripts are timing dependent | Normalisation, event based waits, retry once and then fail; flaky cases tracked here |
+| Thread model changes cause deadlocks or leaks | P3.2 and P3.4 only after P0.5; nightly soak tests; thread dumps on test timeout |
+| Fork drifts away from upstream | D4 soft fork rules; upstream `5.1` mirrored; fixes ported by JIRA id |
+| Build cannot be verified in the cloud workspace used for this work (no Maven Central, no Eclipse p2, JDK 21 only) | All verification on GitHub Actions; results read back through the GitHub API |
+| Licence | Whole fork stays under ESCL Weak Copyleft v2.4; contributor notices in `CHANGELOG`; no ESA name or logo implying endorsement (ESCL 2.3) |
+
+---
+
+## 9. Progress log
+
+| Date | Step | Result |
+|---|---|---|
+| 2026-12-01 | Fork created, roadmap drafted | Waiting for decisions D1 to D6 |
