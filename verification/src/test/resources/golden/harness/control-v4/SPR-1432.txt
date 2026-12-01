@@ -535,11 +535,6 @@ API Test Harness
 
 ######P-SE>
 
-#### harness returned, but non-daemon threads keep the JVM alive:
-####   SLE EE_APIPX_TCPCommMng.ReceivingThread
-####   SLE EE_APIPX_TCPCommMng.SendingThread
-####   Timer-N
-
 ## user
 SLE API Test Harness, trace high
 ######<clock>
@@ -1327,66 +1322,4 @@ API Test Harness
 
 ######U-SE>
 
-## provider stderr
-<log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
-INFO: Creating and binding the server socket to LOCAL-12980
-<log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
-INFO: Creating and binding the server socket to LOCAL-12981
--------------------------------------------------
-<time>
-Message received from component: application
-    no service instance associated
-   message type: alarm
-   message id: 1017
-   message: Initialisation error: Cannot start the local default logger
-
--------------------------------------------------
-<time>
-Message received from component: service element
-    service instance: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu1
-   message type: information
-   message id: 1522
-   message: Immediate status report requested
-
--------------------------------------------------
-<time>
-Message received from component: service element
-    service instance: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu1
-   message type: information
-   message id: 1522
-   message: Periodical status report requested
-
--------------------------------------------------
-<time>
-Message received from component: service element
-    service instance: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu1
-   message type: information
-   message id: 1522
-   message: Stop status report requested
-
-<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_Channel peerAbortReq
-INFO: URGENT DATA SENT: 4
--------------------------------------------------
-<time>
-Message received from component: proxy
-    no service instance associated
-   message type: alarm
-   message id: 1003
-   message: The link to the application process is broken. communications failure
-
--------------------------------------------------
-<time>
-Notification of a communications failure
-    component: proxy
-    no service instance associated
-   message id: 1003
-   message: The link to the application process is broken. communications failure
-
-
-## user stderr
-<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_InitiatingChannel tcpConnectReq
-INFO: SLE API: Use connect timeout 2000 for port Harness_Port_1
-<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_Channel peerAbortReq
-INFO: URGENT DATA SENT: 0
-<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_TMLMessageFactory decodeFrom
-INFO: 1 byte read from the socket - assume a PEER ABORT received with diagnostic 4
+(standard error and lingering threads not compared: shutdown is timing dependent)
