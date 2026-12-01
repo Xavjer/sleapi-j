@@ -174,8 +174,9 @@ final class Transcripts
             {
                 l = "<log> " + header.group(1);
             }
-            else if (REPORT_TIME.matcher(l).matches())
+            else if (REPORT_TIME.matcher(l).matches() || l.equals("<clock>"))
             {
+                // the stamp line of an API report; normalise() may have masked it already
                 l = "<time>";
             }
             else if (JDK_FRAME.matcher(l).find())
