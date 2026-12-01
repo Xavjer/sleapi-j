@@ -6,10 +6,14 @@ import static ccsds.sle.api.isle.it.SLE_ApplicationIdentifier.sleAI_rtnChFrames;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.io.TempDir;
@@ -68,6 +72,8 @@ import esa.sle.verification.support.GoldenFile;
 class JsleInteropTest
 {
     private static final int FRAMES = 3;
+
+    private static final Pattern TIMESTAMP = Pattern.compile("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z?");
 
     @TempDir
     Path dir;
@@ -454,7 +460,18 @@ class JsleInteropTest
 
     private static String transcript(Transcript t, String side, String peerExit, String peerOutput)
     {
-        return "## this library as " + side + "\n" + t + "\n## jsle (exit " + peerExit + ")\n" + peerOutput;
+        String text = "## this library as " + side + "\n" + t + "\n## jsle (exit " + peerExit + ")\n" + peerOutput;
+        return withoutNow(text);
+    }
+
+    /** jsle reports some times as "now" (e.g. the CLTU start of production); those become {@code <now>}. */
+    private static String withoutNow(String text)
+    {
+        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
+        return TIMESTAMP.matcher(text).replaceAll(m -> {
+            LocalDateTime t = LocalDateTime.parse(m.group().substring(0, 19));
+            return Math.abs(Duration.between(t, now).toMinutes()) < 30 ? "<now>" : Matcher.quoteReplacement(m.group());
+        });
     }
 
     private static SLE_ApplicationIdentifier applicationId(String service)
@@ -481,7 +498,7 @@ class JsleInteropTest
     private static ISLE_Time time(SleNode node, int second) throws SleApiException
     {
         ISLE_Time time = node.util().createTime(ISLE_Time.class);
-        time.setCDS(CdsTime.of(LocalDateTime.of(2026, 12, 1, 16, 0, second)));
+        time.setCDS(CdsTime.of(LocalDateTime.of(2020, 6, 1, 16, 0, second)));
         return time;
     }
 
