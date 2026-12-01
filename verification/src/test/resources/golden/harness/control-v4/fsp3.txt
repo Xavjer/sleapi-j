@@ -1,0 +1,556 @@
+# control-v4/fsp3
+# reference time 2019-01-01T00:00
+# provider exit: timeout after 6 min, user exit: 0
+
+## provider
+SLE API Test Harness, trace high
+######<clock>
+######<clock>
+
+API Test Harness
+
+######P-SE>
+start
+######> Result:S_OK ######
+######P-SE>
+create_si
+Service Type (RAF/RCF/CLTU/ROCF/FSP/FTCF):
+FSP
+SII LastRDN (cltu=cltuN or fsp=fspN):
+fsp=fsp3
+Role (user=u, provider=p):
+p
+Version (1, 2, 3, 4 or 5):
+4
+######> Result:S_OK ######
+######P-SE>
+down
+Last RDN:
+fsp=fsp3
+######P-SI fsp=fsp3
+timeoffset
+Time Offset : positive(+) or negative(-):
+-
+Offset:
+<offset>
+######P-SI fsp=fsp3
+set_peer_id
+Peer Identifier: tester1
+######P-SI fsp=fsp3
+set_pp
+Start time:
+void
+Stop time:
+void
+Start time :  <clock>
+Stop time :  2026-12-08T17:40:25Z
+######P-SI fsp=fsp3
+set_bind_ini
+Bind initiative (user=u/provider=p):
+u
+######P-SI fsp=fsp3
+set_rsp_port_id
+Responder port identifier:
+Harness_Port_1
+######P-SI fsp=fsp3
+set_rtn_to
+Return timeout (sec):
+60
+######P-SI fsp=fsp3
+dir_online
+Notify (y/n): n
+######P-SI fsp=fsp3
+set_init_ps
+Init Production status: (0=configured, 1=operationalBD,
+                         2=operationalADandBD, 3=operationalADsuspended,
+                         4=interrupted, 5=halted): 0
+######P-SI fsp=fsp3
+set_vcms
+Mux Scheme (0:fifo, 1:absolutePriority, 2:pollingVector): 0
+######P-SI fsp=fsp3
+set_fops
+FOP state (0:active, 1:retransmitWithoutWait, 2:retransmitWithWait
+           3:initWithoutBCFrame, 4:initWithBCFrame, 5:initial): 0
+######P-SI fsp=fsp3
+set_tfsc
+Transm. Frame Sequence Number: 1
+######P-SI fsp=fsp3
+set_trl
+Transmission Limit: 1
+######P-SI fsp=fsp3
+set_tinit
+Timer Initial: 1000
+######P-SI fsp=fsp3
+set_tot
+Timeout Type (0:generateAlert, 1:suspendAD): 0
+######P-SI fsp=fsp3
+set_slw
+Window Width: 3
+######P-SI fsp=fsp3
+set_bu
+Blocking Usage (0:permitted, 1:notPermitted): 0
+######P-SI fsp=fsp3
+set_mbs
+Maximum buffer size: 60000
+######P-SI fsp=fsp3
+set_shp
+Segment Header Present (y/n): y
+######P-SI fsp=fsp3
+set_bto
+Blocking Timeout (microsec): 1000
+######P-SI fsp=fsp3
+set_apidl
+APID list (comma-sep, no spaces): 1,2,3,4
+######P-SI fsp=fsp3
+set_mpl
+Max Packet length: 500
+######P-SI fsp=fsp3
+set_die
+Directive Enabled (y/n): y
+######P-SI fsp=fsp3
+set_mapl
+MAP list (comma-sep, no spaces): 2,3,4,1
+######P-SI fsp=fsp3
+set_muxs
+Mux Scheme (0:fifo, 1:absolutePriority, 2:pollingVector): 0
+######P-SI fsp=fsp3
+set_ptm
+Perm. Transmission Mode: 2
+######P-SI fsp=fsp3
+set_mfl
+Max Frame length: 123
+######P-SI fsp=fsp3
+set_ps
+Update Production status: (0=configured, 1=operationalBD,
+                            2=operationalADandBD, 3=operationalADsuspended,
+                            4=interrupted, 5=halted): 1
+FOP Alert: (0=noAlert, 1=limit, 2=lockOutDetected, 3=synch, 4=invalidNR):
+           (5=Clcw, 6=lowerLayerOutOfSync, 7=terminateAD): 0
+Buffer Size: 1024
+Notify (y/n): y
+Affected Pkt IDs (comma-sep, no spaces, 'NULL' for empty list): NULL
+######P-SI fsp=fsp3
+set_ps
+Update Production status: (0=configured, 1=operationalBD,
+                            2=operationalADandBD, 3=operationalADsuspended,
+                            4=interrupted, 5=halted): 2
+FOP Alert: (0=noAlert, 1=limit, 2=lockOutDetected, 3=synch, 4=invalidNR):
+           (5=Clcw, 6=lowerLayerOutOfSync, 7=terminateAD): 0
+Buffer Size: 1024
+Notify (y/n): y
+Affected Pkt IDs (comma-sep, no spaces, 'NULL' for empty list): NULL
+######P-SI fsp=fsp3
+print
+
+Srv Instance Id: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.fsp=fsp3
+Id = 52  Value = SAGR
+SI Version     : 0
+Service Type   : FSP
+SI State       : unbound
+Role           : provider
+Peer Identifier: tester1
+Return Timeout : tester1
+Start Time     : 2019-01-01
+Stop Time      : 2026-12-08
+Config completed: false
+Max buffer size       : 60000
+Max Packet length     : 500
+Max Frame length      : 123
+Blocking Timeout      : 1000
+Blocking Usage        : null
+Dir. Inv. Enabled     : yes
+Segm. Hdr present     : yes
+Bit Lock Required     : no
+Rf Available Required : no
+VC Mux scheme         : FIFO
+VC                    : 0
+Perm Transmiss Mode   : any
+APID List             : 1,2,3,4
+MAP List              : 2,3,4,1
+VC Polling Vector     :
+VC Priority List      :
+
+Clcw Global VCID       : NotConfigured
+Clcw Physical Channel  : ccsds.sle.api.isrv.ifsp.types.FSP_ClcwPhysicalChannel@<hash>
+Min. Reporting Cycle   : 1
+Cop Ctrl Frames Rep.   : 1
+Seq Ctrl Frames Rep.   : 1
+Throw Event Op. enabled: no
+Repetition limit       : 1
+Sliding Wdw Width     : 3
+FOP state             : active
+MAP Mux scheme        : FIFO
+MAP Polling Vector    :
+MAP Priority List     :
+Timeout Type          : generate alert
+Timer Initial         : 1000
+Transmission Limit    : 1
+Transm. Frm Seq No    : 1
+
+Avail buffer size     : 1024
+AD Packets received   : 0
+BD Packets received   : 0
+AD Packets processed  : 0
+BD Packets processed  : 0
+AD Packets radiated   : 0
+BD Packets radiated   : 0
+Packets acknowledged  : 0
+Last processed Id     : 0
+Last OK Id            : 0
+Packet Status         : invalid
+Production status     : operational AD and BD
+Production started    :
+
+Production ended      :
+Exp ev invoc. Id      : 0
+Exp dir invoc. Id     : 0
+Exp packet Id         : 0
+Dir Inv Online        : yes
+
+######P-SI fsp=fsp3
+config_completed
+######P-SI fsp=fsp3
+Result: SLE_E_CONFIG ######
+######P-SI fsp=fsp3
+wait_event
+Max waiting time for event (sec):
+300
+Nb of Event to wait for :
+1
+######P-SI fsp=fsp3
+y
+*** unknown command
+######P-SI fsp=fsp3
+wait
+Waiting time (sec):
+2
+######P-SI fsp=fsp3
+peer_abort
+*** EE_SYSTST_OpGen::createOp failed: SLE_E_STATE
+Could not get operation object
+######P-SI fsp=fsp3
+y
+*** unknown command
+######P-SI fsp=fsp3
+pad
+*** unknown command
+######P-SI fsp=fsp3
+1
+*** unknown command
+######P-SI fsp=fsp3
+ok
+*** unknown command
+######P-SI fsp=fsp3
+wait_event
+Max waiting time for event (sec):
+300
+Nb of Event to wait for :
+1
+
+## user
+SLE API Test Harness, trace high
+######<clock>
+######<clock>
+
+API Test Harness
+
+######U-SE>
+start
+######> Result:S_OK ######
+######U-SE>
+create_si
+Service Type (RAF/RCF/CLTU/ROCF/FSP/FTCF):
+FSP
+SII LastRDN (cltu=cltuN or fsp=fspN):
+fsp=fsp3
+Role (user=u, provider=p):
+u
+Version (1, 2, 3, 4 or 5):
+4
+######> Result:S_OK ######
+######U-SE>
+down
+Last RDN:
+fsp=fsp3
+######U-SI fsp=fsp3
+timeoffset
+Time Offset : positive(+) or negative(-):
+-
+Offset:
+<offset>
+######U-SI fsp=fsp3
+set_peer_id
+Peer Identifier: tester1
+######U-SI fsp=fsp3
+set_pp
+Start time:
+void
+Stop time:
+void
+Start time :  <clock>
+Stop time :  2026-12-08T17:40:28Z
+######U-SI fsp=fsp3
+set_rsp_port_id
+Responder port identifier:
+Harness_Port_1
+######U-SI fsp=fsp3
+set_rtn_to
+Return timeout (sec):
+60
+######U-SI fsp=fsp3
+print
+
+Srv Instance Id: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.fsp=fsp3
+Id = 52  Value = SAGR
+SI Version     : 4
+Service Type   : FSP
+SI State       : unbound
+Role           : user
+Peer Identifier: tester1
+Return Timeout : tester1
+Start Time     : 2019-01-01
+Stop Time      : 2026-12-08
+Config completed: false
+Interface IFSP_SIAdmin not available
+Interface IFSP_FOPMonitor not available
+Interface IFSP_SIUpdate not available
+######U-SI fsp=fsp3
+config_completed
+######U-SI fsp=fsp3
+Result: S_OK ######
+######U-SI fsp=fsp3
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp3
+bind
+
+Operation              : FSP - BIND
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Initiator Identifier   : null
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.fsp=fsp3
+Service Type           : FSP
+Version                : 4
+Bind Diagnostic        : invalid
+
+Set-up operation object (y/n): n
+Role:
+i=Invocation  r=Return  is=Invocation without reset sequence counter
+rs=Return with reset sequence counter
+i
+Send Invoke Operation. Seq 1
+######U-SI fsp=fsp3
+Result: S_OK ######
+######U-SI fsp=fsp3
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp3
+Receive BIND Return Operation
+
+Operation              : FSP - BIND
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : negative
+Diagnostic Type        : specific diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+
+Initiator Identifier   : tester1
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.fsp=fsp3
+Service Type           : FSP
+Version                : 4
+Bind Diagnostic        : no such service instance
+
+######U-SI fsp=fsp3
+wait_event
+Max waiting time for event (sec):
+65
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp3
+wait
+Waiting time (sec):
+2
+######U-SI fsp=fsp3
+bind
+
+Operation              : FSP - BIND
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Initiator Identifier   : null
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.fsp=fsp3
+Service Type           : FSP
+Version                : 4
+Bind Diagnostic        : invalid
+
+Set-up operation object (y/n): n
+Role:
+i=Invocation  r=Return  is=Invocation without reset sequence counter
+rs=Return with reset sequence counter
+i
+Send Invoke Operation. Seq 1
+######U-SI fsp=fsp3
+Result: S_OK ######
+######U-SI fsp=fsp3
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp3
+Receive BIND Return Operation
+
+Operation              : FSP - BIND
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : negative
+Diagnostic Type        : specific diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+
+Initiator Identifier   : tester1
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.fsp=fsp3
+Service Type           : FSP
+Version                : 4
+Bind Diagnostic        : no such service instance
+
+######U-SI fsp=fsp3
+wait
+Waiting time (sec):
+2
+######U-SI fsp=fsp3
+peer_abort
+
+Operation              : FSP - PEER-ABORT
+Version                : 4
+Confirmed Operation    : false
+Invoker Credentials    :
+Abort Originator       : local application
+Abort Diagnostic       : invalid
+
+Set-up operation object (y/n): y
+
+pad     set-up peer-abort diagnostic
+ok      set-up completed
+Selection: pad
+Peer Abort diagnostic:
+(0=accessDenied,   1=unexpectedResponderId,  2=operationalRequirement,
+ 3=protocolError,  4=communicationsFailure,  5=encodingError,
+ 6=returnTimeout,  7=endOfServiceProvPeriod, 8=unsolicitedInvokeId
+127=other,        -1=invalid): 0
+Selection: ok
+Send Invoke Operation. Seq 2
+FlushQueue the DCW Event Queue return SLE_E_PROTOCOL
+######U-SI fsp=fsp3
+Result: SLE_E_PROTOCOL ######
+
+Operation              : FSP - PEER-ABORT
+Version                : 4
+Confirmed Operation    : false
+Invoker Credentials    :
+Abort Originator       : local application
+Abort Diagnostic       : access denied
+
+######U-SI fsp=fsp3
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp3
+up
+######U-SE>
+destroy_si
+Last RDN:
+fsp=fsp3
+######> Result:S_OK ######
+######U-SE>
+terminate
+######> Result:S_OK ######
+######U-SE>
+shutdown
+######> Result:S_OK ######
+
+API Test Harness
+
+######U-SE>
+
+## provider stderr
+<log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
+INFO: Creating and binding the server socket to LOCAL-12980
+<log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
+INFO: Creating and binding the server socket to LOCAL-12981
+-------------------------------------------------
+<time>
+Message received from component: application
+    no service instance associated
+   message type: alarm
+   message id: 1017
+   message: Initialisation error: Cannot start the local default logger
+
+
+## provider main thread at the timeout
+"main"
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base/Native Method)
+	- parking to wait for  <addr> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base/LockSupport.java)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base/AbstractQueuedSynchronizer.java)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base/LinkedBlockingQueue.java)
+	at esa.sle.impl.eapi.dcw.EE_DCW_EventDispatcher.nextEvent(EE_DCW_EventDispatcher.java:162)
+	at esa.sle.impl.eapi.dcw.EE_DCW_DownCallWrapper.nextEvent(EE_DCW_DownCallWrapper.java:499)
+	at esa.sle.impl.tst.systst.EE_SYSTST_SIClient.processSLECommand(EE_SYSTST_SIClient.java:1069)
+	at esa.sle.impl.tst.systst.EE_SYSTST_FSPSIClient.getNextCommand(EE_SYSTST_FSPSIClient.java:1522)
+	at esa.sle.impl.tst.systst.EE_SYSTST_FSPSIClient.startUIF(EE_SYSTST_FSPSIClient.java:601)
+	at esa.sle.impl.tst.systst.EE_SYSTST_SITestTool.startUIF(EE_SYSTST_SITestTool.java:127)
+	at esa.sle.impl.tst.systst.EE_SYSTST_Test.start(EE_SYSTST_Test.java:513)
+	at esa.sle.impl.tst.systst.THApiexe.main(THApiexe.java:205)
+	at java.lang.invoke.LambdaForm$DMH/<addr>.invokeStatic(java.base/LambdaForm$DMH)
+	at java.lang.invoke.LambdaForm$MH/<addr>.invoke(java.base/LambdaForm$MH)
+	at java.lang.invoke.Invokers$Holder.invokeExact_MT(java.base/Invokers$Holder)
+	at jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(java.base/DirectMethodHandleAccessor.java)
+	at jdk.internal.reflect.DirectMethodHandleAccessor.invoke(java.base/DirectMethodHandleAccessor.java)
+	at java.lang.reflect.Method.invoke(java.base/Method.java)
+	at esa.sle.verification.harness.HarnessLauncher.main(HarnessLauncher.java:30)
+
+## user stderr
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_InitiatingChannel tcpConnectReq
+INFO: SLE API: Use connect timeout 2000 for port Harness_Port_1
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_InitiatingChannel tcpConnectReq
+INFO: SLE API: Use connect timeout 2000 for port Harness_Port_1
+-------------------------------------------------
+<time>
+Message received from component: service element
+    service instance: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.fsp=fsp3
+   message type: alarm
+   message id: 1514
+   message: Protocol error, event: Peer-Abort-Inv, originator: application, SI state: unbound
+

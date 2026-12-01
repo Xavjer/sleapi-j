@@ -1265,7 +1265,7 @@ Message received from component: service element
     service instance: sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.raf=onlt2
    message type: alarm
    message id: 1504
-   message: Configuration error: Stop time 2017-001T10:20:20Zalready expired compared to now: 2018-244T11:00:01Z
+   message: Configuration error: Stop time 2017-001T10:20:20Zalready expired compared to now: <clock>
 
 <log> esa.sle.impl.api.apise.slese.EE_APISE_ServiceInstance configCompleted
 SEVERE: ConfigCompleted returned with error: SLE_E_TIME
@@ -1275,7 +1275,7 @@ Message received from component: service element
     service instance: sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.raf=onlt2
    message type: alarm
    message id: 1504
-   message: Configuration error: Stop time 2017-001T10:20:20Zalready expired compared to now: 2018-244T11:01:04Z
+   message: Configuration error: Stop time 2017-001T10:20:20Zalready expired compared to now: <clock>
 
 <log> esa.sle.impl.api.apise.slese.EE_APISE_ServiceInstance configCompleted
 SEVERE: ConfigCompleted returned with error: SLE_E_TIME
@@ -1303,7 +1303,7 @@ Message received from component: service element
     service instance: sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.raf=onlt1
    message type: alarm
    message id: 1504
-   message: Configuration error: Stop time 2017-001T10:20:20Zalready expired compared to now: 2018-244T11:05:09Z
+   message: Configuration error: Stop time 2017-001T10:20:20Zalready expired compared to now: <clock>
 
 <log> esa.sle.impl.api.apise.slese.EE_APISE_ServiceInstance configCompleted
 SEVERE: ConfigCompleted returned with error: SLE_E_TIME

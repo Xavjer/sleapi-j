@@ -909,18 +909,6 @@ Message received from component: service element
    message id: 1517
    message: End of service provision period (Unbind with 'end')
 
-<log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalLink readData
-SEVERE: Link disconnection detected on initiating local link esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalLink@<hash>:Pipe closed for MyPipedInputStream
-java.io.IOException: Pipe closed for MyPipedInputStream
-	at esa.sle.impl.api.apipx.pxcs.local.MyPipedInputStream.read(EE_APIPX_LocalSocket.java:36)
-	at java.base/java.io.PipedInputStream.read(PipedInputStream.java)
-	at esa.sle.impl.api.apipx.pxcs.local.MyPipedInputStream.read(EE_APIPX_LocalSocket.java:65)
-	at esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalLink.readData(EE_APIPX_LocalLink.java:196)
-	at esa.sle.impl.api.apipx.pxcs.EE_APIPX_Link.readHeader(EE_APIPX_Link.java:618)
-	at esa.sle.impl.api.apipx.pxcs.EE_APIPX_Link.threadMain(EE_APIPX_Link.java:255)
-	at esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalLink.threadMain(EE_APIPX_LocalLink.java:239)
-	at esa.sle.impl.api.apipx.pxcs.EE_APIPX_Link$ReceivingThread.run(EE_APIPX_Link.java:701)
-
 
 ## user stderr
 <log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_InitiatingChannel tcpConnectReq
