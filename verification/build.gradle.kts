@@ -45,3 +45,12 @@ tasks.test {
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }
+
+// CI resolves everything once (job 'dependencies') and runs the test jobs with --offline.
+tasks.register("resolveDependencies") {
+    description = "Downloads every dependency of this build into the Gradle cache"
+    val resolvable = configurations.matching { it.isCanBeResolved }
+    doLast {
+        resolvable.forEach { it.resolve() }
+    }
+}
