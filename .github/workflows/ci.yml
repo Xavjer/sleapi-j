@@ -57,8 +57,14 @@ jobs:
       # esa.sle.java.api.feature.p2 is ESA's release publishing: it clones
       # esa/sleapi-j-p2 and commits into it during 'verify' (push on 'deploy').
       # Not part of the library, dropped in P1.1 (decision D2), so excluded here.
+      # Maven Central sometimes answers runner IPs with 429; -U makes Maven retry what failed.
       - name: Build and run unit tests
-        run: mvn -B -ntp -e -V install -pl '!esa.sle.java.api.feature.p2'
+        run: |
+          for attempt in 1 2 3; do
+            mvn -B -ntp -e -V -U install -pl '!esa.sle.java.api.feature.p2' && exit 0
+            sleep $((attempt * 60))
+          done
+          exit 1
 
       - name: Upload jars
         if: always()
