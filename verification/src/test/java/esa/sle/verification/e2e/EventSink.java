@@ -142,7 +142,7 @@ final class EventSink implements ISLE_ServiceInform
             }
             return typed;
         }
-        return fail(this.side + ": expected " + type + " invoke, got " + describe(event));
+        return fail(this.side + ": expected " + type + " invoke, got " + details(event));
     }
 
     /** Waits for the return of the given operation type, failing on anything else. */
@@ -153,7 +153,7 @@ final class EventSink implements ISLE_ServiceInform
         {
             return op;
         }
-        return fail(this.side + ": expected " + type + " return, got " + describe(event));
+        return fail(this.side + ": expected " + type + " return, got " + details(event));
     }
 
     /** Everything that arrives within the given time. */
@@ -182,6 +182,17 @@ final class EventSink implements ISLE_ServiceInform
                 return drained;
             }
         }
+    }
+
+    /** {@link #describe(Event)} plus the printed operation, for failure messages. */
+    static String details(Event event)
+    {
+        return switch (event)
+        {
+        case Invoke(ISLE_Operation op, long seq) -> describe(event) + "\n" + op.print(256);
+        case Return(ISLE_ConfirmedOperation op, long seq) -> describe(event) + "\n" + op.print(256);
+        default -> describe(event);
+        };
     }
 
     static String describe(Event event)

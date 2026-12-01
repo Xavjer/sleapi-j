@@ -27,9 +27,9 @@ final class JslePeerProcess implements AutoCloseable
 {
     private static final String MAIN = "esa.sle.verification.jsle.JslePeer";
 
-    private static final Duration LINE_TIMEOUT = Duration.ofSeconds(60);
+    private static final Duration LINE_TIMEOUT = Duration.ofSeconds(30);
 
-    private static final Duration EXIT_TIMEOUT = Duration.ofSeconds(90);
+    private static final Duration EXIT_TIMEOUT = Duration.ofSeconds(30);
 
     private static final String EOF = "\u0000eof";
 
@@ -60,7 +60,9 @@ final class JslePeerProcess implements AutoCloseable
         Files.createDirectories(dir);
         Path stderr = dir.resolve("jsle.err");
         String java = ProcessHandle.current().info().command().orElse("java");
-        List<String> command = new ArrayList<>(List.of(java, "-cp", classpath, MAIN));
+        // Netty 4.1 still uses sun.misc.Unsafe; allowing it keeps the JDK's warning out of the transcript
+        List<String> command = new ArrayList<>(List.of(java, "--sun-misc-unsafe-memory-access=allow", "-cp", classpath,
+                                                       MAIN));
         command.addAll(List.of(args));
         Process p = new ProcessBuilder(command).redirectError(stderr.toFile())
                 .redirectInput(ProcessBuilder.Redirect.from(Files.writeString(dir.resolve("jsle.in"), "").toFile()))
@@ -150,12 +152,32 @@ final class JslePeerProcess implements AutoCloseable
         return b.toString();
     }
 
+    boolean alive()
+    {
+        return this.process.isAlive();
+    }
+
     @Override
     public void close()
+    {
+        stop();
+    }
+
+    /** Kills the peer if it is still running and waits until its output is read. */
+    void stop()
     {
         if (this.process.isAlive())
         {
             this.process.destroyForcibly();
+            try
+            {
+                this.process.waitFor(10, TimeUnit.SECONDS);
+                this.drained.await(10, TimeUnit.SECONDS);
+            }
+            catch (InterruptedException e)
+            {
+                Thread.currentThread().interrupt();
+            }
         }
     }
 }
