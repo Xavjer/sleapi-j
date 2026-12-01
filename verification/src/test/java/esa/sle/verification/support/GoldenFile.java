@@ -21,10 +21,17 @@ public final class GoldenFile
     {
     }
 
+    /** Writes the produced text for review without comparing, for example from a finally block. */
+    public static void writeActual(String relativePath, String actual)
+    {
+        write(Path.of(System.getProperty("golden.actualDir", "build/golden-actual")).resolve(relativePath),
+              actual.replace("\r\n", "\n"));
+    }
+
     public static void check(String relativePath, String actual)
     {
         String normalised = actual.replace("\r\n", "\n");
-        write(Path.of(System.getProperty("golden.actualDir", "build/golden-actual")).resolve(relativePath), normalised);
+        writeActual(relativePath, normalised);
 
         Path golden = Path.of(System.getProperty("golden.dir", "src/test/resources/golden")).resolve(relativePath);
         if (Boolean.getBoolean("golden.record"))

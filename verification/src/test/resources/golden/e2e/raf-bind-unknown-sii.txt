@@ -1,0 +1,16 @@
+user received BIND return:
+   Operation              : RAF - BIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : negative
+   Diagnostic Type        : specific diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt9
+   Service Type           : RAF
+   Version                : 5
+   Bind Diagnostic        : no such service instance
+provider application events: 0
