@@ -20,6 +20,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import ccsds.sle.api.isle.exception.SleApiException;
 import ccsds.sle.api.isle.iop.ISLE_Bind;
 import ccsds.sle.api.isle.iop.ISLE_ConfirmedOperation;
+import ccsds.sle.api.isle.iop.ISLE_Operation;
 import ccsds.sle.api.isle.iop.ISLE_ScheduleStatusReport;
 import ccsds.sle.api.isle.iop.ISLE_Stop;
 import ccsds.sle.api.isle.iop.ISLE_Unbind;
@@ -139,13 +140,17 @@ class JsleInteropTest
         GoldenFile.check(golden, transcript(t, "user", exit, peerOutput));
     }
 
-    private static void userSession(Transcript t, SleNode.ServiceInstance user, String service,
-                                    int version) throws Exception
+    /**
+     * The user side against a jsle provider. Every answer is recorded as it comes; when the association
+     * is aborted the session ends there, so the transcript shows how far interoperation goes.
+     */
+    private static void userSession(Transcript t, SleNode.ServiceInstance user, String service, int version)
+            throws Exception
     {
         user.invoke(user.op(ISLE_Bind.class, SLE_OpType.sleOT_bind));
-        ISLE_ConfirmedOperation bound = user.events.expectReturn(SLE_OpType.sleOT_bind);
-        t.op("user received BIND return", bound);
-        if (bound.getResult() != SLE_Result.sleRES_positive)
+        EventSink.Event bound = user.events.next();
+        if (!record(t, bound) || !(bound instanceof EventSink.Return(ISLE_ConfirmedOperation op, long seq))
+            || op.getResult() != SLE_Result.sleRES_positive)
         {
             return;
         }
@@ -156,11 +161,9 @@ class JsleInteropTest
             IRAF_Start start = user.op(IRAF_Start.class, SLE_OpType.sleOT_start);
             start.setRequestedFrameQuality(RAF_RequestedFrameQuality.rafRQ_allFrames);
             user.invoke(start);
-            t.op("user received START return", user.events.expectReturn(SLE_OpType.sleOT_start));
-            for (int i = 0; i < FRAMES; i++)
+            if (!records(t, user, 1 + FRAMES))
             {
-                t.op("user received TRANSFER-DATA " + i,
-                     user.events.expectInvoke(IRAF_TransferData.class, SLE_OpType.sleOT_transferData));
+                return;
             }
             // no GET-PARAMETER: the jsle 1.1.2 RAF provider cannot encode its return (finding J1)
         }
@@ -168,11 +171,9 @@ class JsleInteropTest
             IRCF_Start start = user.op(IRCF_Start.class, SLE_OpType.sleOT_start);
             start.setGvcid(virtualChannel1());
             user.invoke(start);
-            t.op("user received START return", user.events.expectReturn(SLE_OpType.sleOT_start));
-            for (int i = 0; i < FRAMES; i++)
+            if (!records(t, user, 1 + FRAMES))
             {
-                t.op("user received TRANSFER-DATA " + i,
-                     user.events.expectInvoke(IRCF_TransferData.class, SLE_OpType.sleOT_transferData));
+                return;
             }
             // no GET-PARAMETER: the jsle 1.1.2 RCF provider cannot encode its return (finding J1)
         }
@@ -180,7 +181,10 @@ class JsleInteropTest
             ICLTU_Start start = user.op(ICLTU_Start.class, SLE_OpType.sleOT_start);
             start.setFirstCltuId(0);
             user.invoke(start);
-            t.op("user received START return", user.events.expectReturn(SLE_OpType.sleOT_start));
+            if (!records(t, user, 1))
+            {
+                return;
+            }
             for (int i = 0; i < 2; i++)
             {
                 ICLTU_TransferData td = user.op(ICLTU_TransferData.class, SLE_OpType.sleOT_transferData);
@@ -190,17 +194,20 @@ class JsleInteropTest
                 td.setDelayTime(0);
                 user.invoke(td);
                 // the return, 'CLTU radiated' and 'buffer empty' may arrive in any order
-                List.of(user.events.next(), user.events.next(), user.events.next())
-                        .stream()
-                        .sorted(Comparator.comparing(EventSink::describe))
-                        .forEach(e -> t.op("user received " + EventSink.describe(e), Flows.opOf(e)));
+                if (!records(t, user, 3))
+                {
+                    return;
+                }
             }
             ICLTU_ThrowEvent event = user.op(ICLTU_ThrowEvent.class, SLE_OpType.sleOT_throwEvent);
             event.setEventId(5);
             event.setEventInvocationId(0);
             event.setEventQualifier(new byte[] { 1, 2, 3 });
             user.invoke(event);
-            t.op("user received THROW-EVENT return", user.events.expectReturn(SLE_OpType.sleOT_throwEvent));
+            if (!records(t, user, 1))
+            {
+                return;
+            }
             // jsle encodes GET-PARAMETER returns with the version 4 CHOICE only (finding J2)
             for (CLTU_ParameterName name : version >= 4 ? Enums.valid(CLTU_ParameterName.class)
                     : List.<CLTU_ParameterName> of())
@@ -208,26 +215,91 @@ class JsleInteropTest
                 ICLTU_GetParameter gp = user.op(ICLTU_GetParameter.class, SLE_OpType.sleOT_getParameter);
                 gp.setRequestedParameter(name);
                 user.invoke(gp);
-                t.op("user received GET-PARAMETER " + name, user.events.expectReturn(SLE_OpType.sleOT_getParameter));
+                t.line("GET-PARAMETER " + name);
+                if (!records(t, user, 1))
+                {
+                    return;
+                }
             }
         }
         }
 
-        ISLE_ScheduleStatusReport ssr = user.op(ISLE_ScheduleStatusReport.class, SLE_OpType.sleOT_scheduleStatusReport);
-        ssr.setReportRequestType(SLE_ReportRequestType.sleRRT_immediately);
-        user.invoke(ssr);
-        List.of(user.events.next(), user.events.next())
-                .stream()
-                .sorted(Comparator.comparing(EventSink::describe))
-                .forEach(e -> t.op("user received " + EventSink.describe(e), Flows.opOf(e)));
+        // periodic, not immediately: jsle 1.1.2 sends no return for an immediate report (finding J3);
+        // the first report follows at once, the next one only after the cycle
+        ISLE_ScheduleStatusReport periodic = user.op(ISLE_ScheduleStatusReport.class,
+                                                     SLE_OpType.sleOT_scheduleStatusReport);
+        periodic.setReportRequestType(SLE_ReportRequestType.sleRRT_periodically);
+        periodic.setReportingCycle(60);
+        user.invoke(periodic);
+        if (!records(t, user, 2))
+        {
+            return;
+        }
+        ISLE_ScheduleStatusReport stopReports = user.op(ISLE_ScheduleStatusReport.class,
+                                                        SLE_OpType.sleOT_scheduleStatusReport);
+        stopReports.setReportRequestType(SLE_ReportRequestType.sleRRT_stop);
+        user.invoke(stopReports);
+        if (!records(t, user, 1))
+        {
+            return;
+        }
 
         user.invoke(user.op(ISLE_Stop.class, SLE_OpType.sleOT_stop));
-        t.op("user received STOP return", user.events.expectReturn(SLE_OpType.sleOT_stop));
+        if (!records(t, user, 1))
+        {
+            return;
+        }
 
         ISLE_Unbind unbind = user.op(ISLE_Unbind.class, SLE_OpType.sleOT_unbind);
         unbind.setUnbindReason(SLE_UnbindReason.sleUBR_end);
         user.invoke(unbind);
-        t.op("user received UNBIND return", user.events.expectReturn(SLE_OpType.sleOT_unbind));
+        records(t, user, 1);
+    }
+
+    /**
+     * Records the next {@code n} events, sorted because their order is not guaranteed. Stops early and
+     * returns false once the association is aborted.
+     */
+    private static boolean records(Transcript t, SleNode.ServiceInstance user, int n)
+    {
+        List<EventSink.Event> events = new ArrayList<>();
+        for (int i = 0; i < n; i++)
+        {
+            EventSink.Event e = user.events.next();
+            events.add(e);
+            if (aborted(e))
+            {
+                break;
+            }
+        }
+        boolean alive = true;
+        for (EventSink.Event e : events.stream().sorted(Comparator.comparing(EventSink::describe)).toList())
+        {
+            alive &= record(t, e);
+        }
+        return alive;
+    }
+
+    private static boolean record(Transcript t, EventSink.Event e)
+    {
+        switch (e)
+        {
+        case EventSink.Invoke(ISLE_Operation op, long seq) -> t.op("user received " + EventSink.describe(e), op);
+        case EventSink.Return(ISLE_ConfirmedOperation op, long seq) -> t.op("user received "
+                                                                             + EventSink.describe(e), op);
+        default -> t.line("user received " + EventSink.describe(e));
+        }
+        return !aborted(e);
+    }
+
+    private static boolean aborted(EventSink.Event e)
+    {
+        return switch (e)
+        {
+        case EventSink.Invoke(ISLE_Operation op, long seq) -> op.getOperationType() == SLE_OpType.sleOT_peerAbort;
+        case EventSink.Return r -> false;
+        default -> true;
+        };
     }
 
     // ------------------------------------------------------------------ this library as provider
