@@ -1,0 +1,205 @@
+## this library as user
+user received return BIND positive no diagnostics:
+   Operation              : FCLTU - BIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+   Service Type           : FCLTU
+   Version                : 2
+   Bind Diagnostic        : invalid
+user received return START positive no diagnostics:
+   Operation              : FCLTU - START
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   First CLTU used        : true
+   First CLTUID           : 0
+   Start production time  : <now>
+   Stop production time  :
+   Start diagnostic       : invalid
+user received invoke ASYNC-NOTIFY:
+   Operation              : FCLTU - ASYNC-NOTIFY
+   Version                : 2
+   Confirmed Operation    : false
+   Notification type      : radiated
+   Event thrown id        : 0
+   CLTUs processed        : true
+   CLTU last processed    : 0
+   Radiation start time   : 2020-06-01T00:00:00.000000Z
+   CLTU status            : radiated
+   CLTU radiated          : true
+   Last CLTU OK           : 0
+   Radiation stop time    : 2020-06-01T00:00:01.000000Z
+   Production status      : operational
+   Uplink status          : not available
+user received invoke ASYNC-NOTIFY:
+   Operation              : FCLTU - ASYNC-NOTIFY
+   Version                : 2
+   Confirmed Operation    : false
+   Notification type      : buffer empty
+   Event thrown id        : 0
+   CLTUs processed        : true
+   CLTU last processed    : 0
+   Radiation start time   : 2020-06-01T00:00:00.000000Z
+   CLTU status            : radiated
+   CLTU radiated          : true
+   Last CLTU OK           : 0
+   Radiation stop time    : 2020-06-01T00:00:01.000000Z
+   Production status      : operational
+   Uplink status          : not available
+user received return TRANSFER-DATA positive no diagnostics:
+   Operation              : FCLTU - TRANSFER-DATA
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   CLTU ID                : 0
+   Expected CLTU ID       : 1
+   Earliest Radiation time:
+   Latest Radiation time  :
+   Delay time             : 0
+   Radiation Notification : Sldu, produce notification
+   Data                   : 434c54552d302d46524f4d2d534c454150492d4a
+   Cltu Buffer Available : 1048556
+   Transfer Diagnostic   : invalid
+user received invoke ASYNC-NOTIFY:
+   Operation              : FCLTU - ASYNC-NOTIFY
+   Version                : 2
+   Confirmed Operation    : false
+   Notification type      : radiated
+   Event thrown id        : 0
+   CLTUs processed        : true
+   CLTU last processed    : 1
+   Radiation start time   : 2020-06-01T00:00:00.000000Z
+   CLTU status            : radiated
+   CLTU radiated          : true
+   Last CLTU OK           : 1
+   Radiation stop time    : 2020-06-01T00:00:01.000000Z
+   Production status      : operational
+   Uplink status          : not available
+user received invoke ASYNC-NOTIFY:
+   Operation              : FCLTU - ASYNC-NOTIFY
+   Version                : 2
+   Confirmed Operation    : false
+   Notification type      : buffer empty
+   Event thrown id        : 0
+   CLTUs processed        : true
+   CLTU last processed    : 1
+   Radiation start time   : 2020-06-01T00:00:00.000000Z
+   CLTU status            : radiated
+   CLTU radiated          : true
+   Last CLTU OK           : 1
+   Radiation stop time    : 2020-06-01T00:00:01.000000Z
+   Production status      : operational
+   Uplink status          : not available
+user received return TRANSFER-DATA positive no diagnostics:
+   Operation              : FCLTU - TRANSFER-DATA
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   CLTU ID                : 1
+   Expected CLTU ID       : 2
+   Earliest Radiation time:
+   Latest Radiation time  :
+   Delay time             : 0
+   Radiation Notification : Sldu, produce notification
+   Data                   : 434c54552d312d46524f4d2d534c454150492d4a
+   Cltu Buffer Available : 1048556
+   Transfer Diagnostic   : invalid
+user received return THROW-EVENT positive no diagnostics:
+   Operation              : FCLTU - THROW-EVENT
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Event identifier       : 5
+   Event invocation ID    : 0
+   Expected evt invoke id : 0
+   Throw Event Diagnostic : invalid
+   Event Qualifier        : 010203
+user received invoke STATUS-REPORT:
+   Operation              : FCLTU - STATUS-REPORT
+   Version                : 2
+   Confirmed Operation    : false
+   CLTU Last Processed    : 1
+   Radiation start time   : 2020-06-01T00:00:00.000000Z
+   CLTU status            : radiated
+   CLTU Last OK           : 1
+   Radiation stop time    : 2020-06-01T00:00:01.000000Z
+   Production status       : operational
+   Uplink status           : not available
+   Num. of cltus received  : 2
+   Num. of cltus processed : 2
+   Num. of cltus radiated  : 2
+   CLTU buffer available   : 1048576
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Report Request Type    : periodically
+   Reporting Cycle        : 60 seconds
+   SSR Diagnostic         : invalid
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Report Request Type    : stop
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+user received return STOP positive no diagnostics:
+   Operation              : FCLTU - STOP
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+user received return UNBIND positive no diagnostics:
+   Operation              : FCLTU - UNBIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+## jsle (exit 0)
+jsle listening
+jsle connected
+jsle authentication requested for SLE-USER
+jsle BIND from SLE-USER to port E2E_Port, fwdCltu, sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+jsle state READY
+jsle CLTU START
+jsle uplink 434c54552d302d46524f4d2d534c454150492d4a
+jsle uplink 434c54552d312d46524f4d2d534c454150492d4a
+jsle THROW-EVENT 5 010203
+jsle CLTU STOP
+jsle state UNBOUND
+jsle disconnected
+jsle done

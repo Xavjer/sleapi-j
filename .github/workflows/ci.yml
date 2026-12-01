@@ -10,6 +10,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      harness:
+        description: Run the harness procedures (one job per control folder)
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -171,6 +176,7 @@ jobs:
   harness:
     name: Harness ${{ matrix.folder }} (baseline jars)
     needs: [tycho, dependencies]
+    if: github.event_name != 'workflow_dispatch' || inputs.harness
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:

@@ -1,0 +1,32 @@
+## this library as user
+user received return BIND positive no diagnostics:
+   Operation              : FCLTU - BIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+   Service Type           : FCLTU
+   Version                : 4
+   Bind Diagnostic        : invalid
+user received invoke PEER-ABORT:
+   Operation              : FCLTU - PEER-ABORT
+   Version                : 4
+   Confirmed Operation    : false
+   Abort Originator       : local proxy
+   Abort Diagnostic       : encoding-decoding error
+
+## jsle (exit 0)
+jsle listening
+jsle connected
+jsle authentication requested for SLE-USER
+jsle BIND from SLE-USER to port E2E_Port, fwdCltu, sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+jsle state READY
+jsle CLTU START
+jsle disconnected
+jsle done
