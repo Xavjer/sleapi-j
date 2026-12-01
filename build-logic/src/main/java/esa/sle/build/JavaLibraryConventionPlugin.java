@@ -4,7 +4,9 @@ import org.gradle.api.Plugin;
 import org.gradle.api.Project;
 import org.gradle.api.artifacts.VersionCatalog;
 import org.gradle.api.artifacts.VersionCatalogsExtension;
+import org.gradle.api.attributes.java.TargetJvmVersion;
 import org.gradle.api.plugins.JavaLibraryPlugin;
+import org.gradle.api.plugins.JavaPlugin;
 import org.gradle.api.plugins.JavaPluginExtension;
 import org.gradle.api.tasks.bundling.AbstractArchiveTask;
 import org.gradle.api.tasks.compile.JavaCompile;
@@ -37,6 +39,15 @@ public final class JavaLibraryConventionPlugin implements Plugin<Project>
             // release 8 is "obsolete" for javac 21; that is the point of this phase
             compile.getOptions().getCompilerArgs().add("-Xlint:-options");
         });
+        // Tests are not shipped: they compile for the toolchain, so JUnit 6 (Java 17 and up) can run them
+        project.getTasks().named(JavaPlugin.COMPILE_TEST_JAVA_TASK_NAME, JavaCompile.class,
+                                 compile -> compile.getOptions().getRelease().set(TOOLCHAIN));
+        for (String name : new String[] { JavaPlugin.TEST_COMPILE_CLASSPATH_CONFIGURATION_NAME,
+                                          JavaPlugin.TEST_RUNTIME_CLASSPATH_CONFIGURATION_NAME })
+        {
+            project.getConfigurations().named(name).configure(c -> c.getAttributes()
+                    .attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, TOOLCHAIN));
+        }
 
         project.getTasks().withType(AbstractArchiveTask.class).configureEach(archive -> {
             archive.setPreserveFileTimestamps(false);
