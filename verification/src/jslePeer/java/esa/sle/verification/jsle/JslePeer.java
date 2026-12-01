@@ -358,10 +358,14 @@ public final class JslePeer
             default -> {
                 CltuServiceUserHandler cltu = (CltuServiceUserHandler) handler;
                 step("START", cltu.start());
-                monitor.expectCltus(2);
-                out("CLTU-TRANSFER-DATA id " + cltu.transferCltu(cltu(0)));
-                out("CLTU-TRANSFER-DATA id " + cltu.transferCltu(cltu(1)));
-                monitor.awaitCltus();
+                for (int i = 0; i < 2; i++)
+                {
+                    // one at a time, announced before it is sent, so the output order is fixed
+                    monitor.expectCltus(1);
+                    out("CLTU-TRANSFER-DATA " + HexFormat.of().formatHex(cltu(i)));
+                    cltu.transferCltu(cltu(i));
+                    monitor.awaitCltus();
+                }
                 step("THROW-EVENT", cltu.throwEvent(7, new byte[] { 1, 2, 3 }));
                 // jsle decodes GET-PARAMETER returns with the version 4 CHOICE only (finding J2)
                 for (ParameterName p : this.version >= 4 ? CLTU_PARAMETERS : List.<ParameterName> of())
@@ -391,17 +395,13 @@ public final class JslePeer
         }
     }
 
+    /**
+     * Prints the outcome on the thread that completes the future (jsle's event loop), so it lands in
+     * the same order relative to state changes and notifications on every run, then waits for it.
+     */
     private static void step(String name, CompletableFuture<?> result) throws Exception
     {
-        try
-        {
-            result.get(STEP_TIMEOUT_SECONDS, TimeUnit.SECONDS);
-            out(name + " positive");
-        }
-        catch (ExecutionException e)
-        {
-            out(name + " failed: " + e.getCause());
-        }
+        await(result.whenComplete((r, e) -> out(e == null ? name + " positive" : name + " failed: " + cause(e))));
     }
 
     /**
@@ -410,17 +410,26 @@ public final class JslePeer
      */
     private static void parameter(ParameterName name, CompletableFuture<?> result) throws Exception
     {
+        await(result.whenComplete((p, e) -> out("GET-PARAMETER " + name + (e != null ? " failed: " + cause(e)
+                : " = " + (p instanceof SleParameter sp ? sp.getParameterName() + " " + value(sp.getParameterValue())
+                        : value(p))))));
+    }
+
+    private static void await(CompletableFuture<?> printed) throws Exception
+    {
         try
         {
-            Object p = result.get(STEP_TIMEOUT_SECONDS, TimeUnit.SECONDS);
-            out("GET-PARAMETER " + name + " = " + (p instanceof SleParameter sp
-                    ? sp.getParameterName() + " " + value(sp.getParameterValue())
-                    : value(p)));
+            printed.get(STEP_TIMEOUT_SECONDS, TimeUnit.SECONDS);
         }
         catch (ExecutionException e)
         {
-            out("GET-PARAMETER " + name + " failed: " + e.getCause());
+            // already printed
         }
+    }
+
+    private static Throwable cause(Throwable e)
+    {
+        return e instanceof java.util.concurrent.CompletionException && e.getCause() != null ? e.getCause() : e;
     }
 
     private static String value(Object v)
