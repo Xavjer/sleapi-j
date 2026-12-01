@@ -61,6 +61,18 @@ jobs:
           done
           exit 1
 
+      # P1.2: the ASN.1 compiler and ANTLR are build tools, not runtime dependencies
+      - name: Check the runtime classpath
+        run: |
+          ./gradlew -q :esa.sle.java.api.core:dependencies --configuration runtimeClasspath | tee "$RUNNER_TEMP/runtime.txt"
+          if grep -E 'jasn1-compiler|antlr' "$RUNNER_TEMP/runtime.txt"; then exit 1; fi
+
+      - name: Upload generated ASN.1 sources
+        uses: actions/upload-artifact@v6
+        with:
+          name: gradle-generated
+          path: esa.sle.java.api.core/build/generated/sources/asn1/java/main/
+
       # Same layout as the Tycho artifact, so the verification build tests these jars unchanged.
       - name: Stage jars
         run: |
@@ -107,7 +119,20 @@ jobs:
           name: gradle-jars
           path: gradle-jars
 
+      - name: Fetch generated sources of both builds
+        uses: actions/download-artifact@v7
+        with:
+          pattern: '*-generated'
+          path: generated
+
+      # P1.2: same jASN1 version, same modules, so the same sources
+      - name: Compare generated ASN.1 sources
+        run: |
+          echo "$(find generated/tycho-generated -name '*.java' | wc -l) Tycho, $(find generated/gradle-generated -name '*.java' | wc -l) Gradle"
+          diff -r generated/tycho-generated generated/gradle-generated
+
       - name: Compare entries and manifests
+        if: always()
         run: .github/scripts/compare-jars.sh tycho gradle-jars
 
   tycho:
@@ -154,6 +179,14 @@ jobs:
         with:
           name: baseline-jars
           path: '*/target/*.jar'
+          if-no-files-found: warn
+
+      - name: Upload generated ASN.1 sources
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: tycho-generated
+          path: esa.sle.java.api.core/src/main/generated/
           if-no-files-found: warn
 
       - name: Upload test reports
