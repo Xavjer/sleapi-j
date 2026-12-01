@@ -94,6 +94,17 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.9.0'
+          # main is not the default branch yet; write the cache there so pull requests can use it
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      # Seven jobs start at once; Maven Central answers some of them with 429. Retry the download.
+      - name: Resolve dependencies
+        run: |
+          for attempt in 1 2 3 4; do
+            gradle -p verification testClasses --stacktrace && exit 0
+            sleep $((attempt * 30))
+          done
+          exit 1
 
       - name: Run verification tests
         run: gradle -p verification test --stacktrace
@@ -147,6 +158,17 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.9.0'
+          # main is not the default branch yet; write the cache there so pull requests can use it
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      # Seven jobs start at once; Maven Central answers some of them with 429. Retry the download.
+      - name: Resolve dependencies
+        run: |
+          for attempt in 1 2 3 4; do
+            gradle -p verification testClasses --stacktrace && exit 0
+            sleep $((attempt * 30))
+          done
+          exit 1
 
       - name: Run harness procedures
         run: >
