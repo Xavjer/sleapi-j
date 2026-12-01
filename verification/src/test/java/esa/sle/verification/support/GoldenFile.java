@@ -28,12 +28,30 @@ public final class GoldenFile
               actual.replace("\r\n", "\n"));
     }
 
+    /** Whether a golden file exists for the path. */
+    public static boolean exists(String relativePath)
+    {
+        return Files.exists(golden(relativePath));
+    }
+
+    /** Whether the golden file exists and equals the text; records nothing. */
+    public static boolean matches(String relativePath, String actual)
+    {
+        Path golden = golden(relativePath);
+        return Files.exists(golden) && read(golden).equals(actual.replace("\r\n", "\n"));
+    }
+
+    private static Path golden(String relativePath)
+    {
+        return Path.of(System.getProperty("golden.dir", "src/test/resources/golden")).resolve(relativePath);
+    }
+
     public static void check(String relativePath, String actual)
     {
         String normalised = actual.replace("\r\n", "\n");
         writeActual(relativePath, normalised);
 
-        Path golden = Path.of(System.getProperty("golden.dir", "src/test/resources/golden")).resolve(relativePath);
+        Path golden = golden(relativePath);
         if (Boolean.getBoolean("golden.record"))
         {
             write(golden, normalised);

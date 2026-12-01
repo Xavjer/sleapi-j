@@ -92,6 +92,9 @@ final class EventSink implements ISLE_ServiceInform
         this.events.add(new ProtocolAbort(diagnostic == null ? null : diagnostic.clone()));
     }
 
+    /** The event handed out most recently, for failure messages. */
+    private volatile Event last;
+
     Event next(Duration timeout)
     {
         try
@@ -99,8 +102,10 @@ final class EventSink implements ISLE_ServiceInform
             Event event = this.events.poll(timeout.toMillis(), TimeUnit.MILLISECONDS);
             if (event == null)
             {
-                fail("no event on " + this.side + " side within " + timeout);
+                fail("no event on " + this.side + " side within " + timeout + "; the one before was "
+                     + (this.last == null ? "none" : describe(this.last)) + "; API reports:" + SleNode.reports());
             }
+            this.last = event;
             return event;
         }
         catch (InterruptedException e)
