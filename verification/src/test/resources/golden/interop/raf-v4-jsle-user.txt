@@ -1,0 +1,74 @@
+## this library as provider
+provider received BIND:
+   Operation              : RAF - BIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt1
+   Service Type           : RAF
+   Version                : 4
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : RAF - START
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   First Frame Delivered :
+   Last Frame Delivered   :
+   Start Diagnostic       : invalid
+   Requested Frame Quality: good frames
+provider received STOP:
+   Operation              : RAF - STOP
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+provider received UNBIND:
+   Operation              : RAF - UNBIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+## jsle (exit 0)
+jsle connected
+jsle state BINDING
+jsle state READY
+jsle BIND positive
+jsle state STARTING
+jsle state ACTIVE
+jsle START positive
+jsle TRANSFER-DATA ert 2020-06-01T16:00:00.000000000000Z, antenna ANT-01, continuity 0, good, annotation none, data 101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f
+jsle TRANSFER-DATA ert 2020-06-01T16:00:01.000000000000Z, antenna ANT-01, continuity 0, good, annotation none, data 18191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637
+jsle TRANSFER-DATA ert 2020-06-01T16:00:02.000000000000Z, antenna ANT-01, continuity 0, good, annotation none, data 202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f
+jsle GET-PARAMETER bufferSize = parBufferSize: { parameterName: 4, parameterValue: 3 }
+jsle GET-PARAMETER deliveryMode = parDeliveryMode: { parameterName: 6, parameterValue: 0 }
+jsle GET-PARAMETER latencyLimit = parLatencyLimit: { parameterName: 15, parameterValue: online: 1 }
+jsle GET-PARAMETER reportingCycle = parReportingCycle: { parameterName: 26, parameterValue: periodicReportingOff: ASN1_NULL }
+jsle GET-PARAMETER requestedFrameQuality = parReqFrameQuality: { parameterName: 27, parameterValue: 0 }
+jsle GET-PARAMETER returnTimeoutPeriod = parReturnTimeout: { parameterName: 29, parameterValue: 30 }
+jsle SCHEDULE-STATUS-REPORT positive
+jsle STATUS-REPORT delivered 0, error free 0, frame sync inLock, symbol sync inLock, subcarrier inLock, carrier inLock, production running
+jsle STOP-STATUS-REPORT positive
+jsle state STOPPING
+jsle state READY
+jsle STOP positive
+jsle state UNBINDING
+jsle state UNBOUND
+jsle UNBIND positive
+jsle disconnected
+jsle done

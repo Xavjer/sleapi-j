@@ -1,0 +1,129 @@
+## this library as user
+user received return BIND positive no diagnostics:
+   Operation              : RCF - BIND
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 3
+   Bind Diagnostic        : invalid
+user received invoke TRANSFER-DATA:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 3
+   Confirmed Operation    : false
+   Earth Receive Time (p) : 2020-06-01T00:00:00.000000000000Z
+   Antenna Format         : local
+   Antenna ID             : 6a736c652d627269646765
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 32
+   Data                    : 404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f
+user received invoke TRANSFER-DATA:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 3
+   Confirmed Operation    : false
+   Earth Receive Time (p) : 2020-06-01T00:00:01.000000000000Z
+   Antenna Format         : local
+   Antenna ID             : 6a736c652d627269646765
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 32
+   Data                    : 48494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f6061626364656667
+user received invoke TRANSFER-DATA:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 3
+   Confirmed Operation    : false
+   Earth Receive Time (p) : 2020-06-01T00:00:02.000000000000Z
+   Antenna Format         : local
+   Antenna ID             : 6a736c652d627269646765
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 32
+   Data                    : 505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f
+user received return START positive no diagnostics:
+   Operation              : RCF - START
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+user received invoke STATUS-REPORT:
+   Operation              : RCF - STATUS-REPORT
+   Version                : 3
+   Confirmed Operation    : false
+   Number of frames       : 0
+   Frame sync lock        : in lock
+   Symbol sync lock       : in lock
+   Carrier demod lock     : in lock
+   Subcarrier demod lock  : in lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RCF - SCHEDULE-STATUS-REPORT
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Report Request Type    : periodically
+   Reporting Cycle        : 60 seconds
+   SSR Diagnostic         : invalid
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RCF - SCHEDULE-STATUS-REPORT
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Report Request Type    : stop
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+user received return STOP positive no diagnostics:
+   Operation              : RCF - STOP
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+user received return UNBIND positive no diagnostics:
+   Operation              : RCF - UNBIND
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+## jsle (exit 0)
+jsle listening
+jsle connected
+jsle authentication requested for SLE-USER
+jsle BIND from SLE-USER to port E2E_Port, rtnChFrames, sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+jsle state READY
+jsle START from null to null
+jsle sent 3 frames
+jsle STOP
+jsle state UNBOUND
+jsle disconnected
+jsle done
