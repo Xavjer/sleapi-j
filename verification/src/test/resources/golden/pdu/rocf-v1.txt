@@ -1,0 +1,2768 @@
+# RCOCF version 1
+
+== BIND
+>> BIND (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201040201013051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b7004030102311a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND (provider return)
+   pdu: bf651080001a0970726f766964657231800101
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 1
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid
+
+== START
+>> START all control words continuous (user invoke)
+   pdu: a02d8000020102a10a800857fb024bc6b40000a10a800859690282b534007b30090201640201008101018000020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 2
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : all control words
+      TC virtual channel id  :
+      Update mode            : continuous
+<< START all control words continuous (provider return)
+   pdu: a10780000201028000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 2
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : all control words
+      TC virtual channel id  : -1
+      Update mode            : continuous
+>> START all control words change based (user invoke)
+   pdu: a02d8000020103a10a800857fb024bc6b40000a10a800859690282b534007b30090201640201008101018000020101
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 3
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : all control words
+      TC virtual channel id  :
+      Update mode            : change based
+<< START all control words change based (provider return)
+   pdu: a10780000201038000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 3
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : all control words
+      TC virtual channel id  : -1
+      Update mode            : change based
+>> START CLCW continuous (user invoke)
+   pdu: a0308000020104a10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 4
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START CLCW continuous (provider return)
+   pdu: a10780000201048000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 4
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+>> START CLCW change based (user invoke)
+   pdu: a0308000020105a10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020101
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 5
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : change based
+<< START CLCW change based (provider return)
+   pdu: a10780000201058000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 5
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : change based
+>> START not CLCW continuous (user invoke)
+   pdu: a02d8000020106a10a800857fb024bc6b40000a10a800859690282b534007b30090201640201008101018200020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 6
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : not CLCW
+      TC virtual channel id  :
+      Update mode            : continuous
+<< START not CLCW continuous (provider return)
+   pdu: a10780000201068000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 6
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : not CLCW
+      TC virtual channel id  : -1
+      Update mode            : continuous
+>> START not CLCW change based (user invoke)
+   pdu: a02d8000020107a10a800857fb024bc6b40000a10a800859690282b534007b30090201640201008101018200020101
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 7
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : not CLCW
+      TC virtual channel id  :
+      Update mode            : change based
+<< START not CLCW change based (provider return)
+   pdu: a10780000201078000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 7
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : not CLCW
+      TC virtual channel id  : -1
+      Update mode            : change based
+>> START without times (user invoke)
+   pdu: a01c8000020108800080003009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 8
+      Performer Credentials  :
+      Start time             :
+       Stop time              :
+      
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START without times (provider return)
+   pdu: a10780000201088000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 8
+      Performer Credentials  :
+      Start time             :
+       Stop time              :
+      
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+>> START rejected out of service (user invoke)
+   pdu: a0308000020109a10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 9
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START rejected out of service (provider return)
+   pdu: a10a8000020109a103810100
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 9
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : out of service
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+>> START rejected unable to comply (user invoke)
+   pdu: a030800002010aa10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 10
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START rejected unable to comply (provider return)
+   pdu: a10a800002010aa103810101
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 10
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : unable to comply
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+>> START rejected invalid start time (user invoke)
+   pdu: a030800002010ba10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 11
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START rejected invalid start time (provider return)
+   pdu: a10a800002010ba103810102
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 11
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid start time
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+>> START rejected invalid stop time (user invoke)
+   pdu: a030800002010ca10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 12
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START rejected invalid stop time (provider return)
+   pdu: a10a800002010ca103810103
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 12
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid stop time
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+>> START rejected missing time value (user invoke)
+   pdu: a030800002010da10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 13
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START rejected missing time value (provider return)
+   pdu: a10a800002010da103810104
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 13
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : missing time value
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+>> START rejected invalid global VCID (user invoke)
+   pdu: a030800002010ea10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 14
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START rejected invalid global VCID (provider return)
+   pdu: a10a800002010ea103810105
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 14
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid global VCID
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+>> START rejected invalid control word type (user invoke)
+   pdu: a030800002010fa10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 15
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START rejected invalid control word type (provider return)
+   pdu: a10a800002010fa103810106
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 15
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid control word type
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+>> START rejected invalid TC VCID (user invoke)
+   pdu: a0308000020110a10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 16
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START rejected invalid TC VCID (provider return)
+   pdu: a10a8000020110a103810107
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 16
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid TC VCID
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+>> START rejected invalid update mode (user invoke)
+   pdu: a0308000020111a10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 17
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START rejected invalid update mode (provider return)
+   pdu: a10a8000020111a103810108
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 17
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid update mode
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+>> START rejected duplicate invoke id (user invoke)
+   pdu: a0308000020112a10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 18
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START rejected duplicate invoke id (provider return)
+   pdu: a10a8000020112a103800164
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 18
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+>> START rejected other reason (user invoke)
+   pdu: a0308000020113a10a800857fb024bc6b40000a10a800859690282b534007b3009020164020100810101a103810101020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 19
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+<< START rejected other reason (provider return)
+   pdu: a10a8000020113a10380017f
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 19
+      Performer Credentials  :
+      Start time             : 2019-09-01T10:42:00.500000Z
+       Stop time              :
+      2020-09-01T11:42:00.500123Z
+       Start diagnostic       : invalid
+      Type                   : virtual channel
+      Spacecraft identifier  : 100
+      Version number         : 0
+      Virtual channel id     : 1
+      Control word           : CLCW
+      TC virtual channel id  : 1
+      Update mode            : continuous
+
+== GET-PARAMETER
+>> GET-PARAMETER transfer buffer size (user invoke)
+   pdu: a6088000020114020104
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 20
+      Performer Credentials  :
+      Requested parameter     : transfer buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER transfer buffer size (provider return)
+   pdu: a70f8000020114a008a00602010402010a
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 20
+      Performer Credentials  :
+      Requested parameter     : transfer buffer size
+      Returned parameter      : transfer buffer size
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 10
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER delivery mode (user invoke)
+   pdu: a6088000020115020106
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 21
+      Performer Credentials  :
+      Requested parameter     : delivery mode
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER delivery mode (provider return)
+   pdu: a70f8000020115a008a106020106020100
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 21
+      Performer Credentials  :
+      Requested parameter     : delivery mode
+      Returned parameter      : delivery mode
+      Delivery mode           : timely online
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER latency limit (user invoke)
+   pdu: a608800002011602010f
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 22
+      Performer Credentials  :
+      Requested parameter     : latency limit
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER latency limit (provider return)
+   pdu: a70f8000020116a008a20602010f800102
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 22
+      Performer Credentials  :
+      Requested parameter     : latency limit
+      Returned parameter      : latency limit
+      Delivery mode           : invalid
+      Latency limit           : 2
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER minimum reporting cycle (user invoke)
+   pdu: a60980000201170202012d
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 23
+      Performer Credentials  :
+      Requested parameter     : minimum reporting cycle
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER minimum reporting cycle (provider return)
+   encode failed: IOException
+>> GET-PARAMETER permitted global VCID set (user invoke)
+   pdu: a6088000020118020118
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 24
+      Performer Credentials  :
+      Requested parameter     : permitted global VCID set
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER permitted global VCID set (provider return)
+   pdu: a7188000020118a011a30f020118300a30080201640201008000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 24
+      Performer Credentials  :
+      Requested parameter     : permitted global VCID set
+      Returned parameter      : permitted global VCID set
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Permitted VC set       :
+      Permitted VC type          : master channel
+      Permitted VC scId          : 100
+      Permitted VC version       : 0
+      Permitted VC channel ID    : 0
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER permitted control word type set (user invoke)
+   pdu: a6088000020119020165
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 25
+      Performer Credentials  :
+      Requested parameter     : permitted control word type set
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER permitted control word type set (provider return)
+   pdu: a7178000020119a010a40e0201653009020100020101020102
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 25
+      Performer Credentials  :
+      Requested parameter     : permitted control word type set
+      Returned parameter      : permitted control word type set
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Perm. control word set  : all control words, CLCW, not CLCW
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER permitted TC VCID set (user invoke)
+   pdu: a608800002011a020166
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 26
+      Performer Credentials  :
+      Requested parameter     : permitted TC VCID set
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER permitted TC VCID set (provider return)
+   pdu: a717800002011aa010a50e020166a109020101020102020107
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 26
+      Performer Credentials  :
+      Requested parameter     : permitted TC VCID set
+      Returned parameter      : permitted TC VCID set
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Permitted TC VCID set   : 1, 2, 7
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER permitted update mode set (user invoke)
+   pdu: a608800002011b020167
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 27
+      Performer Credentials  :
+      Requested parameter     : permitted update mode set
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER permitted update mode set (provider return)
+   pdu: a714800002011ba00da60b0201673006020100020101
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 27
+      Performer Credentials  :
+      Requested parameter     : permitted update mode set
+      Returned parameter      : permitted update mode set
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Perm. update mode set  : continuous, change based
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER reporting cycle (user invoke)
+   pdu: a608800002011c02011a
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 28
+      Performer Credentials  :
+      Requested parameter     : reporting cycle
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER reporting cycle (provider return)
+   pdu: a70f800002011ca008a70602011a81011e
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 28
+      Performer Credentials  :
+      Requested parameter     : reporting cycle
+      Returned parameter      : reporting cycle
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 30
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER requested global VCID (user invoke)
+   pdu: a608800002011d02011c
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 29
+      Performer Credentials  :
+      Requested parameter     : requested global VCID
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER requested global VCID (provider return)
+   pdu: a717800002011da010a80e02011ca009020164020100810101
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 29
+      Performer Credentials  :
+      Requested parameter     : requested global VCID
+      Returned parameter      : requested global VCID
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC type          : virtual channel
+      Global VC scId          : 100
+      Global VC version       : 0
+      Global VC channel ID    : 1
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER requested control word type (user invoke)
+   pdu: a608800002011e020168
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 30
+      Performer Credentials  :
+      Requested parameter     : requested control word type
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER requested control word type (provider return)
+   pdu: a70f800002011ea008a906020168020101
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 30
+      Performer Credentials  :
+      Requested parameter     : requested control word type
+      Returned parameter      : requested control word type
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : CLCW
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER requested TC VCID (user invoke)
+   pdu: a608800002011f020169
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 31
+      Performer Credentials  :
+      Requested parameter     : requested TC VCID
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER requested TC VCID (provider return)
+   pdu: a711800002011fa00aaa08020169a003810101
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 31
+      Performer Credentials  :
+      Requested parameter     : requested TC VCID
+      Returned parameter      : requested TC VCID
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       : 1
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER requested update mode (user invoke)
+   pdu: a608800002012002016a
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 32
+      Performer Credentials  :
+      Requested parameter     : requested update mode
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER requested update mode (provider return)
+   pdu: a70f8000020120a008ab0602016a020101
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 32
+      Performer Credentials  :
+      Requested parameter     : requested update mode
+      Returned parameter      : requested update mode
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : change based
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER return timeout period (user invoke)
+   pdu: a608800002012102011d
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 33
+      Performer Credentials  :
+      Requested parameter     : return timeout period
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER return timeout period (provider return)
+   pdu: a70f8000020121a008ac0602011d02013c
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 33
+      Performer Credentials  :
+      Requested parameter     : return timeout period
+      Returned parameter      : return timeout period
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 60
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER rejected unknown parameter (user invoke)
+   pdu: a6088000020122020104
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 34
+      Performer Credentials  :
+      Requested parameter     : transfer buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER rejected unknown parameter (provider return)
+   pdu: a70a8000020122a103810100
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 34
+      Performer Credentials  :
+      Requested parameter     : transfer buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : unknown parameter
+      Minimum reporting cycle : 0
+>> GET-PARAMETER rejected duplicate invoke id (user invoke)
+   pdu: a6088000020123020104
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 35
+      Performer Credentials  :
+      Requested parameter     : transfer buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER rejected duplicate invoke id (provider return)
+   pdu: a70a8000020123a103800164
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 35
+      Performer Credentials  :
+      Requested parameter     : transfer buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER rejected other reason (user invoke)
+   pdu: a6088000020124020104
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 36
+      Performer Credentials  :
+      Requested parameter     : transfer buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER rejected other reason (provider return)
+   pdu: a70a8000020124a10380017f
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 36
+      Performer Credentials  :
+      Requested parameter     : transfer buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+
+== TRANSFER-BUFFER
+>> TRANSFER-BUFFER (provider invoke)
+   pdu: a87fa0238000800857fb024bc6b400008106414e542d3031020100810400010203040400010203a01e8000800857fb024bc6b4000080052b700407000201ff8000040400010203a1178000a013800859690282b534007b020102020101020100a1058000810100a1058000810101a1058000810102a10480008200a10480008300
+   user decoded (invoke=true):
+      
+      Operation              : RCOCF - TRANSFER-BUFFER
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Maximum Buffer Size    : 8
+      Current Buffer Size    : 8
+      
+   buffer element 0:
+      Earth Receive Time     : 2019-09-01T10:42:00.500000Z
+      Antenna Format         : local
+      Antenna ID             : 414e542d3031
+      Data Link Continuity   : 0
+      Private Annotation Len : 4
+      Private Annotation     : 00010203
+      Data                    : 00010203
+   buffer element 1:
+      Earth Receive Time     : 2019-09-01T10:42:00.500000Z
+      Antenna Format         : global
+      Antenna ID             : 1.3.112.4.7.0
+      Data Link Continuity   : -1
+      Private Annotation Len : 0
+      Private Annotation     :
+      Data                    : 00010203
+   buffer element 2:
+      
+      Operation              : RCOCF - SYNC-NOTIFY
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification Type      : loss of frame sync
+      Symbol Sync Lock       : in-lock
+      Sub Carrier Demod Lock : out-of-lock
+      Carrier Demod Lock     : not-in-use
+      Production Status      : invalid
+      Loss Of Lock Time      : 2020-09-01T11:42:00.500123Z
+   buffer element 3:
+      
+      Operation              : RCOCF - SYNC-NOTIFY
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification Type      : production status change
+      Symbol Sync Lock       : invalid
+      Sub Carrier Demod Lock : invalid
+      Carrier Demod Lock     : invalid
+      Production Status      : running
+      Loss Of Lock Time      :
+   buffer element 4:
+      
+      Operation              : RCOCF - SYNC-NOTIFY
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification Type      : production status change
+      Symbol Sync Lock       : invalid
+      Sub Carrier Demod Lock : invalid
+      Carrier Demod Lock     : invalid
+      Production Status      : interrupted
+      Loss Of Lock Time      :
+   buffer element 5:
+      
+      Operation              : RCOCF - SYNC-NOTIFY
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification Type      : production status change
+      Symbol Sync Lock       : invalid
+      Sub Carrier Demod Lock : invalid
+      Carrier Demod Lock     : invalid
+      Production Status      : halted
+      Loss Of Lock Time      :
+   buffer element 6:
+      
+      Operation              : RCOCF - SYNC-NOTIFY
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification Type      : excessive data backlog
+      Symbol Sync Lock       : invalid
+      Sub Carrier Demod Lock : invalid
+      Carrier Demod Lock     : invalid
+      Production Status      : invalid
+      Loss Of Lock Time      :
+   buffer element 7:
+      
+      Operation              : RCOCF - SYNC-NOTIFY
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification Type      : end of data
+      Symbol Sync Lock       : invalid
+      Sub Carrier Demod Lock : invalid
+      Carrier Demod Lock     : invalid
+      Production Status      : invalid
+      Loss Of Lock Time      :
+
+== STATUS-REPORT
+>> STATUS-REPORT running (provider invoke)
+   pdu: a9178000020178020176020100020102020101020100020100
+   user decoded (invoke=true):
+      
+      Operation              : RCOCF - STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Number of frames       : 120
+      Number of OCF delivered: 118
+      Frame sync lock        : in-lock
+      Symbol sync lock       : not-in-use
+      Carrier demod lock     : in-lock
+      Subcarrier demod lock  : out-of-lock
+      Production status      : running
+
+== SCHEDULE-STATUS-REPORT
+>> SCHEDULE-STATUS-REPORT immediately (user invoke)
+   pdu: a40780000201258000
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 37
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT immediately (provider return)
+   pdu: a50780000201258000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 37
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT periodically (user invoke)
+   pdu: a4088000020126810114
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 38
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT periodically (provider return)
+   pdu: a50780000201268000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 38
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT stop (user invoke)
+   pdu: a40780000201278200
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 39
+      Performer Credentials  :
+      Report Request Type    : stop
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT stop (provider return)
+   pdu: a50780000201278000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 39
+      Performer Credentials  :
+      Report Request Type    : stop
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT rejected not supported in this delivery mode (user invoke)
+   pdu: a4088000020128810114
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 40
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected not supported in this delivery mode (provider return)
+   encode failed: NullPointerException
+>> SCHEDULE-STATUS-REPORT rejected already stopped (user invoke)
+   pdu: a4088000020129810114
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 41
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected already stopped (provider return)
+   encode failed: NullPointerException
+>> SCHEDULE-STATUS-REPORT rejected invalid reporting cycle (user invoke)
+   pdu: a408800002012a810114
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 42
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected invalid reporting cycle (provider return)
+   encode failed: NullPointerException
+>> SCHEDULE-STATUS-REPORT rejected duplicate invoke id (user invoke)
+   pdu: a407800002012b8000
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 43
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected duplicate invoke id (provider return)
+   encode failed: NullPointerException
+>> SCHEDULE-STATUS-REPORT rejected other reason (user invoke)
+   pdu: a407800002012c8000
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 44
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected other reason (provider return)
+   encode failed: NullPointerException
+
+== STOP
+>> STOP (user invoke)
+   pdu: a205800002012d
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - STOP
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 45
+      Performer Credentials  :
+<< STOP (provider return)
+   pdu: a307800002012d8000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - STOP
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 45
+      Performer Credentials  :
+>> STOP rejected duplicate invoke id (user invoke)
+   pdu: a205800002012e
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - STOP
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 46
+      Performer Credentials  :
+<< STOP rejected duplicate invoke id (provider return)
+   pdu: a308800002012e810101
+   user decoded (invoke=false):
+   user decode failed: NullPointerException
+>> STOP rejected other reason (user invoke)
+   pdu: a205800002012f
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - STOP
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 47
+      Performer Credentials  :
+<< STOP rejected other reason (provider return)
+   pdu: a308800002012f810101
+   user decoded (invoke=false):
+   user decode failed: NullPointerException
+
+== UNBIND
+>> UNBIND end (user invoke)
+   pdu: bf66058000020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : end
+<< UNBIND end (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 48
+      Performer Credentials  :
+      Unbind Reason          : end
+>> UNBIND suspend (user invoke)
+   pdu: bf66058000020101
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : suspend
+<< UNBIND suspend (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 49
+      Performer Credentials  :
+      Unbind Reason          : suspend
+>> UNBIND version not supported (user invoke)
+   pdu: bf66058000020102
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : version not supported
+<< UNBIND version not supported (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 50
+      Performer Credentials  :
+      Unbind Reason          : version not supported
+>> UNBIND other reason (user invoke)
+   pdu: bf6605800002017f
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : other reason
+<< UNBIND other reason (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 51
+      Performer Credentials  :
+      Unbind Reason          : other reason
+
+== BIND rejections
+>> BIND rejected access denied (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201040201013051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b7004030102311a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected access denied (provider return)
+   pdu: bf651080001a0970726f766964657231810100
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 52
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : access denied
+>> BIND rejected service type not supported (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201040201013051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b7004030102311a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected service type not supported (provider return)
+   pdu: bf651080001a0970726f766964657231810101
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 53
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : service type not supported
+>> BIND rejected version not supported (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201040201013051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b7004030102311a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected version not supported (provider return)
+   pdu: bf651080001a0970726f766964657231810102
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 54
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : version not supported
+>> BIND rejected no such service instance (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201040201013051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b7004030102311a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected no such service instance (provider return)
+   pdu: bf651080001a0970726f766964657231810103
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 55
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : no such service instance
+>> BIND rejected already bound (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201040201013051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b7004030102311a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected already bound (provider return)
+   pdu: bf651080001a0970726f766964657231810104
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 56
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : already bound
+>> BIND rejected service instance not accessible to this initiator (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201040201013051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b7004030102311a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected service instance not accessible to this initiator (provider return)
+   pdu: bf651080001a0970726f766964657231810105
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 57
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : service instance not accessible to this initiator
+>> BIND rejected inconsistent service type (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201040201013051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b7004030102311a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected inconsistent service type (provider return)
+   pdu: bf651080001a0970726f766964657231810106
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 58
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : inconsistent service type
+>> BIND rejected invalid time (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201040201013051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b7004030102311a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected invalid time (provider return)
+   pdu: bf651080001a0970726f766964657231810107
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 59
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid time
+>> BIND rejected out of service (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201040201013051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b7004030102311a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected out of service (provider return)
+   pdu: bf651080001a0970726f766964657231810108
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 60
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : out of service
+>> BIND rejected other reason (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201040201013051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b7004030102311a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected other reason (provider return)
+   pdu: bf651080001a0970726f76696465723181017f
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 61
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 1
+      Bind Diagnostic        : other reason
+
+== PEER-ABORT
+>> PEER-ABORT access denied (user invoke)
+   wire code: 0
+   provider decoded:
+      
+      Operation              : RCOCF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : access denied
+>> PEER-ABORT unexpected responder id (user invoke)
+   wire code: 1
+   provider decoded:
+      
+      Operation              : RCOCF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : unexpected responder id
+>> PEER-ABORT operational requirement (user invoke)
+   wire code: 2
+   provider decoded:
+      
+      Operation              : RCOCF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : operational requirement
+>> PEER-ABORT protocol error (user invoke)
+   wire code: 3
+   provider decoded:
+      
+      Operation              : RCOCF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : protocol error
+>> PEER-ABORT communications failure (user invoke)
+   wire code: 4
+   provider decoded:
+      
+      Operation              : RCOCF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : communications failure
+>> PEER-ABORT encoding-decoding error (user invoke)
+   wire code: 5
+   provider decoded:
+      
+      Operation              : RCOCF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : encoding-decoding error
+>> PEER-ABORT return timeout (user invoke)
+   wire code: 6
+   provider decoded:
+      
+      Operation              : RCOCF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : return timeout
+>> PEER-ABORT end of service provision period (user invoke)
+   wire code: 7
+   provider decoded:
+      
+      Operation              : RCOCF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : end of service provision period
+>> PEER-ABORT unsolicited invocation id (user invoke)
+   wire code: 8
+   provider decoded:
+      
+      Operation              : RCOCF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : unsolicited invocation id
+>> PEER-ABORT other reason (user invoke)
+   wire code: 127
+   provider decoded:
+      
+      Operation              : RCOCF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : other reason
