@@ -72,6 +72,10 @@ class RafEndToEndTest
                 lifecycle(t, provider, user, version);
             }
         }
+        finally
+        {
+            GoldenFile.writeActual("e2e/raf-lifecycle.txt", t.toString());
+        }
         GoldenFile.check("e2e/raf-lifecycle.txt", t.toString());
     }
 
@@ -159,9 +163,13 @@ class RafEndToEndTest
             t.op("user received TRANSFER-DATA " + i, received);
         }
 
-        // GET-PARAMETER, answered by the provider API itself
+        // GET-PARAMETER, answered by the provider API itself (see defect F3 for the others)
         for (RAF_ParameterName name : Enums.valid(RAF_ParameterName.class))
         {
+            if (!answeredInVersion(name, version))
+            {
+                continue;
+            }
             IRAF_GetParameter gp = user.op(IRAF_GetParameter.class, SLE_OpType.sleOT_getParameter);
             gp.setRequestedParameter(name);
             user.invoke(gp);
@@ -197,6 +205,58 @@ class RafEndToEndTest
 
         userNode.destroy(user);
         providerNode.destroy(provider);
+    }
+
+    /**
+     * Defect F3: before version 5 the provider cannot encode these parameters, while the user
+     * API still sends the request; the user then waits for the return timeout.
+     */
+    private static boolean answeredInVersion(RAF_ParameterName name, int version)
+    {
+        return version >= 5
+               || (name != RAF_ParameterName.rafPN_minReportingCycle && name != RAF_ParameterName.rafPN_permittedFrameQuality);
+    }
+
+    @Test
+    void getParameterUnknownInVersion4GetsNoAnswer() throws Exception
+    {
+        int port = ConfigFiles.freePort();
+        Transcript t = new Transcript();
+        try (SleNode providerNode = SleNode.provider(this.dir, port);
+             SleNode userNode = SleNode.user(this.dir, port, ConfigFiles.USER_PASSWORD))
+        {
+            SleNode.ServiceInstance provider = providerInstance(providerNode, 4);
+            SleNode.ServiceInstance user = userNode.create(RAF, 4, userNode.siiFor(RAF, 4), 5);
+            user.admin.configCompleted();
+            user.invoke(user.op(ISLE_Bind.class, SLE_OpType.sleOT_bind));
+            ISLE_Bind bind = provider.events.expectInvoke(ISLE_Bind.class, SLE_OpType.sleOT_bind);
+            bind.setPositiveResult();
+            provider.respond(bind);
+            user.events.expectReturn(SLE_OpType.sleOT_bind);
+
+            IRAF_GetParameter gp = user.op(IRAF_GetParameter.class, SLE_OpType.sleOT_getParameter);
+            gp.setRequestedParameter(RAF_ParameterName.rafPN_minReportingCycle);
+            try
+            {
+                user.invoke(gp);
+                t.line("user invoke accepted");
+            }
+            catch (SleApiException e)
+            {
+                t.line("user invoke rejected: " + e.getHResult());
+            }
+            t.line("user events within return timeout + 5 s: "
+                   + user.events.drain(Duration.ofSeconds(10)).stream().map(EventSink::describe).toList());
+            t.line("user state: " + user.state());
+            t.line("provider events: "
+                   + provider.events.drain(Duration.ofSeconds(1)).stream().map(EventSink::describe).toList());
+            t.line("provider state: " + provider.state());
+        }
+        finally
+        {
+            GoldenFile.writeActual("e2e/raf-get-parameter-unknown-in-v4.txt", t.toString());
+        }
+        GoldenFile.check("e2e/raf-get-parameter-unknown-in-v4.txt", t.toString());
     }
 
     private static ccsds.sle.api.isle.iop.ISLE_Operation opOf(EventSink.Event event)

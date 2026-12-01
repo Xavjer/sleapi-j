@@ -150,6 +150,12 @@ final class SleNode implements AutoCloseable
      */
     ServiceInstance create(SLE_ApplicationIdentifier service, int version, ISLE_SII sii) throws SleApiException
     {
+        return create(service, version, sii, 30);
+    }
+
+    ServiceInstance create(SLE_ApplicationIdentifier service, int version, ISLE_SII sii, int returnTimeoutSeconds)
+            throws SleApiException
+    {
         ISLE_SIFactory factory = this.builder.getSIFactory();
         EventSink events = new EventSink(this.name);
         ISLE_SIAdmin admin = factory.createServiceInstance(ISLE_SIAdmin.class, service, version, this.role, events);
@@ -161,7 +167,7 @@ final class SleNode implements AutoCloseable
             admin.setBindInitiative(SLE_AppRole.sleAR_user);
         }
         admin.setResponderPortIdentifier(ConfigFiles.PORT_NAME);
-        admin.setReturnTimeout(30);
+        admin.setReturnTimeout(returnTimeoutSeconds);
         ServiceInstance si = new ServiceInstance(admin, events);
         this.instances.add(si);
         return si;
