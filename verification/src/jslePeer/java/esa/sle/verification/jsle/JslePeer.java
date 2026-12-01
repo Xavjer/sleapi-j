@@ -84,8 +84,8 @@ public final class JslePeer
 
     private static final int FRAMES = 3;
 
-    /** 2026-12-01 in days since 1958-01-01, the CCSDS epoch. */
-    private static final int DAY = (int) (LocalDate.of(2026, 12, 1).toEpochDay() + CcsdsTime.NUM_DAYS_1958_1970);
+    /** 2020-06-01 in days since 1958-01-01, the CCSDS epoch; far from any run, so never taken for "now". */
+    private static final int DAY = (int) (LocalDate.of(2020, 6, 1).toEpochDay() + CcsdsTime.NUM_DAYS_1958_1970);
 
     private static final List<ParameterName> RAF_PARAMETERS = List.of(ParameterName.bufferSize,
             ParameterName.deliveryMode, ParameterName.latencyLimit, ParameterName.reportingCycle,
