@@ -22,6 +22,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 
@@ -58,7 +59,10 @@ class HarnessProcedureTest
                 .map(String::strip)
                 .filter(f -> !f.isEmpty())
                 .flatMap(folder -> ProcedurePair.discover(root, folder).stream())
-                .map(pair -> DynamicTest.dynamicTest(pair.folder() + "/" + pair.name(), () -> run(root, pair)));
+                .map(pair -> DynamicTest.dynamicTest(pair.folder() + "/" + pair.name(), () -> {
+                    Assumptions.assumeFalse(pair.stressTest(), "stress test, runs for hours: not compared");
+                    run(root, pair);
+                }));
     }
 
     /**

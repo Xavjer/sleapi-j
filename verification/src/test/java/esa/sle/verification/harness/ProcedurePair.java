@@ -83,6 +83,31 @@ record ProcedurePair(String folder, String name, Path provider, Path user)
     }
 
     /**
+     * Loop repetitions above which a procedure is a stress test (control-v3/raf-st plays its loop 20000
+     * times); those run for hours, end only by being killed, and are not compared.
+     */
+    static final int STRESS_REPETITIONS = 1000;
+
+    /** Whether either side plays a loop more than {@link #STRESS_REPETITIONS} times. */
+    boolean stressTest()
+    {
+        return repeatsBeyond(tokens(this.provider)) || repeatsBeyond(tokens(this.user));
+    }
+
+    private static boolean repeatsBeyond(List<String> tokens)
+    {
+        for (int i = 0; i + 1 < tokens.size(); i++)
+        {
+            if (tokens.get(i).equals("play_loop_sequence") && tokens.get(i + 1).matches("\\d+")
+                && Integer.parseInt(tokens.get(i + 1)) > STRESS_REPETITIONS)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * The point in time the procedures were written for: inside the provision period the
      * provider configures (one hour after its start), falling back to the user's.
      */

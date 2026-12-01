@@ -1,8 +1,11 @@
 package esa.sle.verification.harness;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -55,7 +58,8 @@ final class Transcripts
 
     /**
      * Standard output of a harness process. With a reference time, readings of the (shifted) harness
-     * clock between one minute before and {@link #CLOCK_WINDOW} after it become {@code <clock>}.
+     * clock between one minute before and {@link #CLOCK_WINDOW} after it become {@code <clock>}, and so
+     * do times within a day of the real date.
      */
     static String normalise(String output, LocalDateTime reference)
     {
@@ -94,7 +98,9 @@ final class Transcripts
             LocalDateTime t = m.group(1).length() == 3 ? LocalDateTime.parse(text.substring(0, 17), DAY_OF_YEAR)
                     : LocalDateTime.parse(text.substring(0, 19));
             boolean fromClock = !t.isBefore(reference.minusMinutes(1)) && t.isBefore(reference.plus(CLOCK_WINDOW));
-            return fromClock ? "<clock>" : Matcher.quoteReplacement(m.group());
+            // some values come from the unshifted system clock (e.g. earth receive times in raf-st)
+            boolean today = Math.abs(ChronoUnit.DAYS.between(t.toLocalDate(), LocalDate.now(ZoneOffset.UTC))) <= 1;
+            return fromClock || today ? "<clock>" : Matcher.quoteReplacement(m.group());
         });
     }
 
