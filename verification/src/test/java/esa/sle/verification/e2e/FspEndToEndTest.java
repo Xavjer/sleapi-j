@@ -144,7 +144,8 @@ class FspEndToEndTest
         configure(provider);
         provider.configCompleted();
         IFSP_SIUpdate update = provider.admin.queryInterface(IFSP_SIUpdate.class);
-        update.productionStatusChange(FSP_ProductionStatus.fspPS_operationalAdAndBd, null, FSP_FopAlert.fspFA_noAlert,
+        // from 'configured' the API only accepts 'operational BD' (expedited service) as next state
+        update.productionStatusChange(FSP_ProductionStatus.fspPS_operationalBd, null, FSP_FopAlert.fspFA_noAlert,
                                       MAX_BUFFER, false);
 
         SleNode.ServiceInstance user = userNode.create(FSP, version, userNode.siiFor(FSP, version));
