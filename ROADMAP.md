@@ -209,14 +209,19 @@ Purpose: be able to prove later that nothing changed.
 
 Purpose: a normal library build, with zero behaviour change.
 
-- [ ] **P1.1 Gradle multi-project build** (L)
+- [x] **P1.1 Gradle multi-project build** (L)
   Per D1, D2 and D3. Gradle wrapper (current 9.x; Java 25 needs at least 9.1.0), version catalog `gradle/libs.versions.toml`, included build `build-logic` with convention plugins written in Java (`sle.java-library`, `sle.asn1`, `sle.osgi`), Java toolchain. In this step the toolchain is JDK 21 with `release = 8`, so bytecode level stays as today; Java 25 follows in P2.1.
-  Projects keep the current artifact ids: `esa.sle.java.api.core` (CCSDS API, implementation, generated ASN.1), `esa.sle.java.api.si.config` (SI descriptors and file parser), `esa.sle.java.api.osgi` (optional DS services), `esa.sle.java.api.core.test.harness`, `verification` (end-to-end, golden, interop). Standard `src/main/java`, `src/test/java` layout. Eclipse `.project`, `.classpath`, `.launch` files and the Tycho modules removed.
   *Accept:* all Phase 0 checks unchanged; diff of class lists between old and new jars contains no unexplained entry.
+  *Done as:* Gradle 9.9.0 wrapper (built from the official distribution in CI, checksum pinned, validated by `setup-gradle`), Kotlin DSL scripts, convention plugins `sle.java-library` and `sle.asn1` in Java. The projects keep the Tycho layout for now (P1.1b moves them); the core's 95 unit tests are its test source set (JUnit 4 through the vintage engine, assertions off as under Tycho: F13). CI job `compare` checks every jar against its Tycho counterpart (`.github/scripts/compare-jars.sh`): the only differences are listed in `jar-differences.txt` with their reasons, plus helper classes only javac emits (enum switch tables, private constructor access tags), recognised with `javap`. Verification, harness and coverage now test the Gradle jars, and all Phase 0 goldens are unchanged.
 
-- [ ] **P1.2 ASN.1 generation as a proper build step** (S)
+- [ ] **P1.1b Standard layout and module structure** (M)
+  `src/main/java`, `src/test/java`; `esa.sle.sicf.si.descriptors` and `esa.sle.sicf.si.parser.file` become `esa.sle.java.api.si.config`; `esa.sle.osgi`, `esa.sle.service.loader` and `esa.sle.si.repository` become `esa.sle.java.api.osgi` (D2); `verification` joins the main build with project dependencies. Eclipse `.project`, `.classpath`, `.launch` and `build.properties` files go.
+  *Accept:* all Phase 0 checks unchanged; class lists equal to P1.1's apart from the moved packages' jar names.
+
+- [x] **P1.2 ASN.1 generation as a proper build step** (S)
   Cacheable Gradle task implemented in Java (`build-logic`), running the ASN.1 compiler in an isolated worker from its own configuration (no `java` from `PATH`), output in `build/generated/sources/asn1`.
   *Accept:* generated sources identical to the Tycho build; `jasn1-compiler` and `antlr` absent from the runtime jar and from `runtimeClasspath`.
+  *Done as:* `sle.asn1` (`GenerateAsn1`, a cacheable task running jASN1 1.11.2 in a worker process from the `asn1Compiler` configuration). CI compares the generated sources with Tycho's (`diff -r`) and fails if `jasn1-compiler` or `antlr` show up in the core's `runtimeClasspath`. The core jar still nests `lib/jasn1.jar` for OSGi, as 5.1.8 does, but no longer the compiler.
 
 - [ ] **P1.3 OSGi manifest via bnd** (S)
   bnd Gradle plugin (`biz.aQute.bnd.builder`); export the same packages as today's `MANIFEST.MF`, with versions.
@@ -428,3 +433,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-01 | P0.3 | 139 harness pairs recorded and reproduced in CI (one job per control folder, retries listed); findings F8 and F9, F4 not reproduced across processes |
 | 2026-12-01 | P0.6 | Interop with jsle 1.1.2 in both directions (21 cases: RAF, RCF, CLTU) recorded and reproduced; findings F11 and F12, jsle defects J1 to J4 |
 | 2026-12-02 | P0.7 | Coverage job in CI; core line coverage 62.7 % (verification), 69.3 % with harness; blind spots listed and accepted |
+| 2026-12-02 | P1.1, P1.2 | Gradle build next to Tycho; jars equal apart from listed differences; all Phase 0 checks green on the Gradle jars; finding F13 |
