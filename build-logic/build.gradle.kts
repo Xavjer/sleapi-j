@@ -1,0 +1,22 @@
+// Convention plugins of the main build, written in Java (decision D1).
+plugins {
+    `java-gradle-plugin`
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release = 17
+    options.encoding = "UTF-8"
+}
+
+gradlePlugin {
+    plugins {
+        register("javaLibrary") {
+            id = "sle.java-library"
+            implementationClass = "esa.sle.build.JavaLibraryConventionPlugin"
+        }
+        register("asn1") {
+            id = "sle.asn1"
+            implementationClass = "esa.sle.build.Asn1Plugin"
+        }
+    }
+}

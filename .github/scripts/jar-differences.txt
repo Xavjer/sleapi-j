@@ -1,0 +1,2 @@
+# Expected differences between the Tycho jars (5.1.8) and the Gradle jars; see compare-jars.sh.
+# <jar> <+|-> <entry regex>   # reason
