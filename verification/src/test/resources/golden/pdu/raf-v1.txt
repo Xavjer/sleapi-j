@@ -1,0 +1,1935 @@
+# RAF version 1
+
+== BIND
+>> BIND (user invoke)
+   pdu: bf643680001a07746573746572311a0e4861726e6573735f506f72745f3102010002010130133111300f06062a00090502161a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND (provider return)
+   pdu: bf651080001a0970726f766964657231800101
+   user decoded (invoke=false):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 1
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid
+
+== START
+>> START good frames (user invoke)
+   pdu: a0208000020102a10a800857fb024bc6b40000a10a800859690282b534007b020100
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 2
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: good frames
+<< START good frames (provider return)
+   pdu: a10780000201028000
+   user decoded (invoke=false):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 2
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: good frames
+>> START erred frames (user invoke)
+   pdu: a0208000020103a10a800857fb024bc6b40000a10a800859690282b534007b020101
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 3
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: erred frames
+<< START erred frames (provider return)
+   pdu: a10780000201038000
+   user decoded (invoke=false):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 3
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: erred frames
+>> START all frames (user invoke)
+   pdu: a0208000020104a10a800857fb024bc6b40000a10a800859690282b534007b020102
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 4
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+<< START all frames (provider return)
+   pdu: a10780000201048000
+   user decoded (invoke=false):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 4
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+>> START without times (user invoke)
+   pdu: a00c800002010580008000020102
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 5
+      Performer Credentials  :
+      First Frame Delivered :
+      Last Frame Delivered   :
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+<< START without times (provider return)
+   pdu: a10780000201058000
+   user decoded (invoke=false):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 5
+      Performer Credentials  :
+      First Frame Delivered :
+      Last Frame Delivered   :
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+>> START rejected out of service (user invoke)
+   pdu: a0208000020106a10a800857fb024bc6b40000a10a800859690282b534007b020102
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 6
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+<< START rejected out of service (provider return)
+   pdu: a10a8000020106a103810100
+   user decoded (invoke=false):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 6
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : out of service
+      Requested Frame Quality: all frames
+>> START rejected unable to comply (user invoke)
+   pdu: a0208000020107a10a800857fb024bc6b40000a10a800859690282b534007b020102
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 7
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+<< START rejected unable to comply (provider return)
+   pdu: a10a8000020107a103810101
+   user decoded (invoke=false):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 7
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : unable to comply
+      Requested Frame Quality: all frames
+>> START rejected invalid start time (user invoke)
+   pdu: a0208000020108a10a800857fb024bc6b40000a10a800859690282b534007b020102
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 8
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+<< START rejected invalid start time (provider return)
+   pdu: a10a8000020108a103810102
+   user decoded (invoke=false):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 8
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid start time
+      Requested Frame Quality: all frames
+>> START rejected invalid stop time (user invoke)
+   pdu: a0208000020109a10a800857fb024bc6b40000a10a800859690282b534007b020102
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 9
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+<< START rejected invalid stop time (provider return)
+   pdu: a10a8000020109a103810103
+   user decoded (invoke=false):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 9
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid stop time
+      Requested Frame Quality: all frames
+>> START rejected missing time value (user invoke)
+   pdu: a020800002010aa10a800857fb024bc6b40000a10a800859690282b534007b020102
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 10
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+<< START rejected missing time value (provider return)
+   pdu: a10a800002010aa103810104
+   user decoded (invoke=false):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 10
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : missing time value
+      Requested Frame Quality: all frames
+>> START rejected duplicate invoke id (user invoke)
+   pdu: a020800002010ba10a800857fb024bc6b40000a10a800859690282b534007b020102
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 11
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+<< START rejected duplicate invoke id (provider return)
+   pdu: a10a800002010ba103800164
+   user decoded (invoke=false):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 11
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+>> START rejected other reason (user invoke)
+   pdu: a020800002010ca10a800857fb024bc6b40000a10a800859690282b534007b020102
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 12
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+<< START rejected other reason (provider return)
+   pdu: a10a800002010ca10380017f
+   user decoded (invoke=false):
+      
+      Operation              : RAF - START
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 12
+      Performer Credentials  :
+      First Frame Delivered : 2019-09-01T10:42:00.500000Z
+      Last Frame Delivered   : 2020-09-01T11:42:00.500123Z
+      Start Diagnostic       : invalid
+      Requested Frame Quality: all frames
+
+== GET-PARAMETER
+>> GET-PARAMETER buffer size (user invoke)
+   pdu: a608800002010d020104
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 13
+      Performer Credentials  :
+      Requested parameter     : buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+<< GET-PARAMETER buffer size (provider return)
+   pdu: a70f800002010da008a00602010402010a
+   user decoded (invoke=false):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 13
+      Performer Credentials  :
+      Requested parameter     : buffer size
+      Returned parameter      : buffer size
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 10
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+>> GET-PARAMETER delivery mode (user invoke)
+   pdu: a608800002010e020106
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 14
+      Performer Credentials  :
+      Requested parameter     : delivery mode
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+<< GET-PARAMETER delivery mode (provider return)
+   pdu: a70f800002010ea008a106020106020100
+   user decoded (invoke=false):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 14
+      Performer Credentials  :
+      Requested parameter     : delivery mode
+      Returned parameter      : delivery mode
+      Delivery mode           : timely online
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+>> GET-PARAMETER latency limit (user invoke)
+   pdu: a608800002010f02010f
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 15
+      Performer Credentials  :
+      Requested parameter     : latency limit
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+<< GET-PARAMETER latency limit (provider return)
+   pdu: a70f800002010fa008a20602010f800102
+   user decoded (invoke=false):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 15
+      Performer Credentials  :
+      Requested parameter     : latency limit
+      Returned parameter      : latency limit
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 2
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+>> GET-PARAMETER reporting cycle (user invoke)
+   pdu: a608800002011002011a
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 16
+      Performer Credentials  :
+      Requested parameter     : reporting cycle
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+<< GET-PARAMETER reporting cycle (provider return)
+   pdu: a70f8000020110a008a30602011a81011e
+   user decoded (invoke=false):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 16
+      Performer Credentials  :
+      Requested parameter     : reporting cycle
+      Returned parameter      : reporting cycle
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 30
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+>> GET-PARAMETER request frame quality (user invoke)
+   pdu: a608800002011102011b
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 17
+      Performer Credentials  :
+      Requested parameter     : request frame quality
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+<< GET-PARAMETER request frame quality (provider return)
+   pdu: a70f8000020111a008a40602011b020102
+   user decoded (invoke=false):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 17
+      Performer Credentials  :
+      Requested parameter     : request frame quality
+      Returned parameter      : request frame quality
+      Delivery mode           : invalid
+      Requested frame quality : all frames
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+>> GET-PARAMETER return timeout period (user invoke)
+   pdu: a608800002011202011d
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 18
+      Performer Credentials  :
+      Requested parameter     : return timeout period
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+<< GET-PARAMETER return timeout period (provider return)
+   pdu: a70f8000020112a008a50602011d02013c
+   user decoded (invoke=false):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 18
+      Performer Credentials  :
+      Requested parameter     : return timeout period
+      Returned parameter      : return timeout period
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 60
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+>> GET-PARAMETER minimum reporting cycle (user invoke)
+   pdu: a60980000201130202012d
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 19
+      Performer Credentials  :
+      Requested parameter     : minimum reporting cycle
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+<< GET-PARAMETER minimum reporting cycle (provider return)
+   encode failed: IOException
+>> GET-PARAMETER permitted frame quality (user invoke)
+   pdu: a60980000201140202012e
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 20
+      Performer Credentials  :
+      Requested parameter     : permitted frame quality
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+<< GET-PARAMETER permitted frame quality (provider return)
+   encode failed: IOException
+>> GET-PARAMETER rejected unknown parameter (user invoke)
+   pdu: a6088000020115020104
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 21
+      Performer Credentials  :
+      Requested parameter     : buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+<< GET-PARAMETER rejected unknown parameter (provider return)
+   pdu: a70a8000020115a103810100
+   user decoded (invoke=false):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 21
+      Performer Credentials  :
+      Requested parameter     : buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : unknown parameter
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+>> GET-PARAMETER rejected duplicate invoke id (user invoke)
+   pdu: a6088000020116020104
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 22
+      Performer Credentials  :
+      Requested parameter     : buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+<< GET-PARAMETER rejected duplicate invoke id (provider return)
+   pdu: a70a8000020116a103800164
+   user decoded (invoke=false):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 22
+      Performer Credentials  :
+      Requested parameter     : buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+>> GET-PARAMETER rejected other reason (user invoke)
+   pdu: a6088000020117020104
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 23
+      Performer Credentials  :
+      Requested parameter     : buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+<< GET-PARAMETER rejected other reason (provider return)
+   pdu: a70a8000020117a10380017f
+   user decoded (invoke=false):
+      
+      Operation              : RAF - GET-PARAMETER
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 23
+      Performer Credentials  :
+      Requested parameter     : buffer size
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Requested frame quality : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Permitted frame quality :
+      Minimum reporting cycle : 0
+
+== TRANSFER-BUFFER
+>> TRANSFER-BUFFER (provider invoke)
+   pdu: a881d5a0428000800857fb024bc6b400008106414e542d30310201000201008104000102030420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1fa02d8000800857fb024bc6b4000080052b7004070002010302010180000410000102030405060708090a0b0c0d0e0fa0268000800859690282b534007b8106414e542d30310201ff020102800004080001020304050607a1178000a013800859690282b534007b020102020101020100a1058000810100a1058000810101a1058000810102a10480008200a10480008300
+   user decoded (invoke=true):
+      
+      Operation              : RAF - TRANSFER-BUFFER
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Maximum Buffer Size    : 1
+      Current Buffer Size    : 9
+      
+   buffer element 0:
+      
+      Operation              : RAF - TRANSFER-DATA
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Earth Receive Time     : 2019-09-01T10:42:00.500000Z
+      Antenna Format         : local
+      Antenna ID             : 414e542d3031
+      Data Link Continuity   : 0
+      Frame Quality          : good
+      Private Annotation Len : 4
+      Private Annotation     : 00010203
+      Data Length             : 32
+      Data                    : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   buffer element 1:
+      
+      Operation              : RAF - TRANSFER-DATA
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Earth Receive Time     : 2019-09-01T10:42:00.500000Z
+      Antenna Format         : global
+      Antenna ID             : 1.3.112.4.7.0
+      Data Link Continuity   : 3
+      Frame Quality          : erred
+      Private Annotation Len : 0
+      Private Annotation     :
+      Data Length             : 16
+      Data                    : 000102030405060708090a0b0c0d0e0f
+   buffer element 2:
+      
+      Operation              : RAF - TRANSFER-DATA
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Earth Receive Time     : 2020-09-01T11:42:00.500123Z
+      Antenna Format         : local
+      Antenna ID             : 414e542d3031
+      Data Link Continuity   : -1
+      Frame Quality          : undetermined
+      Private Annotation Len : 0
+      Private Annotation     :
+      Data Length             : 8
+      Data                    : 0001020304050607
+   buffer element 3:
+      
+      Operation              : RAF - SYNC-NOTIFY
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification Type      : loss of fram sync
+      Symbol Sync Lock       : in lock
+      Sub Carrier Demod Lock : out of lock
+      Carrier Demod Lock     : not in use
+      Production Status      : invalid
+      Loss Of Lock Time      : 2020-09-01T11:42:00.500123Z
+   buffer element 4:
+      
+      Operation              : RAF - SYNC-NOTIFY
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification Type      : prodoction status change
+      Symbol Sync Lock       : invalid
+      Sub Carrier Demod Lock : invalid
+      Carrier Demod Lock     : invalid
+      Production Status      : running
+      Loss Of Lock Time      :
+   buffer element 5:
+      
+      Operation              : RAF - SYNC-NOTIFY
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification Type      : prodoction status change
+      Symbol Sync Lock       : invalid
+      Sub Carrier Demod Lock : invalid
+      Carrier Demod Lock     : invalid
+      Production Status      : interrupted
+      Loss Of Lock Time      :
+   buffer element 6:
+      
+      Operation              : RAF - SYNC-NOTIFY
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification Type      : prodoction status change
+      Symbol Sync Lock       : invalid
+      Sub Carrier Demod Lock : invalid
+      Carrier Demod Lock     : invalid
+      Production Status      : halted
+      Loss Of Lock Time      :
+   buffer element 7:
+      
+      Operation              : RAF - SYNC-NOTIFY
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification Type      : excessive data backlog
+      Symbol Sync Lock       : invalid
+      Sub Carrier Demod Lock : invalid
+      Carrier Demod Lock     : invalid
+      Production Status      : invalid
+      Loss Of Lock Time      :
+   buffer element 8:
+      
+      Operation              : RAF - SYNC-NOTIFY
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification Type      : end of data
+      Symbol Sync Lock       : invalid
+      Sub Carrier Demod Lock : invalid
+      Carrier Demod Lock     : invalid
+      Production Status      : invalid
+      Loss Of Lock Time      :
+
+== STATUS-REPORT
+>> STATUS-REPORT running (provider invoke)
+   pdu: a9178000020164020178020100020102020101020100020100
+   user decoded (invoke=true):
+      
+      Operation              : RAF - STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Num  error free frames : 100
+      Number of frames       : 120
+      Frame sync lock        : in lock
+      Symbol sync lock       : not in use
+      Carrier demod lock     : in lock
+      Subcarrier demod lock  : out of lock
+      Production status      : running
+>> STATUS-REPORT halted (provider invoke)
+   pdu: a9178000020100020100020103020103020103020103020102
+   user decoded (invoke=true):
+      
+      Operation              : RAF - STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Num  error free frames : 0
+      Number of frames       : 0
+      Frame sync lock        : unknown
+      Symbol sync lock       : unknown
+      Carrier demod lock     : unknown
+      Subcarrier demod lock  : unknown
+      Production status      : halted
+
+== SCHEDULE-STATUS-REPORT
+>> SCHEDULE-STATUS-REPORT immediately (user invoke)
+   pdu: a40780000201188000
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 24
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT immediately (provider return)
+   pdu: a50780000201188000
+   user decoded (invoke=false):
+      
+      Operation              : RAF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 24
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT periodically (user invoke)
+   pdu: a4088000020119810114
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 25
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT periodically (provider return)
+   pdu: a50780000201198000
+   user decoded (invoke=false):
+      
+      Operation              : RAF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 25
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT stop (user invoke)
+   pdu: a407800002011a8200
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 26
+      Performer Credentials  :
+      Report Request Type    : stop
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT stop (provider return)
+   pdu: a507800002011a8000
+   user decoded (invoke=false):
+      
+      Operation              : RAF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 26
+      Performer Credentials  :
+      Report Request Type    : stop
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT rejected not supported in this delivery mode (user invoke)
+   pdu: a408800002011b810114
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 27
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected not supported in this delivery mode (provider return)
+   encode failed: NullPointerException
+>> SCHEDULE-STATUS-REPORT rejected already stopped (user invoke)
+   pdu: a408800002011c810114
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 28
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected already stopped (provider return)
+   encode failed: NullPointerException
+>> SCHEDULE-STATUS-REPORT rejected invalid reporting cycle (user invoke)
+   pdu: a408800002011d810114
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 29
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected invalid reporting cycle (provider return)
+   encode failed: NullPointerException
+>> SCHEDULE-STATUS-REPORT rejected duplicate invoke id (user invoke)
+   pdu: a407800002011e8000
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 30
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected duplicate invoke id (provider return)
+   encode failed: NullPointerException
+>> SCHEDULE-STATUS-REPORT rejected other reason (user invoke)
+   pdu: a407800002011f8000
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 31
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected other reason (provider return)
+   encode failed: NullPointerException
+
+== STOP
+>> STOP (user invoke)
+   pdu: a2058000020120
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - STOP
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 32
+      Performer Credentials  :
+<< STOP (provider return)
+   pdu: a30780000201208000
+   user decoded (invoke=false):
+      
+      Operation              : RAF - STOP
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 32
+      Performer Credentials  :
+>> STOP rejected duplicate invoke id (user invoke)
+   pdu: a2058000020121
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - STOP
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 33
+      Performer Credentials  :
+<< STOP rejected duplicate invoke id (provider return)
+   pdu: a3088000020121810101
+   user decoded (invoke=false):
+   user decode failed: NullPointerException
+>> STOP rejected other reason (user invoke)
+   pdu: a2058000020122
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - STOP
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 34
+      Performer Credentials  :
+<< STOP rejected other reason (provider return)
+   pdu: a3088000020122810101
+   user decoded (invoke=false):
+   user decode failed: NullPointerException
+
+== UNBIND
+>> UNBIND end (user invoke)
+   pdu: bf66058000020100
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : end
+<< UNBIND end (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : RAF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 35
+      Performer Credentials  :
+      Unbind Reason          : end
+>> UNBIND suspend (user invoke)
+   pdu: bf66058000020101
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : suspend
+<< UNBIND suspend (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : RAF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 36
+      Performer Credentials  :
+      Unbind Reason          : suspend
+>> UNBIND version not supported (user invoke)
+   pdu: bf66058000020102
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : version not supported
+<< UNBIND version not supported (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : RAF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 37
+      Performer Credentials  :
+      Unbind Reason          : version not supported
+>> UNBIND other reason (user invoke)
+   pdu: bf6605800002017f
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : other reason
+<< UNBIND other reason (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : RAF - UNBIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 38
+      Performer Credentials  :
+      Unbind Reason          : other reason
+
+== BIND rejections
+>> BIND rejected access denied (user invoke)
+   pdu: bf643680001a07746573746572311a0e4861726e6573735f506f72745f3102010002010130133111300f06062a00090502161a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected access denied (provider return)
+   pdu: bf651080001a0970726f766964657231810100
+   user decoded (invoke=false):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 39
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : access denied
+>> BIND rejected service type not supported (user invoke)
+   pdu: bf643680001a07746573746572311a0e4861726e6573735f506f72745f3102010002010130133111300f06062a00090502161a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected service type not supported (provider return)
+   pdu: bf651080001a0970726f766964657231810101
+   user decoded (invoke=false):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 40
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : service type not supported
+>> BIND rejected version not supported (user invoke)
+   pdu: bf643680001a07746573746572311a0e4861726e6573735f506f72745f3102010002010130133111300f06062a00090502161a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected version not supported (provider return)
+   pdu: bf651080001a0970726f766964657231810102
+   user decoded (invoke=false):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 41
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : version not supported
+>> BIND rejected no such service instance (user invoke)
+   pdu: bf643680001a07746573746572311a0e4861726e6573735f506f72745f3102010002010130133111300f06062a00090502161a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected no such service instance (provider return)
+   pdu: bf651080001a0970726f766964657231810103
+   user decoded (invoke=false):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 42
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : no such service instance
+>> BIND rejected already bound (user invoke)
+   pdu: bf643680001a07746573746572311a0e4861726e6573735f506f72745f3102010002010130133111300f06062a00090502161a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected already bound (provider return)
+   pdu: bf651080001a0970726f766964657231810104
+   user decoded (invoke=false):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 43
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : already bound
+>> BIND rejected service instance not accessible to this initiator (user invoke)
+   pdu: bf643680001a07746573746572311a0e4861726e6573735f506f72745f3102010002010130133111300f06062a00090502161a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected service instance not accessible to this initiator (provider return)
+   pdu: bf651080001a0970726f766964657231810105
+   user decoded (invoke=false):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 44
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : service instance not accessible to this initiator
+>> BIND rejected inconsistent service type (user invoke)
+   pdu: bf643680001a07746573746572311a0e4861726e6573735f506f72745f3102010002010130133111300f06062a00090502161a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected inconsistent service type (provider return)
+   pdu: bf651080001a0970726f766964657231810106
+   user decoded (invoke=false):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 45
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : inconsistent service type
+>> BIND rejected invalid time (user invoke)
+   pdu: bf643680001a07746573746572311a0e4861726e6573735f506f72745f3102010002010130133111300f06062a00090502161a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected invalid time (provider return)
+   pdu: bf651080001a0970726f766964657231810107
+   user decoded (invoke=false):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 46
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid time
+>> BIND rejected out of service (user invoke)
+   pdu: bf643680001a07746573746572311a0e4861726e6573735f506f72745f3102010002010130133111300f06062a00090502161a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected out of service (provider return)
+   pdu: bf651080001a0970726f766964657231810108
+   user decoded (invoke=false):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 47
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : out of service
+>> BIND rejected other reason (user invoke)
+   pdu: bf643680001a07746573746572311a0e4861726e6573735f506f72745f3102010002010130133111300f06062a00090502161a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : invalid
+<< BIND rejected other reason (provider return)
+   pdu: bf651080001a0970726f76696465723181017f
+   user decoded (invoke=false):
+      
+      Operation              : RAF - BIND
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 48
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : raf=onlt1
+      Service Type           : RAF
+      Version                : 1
+      Bind Diagnostic        : other reason
+
+== PEER-ABORT
+>> PEER-ABORT access denied (user invoke)
+   wire code: 0
+   provider decoded:
+      
+      Operation              : RAF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : access denied
+>> PEER-ABORT unexpected responder id (user invoke)
+   wire code: 1
+   provider decoded:
+      
+      Operation              : RAF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : unexpected responder id
+>> PEER-ABORT operational requirement (user invoke)
+   wire code: 2
+   provider decoded:
+      
+      Operation              : RAF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : operational requirement
+>> PEER-ABORT protocol error (user invoke)
+   wire code: 3
+   provider decoded:
+      
+      Operation              : RAF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : protocol error
+>> PEER-ABORT communications failure (user invoke)
+   wire code: 4
+   provider decoded:
+      
+      Operation              : RAF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : communications failure
+>> PEER-ABORT encoding-decoding error (user invoke)
+   wire code: 5
+   provider decoded:
+      
+      Operation              : RAF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : encoding-decoding error
+>> PEER-ABORT return timeout (user invoke)
+   wire code: 6
+   provider decoded:
+      
+      Operation              : RAF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : return timeout
+>> PEER-ABORT end of service provision period (user invoke)
+   wire code: 7
+   provider decoded:
+      
+      Operation              : RAF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : end of service provision period
+>> PEER-ABORT unsolicited invocation id (user invoke)
+   wire code: 8
+   provider decoded:
+      
+      Operation              : RAF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : unsolicited invocation id
+>> PEER-ABORT other reason (user invoke)
+   wire code: 127
+   provider decoded:
+      
+      Operation              : RAF - PEER-ABORT
+      Version                : 1
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : other reason

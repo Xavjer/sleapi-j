@@ -1,0 +1,617 @@
+# FSP version 3
+
+== BIND
+>> BIND (user invoke)
+   pdu: bf647380001a07746573746572311a0e4861726e6573735f506f72745f3102010d0201033050310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313111300f06072b70040301020a1a0466737031
+   provider decoded (invoke=true):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid
+<< BIND (provider return)
+   pdu: bf651080001a0970726f766964657231800103
+   user decoded (invoke=false):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 1
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid
+
+== START
+   START: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   START out of service: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   START unable to comply: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   START production time expired: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   START duplicate invoke id: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   START other reason: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+
+== TRANSFER-DATA
+   TRANSFER-DATA 1: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA 2: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA 3: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA 4: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA 5: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA 6: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA unable to process: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA unable to store: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA packet ID out of sequence: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA duplicate packet ID: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA inconsistent time range: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA invalid time: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA conflicting production time intervals: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA late SLDU: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA invalid delay time: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA invalid transmission mode: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA invalid map: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA invalid notification request: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA packet too long: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA unsupported packet version: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA incorrect packet type: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA invalid packet APID: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA duplicate invoke id: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   TRANSFER-DATA other reason: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+
+== THROW-EVENT
+   THROW-EVENT: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   THROW-EVENT operation not supported: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   THROW-EVENT out of sequence: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   THROW-EVENT no such event: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   THROW-EVENT duplicate invoke id: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   THROW-EVENT other reason: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+
+== INVOKE-DIRECTIVE
+   INVOKE-DIRECTIVE initiate AD without CLCW: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE initiate AD with CLCW: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE initiate AD with unlock: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE initiate AD with set V(R): setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE terminate AD: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE resume AD: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE set V(S): setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE set FOP sliding window: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE set T1 initial: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE set transmission limit: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE set timeout type terminate AD: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE set timeout type suspend AD: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE abort VC: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE modify map priority list: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE modify map polling vector: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE Directive invocation not allowed: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE Directive identification out of sequence: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE Directive error: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE duplicate invoke id: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   INVOKE-DIRECTIVE other reason: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+
+== GET-PARAMETER
+   GET-PARAMETER blocking timeout period: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER blocking usage: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER APID list: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER bit lock required: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER delivery mode: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER directive invocation enabled: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER expected directive ID: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER expected event invocation ID: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER expected SLDU identification: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER FOP sliding window: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER FOP state: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER map list: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER map multiplexing control: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER map multiplexing scheme: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER maximum frame length: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER maximum packet length: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER reporting cycle: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER return timeout period: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER rf available required: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER segment header: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER timeout type: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER T1 initial: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER transmission limit: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER transmitter frame sequence number: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER VC multiplexing control: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER VC multiplexing scheme: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER VC: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER permitted transmission mode: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER directive invocation online: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER clcw global VCID: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER  clcw physical channel: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER COP counter frames repetition: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER minimum reporting cycle: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER sequence counter frames repetition: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER throw event operation: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER map polling vector: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER vc polling vector: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER unknown parameter: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER duplicate invoke id: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   GET-PARAMETER other reason: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+
+== ASYNC-NOTIFY
+   ASYNC-NOTIFY packet processing started: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY packet radiated: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY packet acknowledged: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY SLDU expired: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY packet transmission mode mismatch: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY transmission mode capability change: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY buffer empty: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY no invoke directive capability on this VC: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY positive confirm response to directive: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY negative confirm response to directive: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY VC aborted: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY production interrupted: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY production halted: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY production operational: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY action list completed: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY action list not completed: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY event condition evaluated to false: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   ASYNC-NOTIFY invoke directive capability on this VC: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+
+== STATUS-REPORT
+   STATUS-REPORT: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+
+== SCHEDULE-STATUS-REPORT
+   SSR immediately: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   SSR periodically: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   SSR stop: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   SSR not supported in this delivery mode: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   SSR already stopped: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   SSR invalid reporting cycle: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   SSR duplicate invoke id: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   SSR other reason: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+
+== STOP
+   STOP: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   STOP duplicate invoke id: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   STOP other reason: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+
+== UNBIND
+   UNBIND end: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   UNBIND suspend: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   UNBIND version not supported: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+   UNBIND other reason: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+
+== BIND rejections
+>> BIND rejected access denied (user invoke)
+   pdu: bf647380001a07746573746572311a0e4861726e6573735f506f72745f3102010d0201033050310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313111300f06072b70040301020a1a0466737031
+   provider decoded (invoke=true):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid
+<< BIND rejected access denied (provider return)
+   pdu: bf651080001a0970726f766964657231810100
+   user decoded (invoke=false):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 2
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : access denied
+>> BIND rejected service type not supported (user invoke)
+   pdu: bf647380001a07746573746572311a0e4861726e6573735f506f72745f3102010d0201033050310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313111300f06072b70040301020a1a0466737031
+   provider decoded (invoke=true):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid
+<< BIND rejected service type not supported (provider return)
+   pdu: bf651080001a0970726f766964657231810101
+   user decoded (invoke=false):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 3
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : service type not supported
+>> BIND rejected version not supported (user invoke)
+   pdu: bf647380001a07746573746572311a0e4861726e6573735f506f72745f3102010d0201033050310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313111300f06072b70040301020a1a0466737031
+   provider decoded (invoke=true):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid
+<< BIND rejected version not supported (provider return)
+   pdu: bf651080001a0970726f766964657231810102
+   user decoded (invoke=false):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 4
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : version not supported
+>> BIND rejected no such service instance (user invoke)
+   pdu: bf647380001a07746573746572311a0e4861726e6573735f506f72745f3102010d0201033050310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313111300f06072b70040301020a1a0466737031
+   provider decoded (invoke=true):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid
+<< BIND rejected no such service instance (provider return)
+   pdu: bf651080001a0970726f766964657231810103
+   user decoded (invoke=false):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 5
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : no such service instance
+>> BIND rejected already bound (user invoke)
+   pdu: bf647380001a07746573746572311a0e4861726e6573735f506f72745f3102010d0201033050310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313111300f06072b70040301020a1a0466737031
+   provider decoded (invoke=true):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid
+<< BIND rejected already bound (provider return)
+   pdu: bf651080001a0970726f766964657231810104
+   user decoded (invoke=false):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 6
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : already bound
+>> BIND rejected service instance not accessible to this initiator (user invoke)
+   pdu: bf647380001a07746573746572311a0e4861726e6573735f506f72745f3102010d0201033050310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313111300f06072b70040301020a1a0466737031
+   provider decoded (invoke=true):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid
+<< BIND rejected service instance not accessible to this initiator (provider return)
+   pdu: bf651080001a0970726f766964657231810105
+   user decoded (invoke=false):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 7
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : service instance not accessible to this initiator
+>> BIND rejected inconsistent service type (user invoke)
+   pdu: bf647380001a07746573746572311a0e4861726e6573735f506f72745f3102010d0201033050310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313111300f06072b70040301020a1a0466737031
+   provider decoded (invoke=true):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid
+<< BIND rejected inconsistent service type (provider return)
+   pdu: bf651080001a0970726f766964657231810106
+   user decoded (invoke=false):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 8
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : inconsistent service type
+>> BIND rejected invalid time (user invoke)
+   pdu: bf647380001a07746573746572311a0e4861726e6573735f506f72745f3102010d0201033050310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313111300f06072b70040301020a1a0466737031
+   provider decoded (invoke=true):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid
+<< BIND rejected invalid time (provider return)
+   pdu: bf651080001a0970726f766964657231810107
+   user decoded (invoke=false):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 9
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid time
+>> BIND rejected out of service (user invoke)
+   pdu: bf647380001a07746573746572311a0e4861726e6573735f506f72745f3102010d0201033050310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313111300f06072b70040301020a1a0466737031
+   provider decoded (invoke=true):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid
+<< BIND rejected out of service (provider return)
+   pdu: bf651080001a0970726f766964657231810108
+   user decoded (invoke=false):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 10
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : out of service
+>> BIND rejected other reason (user invoke)
+   pdu: bf647380001a07746573746572311a0e4861726e6573735f506f72745f3102010d0201033050310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313111300f06072b70040301020a1a0466737031
+   provider decoded (invoke=true):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : invalid
+<< BIND rejected other reason (provider return)
+   pdu: bf651080001a0970726f76696465723181017f
+   user decoded (invoke=false):
+      
+      Operation              : FSP - BIND
+      Version                : 3
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 11
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+      Service Type           : FSP
+      Version                : 3
+      Bind Diagnostic        : other reason
+
+== PEER-ABORT
+>> PEER-ABORT access denied (user invoke)
+   failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+>> PEER-ABORT unexpected responder id (user invoke)
+   failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+>> PEER-ABORT operational requirement (user invoke)
+   failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+>> PEER-ABORT protocol error (user invoke)
+   failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+>> PEER-ABORT communications failure (user invoke)
+   failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+>> PEER-ABORT encoding-decoding error (user invoke)
+   failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+>> PEER-ABORT return timeout (user invoke)
+   failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+>> PEER-ABORT end of service provision period (user invoke)
+   failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+>> PEER-ABORT unsolicited invocation id (user invoke)
+   failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+>> PEER-ABORT other reason (user invoke)
+   failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)

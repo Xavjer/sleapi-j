@@ -1,0 +1,41 @@
+plugins {
+    java
+}
+
+// Root of the repository that contains the baseline build output (target/ folders).
+val repoRoot: Directory = layout.projectDirectory.dir(providers.gradleProperty("sle.repoRoot").getOrElse(".."))
+val sleVersion: String = providers.gradleProperty("sle.version").getOrElse("5.1.8")
+val goldenRecord: String = providers.gradleProperty("golden.record").getOrElse("false")
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Baseline core bundle. Its nested lib/jasn1.jar is not usable on a plain classpath,
+    // so the ASN.1 runtime comes from Maven Central in the exact same version.
+    testImplementation(files(repoRoot.file("esa.sle.java.api.core/target/esa.sle.java.api.core-$sleVersion.jar")))
+    testImplementation("com.beanit:jasn1:1.11.2")
+
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(25)
+    options.encoding = "UTF-8"
+}
+
+tasks.test {
+    useJUnitPlatform()
+    // End-to-end tests bind fixed loopback ports; keep everything in one JVM, one test at a time.
+    maxParallelForks = 1
+    systemProperty("golden.record", goldenRecord)
+    systemProperty("golden.dir", layout.projectDirectory.dir("src/test/resources/golden").asFile.absolutePath)
+    systemProperty("golden.actualDir", layout.buildDirectory.dir("golden-actual").get().asFile.absolutePath)
+    testLogging {
+        events("failed", "skipped")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+}

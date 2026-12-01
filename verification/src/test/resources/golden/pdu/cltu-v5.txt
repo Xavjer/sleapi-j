@@ -1,0 +1,3948 @@
+# FCLTU version 5
+
+== BIND
+>> BIND (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201100201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313112301006072b7004030102071a05636c747531
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND (provider return)
+   pdu: bf651080001a0970726f766964657231800105
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 1
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid
+
+== START
+>> START (user invoke)
+   pdu: a0088000020102020101
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 2
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : invalid
+      
+<< START (provider return)
+   pdu: a11d8000020102a016800857fb024bc6b40000a10a800859690282b534007b
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 2
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  : 2019-09-01T10:42:00.500000Z
+      Stop production time  : 2020-09-01T11:42:00.500123Z
+      Start diagnostic       : invalid
+      
+>> START without stop time (user invoke)
+   pdu: a0088000020103020101
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 3
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : invalid
+      
+<< START without stop time (provider return)
+   pdu: a1138000020103a00c800857fb024bc6b400008000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 3
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  : 2019-09-01T10:42:00.500000Z
+      Stop production time  :
+      Start diagnostic       : invalid
+      
+>> START rejected out of service (user invoke)
+   pdu: a0088000020104020101
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 4
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : invalid
+      
+<< START rejected out of service (provider return)
+   pdu: a10a8000020104a103810100
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 4
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : out of service
+      
+>> START rejected unable to comply (user invoke)
+   pdu: a0088000020105020101
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 5
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : invalid
+      
+<< START rejected unable to comply (provider return)
+   pdu: a10a8000020105a103810101
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 5
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : unable to comply
+      
+>> START rejected time expired (user invoke)
+   pdu: a0088000020106020101
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 6
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : invalid
+      
+<< START rejected time expired (provider return)
+   pdu: a10a8000020106a103810102
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 6
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : time expired
+      
+>> START rejected invalid cltu id (user invoke)
+   pdu: a0088000020107020101
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 7
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : invalid
+      
+<< START rejected invalid cltu id (provider return)
+   pdu: a10a8000020107a103810103
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 7
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : invalid cltu id
+      
+>> START rejected duplicate invoke id (user invoke)
+   pdu: a0088000020108020101
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 8
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : invalid
+      
+<< START rejected duplicate invoke id (provider return)
+   pdu: a10a8000020108a103800164
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 8
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : invalid
+      
+>> START rejected other reason (user invoke)
+   pdu: a0088000020109020101
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 9
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : invalid
+      
+<< START rejected other reason (provider return)
+   pdu: a10a8000020109a10380017f
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - START
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 9
+      Performer Credentials  :
+      First CLTU used        : true
+      First CLTUID           : 1
+      Start production time  :
+      Stop production time  :
+      Start diagnostic       : invalid
+      
+
+== TRANSFER-DATA
+>> TRANSFER-DATA Sldu, produce notification (user invoke)
+   pdu: aa34800002010a020101800080000201000201000420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 10
+      Performer Credentials  :
+      CLTU ID                : 1
+      Expected CLTU ID       : 0
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA Sldu, produce notification (provider return)
+   pdu: ab0f800002010a02010202030186a08000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 10
+      Performer Credentials  :
+      CLTU ID                : 1
+      Expected CLTU ID       : 2
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 100000
+      Transfer Diagnostic   : invalid
+>> TRANSFER-DATA Sldu, produce notification with radiation window (user invoke)
+   pdu: aa49800002010b020102a10a800857fb024bc6b40000a10a800859690282b534007b020203e80201000420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 11
+      Performer Credentials  :
+      CLTU ID                : 2
+      Expected CLTU ID       : 0
+      Earliest Radiation time: 2019-09-01T10:42:00.500000Z
+      Latest Radiation time  : 2020-09-01T11:42:00.500123Z
+      Delay time             : 1000
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA Sldu, produce notification with radiation window (provider return)
+   pdu: ab0f800002010b02010302030186a08000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 11
+      Performer Credentials  :
+      CLTU ID                : 2
+      Expected CLTU ID       : 3
+      Earliest Radiation time: 2019-09-01T10:42:00.500000Z
+      Latest Radiation time  : 2020-09-01T11:42:00.500123Z
+      Delay time             : 1000
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 100000
+      Transfer Diagnostic   : invalid
+>> TRANSFER-DATA Sldu, do not produce notification (user invoke)
+   pdu: aa34800002010c020103800080000201000201010420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 12
+      Performer Credentials  :
+      CLTU ID                : 3
+      Expected CLTU ID       : 0
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, do not produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA Sldu, do not produce notification (provider return)
+   pdu: ab0f800002010c02010402030186a08000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 12
+      Performer Credentials  :
+      CLTU ID                : 3
+      Expected CLTU ID       : 4
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, do not produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 100000
+      Transfer Diagnostic   : invalid
+>> TRANSFER-DATA Sldu, do not produce notification with radiation window (user invoke)
+   pdu: aa49800002010d020104a10a800857fb024bc6b40000a10a800859690282b534007b020203e80201010420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 13
+      Performer Credentials  :
+      CLTU ID                : 4
+      Expected CLTU ID       : 0
+      Earliest Radiation time: 2019-09-01T10:42:00.500000Z
+      Latest Radiation time  : 2020-09-01T11:42:00.500123Z
+      Delay time             : 1000
+      Radiation Notification : Sldu, do not produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA Sldu, do not produce notification with radiation window (provider return)
+   pdu: ab0f800002010d02010502030186a08000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 13
+      Performer Credentials  :
+      CLTU ID                : 4
+      Expected CLTU ID       : 5
+      Earliest Radiation time: 2019-09-01T10:42:00.500000Z
+      Latest Radiation time  : 2020-09-01T11:42:00.500123Z
+      Delay time             : 1000
+      Radiation Notification : Sldu, do not produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 100000
+      Transfer Diagnostic   : invalid
+>> TRANSFER-DATA rejected unable to process (user invoke)
+   pdu: aa34800002010e020163800080000201000201000420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 14
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 0
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA rejected unable to process (provider return)
+   pdu: ab11800002010e02013202020800a103810100
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 14
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 50
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 2048
+      Transfer Diagnostic   : unable to process
+>> TRANSFER-DATA rejected unable to store (user invoke)
+   pdu: aa34800002010f020163800080000201000201000420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 15
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 0
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA rejected unable to store (provider return)
+   pdu: ab11800002010f02013202020800a103810101
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 15
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 50
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 2048
+      Transfer Diagnostic   : unable to store
+>> TRANSFER-DATA rejected out of sequence (user invoke)
+   pdu: aa348000020110020163800080000201000201000420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 16
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 0
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA rejected out of sequence (provider return)
+   pdu: ab11800002011002013202020800a103810102
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 16
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 50
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 2048
+      Transfer Diagnostic   : out of sequence
+>> TRANSFER-DATA rejected inconsistent time range (user invoke)
+   pdu: aa348000020111020163800080000201000201000420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 17
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 0
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA rejected inconsistent time range (provider return)
+   pdu: ab11800002011102013202020800a103810103
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 17
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 50
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 2048
+      Transfer Diagnostic   : inconsistent time range
+>> TRANSFER-DATA rejected invalid time (user invoke)
+   pdu: aa348000020112020163800080000201000201000420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 18
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 0
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA rejected invalid time (provider return)
+   pdu: ab11800002011202013202020800a103810104
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 18
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 50
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 2048
+      Transfer Diagnostic   : invalid time
+>> TRANSFER-DATA rejected late Sldu (user invoke)
+   pdu: aa348000020113020163800080000201000201000420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 19
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 0
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA rejected late Sldu (provider return)
+   pdu: ab11800002011302013202020800a103810105
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 19
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 50
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 2048
+      Transfer Diagnostic   : late Sldu
+>> TRANSFER-DATA rejected invalid delay time (user invoke)
+   pdu: aa348000020114020163800080000201000201000420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 20
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 0
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA rejected invalid delay time (provider return)
+   pdu: ab11800002011402013202020800a103810106
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 20
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 50
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 2048
+      Transfer Diagnostic   : invalid delay time
+>> TRANSFER-DATA rejected cltu error (user invoke)
+   pdu: aa348000020115020163800080000201000201000420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 21
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 0
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA rejected cltu error (provider return)
+   pdu: ab11800002011502013202020800a103810107
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 21
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 50
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 2048
+      Transfer Diagnostic   : cltu error
+>> TRANSFER-DATA rejected duplicate invoke id (user invoke)
+   pdu: aa348000020116020163800080000201000201000420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 22
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 0
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA rejected duplicate invoke id (provider return)
+   pdu: ab11800002011602013202020800a103800164
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 22
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 50
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 2048
+      Transfer Diagnostic   : invalid
+>> TRANSFER-DATA rejected other reason (user invoke)
+   pdu: aa348000020117020163800080000201000201000420000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 23
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 0
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 0
+      Transfer Diagnostic   : invalid
+<< TRANSFER-DATA rejected other reason (provider return)
+   pdu: ab11800002011702013202020800a10380017f
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - TRANSFER-DATA
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 23
+      Performer Credentials  :
+      CLTU ID                : 99
+      Expected CLTU ID       : 50
+      Earliest Radiation time:
+      Latest Radiation time  :
+      Delay time             : 0
+      Radiation Notification : Sldu, produce notification
+      Data                   : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      Cltu Buffer Available : 2048
+      Transfer Diagnostic   : invalid
+
+== THROW-EVENT
+>> THROW-EVENT (user invoke)
+   pdu: a81380000201180201010201050406000102030405
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - THROW-EVENT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 24
+      Performer Credentials  :
+      Event identifier       : 5
+      Event invocation ID    : 1
+      Expected evt invoke id : 0
+      Throw Event Diagnostic : invalid
+      Event Qualifier        : 000102030405
+<< THROW-EVENT (provider return)
+   pdu: a90a80000201180201028000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - THROW-EVENT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 24
+      Performer Credentials  :
+      Event identifier       : 5
+      Event invocation ID    : 1
+      Expected evt invoke id : 2
+      Throw Event Diagnostic : invalid
+      Event Qualifier        : 000102030405
+>> THROW-EVENT rejected unsupported operation (user invoke)
+   pdu: a81380000201190201010201050406000102030405
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - THROW-EVENT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 25
+      Performer Credentials  :
+      Event identifier       : 5
+      Event invocation ID    : 1
+      Expected evt invoke id : 0
+      Throw Event Diagnostic : invalid
+      Event Qualifier        : 000102030405
+<< THROW-EVENT rejected unsupported operation (provider return)
+   pdu: a90d8000020119020101a103810100
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - THROW-EVENT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 25
+      Performer Credentials  :
+      Event identifier       : 5
+      Event invocation ID    : 1
+      Expected evt invoke id : 1
+      Throw Event Diagnostic : unsupported operation
+      Event Qualifier        : 000102030405
+>> THROW-EVENT rejected out of sequence (user invoke)
+   pdu: a813800002011a0201010201050406000102030405
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - THROW-EVENT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 26
+      Performer Credentials  :
+      Event identifier       : 5
+      Event invocation ID    : 1
+      Expected evt invoke id : 0
+      Throw Event Diagnostic : invalid
+      Event Qualifier        : 000102030405
+<< THROW-EVENT rejected out of sequence (provider return)
+   pdu: a90d800002011a020101a103810101
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - THROW-EVENT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 26
+      Performer Credentials  :
+      Event identifier       : 5
+      Event invocation ID    : 1
+      Expected evt invoke id : 1
+      Throw Event Diagnostic : out of sequence
+      Event Qualifier        : 000102030405
+>> THROW-EVENT rejected no such Event (user invoke)
+   pdu: a813800002011b0201010201050406000102030405
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - THROW-EVENT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 27
+      Performer Credentials  :
+      Event identifier       : 5
+      Event invocation ID    : 1
+      Expected evt invoke id : 0
+      Throw Event Diagnostic : invalid
+      Event Qualifier        : 000102030405
+<< THROW-EVENT rejected no such Event (provider return)
+   pdu: a90d800002011b020101a103810102
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - THROW-EVENT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 27
+      Performer Credentials  :
+      Event identifier       : 5
+      Event invocation ID    : 1
+      Expected evt invoke id : 1
+      Throw Event Diagnostic : no such Event
+      Event Qualifier        : 000102030405
+>> THROW-EVENT rejected duplicate invoke id (user invoke)
+   pdu: a813800002011c0201010201050406000102030405
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - THROW-EVENT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 28
+      Performer Credentials  :
+      Event identifier       : 5
+      Event invocation ID    : 1
+      Expected evt invoke id : 0
+      Throw Event Diagnostic : invalid
+      Event Qualifier        : 000102030405
+<< THROW-EVENT rejected duplicate invoke id (provider return)
+   pdu: a90d800002011c020101a103800164
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - THROW-EVENT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 28
+      Performer Credentials  :
+      Event identifier       : 5
+      Event invocation ID    : 1
+      Expected evt invoke id : 1
+      Throw Event Diagnostic : invalid
+      Event Qualifier        : 000102030405
+>> THROW-EVENT rejected other reason (user invoke)
+   pdu: a813800002011d0201010201050406000102030405
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - THROW-EVENT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 29
+      Performer Credentials  :
+      Event identifier       : 5
+      Event invocation ID    : 1
+      Expected evt invoke id : 0
+      Throw Event Diagnostic : invalid
+      Event Qualifier        : 000102030405
+<< THROW-EVENT rejected other reason (provider return)
+   pdu: a90d800002011d020101a10380017f
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - THROW-EVENT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 29
+      Performer Credentials  :
+      Event identifier       : 5
+      Event invocation ID    : 1
+      Expected evt invoke id : 1
+      Throw Event Diagnostic : invalid
+      Event Qualifier        : 000102030405
+
+== GET-PARAMETER
+>> GET-PARAMETER bit lock required (user invoke)
+   pdu: a608800002011e020103
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 30
+      Performer Credentials  :
+      Requested parameter         : bit lock required
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER bit lock required (provider return)
+   pdu: a70f800002011ea008a106020103020101
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 30
+      Performer Credentials  :
+      Requested parameter         : bit lock required
+      Returned parameter          : bit lock required
+      Bit lock required           : yes
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER delivery mode (user invoke)
+   pdu: a608800002011f020106
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 31
+      Performer Credentials  :
+      Requested parameter         : delivery mode
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER delivery mode (provider return)
+   pdu: a70f800002011fa008a406020106020103
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 31
+      Performer Credentials  :
+      Requested parameter         : delivery mode
+      Returned parameter          : delivery mode
+      Bit lock required           : invalid YN field
+      Delivery mode               : online
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER expected event invocation id (user invoke)
+   pdu: a6088000020120020109
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 32
+      Performer Credentials  :
+      Requested parameter         : expected event invocation id
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER expected event invocation id (provider return)
+   pdu: a70f8000020120a008a606020109020107
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 32
+      Performer Credentials  :
+      Requested parameter         : expected event invocation id
+      Returned parameter          : expected event invocation id
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 7
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER expected Sldu identification (user invoke)
+   pdu: a608800002012102010a
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 33
+      Performer Credentials  :
+      Requested parameter         : expected Sldu identification
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER expected Sldu identification (provider return)
+   pdu: a70f8000020121a008a50602010a020105
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 33
+      Performer Credentials  :
+      Requested parameter         : expected Sldu identification
+      Returned parameter          : expected Sldu identification
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 5
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER maximum Sldu length (user invoke)
+   pdu: a6088000020122020115
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 34
+      Performer Credentials  :
+      Requested parameter         : maximum Sldu length
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER maximum Sldu length (provider return)
+   pdu: a7108000020122a009a70702011502020800
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 34
+      Performer Credentials  :
+      Requested parameter         : maximum Sldu length
+      Returned parameter          : maximum Sldu length
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 2048
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER modulation frequency (user invoke)
+   pdu: a6088000020123020116
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 35
+      Performer Credentials  :
+      Requested parameter         : modulation frequency
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER modulation frequency (provider return)
+   pdu: a7118000020123a00aa9080201160203027100
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 35
+      Performer Credentials  :
+      Requested parameter         : modulation frequency
+      Returned parameter          : modulation frequency
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 160000
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER modulation index (user invoke)
+   pdu: a6088000020124020117
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 36
+      Performer Credentials  :
+      Requested parameter         : modulation index
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER modulation index (provider return)
+   pdu: a70f8000020124a008aa06020117020101
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 36
+      Performer Credentials  :
+      Requested parameter         : modulation index
+      Returned parameter          : modulation index
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 1
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER plop in effect (user invoke)
+   pdu: a6088000020125020119
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 37
+      Performer Credentials  :
+      Requested parameter         : plop in effect
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER plop in effect (provider return)
+   pdu: a70f8000020125a008ad06020119020101
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 37
+      Performer Credentials  :
+      Requested parameter         : plop in effect
+      Returned parameter          : plop in effect
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : plop 2
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER reporting cycle (user invoke)
+   pdu: a608800002012602011a
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 38
+      Performer Credentials  :
+      Requested parameter         : reporting cycle
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER reporting cycle (provider return)
+   pdu: a70f8000020126a008af0602011a81011e
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 38
+      Performer Credentials  :
+      Requested parameter         : reporting cycle
+      Returned parameter          : reporting cycle
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 30
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER return timeout period (user invoke)
+   pdu: a608800002012702011d
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 39
+      Performer Credentials  :
+      Requested parameter         : return timeout period
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER return timeout period (provider return)
+   pdu: a70f8000020127a008b00602011d02013c
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 39
+      Performer Credentials  :
+      Requested parameter         : return timeout period
+      Returned parameter          : return timeout period
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 60
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER rf available required (user invoke)
+   pdu: a608800002012802011f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 40
+      Performer Credentials  :
+      Requested parameter         : rf available required
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER rf available required (provider return)
+   pdu: a70f8000020128a008b10602011f020100
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 40
+      Performer Credentials  :
+      Requested parameter         : rf available required
+      Returned parameter          : rf available required
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : no
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER sub carrier to bit rate ratio (user invoke)
+   pdu: a6088000020129020122
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 41
+      Performer Credentials  :
+      Requested parameter         : sub carrier to bit rate ratio
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER sub carrier to bit rate ratio (provider return)
+   pdu: a70f8000020129a008b206020122020108
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 41
+      Performer Credentials  :
+      Requested parameter         : sub carrier to bit rate ratio
+      Returned parameter          : sub carrier to bit rate ratio
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 8
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER acquisition sequence length (user invoke)
+   pdu: a609800002012a020200c9
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 42
+      Performer Credentials  :
+      Requested parameter         : acquisition sequence length
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER acquisition sequence length (provider return)
+   pdu: a710800002012aa009a007020200c9020110
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 42
+      Performer Credentials  :
+      Requested parameter         : acquisition sequence length
+      Returned parameter          : acquisition sequence length
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 16
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER plop 1 idle sequence length (user invoke)
+   pdu: a609800002012b020200ce
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 43
+      Performer Credentials  :
+      Requested parameter         : plop 1 idle sequence length
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER plop 1 idle sequence length (provider return)
+   pdu: a710800002012ba009ac07020200ce020108
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 43
+      Performer Credentials  :
+      Requested parameter         : plop 1 idle sequence length
+      Returned parameter          : plop 1 idle sequence length
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 8
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER protocol abort mode (user invoke)
+   pdu: a609800002012c020200cf
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 44
+      Performer Credentials  :
+      Requested parameter         : protocol abort mode
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER protocol abort mode (provider return)
+   pdu: a710800002012ca009ae07020200cf020100
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 44
+      Performer Credentials  :
+      Requested parameter         : protocol abort mode
+      Returned parameter          : protocol abort mode
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : abort
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER notification mode (user invoke)
+   pdu: a609800002012d020200cd
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 45
+      Performer Credentials  :
+      Requested parameter         : notification mode
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER notification mode (provider return)
+   pdu: a710800002012da009ab07020200cd020101
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 45
+      Performer Credentials  :
+      Requested parameter         : notification mode
+      Returned parameter          : notification mode
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : immediate
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER clcw global vcid (user invoke)
+   pdu: a609800002012e020200ca
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 46
+      Performer Credentials  :
+      Requested parameter         : clcw global vcid
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER clcw global vcid (provider return)
+   pdu: a718800002012ea011a20f020200caa009020164020100810101
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 46
+      Performer Credentials  :
+      Requested parameter         : clcw global vcid
+      Returned parameter          : clcw global vcid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC type         : virtual channel
+      CLCW Global VC scid         : 100
+      CLCW Global VC version      : 0
+      CLCW Global VC channel ID   : 1
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER clcw physical channel (user invoke)
+   pdu: a609800002012f020200cb
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 47
+      Performer Credentials  :
+      Requested parameter         : clcw physical channel
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER clcw physical channel (provider return)
+   pdu: a713800002012fa00ca30a020200cb800450432d31
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 47
+      Performer Credentials  :
+      Requested parameter         : clcw physical channel
+      Returned parameter          : clcw physical channel
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : PC-1
+      Minimum Delay Time          : 0
+>> GET-PARAMETER minimun delay time (user invoke)
+   pdu: a6098000020130020200cc
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 48
+      Performer Credentials  :
+      Requested parameter         : minimun delay time
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER minimun delay time (provider return)
+   pdu: a7108000020130a009a807020200cc020164
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 48
+      Performer Credentials  :
+      Requested parameter         : minimun delay time
+      Returned parameter          : minimun delay time
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 100
+>> GET-PARAMETER minimum reporting cycle (user invoke)
+   pdu: a60980000201310202012d
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 49
+      Performer Credentials  :
+      Requested parameter         : minimum reporting cycle
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER minimum reporting cycle (provider return)
+   pdu: a7108000020131a009b3070202012d020108
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 49
+      Performer Credentials  :
+      Requested parameter         : minimum reporting cycle
+      Returned parameter          : minimum reporting cycle
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 8
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER rejected unknown parameter (user invoke)
+   pdu: a6088000020132020103
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 50
+      Performer Credentials  :
+      Requested parameter         : bit lock required
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER rejected unknown parameter (provider return)
+   pdu: a70a8000020132a103810100
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 50
+      Performer Credentials  :
+      Requested parameter         : bit lock required
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : unknown parameter
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER rejected duplicate invoke id (user invoke)
+   pdu: a6088000020133020103
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 51
+      Performer Credentials  :
+      Requested parameter         : bit lock required
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER rejected duplicate invoke id (provider return)
+   pdu: a70a8000020133a103800164
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 51
+      Performer Credentials  :
+      Requested parameter         : bit lock required
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+>> GET-PARAMETER rejected other reason (user invoke)
+   pdu: a6088000020134020103
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 52
+      Performer Credentials  :
+      Requested parameter         : bit lock required
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+<< GET-PARAMETER rejected other reason (provider return)
+   pdu: a70a8000020134a10380017f
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 52
+      Performer Credentials  :
+      Requested parameter         : bit lock required
+      Returned parameter          : invalid
+      Bit lock required           : invalid YN field
+      Delivery mode               : invalid
+      Expected CLTUID             : 0
+      Expected evt invoke id      : 0
+      Maximum Sldu length         : 0
+      Minimum Reporting Cycle     : 0
+      Modulation frequency        : 0
+      Modulation index            : 0
+      PLOP in effect              : invalid
+      Reporting cycle             : 0
+      Return timeout period       : 0
+      Rf Available required       : invalid YN field
+      SubCarr. bitrate ratio      : 0
+      Parameter diagnostic        : invalid
+      Acquisition Sequence Length : 65535
+      Plop1 Idle Sequence Length  : 65535
+      Protocol Abort Mode         : invalid
+      Notification Mode           : invalid
+      CLCW Global VC              : Not initialised
+      CLCW Physical Channel       : Not configured
+      Minimum Delay Time          : 0
+
+== ASYNC-NOTIFY
+>> ASYNC-NOTIFY radiated (provider invoke)
+   pdu: ac2d80008000a112020103a10a800857fb024bc6b40000020100a10d020103800859690282b534007b020100020103
+   user decoded (invoke=true):
+      
+      Operation              : FCLTU - ASYNC-NOTIFY
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification type      : radiated
+      Event thrown id        : 0
+      CLTUs processed        : true
+      CLTU last processed    : 3
+      Radiation start time   : 2019-09-01T10:42:00.500000Z
+      CLTU status            : radiated
+      CLTU radiated          : true
+      Last CLTU OK           : 3
+      Radiation stop time    : 2020-09-01T11:42:00.500123Z
+      Production status      : operational
+      Uplink status          : nominal
+>> ASYNC-NOTIFY expired (provider invoke)
+   pdu: ac2d80008100a112020103a10a800857fb024bc6b40000020100a10d020103800859690282b534007b020100020103
+   user decoded (invoke=true):
+      
+      Operation              : FCLTU - ASYNC-NOTIFY
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification type      : expired
+      Event thrown id        : 0
+      CLTUs processed        : true
+      CLTU last processed    : 3
+      Radiation start time   : 2019-09-01T10:42:00.500000Z
+      CLTU status            : radiated
+      CLTU radiated          : true
+      Last CLTU OK           : 3
+      Radiation stop time    : 2020-09-01T11:42:00.500123Z
+      Production status      : operational
+      Uplink status          : nominal
+>> ASYNC-NOTIFY production interrupted (provider invoke)
+   pdu: ac2d80008200a112020103a10a800857fb024bc6b40000020100a10d020103800859690282b534007b020100020103
+   user decoded (invoke=true):
+      
+      Operation              : FCLTU - ASYNC-NOTIFY
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification type      : production interrupted
+      Event thrown id        : 0
+      CLTUs processed        : true
+      CLTU last processed    : 3
+      Radiation start time   : 2019-09-01T10:42:00.500000Z
+      CLTU status            : radiated
+      CLTU radiated          : true
+      Last CLTU OK           : 3
+      Radiation stop time    : 2020-09-01T11:42:00.500123Z
+      Production status      : operational
+      Uplink status          : nominal
+>> ASYNC-NOTIFY production halted (provider invoke)
+   pdu: ac2d80008300a112020103a10a800857fb024bc6b40000020100a10d020103800859690282b534007b020100020103
+   user decoded (invoke=true):
+      
+      Operation              : FCLTU - ASYNC-NOTIFY
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification type      : production halted
+      Event thrown id        : 0
+      CLTUs processed        : true
+      CLTU last processed    : 3
+      Radiation start time   : 2019-09-01T10:42:00.500000Z
+      CLTU status            : radiated
+      CLTU radiated          : true
+      Last CLTU OK           : 3
+      Radiation stop time    : 2020-09-01T11:42:00.500123Z
+      Production status      : operational
+      Uplink status          : nominal
+>> ASYNC-NOTIFY production operational (provider invoke)
+   pdu: ac2d80008400a112020103a10a800857fb024bc6b40000020100a10d020103800859690282b534007b020100020103
+   user decoded (invoke=true):
+      
+      Operation              : FCLTU - ASYNC-NOTIFY
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification type      : production operational
+      Event thrown id        : 0
+      CLTUs processed        : true
+      CLTU last processed    : 3
+      Radiation start time   : 2019-09-01T10:42:00.500000Z
+      CLTU status            : radiated
+      CLTU radiated          : true
+      Last CLTU OK           : 3
+      Radiation stop time    : 2020-09-01T11:42:00.500123Z
+      Production status      : operational
+      Uplink status          : nominal
+>> ASYNC-NOTIFY buffer empty (provider invoke)
+   pdu: ac2d80008500a112020103a10a800857fb024bc6b40000020100a10d020103800859690282b534007b020100020103
+   user decoded (invoke=true):
+      
+      Operation              : FCLTU - ASYNC-NOTIFY
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification type      : buffer empty
+      Event thrown id        : 0
+      CLTUs processed        : true
+      CLTU last processed    : 3
+      Radiation start time   : 2019-09-01T10:42:00.500000Z
+      CLTU status            : radiated
+      CLTU radiated          : true
+      Last CLTU OK           : 3
+      Radiation stop time    : 2020-09-01T11:42:00.500123Z
+      Production status      : operational
+      Uplink status          : nominal
+>> ASYNC-NOTIFY action list completed (provider invoke)
+   pdu: ac2e8000860105a112020103a10a800857fb024bc6b40000020100a10d020103800859690282b534007b020100020103
+   user decoded (invoke=true):
+      
+      Operation              : FCLTU - ASYNC-NOTIFY
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification type      : action list completed
+      Event thrown id        : 5
+      CLTUs processed        : true
+      CLTU last processed    : 3
+      Radiation start time   : 2019-09-01T10:42:00.500000Z
+      CLTU status            : radiated
+      CLTU radiated          : true
+      Last CLTU OK           : 3
+      Radiation stop time    : 2020-09-01T11:42:00.500123Z
+      Production status      : operational
+      Uplink status          : nominal
+>> ASYNC-NOTIFY action list not completed (provider invoke)
+   pdu: ac2e8000870105a112020103a10a800857fb024bc6b40000020100a10d020103800859690282b534007b020100020103
+   user decoded (invoke=true):
+      
+      Operation              : FCLTU - ASYNC-NOTIFY
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification type      : action list not completed
+      Event thrown id        : 5
+      CLTUs processed        : true
+      CLTU last processed    : 3
+      Radiation start time   : 2019-09-01T10:42:00.500000Z
+      CLTU status            : radiated
+      CLTU radiated          : true
+      Last CLTU OK           : 3
+      Radiation stop time    : 2020-09-01T11:42:00.500123Z
+      Production status      : operational
+      Uplink status          : nominal
+>> ASYNC-NOTIFY event Condition Ev false (provider invoke)
+   pdu: ac2e8000880105a112020103a10a800857fb024bc6b40000020100a10d020103800859690282b534007b020100020103
+   user decoded (invoke=true):
+      
+      Operation              : FCLTU - ASYNC-NOTIFY
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification type      : event Condition Ev false
+      Event thrown id        : 5
+      CLTUs processed        : true
+      CLTU last processed    : 3
+      Radiation start time   : 2019-09-01T10:42:00.500000Z
+      CLTU status            : radiated
+      CLTU radiated          : true
+      Last CLTU OK           : 3
+      Radiation stop time    : 2020-09-01T11:42:00.500123Z
+      Production status      : operational
+      Uplink status          : nominal
+>> ASYNC-NOTIFY buffer empty, nothing processed (provider invoke)
+   pdu: ac0e8000850080008000020102020101
+   user decoded (invoke=true):
+      
+      Operation              : FCLTU - ASYNC-NOTIFY
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Notification type      : buffer empty
+      Event thrown id        : 0
+      CLTUs processed        : false
+      CLTU last processed    : 0
+      Radiation start time   :
+      CLTU status            : invalid
+      CLTU radiated          : false
+      Last CLTU OK           : 0
+      Radiation stop time    :
+      Production status      : interrupted
+      Uplink status          : no rf available
+
+== STATUS-REPORT
+>> STATUS-REPORT (provider invoke)
+   pdu: ad398000a112020103a10a800857fb024bc6b40000020100a10d020103800859690282b534007b02010002010302010402010302010302030186a0
+   user decoded (invoke=true):
+      
+      Operation              : FCLTU - STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      CLTU Last Processed    : 3
+      Radiation start time   : 2019-09-01T10:42:00.500000Z
+      CLTU status            : radiated
+      CLTU Last OK           : 3
+      Radiation stop time    : 2020-09-01T11:42:00.500123Z
+      Production status       : operational
+      Uplink status           : nominal
+      Num. of cltus received  : 4
+      Num. of cltus processed : 3
+      Num. of cltus radiated  : 3
+      CLTU buffer available   : 100000
+      
+>> STATUS-REPORT idle (provider invoke)
+   pdu: ad1a80008000800002010102010002010002010002010002030186a0
+   user decoded (invoke=true):
+      
+      Operation              : FCLTU - STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      CLTU Last Processed    : 0
+      Radiation start time   :
+      CLTU status            : invalid
+      CLTU Last OK           : 0
+      Radiation stop time    :
+      Production status       : configured
+      Uplink status           : not available
+      Num. of cltus received  : 0
+      Num. of cltus processed : 0
+      Num. of cltus radiated  : 0
+      CLTU buffer available   : 100000
+      
+
+== SCHEDULE-STATUS-REPORT
+>> SCHEDULE-STATUS-REPORT immediately (user invoke)
+   pdu: a40780000201358000
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 53
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT immediately (provider return)
+   pdu: a50780000201358000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 53
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT periodically (user invoke)
+   pdu: a4088000020136810114
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 54
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT periodically (provider return)
+   pdu: a50780000201368000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 54
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT stop (user invoke)
+   pdu: a40780000201378200
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 55
+      Performer Credentials  :
+      Report Request Type    : stop
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT stop (provider return)
+   pdu: a50780000201378000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 55
+      Performer Credentials  :
+      Report Request Type    : stop
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT rejected not supported in this delivery mode (user invoke)
+   pdu: a4088000020138810114
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 56
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected not supported in this delivery mode (provider return)
+   encode failed: NullPointerException
+>> SCHEDULE-STATUS-REPORT rejected already stopped (user invoke)
+   pdu: a4088000020139810114
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 57
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected already stopped (provider return)
+   encode failed: NullPointerException
+>> SCHEDULE-STATUS-REPORT rejected invalid reporting cycle (user invoke)
+   pdu: a408800002013a810114
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 58
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected invalid reporting cycle (provider return)
+   encode failed: NullPointerException
+>> SCHEDULE-STATUS-REPORT rejected duplicate invoke id (user invoke)
+   pdu: a407800002013b8000
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 59
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected duplicate invoke id (provider return)
+   encode failed: NullPointerException
+>> SCHEDULE-STATUS-REPORT rejected other reason (user invoke)
+   pdu: a407800002013c8000
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 60
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected other reason (provider return)
+   encode failed: NullPointerException
+
+== STOP
+>> STOP (user invoke)
+   pdu: a205800002013d
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - STOP
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 61
+      Performer Credentials  :
+<< STOP (provider return)
+   pdu: a307800002013d8000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - STOP
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 61
+      Performer Credentials  :
+>> STOP rejected duplicate invoke id (user invoke)
+   pdu: a205800002013e
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - STOP
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 62
+      Performer Credentials  :
+<< STOP rejected duplicate invoke id (provider return)
+   pdu: a308800002013e810101
+   user decoded (invoke=false):
+   user decode failed: NullPointerException
+>> STOP rejected other reason (user invoke)
+   pdu: a205800002013f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - STOP
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 63
+      Performer Credentials  :
+<< STOP rejected other reason (provider return)
+   pdu: a308800002013f810101
+   user decoded (invoke=false):
+   user decode failed: NullPointerException
+
+== UNBIND
+>> UNBIND end (user invoke)
+   pdu: bf66058000020100
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : end
+<< UNBIND end (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 64
+      Performer Credentials  :
+      Unbind Reason          : end
+>> UNBIND suspend (user invoke)
+   pdu: bf66058000020101
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : suspend
+<< UNBIND suspend (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 65
+      Performer Credentials  :
+      Unbind Reason          : suspend
+>> UNBIND version not supported (user invoke)
+   pdu: bf66058000020102
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : version not supported
+<< UNBIND version not supported (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 66
+      Performer Credentials  :
+      Unbind Reason          : version not supported
+>> UNBIND other reason (user invoke)
+   pdu: bf6605800002017f
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : other reason
+<< UNBIND other reason (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 67
+      Performer Credentials  :
+      Unbind Reason          : other reason
+
+== BIND rejections
+>> BIND rejected access denied (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201100201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313112301006072b7004030102071a05636c747531
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected access denied (provider return)
+   pdu: bf651080001a0970726f766964657231810100
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 68
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : access denied
+>> BIND rejected service type not supported (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201100201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313112301006072b7004030102071a05636c747531
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected service type not supported (provider return)
+   pdu: bf651080001a0970726f766964657231810101
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 69
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : service type not supported
+>> BIND rejected version not supported (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201100201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313112301006072b7004030102071a05636c747531
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected version not supported (provider return)
+   pdu: bf651080001a0970726f766964657231810102
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 70
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : version not supported
+>> BIND rejected no such service instance (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201100201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313112301006072b7004030102071a05636c747531
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected no such service instance (provider return)
+   pdu: bf651080001a0970726f766964657231810103
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 71
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : no such service instance
+>> BIND rejected already bound (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201100201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313112301006072b7004030102071a05636c747531
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected already bound (provider return)
+   pdu: bf651080001a0970726f766964657231810104
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 72
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : already bound
+>> BIND rejected service instance not accessible to this initiator (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201100201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313112301006072b7004030102071a05636c747531
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected service instance not accessible to this initiator (provider return)
+   pdu: bf651080001a0970726f766964657231810105
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 73
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : service instance not accessible to this initiator
+>> BIND rejected inconsistent service type (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201100201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313112301006072b7004030102071a05636c747531
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected inconsistent service type (provider return)
+   pdu: bf651080001a0970726f766964657231810106
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 74
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : inconsistent service type
+>> BIND rejected invalid time (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201100201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313112301006072b7004030102071a05636c747531
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected invalid time (provider return)
+   pdu: bf651080001a0970726f766964657231810107
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 75
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid time
+>> BIND rejected out of service (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201100201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313112301006072b7004030102071a05636c747531
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected out of service (provider return)
+   pdu: bf651080001a0970726f766964657231810108
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 76
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : out of service
+>> BIND rejected other reason (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201100201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b70040301020e1a01313112301006072b7004030102071a05636c747531
+   provider decoded (invoke=true):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected other reason (provider return)
+   pdu: bf651080001a0970726f76696465723181017f
+   user decoded (invoke=false):
+      
+      Operation              : FCLTU - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 77
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+      Service Type           : FCLTU
+      Version                : 5
+      Bind Diagnostic        : other reason
+
+== PEER-ABORT
+>> PEER-ABORT access denied (user invoke)
+   wire code: 0
+   provider decoded:
+      
+      Operation              : FCLTU - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : access denied
+>> PEER-ABORT unexpected responder id (user invoke)
+   wire code: 1
+   provider decoded:
+      
+      Operation              : FCLTU - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : unexpected responder id
+>> PEER-ABORT operational requirement (user invoke)
+   wire code: 2
+   provider decoded:
+      
+      Operation              : FCLTU - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : operational requirement
+>> PEER-ABORT protocol error (user invoke)
+   wire code: 3
+   provider decoded:
+      
+      Operation              : FCLTU - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : protocol error
+>> PEER-ABORT communications failure (user invoke)
+   wire code: 4
+   provider decoded:
+      
+      Operation              : FCLTU - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : communications failure
+>> PEER-ABORT encoding-decoding error (user invoke)
+   wire code: 5
+   provider decoded:
+      
+      Operation              : FCLTU - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : encoding-decoding error
+>> PEER-ABORT return timeout (user invoke)
+   wire code: 6
+   provider decoded:
+      
+      Operation              : FCLTU - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : return timeout
+>> PEER-ABORT end of service provision period (user invoke)
+   wire code: 7
+   provider decoded:
+      
+      Operation              : FCLTU - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : end of service provision period
+>> PEER-ABORT unsolicited invocation id (user invoke)
+   wire code: 8
+   provider decoded:
+      
+      Operation              : FCLTU - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : unsolicited invocation id
+>> PEER-ABORT other reason (user invoke)
+   wire code: 127
+   provider decoded:
+      
+      Operation              : FCLTU - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : other reason

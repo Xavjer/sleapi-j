@@ -169,9 +169,10 @@ Purpose: be able to prove later that nothing changed.
   Start with `control-v5` and `control-v51`, then the older versions.
   *Accept:* all pairs that pass manually today run unattended in CI; transcripts committed under `src/test/resources/golden/harness/`.
 
-- [ ] **P0.4 Golden PDU tests** (M)
+- [x] **P0.4 Golden PDU tests** (M)
   For each service, version and operation (BIND, UNBIND, START, STOP, TRANSFER-DATA, SYNC-NOTIFY, ASYNC-NOTIFY, GET-PARAMETER, SCHEDULE-STATUS-REPORT, STATUS-REPORT, THROW-EVENT, PEER-ABORT, CLTU and FSP specifics) build the operation through the public API, encode it with the current translators (`EE_APIPX_Asn1*Translator`), store the bytes as hex fixtures. Decode the fixtures again and compare field by field.
   *Accept:* fixtures committed; the test fails on a single changed byte.
+  *Done as:* `verification/…/golden/PduGoldenTest`. A user and a provider `EE_APIPX_PDUTranslator` exchange every operation of all five services for SLE versions 1 to 5, including every rejection diagnostic; 25 transcripts (83 308 lines) with hex PDUs and decoded operations under `verification/src/test/resources/golden/pdu/`. Reproduced byte for byte on a second CI run.
 
 - [ ] **P0.5 In-JVM end-to-end tests** (L)
   JUnit tests that start a provider instance and a user instance in the same JVM (two instance keys via `ESLE_APIBuilder.getESLEAPIBuilder(key)`, loopback TCP, free ports). Scenarios per service: bind/unbind, bind rejected (wrong peer, wrong password, wrong version), start/stop, data transfer incl. transfer buffer and latency limit, sync notify, status reports, get parameter, peer abort, heartbeat timeout, CLTU throw event and async notify, FSP.
@@ -228,6 +229,10 @@ Purpose: a normal library build, with zero behaviour change.
   Everything on current releases; update automation active.
 
 ### Phase 3: best practices inside the implementation (behaviour preserving, small PRs)
+
+- [ ] **P3.0 Fix defects found by the safety net** (S each)
+  One PR per defect listed in section 6a: a test that shows the defect, the fix, and the golden diff limited to the affected operations.
+  *Accept:* golden diff reviewed and contains nothing else; interop green.
 
 - [ ] **P3.1 Logging** (M)
   `java.util.logging` to `System.Logger` (no dependency, works with SLF4J/Logback through the JDK bridge). Remove `System.out/err` from core. Default `ISLE_Reporter` that writes to `System.Logger`, so applications no longer have to implement one.
@@ -300,6 +305,15 @@ Built only on `ccsds.sle.api.*`; no implementation changes needed. Lives in its 
 
 ---
 
+## 6a. Defects found by the safety net
+
+Frozen as current behaviour in the golden files. Each fix is its own step (P3.0) with a failing test first and a reviewed golden diff, and is offered upstream (P7.3).
+
+| ID | Found in | Defect | Effect |
+|---|---|---|---|
+| F1 | P0.4 | `EE_APIPX_Asn1SleTranslator.encodeScheduleSRReturnOp`: the negative branch builds the result but never calls `setResult`. | Every rejected SCHEDULE-STATUS-REPORT return fails with a NullPointerException while encoding, for all services and versions. The user never gets the rejection and runs into the return timeout. |
+| F2 | P0.4 | `EE_APIPX_Asn1SleTranslator.encodeStopReturnOp`: the negative branch encodes `getResult().getCode()` (1) instead of the diagnostic (100 or 127). | A rejected STOP carries an invalid CCSDS diagnostic on the wire; this library's own decoder then fails with a NullPointerException. |
+
 ## 7. Target API (draft for P4.1, not final)
 
 ```java
@@ -368,3 +382,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-01 | Fork created, roadmap drafted | Decisions D1 to D6 taken |
 | 2026-12-01 | P0.1 | `main` created from `5.1` plus roadmap; default branch switch pending (owner) |
 | 2026-12-01 | P0.2 | Baseline green (Actions run 46663213986): 12 of 13 modules built (p2 publishing excluded), 95 unit tests in 28 classes passed, jars and reports kept as artifacts |
+| 2026-12-01 | P0.4 | Golden PDU transcripts for 5 services x 5 versions recorded and reproduced; defects F1 and F2 found |

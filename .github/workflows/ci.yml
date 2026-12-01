@@ -1,7 +1,8 @@
-# Baseline build of the unmodified upstream code (roadmap step P0.2).
-# Runs the Tycho build exactly as documented upstream (Maven 3.8.x, Java 11)
-# so that later steps can be compared against it. Removed in P1.4.
-name: baseline
+# Job 'tycho': baseline build of the unmodified upstream code (roadmap P0.2),
+# exactly as documented upstream (Maven 3.8.x, Java 11). Removed in P1.4.
+# Job 'verification': Phase 0 safety net (P0.3 to P0.7) run against the
+# jars of the baseline build, on Java 25.
+name: ci
 
 on:
   push:
@@ -66,4 +67,53 @@ jobs:
         with:
           name: baseline-test-reports
           path: '**/target/surefire-reports/**'
+          if-no-files-found: warn
+
+  verification:
+    name: Verification (Java 25, baseline jars)
+    needs: tycho
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Fetch baseline jars
+        uses: actions/download-artifact@v7
+        with:
+          name: baseline-jars
+          path: .
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.0'
+
+      - name: Run verification tests
+        run: gradle -p verification test --stacktrace
+
+      # Golden files cannot be downloaded from the cloud workspace that maintains this
+      # fork, so on failure they are printed as chunked base64 (tar.gz) for review.
+      - name: Print produced golden files
+        if: failure()
+        run: |
+          if [ -d verification/build/golden-actual ]; then
+            tar -C verification/build -czf "$RUNNER_TEMP/golden-actual.tgz" golden-actual
+            base64 -w 3000 "$RUNNER_TEMP/golden-actual.tgz" | awk '{ print "@@GOLDEN " NR " " $0 }'
+          fi
+
+      - name: Upload verification reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: verification-reports
+          path: |
+            verification/build/reports/tests/
+            verification/build/golden-actual/
           if-no-files-found: warn
