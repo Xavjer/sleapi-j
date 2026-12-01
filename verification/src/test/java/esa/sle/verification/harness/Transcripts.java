@@ -112,6 +112,8 @@ final class Transcripts
                 out.add(l.stripTrailing()
                         .replaceAll("<0x[0-9a-f]+>", "<addr>")
                         .replaceAll("\\(([\\w.]+)@[^/)]+/", "($1/")
+                        // hidden classes (lambda forms) carry their address in the name
+                        .replaceAll("/0x[0-9a-f]+", "/<addr>")
                         // line numbers inside the JDK change with every JDK update
                         .replaceAll("\\(((?:java|jdk)\\.[\\w.]+/[\\w$]+\\.java):\\d+\\)", "($1)"));
             }

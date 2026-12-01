@@ -1,0 +1,625 @@
+# control-v2/cltu3
+# reference time 2018-09-01T11:00
+# provider exit: 0, user exit: 0
+
+## provider
+SLE API Test Harness, trace high
+######<clock>
+######<clock>
+
+API Test Harness
+
+######P-SE>
+start
+######> Result:S_OK ######
+######P-SE>
+create_si
+Service Type (RAF/RCF/CLTU/ROCF/FSP/FTCF):
+CLTU
+SII LastRDN (cltu=cltuN or fsp=fspN):
+cltu=cltu3
+Role (user=u, provider=p):
+p
+Version (1, 2, 3, 4 or 5):
+2
+######> Result:S_OK ######
+######P-SE>
+down
+Last RDN:
+cltu=cltu3
+######P-SI cltu=cltu3
+timeoffset
+Time Offset : positive(+) or negative(-):
+-
+Offset:
+<offset>
+######P-SI cltu=cltu3
+set_peer_id
+Peer Identifier: tester1
+######P-SI cltu=cltu3
+set_pp
+Start time:
+2018-09-01T10:00:00
+Stop time:
+2019-09-01T10:00:00
+Start time :  2018-09-01T10:00:00Z
+Stop time :  2019-09-01T10:00:00Z
+######P-SI cltu=cltu3
+set_bind_ini
+Bind initiative (user=u/provider=p):
+u
+######P-SI cltu=cltu3
+set_rsp_port_id
+Responder port identifier:
+Harness_Port_1
+######P-SI cltu=cltu3
+set_rtn_to
+Return timeout (sec):
+60
+######P-SI cltu=cltu3
+set_blr
+Bit lock required (y/n): y
+######P-SI cltu=cltu3
+set_maxl
+Max Sldu length: 512
+######P-SI cltu=cltu3
+set_mf
+Modulation freq: 112
+######P-SI cltu=cltu3
+set_mi
+Modulation index: 2
+######P-SI cltu=cltu3
+set_plop
+Plop in effect (1/2/invalid): 1
+######P-SI cltu=cltu3
+set_rfr
+Rf avail required (y/n): y
+######P-SI cltu=cltu3
+set_scbrr
+Subcarrier to bitrate ratio: 221
+######P-SI cltu=cltu3
+set_mbs
+Maximum buffer size: 1024
+######P-SI cltu=cltu3
+set_init_ps
+Initial Production status:
+Production status: (0=operational, 1=configured,
+                    2=interrupted, 3=halted) 0
+######P-SI cltu=cltu3
+set_init_uls
+Initial Uplink status:
+Uplink status: (0=not-available, 1=no-Rf-available,
+                2=no-bit-lock,   3=nominal) 3
+######P-SI cltu=cltu3
+set_nm
+Notification mode (0: deferred, 1:immediate, -1:invalid): 0
+######P-SI cltu=cltu3
+print
+
+Srv Instance Id: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Id = 52  Value = SAGR
+SI Version     : 0
+Service Type   : FCLTU
+SI State       : unbound
+Role           : provider
+Peer Identifier: tester1
+Return Timeout : tester1
+Start Time     : 2018-09-01
+Stop Time      : 2019-09-01
+Config completed: false
+Bit Lock required: yes
+Max Sldu length  : 512
+Min report cycle : 1
+Modulation Frequ : 112
+Modulation Index : 2
+Notification Mode: deferred
+Plop in effect   : plop 1
+Rf avail required: yes
+SC to BR Ratio   : 221
+Max buffer size  : 1024
+Acq. Seq. Length : 65535
+Plop1 Idle Seq. Length : 65535
+Protocol Abort Mode : invalid
+Clcw Global VCID: Not initialised
+Clcw Physical Channel   : Not initialised
+Minimum Delay Time   : 0
+
+Production status: operational
+Avail buffer size: 0
+CLTUs received   : 0
+CLTUs processed  : 0
+CLTUs radiated   : 0
+Last processed Id: 0
+Radiation started:
+CLTU status      : radiation not started
+Last Ok Id       : 0
+Radiation stopped:
+Uplink status    : nominal
+Next expected Id : 0
+Exp ev invoc. Id : 0
+
+######P-SI cltu=cltu3
+config_completed
+######P-SI cltu=cltu3
+Result: S_OK ######
+######P-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+300
+Nb of Event to wait for :
+1
+######P-SI cltu=cltu3
+Receive BIND Invoke Operation
+
+Operation              : FCLTU - BIND
+Version                : 2
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Initiator Identifier   : tester1
+Responder Identifier   : null
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Service Type           : FCLTU
+Version                : 2
+Bind Diagnostic        : invalid
+
+######P-SI cltu=cltu3
+y : Send positive return Operation now.
+r : Setup and Send return Operation now.
+n : Don't send a return Operation now.
+Selection :
+Send Return Operation. Seq 1
+######P-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+2
+Nb of Event to wait for :
+1
+######P-SI cltu=cltu3
+y
+*** unknown command
+######P-SI cltu=cltu3
+peer_abort
+
+Operation              : FCLTU - PEER-ABORT
+Version                : 2
+Confirmed Operation    : false
+Invoker Credentials    :
+Abort Originator       : local application
+Abort Diagnostic       : invalid
+
+Set-up operation object (y/n): y
+
+pad     set-up peer-abort diagnostic
+ok      set-up completed
+Selection: pad
+Peer Abort diagnostic:
+(0=accessDenied,   1=unexpectedResponderId,  2=operationalRequirement,
+ 3=protocolError,  4=communicationsFailure,  5=encodingError,
+ 6=returnTimeout,  7=endOfServiceProvPeriod, 8=unsolicitedInvokeId
+127=other,        -1=invalid): 1
+Selection: ok
+Send Invoke Operation. Seq 2
+FlushQueue the DCW Event Queue return S_OK
+######P-SI cltu=cltu3
+Result: S_OK ######
+######P-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+300
+Nb of Event to wait for :
+1
+######P-SI cltu=cltu3
+Receive BIND Invoke Operation
+
+Operation              : FCLTU - BIND
+Version                : 2
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Initiator Identifier   : tester1
+Responder Identifier   : null
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Service Type           : FCLTU
+Version                : 2
+Bind Diagnostic        : invalid
+
+######P-SI cltu=cltu3
+y : Send positive return Operation now.
+r : Setup and Send return Operation now.
+n : Don't send a return Operation now.
+Selection :
+Send Return Operation. Seq 1
+######P-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+2
+Nb of Event to wait for :
+1
+######P-SI cltu=cltu3
+Receive PEER-ABORT Invoke Operation
+
+Operation              : FCLTU - PEER-ABORT
+Version                : 2
+Confirmed Operation    : false
+Invoker Credentials    :
+Abort Originator       : peer system
+Abort Diagnostic       : access denied
+
+######P-SI cltu=cltu3
+y
+*** unknown command
+######P-SI cltu=cltu3
+up
+######P-SE>
+destroy_si
+Last RDN:
+cltu=cltu3
+######> Result:S_OK ######
+######P-SE>
+terminate
+######> Result:S_OK ######
+######P-SE>
+shutdown
+######> Result:S_OK ######
+
+API Test Harness
+
+######P-SE>
+
+## user
+SLE API Test Harness, trace high
+######<clock>
+######<clock>
+
+API Test Harness
+
+######U-SE>
+start
+######> Result:S_OK ######
+######U-SE>
+create_si
+Service Type (RAF/RCF/CLTU/ROCF/FSP/FTCF):
+CLTU
+SII LastRDN (cltu=cltuN or fsp=fspN):
+cltu=cltu3
+Role (user=u, provider=p):
+u
+Version (1, 2, 3, 4 or 5):
+2
+######> Result:S_OK ######
+######U-SE>
+down
+Last RDN:
+cltu=cltu3
+######U-SI cltu=cltu3
+timeoffset
+Time Offset : positive(+) or negative(-):
+-
+Offset:
+<offset>
+######U-SI cltu=cltu3
+set_peer_id
+Peer Identifier: tester1
+######U-SI cltu=cltu3
+set_pp
+Start time:
+2018-09-01T10:00:00
+Stop time:
+2019-09-01T10:00:00
+Start time :  2018-09-01T10:00:00Z
+Stop time :  2019-09-01T10:00:00Z
+######U-SI cltu=cltu3
+set_rsp_port_id
+Responder port identifier:
+Harness_Port_1
+######U-SI cltu=cltu3
+set_rtn_to
+Return timeout (sec):
+80
+######U-SI cltu=cltu3
+set_blr
+Bit lock required (y/n): y
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_maxl
+Max Sldu length: 512
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_mf
+Modulation freq: 112
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_mi
+Modulation index: 2
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_plop
+Plop in effect (1/2/invalid): 1
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_rfr
+Rf avail required (y/n): y
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_scbrr
+Subcarrier to bitrate ratio: 221
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_mbs
+Maximum buffer size: 1024
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_init_ps
+Initial Production status:
+Production status: (0=operational, 1=configured,
+                    2=interrupted, 3=halted) 0
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_init_uls
+Initial Uplink status:
+Uplink status: (0=not-available, 1=no-Rf-available,
+                2=no-bit-lock,   3=nominal) 3
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+print
+
+Srv Instance Id: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Id = 52  Value = SAGR
+SI Version     : 2
+Service Type   : FCLTU
+SI State       : unbound
+Role           : user
+Peer Identifier: tester1
+Return Timeout : tester1
+Start Time     : 2018-09-01
+Stop Time      : 2019-09-01
+Config completed: false
+Interface ICLTU_SIAdmin not available
+Interface ICLTU_SIUpdate not available
+######U-SI cltu=cltu3
+config_completed
+######U-SI cltu=cltu3
+Result: S_OK ######
+######U-SI cltu=cltu3
+bind
+
+Operation              : FCLTU - BIND
+Version                : 2
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Initiator Identifier   : null
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Service Type           : FCLTU
+Version                : 2
+Bind Diagnostic        : invalid
+
+Set-up operation object (y/n): n
+Role:
+i=Invocation  r=Return  is=Invocation without reset sequence counter
+rs=Return with reset sequence counter
+i
+Send Invoke Operation. Seq 1
+######U-SI cltu=cltu3
+Result: S_OK ######
+######U-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+65
+Nb of Event to wait for :
+1
+######U-SI cltu=cltu3
+Receive BIND Return Operation
+
+Operation              : FCLTU - BIND
+Version                : 2
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : positive
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+
+Initiator Identifier   : tester1
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Service Type           : FCLTU
+Version                : 2
+Bind Diagnostic        : invalid
+
+######U-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+65
+Nb of Event to wait for :
+1
+######U-SI cltu=cltu3
+Receive PEER-ABORT Invoke Operation
+
+Operation              : FCLTU - PEER-ABORT
+Version                : 2
+Confirmed Operation    : false
+Invoker Credentials    :
+Abort Originator       : peer system
+Abort Diagnostic       : unexpected responder id
+
+######U-SI cltu=cltu3
+bind
+
+Operation              : FCLTU - BIND
+Version                : 2
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Initiator Identifier   : null
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Service Type           : FCLTU
+Version                : 2
+Bind Diagnostic        : invalid
+
+Set-up operation object (y/n): n
+Role:
+i=Invocation  r=Return  is=Invocation without reset sequence counter
+rs=Return with reset sequence counter
+i
+Send Invoke Operation. Seq 1
+######U-SI cltu=cltu3
+Result: S_OK ######
+######U-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+65
+Nb of Event to wait for :
+1
+######U-SI cltu=cltu3
+Receive BIND Return Operation
+
+Operation              : FCLTU - BIND
+Version                : 2
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : positive
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+
+Initiator Identifier   : tester1
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Service Type           : FCLTU
+Version                : 2
+Bind Diagnostic        : invalid
+
+######U-SI cltu=cltu3
+peer_abort
+
+Operation              : FCLTU - PEER-ABORT
+Version                : 2
+Confirmed Operation    : false
+Invoker Credentials    :
+Abort Originator       : local application
+Abort Diagnostic       : invalid
+
+Set-up operation object (y/n): y
+
+pad     set-up peer-abort diagnostic
+ok      set-up completed
+Selection: pad
+Peer Abort diagnostic:
+(0=accessDenied,   1=unexpectedResponderId,  2=operationalRequirement,
+ 3=protocolError,  4=communicationsFailure,  5=encodingError,
+ 6=returnTimeout,  7=endOfServiceProvPeriod, 8=unsolicitedInvokeId
+127=other,        -1=invalid): 0
+Selection: ok
+Send Invoke Operation. Seq 2
+FlushQueue the DCW Event Queue return S_OK
+######U-SI cltu=cltu3
+Result: S_OK ######
+######U-SI cltu=cltu3
+up
+######U-SE>
+destroy_si
+Last RDN:
+cltu=cltu3
+######> Result:S_OK ######
+######U-SE>
+terminate
+######> Result:S_OK ######
+######U-SE>
+shutdown
+######> Result:S_OK ######
+
+API Test Harness
+
+######U-SE>
+
+## provider stderr
+<log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
+INFO: Creating and binding the server socket to LOCAL-12980
+<log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
+INFO: Creating and binding the server socket to LOCAL-12981
+-------------------------------------------------
+<time>
+Message received from component: application
+    no service instance associated
+   message type: alarm
+   message id: 1017
+   message: Initialisation error: Cannot start the local default logger
+
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_Channel peerAbortReq
+INFO: URGENT DATA SENT: 1
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_TMLMessageFactory decodeFrom
+INFO: 1 byte read from the socket - assume a PEER ABORT received with diagnostic 0
+-------------------------------------------------
+<time>
+Message received from component: proxy
+    no service instance associated
+   message type: alarm
+   message id: 3022
+   message: Aborting, diagnostic=access denied
+
+-------------------------------------------------
+<time>
+Message received from component: application
+    service instance: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+   message type: alarm
+   message id: 1015
+   message: Peer Abort
+
+
+## user stderr
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_InitiatingChannel tcpConnectReq
+INFO: SLE API: Use connect timeout 2000 for port Harness_Port_1
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_TMLMessageFactory decodeFrom
+INFO: 1 byte read from the socket - assume a PEER ABORT received with diagnostic 1
+-------------------------------------------------
+<time>
+Message received from component: proxy
+    no service instance associated
+   message type: alarm
+   message id: 3022
+   message: Aborting, diagnostic=unexpected responder id
+
+-------------------------------------------------
+<time>
+Message received from component: application
+    service instance: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+   message type: alarm
+   message id: 1015
+   message: Peer Abort
+
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_InitiatingChannel tcpConnectReq
+INFO: SLE API: Use connect timeout 2000 for port Harness_Port_1
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_Channel peerAbortReq
+INFO: URGENT DATA SENT: 0
