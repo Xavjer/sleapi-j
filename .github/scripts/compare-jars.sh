@@ -4,8 +4,7 @@
 #   <jar name> <+|-> <entry regex> # reason
 #   <jar name> missing             # reason (no Gradle counterpart)
 # '+' only in the Gradle jar, '-' only in the Tycho jar. Unlisted differences fail the job.
-# Classes only javac emits for switches on enums (Outer$1 holding $SwitchMap$ arrays; the Eclipse
-# compiler used by Tycho keeps that table in a synthetic method instead) are recognised with javap.
+# Helper classes only javac emits (see javac_synthetic) are recognised with javap.
 set -euo pipefail
 tycho="$1"
 gradle="$2"
@@ -17,12 +16,23 @@ manifest() {
   unzip -p "$1" META-INF/MANIFEST.MF | tr -d '\r' | awk '/^ / { line = line substr($0, 2); next } { if (line != "") print line; line = $0 } END { if (line != "") print line }' | sort
 }
 
-# true if the class only holds javac's enum switch tables
-switch_map() {
-  local fields
-  fields="$(javap -p "$1" | grep -E '^\s+static final int\[\]' || true)"
-  [ -n "$fields" ] && ! javap -p "$1" | grep -E '^\s+(static )?[a-zA-Z_.<>\[\], ]+ [A-Za-z_$][A-Za-z0-9_$]*;$' \
-      | grep -v '\$SwitchMap\$' | grep -q .
+# true for helper classes only javac emits: the switch table of a switch on an enum (Outer$1 with
+# $SwitchMap$ arrays) and the empty tag class of a private constructor called from the outer class
+# (before nest mates, Java 11). The Eclipse compiler used by Tycho emits neither.
+javac_synthetic() {
+  local body
+  body="$(javap -p "$1" 2>/dev/null | sed '1,/{$/d; /^}$/d')"
+  [ -z "$body" ] && return 0
+  ! grep -vE '^\s+static final int\[\] \$SwitchMap\$[A-Za-z0-9_$]+;$|^\s+static \{\};$' <<< "$body" | grep -q .
+}
+
+# true if jar-differences.txt lists the difference: listed <jar> <sign> <entry>
+listed() {
+  local rx
+  while read -r rx; do
+    [[ "$3" =~ ^$rx$ ]] && return 0
+  done < <(grep -v '^#' "$allow" | awk -v j="$1" -v s="$2" '$1 == j && $2 == s { print $3 }')
+  return 1
 }
 
 for t in "$tycho"/*/target/*.jar; do
@@ -30,7 +40,7 @@ for t in "$tycho"/*/target/*.jar; do
   g="$(find "$gradle" -name "$name" | head -1)"
   echo "=== $name"
   if [ -z "$g" ]; then
-    if grep -v '^#' "$allow" | awk -v j="$name" '$1 == j && $2 == "missing"' | grep -q .; then
+    if listed "$name" missing ".*"; then
       echo "no Gradle counterpart (listed)"
     else
       echo "  unexplained: missing in the Gradle build"
@@ -44,11 +54,10 @@ for t in "$tycho"/*/target/*.jar; do
   echo "entries: $(wc -l < "$work/t") Tycho, $(wc -l < "$work/g") Gradle, $(wc -l < "$work/d") different"
   rm -rf "$work/classes" && mkdir "$work/classes" && unzip -q "$g" -d "$work/classes"
   while read -r sign entry; do
-    if [ "$sign" = "+" ] && [[ "$entry" =~ \$[0-9]+\.class$ ]] && switch_map "$work/classes/$entry"; then
+    if [ "$sign" = "+" ] && [[ "$entry" =~ \$[0-9]+\.class$ ]] && javac_synthetic "$work/classes/$entry"; then
       continue
     fi
-    if ! grep -v '^#' "$allow" | awk -v j="$name" -v s="$sign" '$1 == j && $2 == s { print $3 }' \
-         | while read -r rx; do [[ "$entry" =~ ^$rx$ ]] && echo yes; done | grep -q yes; then
+    if ! listed "$name" "$sign" "$entry"; then
       echo "  unexplained: $sign $entry"
       status=1
     fi
