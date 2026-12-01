@@ -31,7 +31,7 @@ record ProcedurePair(String folder, String name, Path provider, Path user)
             {
                 String file = provider.getFileName().toString();
                 counterpart(file).map(dir::resolve).filter(Files::exists).ifPresent(user -> pairs.add(
-                        new ProcedurePair(folder, file.replace("-provider", "").replace(".ctl", ""), provider, user)));
+                        new ProcedurePair(folder, pairName(file), provider, user)));
             }
         }
         catch (IOException e)
@@ -39,6 +39,17 @@ record ProcedurePair(String folder, String name, Path provider, Path user)
             throw new UncheckedIOException(e);
         }
         return pairs;
+    }
+
+    /** {@code raf1-provider.ctl} gives {@code raf1}, {@code SPR-1254p.ctl} gives {@code SPR-1254}. */
+    private static String pairName(String providerFile)
+    {
+        String name = providerFile.substring(0, providerFile.length() - ".ctl".length());
+        if (name.contains("-provider"))
+        {
+            return name.replace("-provider", "");
+        }
+        return name.substring(0, name.length() - 1);
     }
 
     private static Optional<String> counterpart(String providerFile)

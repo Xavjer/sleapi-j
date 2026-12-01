@@ -99,7 +99,7 @@ final class EventSink implements ISLE_ServiceInform
             Event event = this.events.poll(timeout.toMillis(), TimeUnit.MILLISECONDS);
             if (event == null)
             {
-                fail("no event on " + this.side + " side within " + timeout);
+                fail("no event on " + this.side + " side within " + timeout + "; API reports:" + SleNode.reports());
             }
             return event;
         }

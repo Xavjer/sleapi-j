@@ -23,7 +23,8 @@ import esa.sle.verification.support.GoldenFile;
 /**
  * Roadmap P0.3: the ESA test procedures, run unattended.
  * <p>
- * Each provider/user pair runs as two harness processes ({@code THApiexe}), as ESA runs them.
+ * Each provider/user pair runs as two harness processes ({@code THApiexe}, through {@link HarnessLauncher}),
+ * as ESA runs them.
  * The provider uses the in-process communication server ({@code DBLocalProxyProvider.txt}).
  * Opt-in with {@code -Pharness.folders=control-v5[,…]}; CI runs one folder per job.
  */
@@ -32,8 +33,6 @@ class HarnessProcedureTest
     private static final Duration PROCESS_TIMEOUT = Duration.ofMinutes(6);
 
     private static final Duration PROVIDER_HEAD_START = Duration.ofSeconds(3);
-
-    private static final String HARNESS = "esa.sle.impl.tst.systst.THApiexe";
 
     @TestFactory
     Stream<DynamicTest> procedures()
@@ -70,6 +69,14 @@ class HarnessProcedureTest
         t.append("# provider exit: ").append(providerExit).append(", user exit: ").append(userExit).append('\n');
         t.append("\n## provider\n").append(Transcripts.normalise(read(work.resolve("provider.out"))));
         t.append("\n## user\n").append(Transcripts.normalise(read(work.resolve("user.out"))));
+        for (String role : List.of("provider", "user"))
+        {
+            String err = Transcripts.normalise(read(work.resolve(role + ".err")));
+            if (!err.isBlank())
+            {
+                t.append("\n## ").append(role).append(" stderr\n").append(err);
+            }
+        }
         GoldenFile.check("harness/" + pair.folder() + "/" + pair.name() + ".txt", t.toString());
     }
 
@@ -91,10 +98,14 @@ class HarnessProcedureTest
     private static Process start(Path work, String role, String roleFlag, String seDb, String proxyDb) throws IOException
     {
         String java = ProcessHandle.current().info().command().orElse("java");
-        List<String> command = new ArrayList<>(List.of(java, "-cp", System.getProperty("java.class.path"), HARNESS,
+        List<String> command = new ArrayList<>(List.of(java, "-cp", System.getProperty("java.class.path"),
+                                                       HarnessLauncher.class.getName(),
                                                        roleFlag, "-s", seDb, "-x", proxyDb, "-a", role + ".ctl"));
+        // after the command file the harness reads standard input; an empty one ends that session
+        Path noInput = Files.writeString(work.resolve(role + ".in"), "");
         return new ProcessBuilder(command)
                 .directory(work.toFile())
+                .redirectInput(noInput.toFile())
                 .redirectOutput(work.resolve(role + ".out").toFile())
                 .redirectError(work.resolve(role + ".err").toFile())
                 .start();

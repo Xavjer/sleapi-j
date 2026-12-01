@@ -39,6 +39,9 @@ final class SleNode implements AutoCloseable
 {
     private static final AtomicInteger INSTANCES = new AtomicInteger();
 
+    /** Nodes alive right now, so a timeout anywhere can show what every API instance reported. */
+    private static final List<SleNode> ACTIVE = new java.util.concurrent.CopyOnWriteArrayList<>();
+
     final String name;
 
     final SLE_AppRole role;
@@ -117,6 +120,18 @@ final class SleNode implements AutoCloseable
         assertEquals(HRESULT.S_OK, rc, () -> name + " initialise: " + this.reporter.records());
         rc = this.builder.start();
         assertEquals(HRESULT.S_OK, rc, () -> name + " start: " + this.reporter.records());
+        ACTIVE.add(this);
+    }
+
+    /** Everything all live API instances have logged, newest last. */
+    static String reports()
+    {
+        StringBuilder b = new StringBuilder();
+        for (SleNode node : ACTIVE)
+        {
+            node.reporter.records().forEach(r -> b.append("\n    ").append(r));
+        }
+        return b.toString();
     }
 
     static SleNode provider(Path dir, int port)
@@ -220,6 +235,7 @@ final class SleNode implements AutoCloseable
             }
             destroy(si);
         }
+        ACTIVE.remove(this);
         this.builder.terminate();
         this.builder.shutdown();
     }
