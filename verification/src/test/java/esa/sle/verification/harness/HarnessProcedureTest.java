@@ -174,12 +174,31 @@ class HarnessProcedureTest
         }
     }
 
+    /**
+     * The JaCoCo agent for a harness process, when the build provides one (P0.7); one execution data
+     * file per folder, pair and role, which repeated attempts append to.
+     */
+    private static List<String> coverageAgent(Path work, String role)
+    {
+        String agent = System.getProperty("jacoco.agent", "");
+        String dir = System.getProperty("jacoco.harnessDir", "");
+        if (agent.isBlank() || dir.isBlank())
+        {
+            return List.of();
+        }
+        Path pair = work.getParent();
+        String name = pair.getParent().getFileName() + "-" + pair.getFileName() + "-" + role + ".exec";
+        return List.of("-javaagent:" + agent + "=destfile=" + Path.of(dir).resolve(name)
+                       + ",includes=esa.sle.*:ccsds.sle.api.*");
+    }
+
     private static Process start(Path work, String role, String roleFlag, String seDb, String proxyDb) throws IOException
     {
         String java = ProcessHandle.current().info().command().orElse("java");
-        List<String> command = new ArrayList<>(List.of(java, "-cp", System.getProperty("java.class.path"),
-                                                       HarnessLauncher.class.getName(),
-                                                       roleFlag, "-s", seDb, "-x", proxyDb, "-a", role + ".ctl"));
+        List<String> command = new ArrayList<>(List.of(java));
+        command.addAll(coverageAgent(work, role));
+        command.addAll(List.of("-cp", System.getProperty("java.class.path"), HarnessLauncher.class.getName(),
+                               roleFlag, "-s", seDb, "-x", proxyDb, "-a", role + ".ctl"));
         // after the command file the harness reads standard input; an empty one ends that session
         Path noInput = Files.writeString(work.resolve(role + ".in"), "");
         return new ProcessBuilder(command)

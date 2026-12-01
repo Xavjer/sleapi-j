@@ -1,5 +1,6 @@
 plugins {
     java
+    jacoco
 }
 
 // Root of the repository that contains the baseline build output (target/ folders).
@@ -10,6 +11,12 @@ val goldenRecord: String = providers.gradleProperty("golden.record").getOrElse("
 repositories {
     mavenCentral()
 }
+
+// Coverage (P0.7): the test JVM through the jacoco plugin, the harness JVMs through the agent jar
+jacoco {
+    toolVersion = "0.8.15"
+}
+val jacocoAgentRuntime: Configuration by configurations.creating
 
 // Interop counterpart (P0.6): yamcs/jsle, LGPL, test only and never shipped. It contains ASN.1 classes
 // with the same names as the core's, so the peer program runs in its own JVM with this class path.
@@ -24,6 +31,7 @@ dependencies {
     testRuntimeOnly(files(repoRoot.file("esa.sle.java.api.core.test.harness/target/esa.sle.java.api.core.test.harness-$sleVersion.jar")))
 
     "jslePeerImplementation"("org.yamcs:jsle:1.1.2")
+    jacocoAgentRuntime("org.jacoco:org.jacoco.agent:0.8.15:runtime")
 
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -49,9 +57,36 @@ tasks.test {
     val peerClasspath = jslePeer.runtimeClasspath
     inputs.files(peerClasspath).withPropertyName("jslePeerClasspath").withNormalizer(ClasspathNormalizer::class)
     jvmArgumentProviders.add(CommandLineArgumentProvider { listOf("-Djsle.classpath=${peerClasspath.asPath}") })
+    // The agent slows the harness processes down enough to change the outcome of timing dependent
+    // procedures, so harness coverage is opt-in (-Pcoverage.harness=true) and never used for goldens.
+    if (providers.gradleProperty("coverage.harness").getOrElse("false") == "true") {
+        val agent = jacocoAgentRuntime
+        val harnessExec = layout.buildDirectory.dir("jacoco/harness")
+        inputs.files(agent).withPropertyName("jacocoAgent")
+        jvmArgumentProviders.add(CommandLineArgumentProvider {
+            listOf("-Djacoco.agent=${agent.singleFile}", "-Djacoco.harnessDir=${harnessExec.get().asFile}")
+        })
+    }
     testLogging {
         events("failed", "skipped")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+}
+
+// Coverage of the baseline core by everything this build runs, including exec files that CI jobs
+// collected elsewhere (build/jacoco/**). Generated ASN.1 classes are left out.
+val coreJar = repoRoot.file("esa.sle.java.api.core/target/esa.sle.java.api.core-$sleVersion.jar")
+tasks.register<JacocoReport>("coverageReport") {
+    description = "Coverage of the baseline core by the verification tests"
+    executionData(fileTree(layout.buildDirectory.dir("jacoco")).include("**/*.exec"))
+    classDirectories.setFrom(zipTree(coreJar).matching {
+        include("esa/sle/**", "ccsds/sle/api/**")
+    })
+    sourceDirectories.setFrom(repoRoot.dir("esa.sle.java.api.core/src/main/java"))
+    reports {
+        html.required = true
+        csv.required = true
+        xml.required = false
     }
 }
 

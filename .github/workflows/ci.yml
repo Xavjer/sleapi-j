@@ -3,6 +3,7 @@
 # Job 'verification': Phase 0 safety net (P0.4 to P0.7) run against the
 # jars of the baseline build, on Java 25.
 # Job 'harness': the ESA harness procedures (P0.3), one job per control folder.
+# Job 'coverage': JaCoCo over the verification and harness jobs (P0.7).
 name: ci
 
 on:
@@ -15,6 +16,10 @@ on:
         description: Run the harness procedures (one job per control folder)
         type: boolean
         default: true
+      harness_coverage:
+        description: Measure coverage in the harness processes too (slows them; golden differences tolerated)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -56,8 +61,14 @@ jobs:
       # esa.sle.java.api.feature.p2 is ESA's release publishing: it clones
       # esa/sleapi-j-p2 and commits into it during 'verify' (push on 'deploy').
       # Not part of the library, dropped in P1.1 (decision D2), so excluded here.
+      # Maven Central sometimes answers runner IPs with 429; -U makes Maven retry what failed.
       - name: Build and run unit tests
-        run: mvn -B -ntp -e -V install -pl '!esa.sle.java.api.feature.p2'
+        run: |
+          for attempt in 1 2 3; do
+            mvn -B -ntp -e -V -U install -pl '!esa.sle.java.api.feature.p2' && exit 0
+            sleep $((attempt * 60))
+          done
+          exit 1
 
       - name: Upload jars
         if: always()
@@ -173,6 +184,15 @@ jobs:
             verification/build/golden-actual/
           if-no-files-found: warn
 
+      - name: Upload coverage data
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: coverage-verification
+          path: verification/build/jacoco/
+          retention-days: 3
+          if-no-files-found: ignore
+
   harness:
     name: Harness ${{ matrix.folder }} (baseline jars)
     needs: [tycho, dependencies]
@@ -215,10 +235,12 @@ jobs:
         run: mkdir -p ~/.gradle/caches && tar -C ~/.gradle/caches -xf "$RUNNER_TEMP/gradle-modules.tar"
 
       - name: Run harness procedures
+        continue-on-error: ${{ inputs.harness_coverage == true }}
         run: >
           gradle -p verification test --offline --stacktrace
           --tests 'esa.sle.verification.harness.*'
           -Pharness.folders=${{ matrix.folder }}
+          -Pcoverage.harness=${{ inputs.harness_coverage == true }}
 
       - name: List harness pairs that needed another attempt
         if: always()
@@ -242,3 +264,77 @@ jobs:
             verification/build/golden-actual/
             verification/build/harness-runs/
           if-no-files-found: warn
+
+      - name: Upload coverage data
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: coverage-harness-${{ matrix.folder }}
+          path: verification/build/jacoco/
+          retention-days: 3
+          if-no-files-found: ignore
+
+  coverage:
+    name: Coverage (P0.7)
+    needs: [tycho, dependencies, verification, harness]
+    if: always() && needs.tycho.result == 'success' && needs.dependencies.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Fetch baseline jars
+        uses: actions/download-artifact@v7
+        with:
+          name: baseline-jars
+          path: .
+
+      - name: Fetch coverage data
+        uses: actions/download-artifact@v7
+        with:
+          pattern: coverage-*
+          path: verification/build/jacoco
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.0'
+          cache-disabled: true
+
+      - name: Fetch Gradle module cache
+        uses: actions/download-artifact@v7
+        with:
+          name: gradle-modules
+          path: ${{ runner.temp }}
+
+      - name: Restore Gradle module cache
+        run: mkdir -p ~/.gradle/caches && tar -C ~/.gradle/caches -xf "$RUNNER_TEMP/gradle-modules.tar"
+
+      - name: Coverage report
+        run: gradle -p verification coverageReport --offline --stacktrace
+
+      # Line coverage per package, smallest first, so blind spots are visible in the log.
+      - name: Summary
+        run: |
+          csv=verification/build/reports/jacoco/coverageReport/coverageReport.csv
+          find verification/build/jacoco -name '*.exec' | sed 's|.*/jacoco/||' | sort
+          awk -F, 'NR > 1 { m[$2] += $8; c[$2] += $9; tm += $8; tc += $9 }
+            END {
+              for (p in m) if (m[p] + c[p] > 0) printf "%6.1f%%  %6d/%-6d  %s\n", 100 * c[p] / (m[p] + c[p]), c[p], m[p] + c[p], p
+              printf "%6.1f%%  %6d/%-6d  %s\n", 100 * tc / (tm + tc), tc, tm + tc, "TOTAL (lines)"
+            }' "$csv" | sort -n > "$RUNNER_TEMP/coverage.txt"
+          cat "$RUNNER_TEMP/coverage.txt"
+          { echo '```'; cat "$RUNNER_TEMP/coverage.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v6
+        with:
+          name: coverage-report
+          path: verification/build/reports/jacoco/coverageReport/
