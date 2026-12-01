@@ -2,11 +2,12 @@ package esa.sle.verification.e2e;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.net.ServerSocket;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.concurrent.atomic.AtomicInteger;
+
+import esa.sle.verification.support.FreePorts;
 
 /**
  * Writes Service Element and proxy configuration files in the 5.1.8 text format, modelled on the
@@ -62,15 +63,7 @@ final class ConfigFiles
 
     static int freePort()
     {
-        try (ServerSocket socket = new ServerSocket(0))
-        {
-            socket.setReuseAddress(true);
-            return socket.getLocalPort();
-        }
-        catch (IOException e)
-        {
-            throw new UncheckedIOException(e);
-        }
+        return FreePorts.next();
     }
 
     static Path serviceElement(Path dir, String name, boolean provider)

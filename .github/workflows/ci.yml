@@ -117,3 +117,58 @@ jobs:
             verification/build/reports/tests/
             verification/build/golden-actual/
           if-no-files-found: warn
+
+  harness:
+    name: Harness ${{ matrix.folder }} (baseline jars)
+    needs: tycho
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: [control-v1, control-v2, control-v3, control-v4, control-v5, control-v51]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Fetch baseline jars
+        uses: actions/download-artifact@v7
+        with:
+          name: baseline-jars
+          path: .
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.0'
+
+      - name: Run harness procedures
+        run: >
+          gradle -p verification test --stacktrace
+          --tests 'esa.sle.verification.harness.*'
+          -Pharness.folders=${{ matrix.folder }}
+
+      - name: Print produced golden files
+        if: failure()
+        run: |
+          if [ -d verification/build/golden-actual ]; then
+            tar -C verification/build -czf "$RUNNER_TEMP/golden-actual.tgz" golden-actual
+            base64 -w 3000 "$RUNNER_TEMP/golden-actual.tgz" | awk '{ print "@@GOLDEN " NR " " $0 }'
+          fi
+
+      - name: Upload harness runs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: harness-${{ matrix.folder }}
+          path: |
+            verification/build/reports/tests/
+            verification/build/golden-actual/
+            verification/build/harness-runs/
+          if-no-files-found: warn
