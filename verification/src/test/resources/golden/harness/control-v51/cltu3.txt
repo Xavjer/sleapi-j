@@ -1,0 +1,570 @@
+# control-v51/cltu3
+# reference time 2019-01-01T00:00
+# provider exit: timeout after 6 min, user exit: 0
+
+## provider
+SLE API Test Harness, trace high
+######<clock>
+######<clock>
+
+API Test Harness
+
+######P-SE>
+start
+######> Result:S_OK ######
+######P-SE>
+create_si
+Service Type (RAF/RCF/CLTU/ROCF/FSP/FTCF):
+CLTU
+SII LastRDN (cltu=cltuN or fsp=fspN):
+cltu=cltu3
+Role (user=u, provider=p):
+p
+Version (1, 2, 3, 4 or 5):
+5
+######> Result:S_OK ######
+######P-SE>
+down
+Last RDN:
+cltu=cltu3
+######P-SI cltu=cltu3
+timeoffset
+Time Offset : positive(+) or negative(-):
+-
+Offset:
+<offset>
+######P-SI cltu=cltu3
+set_peer_id
+Peer Identifier: tester1
+######P-SI cltu=cltu3
+set_pp
+Start time:
+void
+Stop time:
+void
+Start time :  <clock>
+Stop time :  2026-12-08T16:42:22Z
+######P-SI cltu=cltu3
+set_bind_ini
+Bind initiative (user=u/provider=p):
+u
+######P-SI cltu=cltu3
+set_rsp_port_id
+Responder port identifier:
+Harness_Port_1
+######P-SI cltu=cltu3
+set_rtn_to
+Return timeout (sec):
+60
+######P-SI cltu=cltu3
+set_blr
+Bit lock required (y/n): y
+######P-SI cltu=cltu3
+set_maxl
+Max Sldu length: 512
+######P-SI cltu=cltu3
+set_mf
+Modulation freq: 112
+######P-SI cltu=cltu3
+set_mi
+Modulation index: 2
+######P-SI cltu=cltu3
+set_plop
+Plop in effect (1/2/invalid): 1
+######P-SI cltu=cltu3
+set_rfr
+Rf avail required (y/n): y
+######P-SI cltu=cltu3
+set_scbrr
+Subcarrier to bitrate ratio: 221
+######P-SI cltu=cltu3
+set_mbs
+Maximum buffer size: 1024
+######P-SI cltu=cltu3
+set_init_ps
+Initial Production status:
+Production status: (0=operational, 1=configured,
+                    2=interrupted, 3=halted) 0
+######P-SI cltu=cltu3
+set_init_uls
+Initial Uplink status:
+Uplink status: (0=not-available, 1=no-Rf-available,
+                2=no-bit-lock,   3=nominal) 3
+######P-SI cltu=cltu3
+set_nm
+Notification mode (0: deferred, 1:immediate, -1:invalid): 0
+######P-SI cltu=cltu3
+print
+
+Srv Instance Id: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Id = 52  Value = SAGR
+SI Version     : 0
+Service Type   : FCLTU
+SI State       : unbound
+Role           : provider
+Peer Identifier: tester1
+Return Timeout : tester1
+Start Time     : 2019-01-01
+Stop Time      : 2026-12-08
+Config completed: false
+Bit Lock required: yes
+Max Sldu length  : 512
+Min report cycle : 1
+Modulation Frequ : 112
+Modulation Index : 2
+Notification Mode: deferred
+Plop in effect   : plop 1
+Rf avail required: yes
+SC to BR Ratio   : 221
+Max buffer size  : 1024
+Acq. Seq. Length : 65535
+Plop1 Idle Seq. Length : 65535
+Protocol Abort Mode : invalid
+Clcw Global VCID: Not initialised
+Clcw Physical Channel   : Not initialised
+Minimum Delay Time   : 0
+
+Production status: operational
+Avail buffer size: 0
+CLTUs received   : 0
+CLTUs processed  : 0
+CLTUs radiated   : 0
+Last processed Id: 0
+Radiation started:
+CLTU status      : radiation not started
+Last Ok Id       : 0
+Radiation stopped:
+Uplink status    : nominal
+Next expected Id : 0
+Exp ev invoc. Id : 0
+
+######P-SI cltu=cltu3
+config_completed
+######P-SI cltu=cltu3
+Result: SLE_E_CONFIG ######
+######P-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+300
+Nb of Event to wait for :
+1
+######P-SI cltu=cltu3
+y
+*** unknown command
+######P-SI cltu=cltu3
+wait
+Waiting time (sec):
+2
+######P-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+65
+Nb of Event to wait for :
+1
+######P-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+300
+Nb of Event to wait for :
+1
+
+## user
+SLE API Test Harness, trace high
+######<clock>
+######<clock>
+
+API Test Harness
+
+######U-SE>
+start
+######> Result:S_OK ######
+######U-SE>
+create_si
+Service Type (RAF/RCF/CLTU/ROCF/FSP/FTCF):
+CLTU
+SII LastRDN (cltu=cltuN or fsp=fspN):
+cltu=cltu3
+Role (user=u, provider=p):
+u
+Version (1, 2, 3, 4 or 5):
+5
+######> Result:S_OK ######
+######U-SE>
+down
+Last RDN:
+cltu=cltu3
+######U-SI cltu=cltu3
+timeoffset
+Time Offset : positive(+) or negative(-):
+-
+Offset:
+<offset>
+######U-SI cltu=cltu3
+set_peer_id
+Peer Identifier: tester1
+######U-SI cltu=cltu3
+set_pp
+Start time:
+void
+Stop time:
+void
+Start time :  <clock>
+Stop time :  2026-12-08T16:42:25Z
+######U-SI cltu=cltu3
+set_rsp_port_id
+Responder port identifier:
+Harness_Port_1
+######U-SI cltu=cltu3
+set_rtn_to
+Return timeout (sec):
+80
+######U-SI cltu=cltu3
+set_blr
+Bit lock required (y/n): y
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_maxl
+Max Sldu length: 512
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_mf
+Modulation freq: 112
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_mi
+Modulation index: 2
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_plop
+Plop in effect (1/2/invalid): 1
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_rfr
+Rf avail required (y/n): y
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_scbrr
+Subcarrier to bitrate ratio: 221
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_mbs
+Maximum buffer size: 1024
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_init_ps
+Initial Production status:
+Production status: (0=operational, 1=configured,
+                    2=interrupted, 3=halted) 0
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+set_init_uls
+Initial Uplink status:
+Uplink status: (0=not-available, 1=no-Rf-available,
+                2=no-bit-lock,   3=nominal) 3
+Interface ICLTU_SIAdmin not available
+######U-SI cltu=cltu3
+print
+
+Srv Instance Id: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Id = 52  Value = SAGR
+SI Version     : 5
+Service Type   : FCLTU
+SI State       : unbound
+Role           : user
+Peer Identifier: tester1
+Return Timeout : tester1
+Start Time     : 2019-01-01
+Stop Time      : 2026-12-08
+Config completed: false
+Interface ICLTU_SIAdmin not available
+Interface ICLTU_SIUpdate not available
+######U-SI cltu=cltu3
+config_completed
+######U-SI cltu=cltu3
+Result: S_OK ######
+######U-SI cltu=cltu3
+bind
+
+Operation              : FCLTU - BIND
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Initiator Identifier   : null
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Service Type           : FCLTU
+Version                : 5
+Bind Diagnostic        : invalid
+
+Set-up operation object (y/n): n
+Role:
+i=Invocation  r=Return  is=Invocation without reset sequence counter
+rs=Return with reset sequence counter
+i
+Send Invoke Operation. Seq 1
+######U-SI cltu=cltu3
+Result: S_OK ######
+######U-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+65
+Nb of Event to wait for :
+1
+######U-SI cltu=cltu3
+Receive BIND Return Operation
+
+Operation              : FCLTU - BIND
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : negative
+Diagnostic Type        : specific diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+
+Initiator Identifier   : tester1
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Service Type           : FCLTU
+Version                : 5
+Bind Diagnostic        : no such service instance
+
+######U-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+2
+Nb of Event to wait for :
+1
+######U-SI cltu=cltu3
+peer_abort
+
+Operation              : FCLTU - PEER-ABORT
+Version                : 5
+Confirmed Operation    : false
+Invoker Credentials    :
+Abort Originator       : local application
+Abort Diagnostic       : invalid
+
+Set-up operation object (y/n): y
+
+pad     set-up peer-abort diagnostic
+ok      set-up completed
+Selection: pad
+Peer Abort diagnostic:
+(0=accessDenied,   1=unexpectedResponderId,  2=operationalRequirement,
+ 3=protocolError,  4=communicationsFailure,  5=encodingError,
+ 6=returnTimeout,  7=endOfServiceProvPeriod, 8=unsolicitedInvokeId
+127=other,        -1=invalid): 1
+Selection: ok
+Send Invoke Operation. Seq 2
+FlushQueue the DCW Event Queue return SLE_E_PROTOCOL
+######U-SI cltu=cltu3
+Result: SLE_E_PROTOCOL ######
+
+Operation              : FCLTU - PEER-ABORT
+Version                : 5
+Confirmed Operation    : false
+Invoker Credentials    :
+Abort Originator       : local application
+Abort Diagnostic       : unexpected responder id
+
+######U-SI cltu=cltu3
+bind
+
+Operation              : FCLTU - BIND
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Initiator Identifier   : null
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Service Type           : FCLTU
+Version                : 5
+Bind Diagnostic        : invalid
+
+Set-up operation object (y/n): n
+Role:
+i=Invocation  r=Return  is=Invocation without reset sequence counter
+rs=Return with reset sequence counter
+i
+Send Invoke Operation. Seq 1
+######U-SI cltu=cltu3
+Result: SLE_E_PROTOCOL ######
+
+Operation              : FCLTU - BIND
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Initiator Identifier   : tester1
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Service Type           : FCLTU
+Version                : 5
+Bind Diagnostic        : invalid
+
+######U-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+65
+Nb of Event to wait for :
+1
+######U-SI cltu=cltu3
+Receive BIND Return Operation
+
+Operation              : FCLTU - BIND
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : negative
+Diagnostic Type        : specific diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+
+Initiator Identifier   : tester1
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+Service Type           : FCLTU
+Version                : 5
+Bind Diagnostic        : no such service instance
+
+######U-SI cltu=cltu3
+wait_event
+Max waiting time for event (sec):
+2
+Nb of Event to wait for :
+1
+######U-SI cltu=cltu3
+peer_abort
+
+Operation              : FCLTU - PEER-ABORT
+Version                : 5
+Confirmed Operation    : false
+Invoker Credentials    :
+Abort Originator       : local application
+Abort Diagnostic       : invalid
+
+Set-up operation object (y/n): y
+
+pad     set-up peer-abort diagnostic
+ok      set-up completed
+Selection: pad
+Peer Abort diagnostic:
+(0=accessDenied,   1=unexpectedResponderId,  2=operationalRequirement,
+ 3=protocolError,  4=communicationsFailure,  5=encodingError,
+ 6=returnTimeout,  7=endOfServiceProvPeriod, 8=unsolicitedInvokeId
+127=other,        -1=invalid): 0
+Selection: ok
+Send Invoke Operation. Seq 2
+FlushQueue the DCW Event Queue return SLE_E_PROTOCOL
+######U-SI cltu=cltu3
+Result: SLE_E_PROTOCOL ######
+
+Operation              : FCLTU - PEER-ABORT
+Version                : 5
+Confirmed Operation    : false
+Invoker Credentials    :
+Abort Originator       : local application
+Abort Diagnostic       : access denied
+
+######U-SI cltu=cltu3
+up
+######U-SE>
+destroy_si
+Last RDN:
+cltu=cltu3
+######> Result:S_OK ######
+######U-SE>
+terminate
+######> Result:S_OK ######
+######U-SE>
+shutdown
+######> Result:S_OK ######
+
+API Test Harness
+
+######U-SE>
+
+## provider stderr
+<log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
+INFO: Creating and binding the server socket to LOCAL-12980
+<log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
+INFO: Creating and binding the server socket to LOCAL-12981
+-------------------------------------------------
+<time>
+Message received from component: application
+    no service instance associated
+   message type: alarm
+   message id: 1017
+   message: Initialisation error: Cannot start the local default logger
+
+
+## provider main thread at the timeout
+"main"
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base/Native Method)
+	- parking to wait for  <addr> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base/LockSupport.java)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base/AbstractQueuedSynchronizer.java)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base/LinkedBlockingQueue.java)
+	at esa.sle.impl.eapi.dcw.EE_DCW_EventDispatcher.nextEvent(EE_DCW_EventDispatcher.java:162)
+	at esa.sle.impl.eapi.dcw.EE_DCW_DownCallWrapper.nextEvent(EE_DCW_DownCallWrapper.java:499)
+	at esa.sle.impl.tst.systst.EE_SYSTST_SIClient.processSLECommand(EE_SYSTST_SIClient.java:1069)
+	at esa.sle.impl.tst.systst.EE_SYSTST_CLTUSIClient.getNextCommand(EE_SYSTST_CLTUSIClient.java:1350)
+	at esa.sle.impl.tst.systst.EE_SYSTST_CLTUSIClient.startUIF(EE_SYSTST_CLTUSIClient.java:157)
+	at esa.sle.impl.tst.systst.EE_SYSTST_SITestTool.startUIF(EE_SYSTST_SITestTool.java:127)
+	at esa.sle.impl.tst.systst.EE_SYSTST_Test.start(EE_SYSTST_Test.java:513)
+	at esa.sle.impl.tst.systst.THApiexe.main(THApiexe.java:205)
+	at java.lang.invoke.LambdaForm$DMH/<addr>.invokeStatic(java.base/LambdaForm$DMH)
+	at java.lang.invoke.LambdaForm$MH/<addr>.invoke(java.base/LambdaForm$MH)
+	at java.lang.invoke.Invokers$Holder.invokeExact_MT(java.base/Invokers$Holder)
+	at jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(java.base/DirectMethodHandleAccessor.java)
+	at jdk.internal.reflect.DirectMethodHandleAccessor.invoke(java.base/DirectMethodHandleAccessor.java)
+	at java.lang.reflect.Method.invoke(java.base/Method.java)
+	at esa.sle.verification.harness.HarnessLauncher.main(HarnessLauncher.java:30)
+
+## user stderr
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_InitiatingChannel tcpConnectReq
+INFO: SLE API: Use connect timeout 2000 for port Harness_Port_1
+-------------------------------------------------
+<time>
+Message received from component: service element
+    service instance: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+   message type: alarm
+   message id: 1514
+   message: Protocol error, event: Peer-Abort-Inv, originator: application, SI state: unbound
+
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_InitiatingChannel tcpConnectReq
+INFO: SLE API: Use connect timeout 2000 for port Harness_Port_1
+-------------------------------------------------
+<time>
+Message received from component: service element
+    service instance: sagr=SAGR.spack=SPACK.fsl-fg=FSL-FG.cltu=cltu3
+   message type: alarm
+   message id: 1514
+   message: Protocol error, event: Peer-Abort-Inv, originator: application, SI state: unbound
+

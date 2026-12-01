@@ -10,8 +10,15 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.DynamicTest;
@@ -33,6 +40,11 @@ class HarnessProcedureTest
     private static final Duration PROCESS_TIMEOUT = Duration.ofMinutes(6);
 
     private static final Duration PROVIDER_HEAD_START = Duration.ofSeconds(3);
+
+    /** How often a running harness process is checked for a main thread stuck in the operation sequencer. */
+    private static final Duration BLOCKED_CHECK = Duration.ofSeconds(20);
+
+    private static final String SEQUENCER_WAIT = "EE_APIOpSequencer.serialise";
 
     @TestFactory
     Stream<DynamicTest> procedures()
@@ -60,8 +72,9 @@ class HarnessProcedureTest
         Thread.sleep(PROVIDER_HEAD_START.toMillis());
         Process user = start(work, "user", "-u", "DBSEUser.txt", "DBProxyUser.txt");
 
-        String userExit = await(user, work.resolve("user.main"));
-        String providerExit = await(provider, work.resolve("provider.main"));
+        Map<String, String> exits = await(work, Map.of("provider", provider, "user", user));
+        String providerExit = exits.get("provider");
+        String userExit = exits.get("user");
 
         StringBuilder t = new StringBuilder();
         t.append("# ").append(pair.folder()).append('/').append(pair.name()).append('\n');
@@ -117,18 +130,87 @@ class HarnessProcedureTest
                 .start();
     }
 
-    /** Waits for the process; if it hangs, its main thread stack goes to {@code mainStack} before it is killed. */
-    private static String await(Process process, Path mainStack) throws InterruptedException, IOException
+    /**
+     * Waits for both processes of a pair, at most {@link #PROCESS_TIMEOUT}. A process whose main thread
+     * sits in the API's operation sequencer at two checks in a row is blocked for good (finding F8); it
+     * is ended as soon as its peer has ended too, so the peer's transcript does not depend on when.
+     * The main thread stack of every process that is ended goes to {@code <role>.main} first.
+     */
+    private static Map<String, String> await(Path work, Map<String, Process> processes)
+            throws InterruptedException, IOException
     {
-        if (process.waitFor(PROCESS_TIMEOUT.toMillis(), TimeUnit.MILLISECONDS))
+        long deadline = System.nanoTime() + PROCESS_TIMEOUT.toNanos();
+        Map<String, String> exits = new TreeMap<>();
+        Set<String> blockedBefore = new HashSet<>();
+        while (exits.size() < processes.size())
         {
-            return Integer.toString(process.exitValue());
+            List<CompletableFuture<Process>> running = processes.entrySet()
+                    .stream()
+                    .filter(e -> !exits.containsKey(e.getKey()))
+                    .map(e -> e.getValue().onExit())
+                    .toList();
+            try
+            {
+                CompletableFuture.anyOf(running.toArray(CompletableFuture[]::new))
+                        .get(BLOCKED_CHECK.toMillis(), TimeUnit.MILLISECONDS);
+            }
+            catch (TimeoutException | ExecutionException e)
+            {
+                // check below
+            }
+            Map<String, String> stacks = new TreeMap<>();
+            Set<String> blocked = new HashSet<>();
+            for (Map.Entry<String, Process> e : processes.entrySet())
+            {
+                if (exits.containsKey(e.getKey()))
+                {
+                    continue;
+                }
+                if (!e.getValue().isAlive())
+                {
+                    exits.put(e.getKey(), Integer.toString(e.getValue().exitValue()));
+                    continue;
+                }
+                String main = Transcripts.mainThread(threadDump(e.getValue()));
+                stacks.put(e.getKey(), main);
+                if (main.contains(SEQUENCER_WAIT) && blockedBefore.contains(e.getKey()))
+                {
+                    blocked.add(e.getKey());
+                }
+                else if (main.contains(SEQUENCER_WAIT))
+                {
+                    blockedBefore.add(e.getKey());
+                }
+                else
+                {
+                    blockedBefore.remove(e.getKey());
+                }
+            }
+            boolean timedOut = System.nanoTime() > deadline;
+            for (Map.Entry<String, String> e : stacks.entrySet())
+            {
+                String role = e.getKey();
+                boolean othersDone = processes.keySet()
+                        .stream()
+                        .filter(r -> !r.equals(role))
+                        .allMatch(r -> exits.containsKey(r) || blocked.contains(r));
+                if (timedOut || blocked.contains(role) && othersDone)
+                {
+                    Files.writeString(work.resolve(role + ".main"), e.getValue());
+                    kill(processes.get(role));
+                    exits.put(role, blocked.contains(role) ? "blocked in initiateOpInvoke, killed"
+                            : "timeout after " + PROCESS_TIMEOUT.toMinutes() + " min");
+                }
+            }
         }
-        Files.writeString(mainStack, Transcripts.mainThread(threadDump(process)));
+        return exits;
+    }
+
+    private static void kill(Process process) throws InterruptedException
+    {
         process.descendants().forEach(ProcessHandle::destroyForcibly);
         process.destroyForcibly();
         process.waitFor(10, TimeUnit.SECONDS);
-        return "timeout after " + PROCESS_TIMEOUT.toMinutes() + " min";
     }
 
     private static String threadDump(Process process) throws InterruptedException

@@ -1,0 +1,1066 @@
+# control-v51/rocf3
+# reference time 2019-09-01T11:00
+# provider exit: 1, user exit: 0
+
+## provider
+SLE API Test Harness, trace high
+######<clock>
+######<clock>
+
+API Test Harness
+
+######P-SE>
+start
+######> Result:S_OK ######
+######P-SE>
+create_si
+Service Type (RAF/RCF/CLTU/ROCF/FSP/FTCF):
+ROCF
+SII LastRDN (raf|rcf|rocf=onltN|onlcN|offlN):
+rocf=onlt3
+Role (user=u, provider=p):
+p
+Version (1, 2, 3, 4 or 5):
+5
+######> Result:S_OK ######
+######P-SE>
+down
+Last RDN:
+rocf=onlt3
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+timeoffset
+Time Offset : positive(+) or negative(-):
+-
+Offset:
+<offset>
+######P-SI rocf=onlt3
+set_peer_id
+Peer Identifier: tester1
+######P-SI rocf=onlt3
+set_pp
+Start time:
+2019-09-01T10:00:00
+Stop time:
+2020-09-01T10:00:00
+Start time :  2019-09-01T10:00:00Z
+Stop time :  2020-09-01T10:00:00Z
+######P-SI rocf=onlt3
+set_bind_ini
+Bind initiative (user=u/provider=p):
+u
+######P-SI rocf=onlt3
+set_rsp_port_id
+Responder port identifier:
+Harness_Port_1
+######P-SI rocf=onlt3
+set_rtn_to
+Return timeout (sec):
+60
+######P-SI rocf=onlt3
+set_dm
+Delivery Mode (0 = rtnOnlineTimely, 1 = rtnOnlineComplete,
+               2 = rtnOffline) 1
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+set_ll
+Latency Limit (sec): 20
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+set_buffer_size
+Buffer size (number of operation objects): 2
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+set_init_ps
+Initial Production status: Production status: (0=running, 1=interrupted, 2=halted) 0
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+set_init_fsl
+Lock Status: (0=inLock, 1=outOfLock, 2=notInUse, 3=unknown)
+0
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+set_init_cdml
+Lock Status: (0=inLock, 1=outOfLock, 2=notInUse, 3=unknown)
+0
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+set_init_scdl
+Lock Status: (0=inLock, 1=outOfLock, 2=notInUse, 3=unknown)
+0
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+set_init_ssl
+Lock Status: (0=inLock, 1=outOfLock, 2=notInUse, 3=unknown)
+0
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+set_ps
+Production status: (0=running, 1=interrupted, 2=halted) 0
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+set_pgvcid
+How many GVCIds ?
+4
+Enter GCVID 0
+Type (0=Master,1=Virtual): 0
+SCID (0-1023):
+33
+Version (0-1):
+0
+VC ID  (0-63):
+0
+Enter GCVID 1
+Type (0=Master,1=Virtual): 0
+SCID (0-1023):
+46
+Version (0-1):
+1
+VC ID  (0-63):
+0
+Enter GCVID 2
+Type (0=Master,1=Virtual): 1
+SCID (0-1023):
+1000
+Version (0-1):
+0
+VC ID  (0-63):
+5
+Enter GCVID 3
+Type (0=Master,1=Virtual): 1
+SCID (0-1023):
+1000
+Version (0-1):
+0
+VC ID  (0-63):
+6
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+set_pcwts
+Permitted CW type list (0:allControlWords, 1:clcw, 2:notClcw)
+(comma-sep, no spaces!): 0
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+set_ptcvcid
+Permitted TC VcId list (comma-sep, no spaces!): 0
+Illegal VcId list input
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+set_pums
+Permitted update mode list (0:continuous, 1:changeBased)
+(comma-sep, no spaces!): 0
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+print
+
+Srv Instance Id: sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.rocf=onlt3
+Id = 52  Value = SAGR
+SI Version     : 0
+Service Type   : RCOCF
+SI State       : unbound
+Role           : provider
+Peer Identifier: tester1
+Return Timeout : tester1
+Start Time     : 2019-09-01
+Stop Time      : 2020-09-01
+Config completed: false
+Delivery Mode  : complete online
+Latency Limit  : 20
+Buffer Size    : 2
+Permitted GVCID list:
+  GVCID(0): type=master channel,
+scId=33,
+version=0,
+vcId=0
+  GVCID(1): type=master channel,
+scId=46,
+version=1,
+vcId=0
+  GVCID(2): type=virtual channel,
+scId=1000,
+version=0,
+vcId=5
+  GVCID(3): type=virtual channel,
+scId=1000,
+version=0,
+vcId=6
+Perm TC VcId List   :
+NOT SET
+Perm CWT List       : all control words
+Perm UpdMode List   : continuous
+Min Reporting Cycle : 1
+
+Production status: running
+Frame sync lock  : in-lock
+Carrier demod lck: in-lock
+Sub Carr dem lock: in-lock
+Symbol sync lock : in-lock
+Frames processed : 0
+OCF delivered    : 0
+Req Update Mode  : continuous
+Req CW Type      : all control words
+TC VcId Used     : no
+Req GVCID type   : master channel
+Req GVCID scId   : 33
+Req GVCID version: 0
+Req GVCID vcId   : 0
+Req TcVCID vcId   : 0
+
+
+EE_SYSTST_ROCFSIClient::getNextCommand
+######P-SI rocf=onlt3
+config_completed
+######P-SI rocf=onlt3
+Result: S_OK ######
+######P-SI rocf=onlt3
+wait_event
+Max waiting time for event (sec):
+60
+Nb of Event to wait for :
+1
+######P-SI rocf=onlt3
+Receive BIND Invoke Operation
+
+Operation              : RCOCF - BIND
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Initiator Identifier   : tester1
+Responder Identifier   : null
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.rocf=onlt3
+Service Type           : RCOCF
+Version                : 5
+Bind Diagnostic        : invalid
+
+######P-SI rocf=onlt3
+y : Send positive return Operation now.
+r : Setup and Send return Operation now.
+n : Don't send a return Operation now.
+Selection :
+Send Return Operation. Seq 1
+######P-SI rocf=onlt3
+wait_event
+Max waiting time for event (sec):
+60
+Nb of Event to wait for :
+1
+######P-SI rocf=onlt3
+Receive START Invoke Operation
+
+Operation              : RCOCF - START
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 1
+Performer Credentials  :
+Start time             :
+ Stop time              :
+
+ Start diagnostic       : invalid
+Type                   : virtual channel
+Spacecraft identifier  : 1000
+Version number         : 0
+Virtual channel id     : 5
+Control word           : all control words
+TC virtual channel id  :
+Update mode            : continuous
+
+######P-SI rocf=onlt3
+y : Send positive return Operation now.
+r : Setup and Send return Operation now.
+n : Don't send a return Operation now.
+Selection :
+Send Return Operation. Seq 2
+######P-SI rocf=onlt3
+wait_event
+Max waiting time for event (sec):
+180
+Nb of Event to wait for :
+109
+######P-SI rocf=onlt3
+Receive STOP Invoke Operation
+
+Operation              : RCOCF - STOP
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 5
+Performer Credentials  :
+
+######P-SI rocf=onlt3
+y : Send positive return Operation now.
+r : Setup and Send return Operation now.
+n : Don't send a return Operation now.
+Selection :
+Send Return Operation. Seq 3
+######P-SI rocf=onlt3
+Receive UNBIND Invoke Operation
+
+Operation              : RCOCF - UNBIND
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Unbind Reason          : suspend
+
+######P-SI rocf=onlt3
+y : Send positive return Operation now.
+r : Setup and Send return Operation now.
+n : Don't send a return Operation now.
+Selection :
+
+#### harness returned, but non-daemon threads keep the JVM alive:
+####   SLE EE_APIPX_AssocPxy.WritingThread
+####   SLE EE_APIPX_ChannelPxy.WritingThread
+####   SLE EE_APIPX_Link Thread (IPC read / socket write)
+####   SLE EE_APIPX_TCPCommMng.ReceivingThread
+####   SLE EE_APIPX_TCPCommMng.SendingThread
+####   Thread-N
+####   Timer-N
+
+## user
+SLE API Test Harness, trace high
+######<clock>
+######<clock>
+
+API Test Harness
+
+######U-SE>
+start
+######> Result:S_OK ######
+######U-SE>
+create_si
+Service Type (RAF/RCF/CLTU/ROCF/FSP/FTCF):
+ROCF
+SII LastRDN (raf|rcf|rocf=onltN|onlcN|offlN):
+rocf=onlt3
+Role (user=u, provider=p):
+u
+Version (1, 2, 3, 4 or 5):
+5
+######> Result:S_OK ######
+######U-SE>
+down
+Last RDN:
+rocf=onlt3
+EE_SYSTST_ROCFSIClient::getNextCommand
+######U-SI rocf=onlt3
+timeoffset
+Time Offset : positive(+) or negative(-):
+-
+Offset:
+<offset>
+######U-SI rocf=onlt3
+set_peer_id
+Peer Identifier: tester1
+######U-SI rocf=onlt3
+set_pp
+Start time:
+2019-09-01T10:00:00
+Stop time:
+2020-09-01T10:00:00
+Start time :  2019-09-01T10:00:00Z
+Stop time :  2020-09-01T10:00:00Z
+######U-SI rocf=onlt3
+set_bind_ini
+Bind initiative (user=u/provider=p):
+u
+######U-SI rocf=onlt3
+set_rsp_port_id
+Responder port identifier:
+Harness_Port_1
+######U-SI rocf=onlt3
+set_rtn_to
+Return timeout (sec):
+600
+######U-SI rocf=onlt3
+set_dm
+Delivery Mode (0 = rtnOnlineTimely, 1 = rtnOnlineComplete,
+               2 = rtnOffline) 0
+Interface IROCF_SIAdmin not available
+EE_SYSTST_ROCFSIClient::getNextCommand
+######U-SI rocf=onlt3
+print
+
+Srv Instance Id: sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.rocf=onlt3
+Id = 52  Value = SAGR
+SI Version     : 5
+Service Type   : RCOCF
+SI State       : unbound
+Role           : user
+Peer Identifier: tester1
+Return Timeout : tester1
+Start Time     : 2019-09-01
+Stop Time      : 2020-09-01
+Config completed: false
+Interface IROCF_SIAdmin not available
+Interface IROCF_SIUpdate not available
+
+EE_SYSTST_ROCFSIClient::getNextCommand
+######U-SI rocf=onlt3
+config_completed
+######U-SI rocf=onlt3
+Result: S_OK ######
+######U-SI rocf=onlt3
+up
+######U-SE>
+list_si
+1: sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.rocf=onlt3, state = unbound
+######U-SE>
+down
+Last RDN:
+rocf=onlt3
+EE_SYSTST_ROCFSIClient::getNextCommand
+######U-SI rocf=onlt3
+bind
+------------------------------------
+
+Operation              : RCOCF - BIND
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Initiator Identifier   : null
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.rocf=onlt3
+Service Type           : RCOCF
+Version                : 5
+Bind Diagnostic        : invalid
+
+Set-up operation object (y/n): n
+------------------------------------
+
+Operation              : RCOCF - BIND
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Initiator Identifier   : null
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.rocf=onlt3
+Service Type           : RCOCF
+Version                : 5
+Bind Diagnostic        : invalid
+
+Invocation or Return (i/r)?
+i
+Send Invoke Operation. Seq 1
+######U-SI rocf=onlt3
+Result: S_OK ######
+EE_SYSTST_ROCFSIClient::getNextCommand
+######U-SI rocf=onlt3
+wait_event
+Max waiting time for event (sec):
+10
+Nb of Event to wait for :
+1
+######U-SI rocf=onlt3
+Receive BIND Return Operation
+
+Operation              : RCOCF - BIND
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : positive
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+
+Initiator Identifier   : tester1
+Responder Identifier   : tester1
+Rsp Port Identifier    : Harness_Port_1
+Service Instance Id    : sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.rocf=onlt3
+Service Type           : RCOCF
+Version                : 5
+Bind Diagnostic        : invalid
+
+######U-SI rocf=onlt3
+start
+------------------------------------
+
+Operation              : RCOCF - START
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Start time             :
+ Stop time              :
+
+ Start diagnostic       : invalid
+Virtual channel id     :
+Control word           : invalid
+TC virtual channel id  :
+Update mode            : invalid
+
+Set-up operation object (y/n): y
+
+st     set-up Start Time
+et     set-up End Time
+gvc    set-up GvcId
+tcvc   set-up TcVcId
+cwt    set-up control word type
+um     set-up update mode
+sn     set-up negative result with common diag
+sns    set-up negative result with start diag
+ok     set-up completed
+Selection: gvc
+Enter GCVID:
+Type (0=Master,1=Virtual): 1
+SCID (0-1023): 1000
+Version (0-1): 0
+VC ID  (0-63): 5
+Selection: cwt
+Control Word Type: (0=allControlWords, 1=clcw, 2=notClcw, -1=invalid): 0
+Selection: um
+Update Mode: (0=continuous, 1=changeBased, -1=invalid):
+0
+Selection: ok
+------------------------------------
+
+Operation              : RCOCF - START
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Start time             :
+ Stop time              :
+
+ Start diagnostic       : invalid
+Type                   : virtual channel
+Spacecraft identifier  : 1000
+Version number         : 0
+Virtual channel id     : 5
+Control word           : all control words
+TC virtual channel id  :
+Update mode            : continuous
+
+Invocation or Return (i/r)?
+i
+Send Invoke Operation. Seq 2
+######U-SI rocf=onlt3
+Result: S_OK ######
+EE_SYSTST_ROCFSIClient::getNextCommand
+######U-SI rocf=onlt3
+wait_event
+Max waiting time for event (sec):
+60
+Nb of Event to wait for :
+1
+######U-SI rocf=onlt3
+Receive START Return Operation
+
+Operation              : RCOCF - START
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : positive
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 1
+Performer Credentials  :
+
+Start time             :
+ Stop time              :
+
+ Start diagnostic       : invalid
+Type                   : virtual channel
+Spacecraft identifier  : 1000
+Version number         : 0
+Virtual channel id     : 5
+Control word           : all control words
+TC virtual channel id  :
+Update mode            : continuous
+
+######U-SI rocf=onlt3
+ssr
+------------------------------------
+
+Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Report Request Type    : invalid
+Reporting Cycle        : 0 seconds
+SSR Diagnostic         : invalid
+
+Set-up operation object (y/n): y
+
+rrt     set-up report request type
+rc      set-up reporting cycle
+ok      set-up completed
+Selection: rrt
+Report Req Type:
+(0=immediately, 1=periodic, 2=stop, -1=invalid): 0
+Selection: ok
+------------------------------------
+
+Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Report Request Type    : immediately
+Reporting Cycle        : 0 seconds
+SSR Diagnostic         : invalid
+
+Invocation or Return (i/r)?
+i
+Send Invoke Operation. Seq 3
+######U-SI rocf=onlt3
+Result: S_OK ######
+EE_SYSTST_ROCFSIClient::getNextCommand
+######U-SI rocf=onlt3
+wait_event
+Max waiting time for event (sec):
+60
+Nb of Event to wait for :
+1
+######U-SI rocf=onlt3
+Receive SCHEDULE-STATUS-REPORT Return Operation
+
+Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : positive
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 2
+Performer Credentials  :
+
+Report Request Type    : immediately
+Reporting Cycle        : 0 seconds
+SSR Diagnostic         : invalid
+
+######U-SI rocf=onlt3
+wait_event
+Max waiting time for event (sec):
+40
+Nb of Event to wait for :
+1
+######U-SI rocf=onlt3
+Receive STATUS-REPORT Invoke Operation
+
+Operation              : RCOCF - STATUS-REPORT
+Version                : 5
+Confirmed Operation    : false
+Invoker Credentials    :
+
+Number of frames       : 0
+Number of OCF delivered: 0
+Frame sync lock        : in-lock
+Symbol sync lock       : in-lock
+Carrier demod lock     : in-lock
+Subcarrier demod lock  : in-lock
+Production status      : running
+
+######U-SI rocf=onlt3
+ssr
+------------------------------------
+
+Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Report Request Type    : invalid
+Reporting Cycle        : 0 seconds
+SSR Diagnostic         : invalid
+
+Set-up operation object (y/n): y
+
+rrt     set-up report request type
+rc      set-up reporting cycle
+ok      set-up completed
+Selection: rrt
+Report Req Type:
+(0=immediately, 1=periodic, 2=stop, -1=invalid): 1
+Selection: rc
+Reporting cycle:
+10
+Selection: ok
+------------------------------------
+
+Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Report Request Type    : periodically
+Reporting Cycle        : 10 seconds
+SSR Diagnostic         : invalid
+
+Invocation or Return (i/r)?
+i
+Send Invoke Operation. Seq 4
+######U-SI rocf=onlt3
+Result: S_OK ######
+EE_SYSTST_ROCFSIClient::getNextCommand
+######U-SI rocf=onlt3
+wait_event
+Max waiting time for event (sec):
+60
+Nb of Event to wait for :
+1
+######U-SI rocf=onlt3
+Receive SCHEDULE-STATUS-REPORT Return Operation
+
+Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : positive
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 3
+Performer Credentials  :
+
+Report Request Type    : periodically
+Reporting Cycle        : 10 seconds
+SSR Diagnostic         : invalid
+
+######U-SI rocf=onlt3
+wait_event
+Max waiting time for event (sec):
+40
+Nb of Event to wait for :
+1
+######U-SI rocf=onlt3
+Receive STATUS-REPORT Invoke Operation
+
+Operation              : RCOCF - STATUS-REPORT
+Version                : 5
+Confirmed Operation    : false
+Invoker Credentials    :
+
+Number of frames       : 0
+Number of OCF delivered: 0
+Frame sync lock        : in-lock
+Symbol sync lock       : in-lock
+Carrier demod lock     : in-lock
+Subcarrier demod lock  : in-lock
+Production status      : running
+
+######U-SI rocf=onlt3
+ssr
+------------------------------------
+
+Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Report Request Type    : invalid
+Reporting Cycle        : 0 seconds
+SSR Diagnostic         : invalid
+
+Set-up operation object (y/n): y
+
+rrt     set-up report request type
+rc      set-up reporting cycle
+ok      set-up completed
+Selection: rrt
+Report Req Type:
+(0=immediately, 1=periodic, 2=stop, -1=invalid): 2
+Selection: ok
+------------------------------------
+
+Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Report Request Type    : stop
+Reporting Cycle        : 0 seconds
+SSR Diagnostic         : invalid
+
+Invocation or Return (i/r)?
+i
+Send Invoke Operation. Seq 5
+######U-SI rocf=onlt3
+Result: S_OK ######
+EE_SYSTST_ROCFSIClient::getNextCommand
+######U-SI rocf=onlt3
+wait_event
+Max waiting time for event (sec):
+60
+Nb of Event to wait for :
+1
+######U-SI rocf=onlt3
+Receive SCHEDULE-STATUS-REPORT Return Operation
+
+Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : positive
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 4
+Performer Credentials  :
+
+Report Request Type    : stop
+Reporting Cycle        : 0 seconds
+SSR Diagnostic         : invalid
+
+######U-SI rocf=onlt3
+stop
+------------------------------------
+
+Operation              : RCOCF - STOP
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+
+Set-up operation object (y/n): n
+------------------------------------
+
+Operation              : RCOCF - STOP
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+
+Invocation or Return (i/r)?
+i
+Send Invoke Operation. Seq 6
+######U-SI rocf=onlt3
+Result: S_OK ######
+EE_SYSTST_ROCFSIClient::getNextCommand
+######U-SI rocf=onlt3
+wait_event
+Max waiting time for event (sec):
+30
+Nb of Event to wait for :
+1
+######U-SI rocf=onlt3
+Receive STOP Return Operation
+
+Operation              : RCOCF - STOP
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+
+Operation Result       : positive
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 5
+Performer Credentials  :
+
+
+######U-SI rocf=onlt3
+unbind
+------------------------------------
+
+Operation              : RCOCF - UNBIND
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Unbind Reason          : invalid
+
+Set-up operation object (y/n): y
+
+ur     set-up unbind reason
+ok     set-up completed
+Selection: ur
+Unbind Reason:
+(0=end, 1=suspend, 2=versionNotSupp, 127=other, -1=invalid): 1
+Selection: ok
+------------------------------------
+
+Operation              : RCOCF - UNBIND
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Unbind Reason          : suspend
+
+Invocation or Return (i/r)?
+i
+Send Invoke Operation. Seq 7
+######U-SI rocf=onlt3
+Result: S_OK ######
+EE_SYSTST_ROCFSIClient::getNextCommand
+######U-SI rocf=onlt3
+wait_event
+Max waiting time for event (sec):
+10
+Nb of Event to wait for :
+1
+######U-SI rocf=onlt3
+Receive Protocol Abort
+######U-SI rocf=onlt3
+up
+######U-SE>
+destroy_si
+Last RDN:
+rocf=onlt3
+######> Result:S_OK ######
+######U-SE>
+terminate
+######> Result:S_OK ######
+######U-SE>
+shutdown
+######> Result:S_OK ######
+
+API Test Harness
+
+######U-SE>
+
+## provider stderr
+<log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
+INFO: Creating and binding the server socket to LOCAL-12980
+<log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
+INFO: Creating and binding the server socket to LOCAL-12981
+-------------------------------------------------
+<time>
+Message received from component: application
+    no service instance associated
+   message type: alarm
+   message id: 1017
+   message: Initialisation error: Cannot start the local default logger
+
+-------------------------------------------------
+<time>
+Message received from component: service element
+    service instance: sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.rocf=onlt3
+   message type: information
+   message id: 1522
+   message: Immediate status report requested
+
+-------------------------------------------------
+<time>
+Message received from component: service element
+    service instance: sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.rocf=onlt3
+   message type: information
+   message id: 1522
+   message: Periodical status report requested
+
+-------------------------------------------------
+<time>
+Message received from component: service element
+    service instance: sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.rocf=onlt3
+   message type: information
+   message id: 1522
+   message: Stop status report requested
+
+java.lang.RuntimeException: Control file malformed: expected one of y, n, r, but got wait_event
+	at esa.sle.impl.tst.systst.EE_SYSTST_SIClient.rcvOpInvoke(EE_SYSTST_SIClient.java:522)
+	at esa.sle.impl.tst.systst.EE_SYSTST_SIClient.processSLECommand(EE_SYSTST_SIClient.java:1118)
+	at esa.sle.impl.tst.systst.EE_SYSTST_ROCFSIClient.getNextCommand(EE_SYSTST_ROCFSIClient.java:1377)
+	at esa.sle.impl.tst.systst.EE_SYSTST_ROCFSIClient.startUIF(EE_SYSTST_ROCFSIClient.java:158)
+	at esa.sle.impl.tst.systst.EE_SYSTST_SITestTool.startUIF(EE_SYSTST_SITestTool.java:127)
+	at esa.sle.impl.tst.systst.EE_SYSTST_Test.start(EE_SYSTST_Test.java:513)
+	at esa.sle.impl.tst.systst.THApiexe.main(THApiexe.java:205)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java)
+	at java.base/java.lang.reflect.Method.invoke(Method.java)
+	at esa.sle.verification.harness.HarnessLauncher.main(HarnessLauncher.java:30)
+
+## user stderr
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_InitiatingChannel tcpConnectReq
+INFO: SLE API: Use connect timeout 2000 for port Harness_Port_1
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_TCPCommMng readTMLMessage
+SEVERE: Failure receiving TML message: Empty
+-------------------------------------------------
+<time>
+Message received from component: proxy
+    no service instance associated
+   message type: alarm
+   message id: 3022
+   message: Aborting, diagnostic=<P1>
+
+-------------------------------------------------
+<time>
+Message received from component: application
+    service instance: sagr=SAGR.spack=SPACK.rsl-fg=RSL-FG.rocf=onlt3
+   message type: alarm
+   message id: 1001
+   message: Protocol Abort 0200000000000000ff
+

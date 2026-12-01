@@ -26,6 +26,9 @@ final class Transcripts
     private static final Pattern LOG_HEADER = Pattern
             .compile("[A-Z][a-z]{2} \\d{2}, \\d{4} \\d{1,2}:\\d{2}:\\d{2} [AP]M (.*)");
 
+    /** A stack frame inside the JDK; its line number changes with every JDK update. */
+    private static final Pattern JDK_FRAME = Pattern.compile("^\\s+at (?:java|jdk)\\.[\\w.]+/");
+
     /** The API reporter stamps every message with the wall clock time. */
     private static final Pattern REPORT_TIME = Pattern.compile("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}");
 
@@ -135,6 +138,10 @@ final class Transcripts
             else if (REPORT_TIME.matcher(l).matches())
             {
                 l = "<time>";
+            }
+            else if (JDK_FRAME.matcher(l).find())
+            {
+                l = l.replaceAll(":\\d+\\)$", ")");
             }
             out.add(l);
         }
