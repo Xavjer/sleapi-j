@@ -1,0 +1,1513 @@
+
+== RCF version 1
+provider received BIND:
+   Operation              : RCF - BIND
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : vcf=onlt1
+   Service Type           : RCF
+   Version                : 1
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : RCF - BIND
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : vcf=onlt1
+   Service Type           : RCF
+   Version                : 1
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : RCF - START
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+user received START return:
+   Operation              : RCF - START
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+user received TRANSFER-DATA 0:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 1
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:00.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeaf
+user received TRANSFER-DATA 1:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 1
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:01.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 88898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7
+user received TRANSFER-DATA 2:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 1
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:02.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf
+user received TRANSFER-DATA 3:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 1
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:03.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 98999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7
+user received GET-PARAMETER buffer size:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter    : buffer size
+   Returned parameter     : buffer size
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 3
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER delivery mode:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter    : delivery mode
+   Returned parameter     : delivery mode
+   Delivery mode          : timely online
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER latency limit:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter    : latency limit
+   Returned parameter     : latency limit
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 1
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER permitted global VcId Set:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter    : permitted global VcId Set
+   Returned parameter     : permitted global VcId Set
+   Delivery mode          : invalid
+   Global VC              :
+   Permitted VC list      :
+   Permitted VC type         : master channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 0
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER reporting cycle:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter    : reporting cycle
+   Returned parameter     : reporting cycle
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER requested global VcId:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter    : requested global VcId
+   Returned parameter     : requested global VcId
+   Delivery mode          : invalid
+   Global VC type         : virtual channel
+   Global VC scId         : 100
+   Global VC version      : 0
+   Global VC channel ID   : 1
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER timeout period:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter    : timeout period
+   Returned parameter     : timeout period
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 30
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received invoke STATUS-REPORT:
+   Operation              : RCF - STATUS-REPORT
+   Version                : 1
+   Confirmed Operation    : false
+   Number of frames       : 0
+   Frame sync lock        : in lock
+   Symbol sync lock       : in lock
+   Carrier demod lock     : in lock
+   Subcarrier demod lock  : in lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RCF - SCHEDULE-STATUS-REPORT
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : RCF - STOP
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+user received STOP return:
+   Operation              : RCF - STOP
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+provider received UNBIND:
+   Operation              : RCF - UNBIND
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : RCF - UNBIND
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== RCF version 2
+provider received BIND:
+   Operation              : RCF - BIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 2
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : RCF - BIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 2
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : RCF - START
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+user received START return:
+   Operation              : RCF - START
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+user received TRANSFER-DATA 0:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 2
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:00.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeaf
+user received TRANSFER-DATA 1:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 2
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:01.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 88898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7
+user received TRANSFER-DATA 2:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 2
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:02.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf
+user received TRANSFER-DATA 3:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 2
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:03.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 98999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7
+user received GET-PARAMETER buffer size:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter    : buffer size
+   Returned parameter     : buffer size
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 3
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER delivery mode:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter    : delivery mode
+   Returned parameter     : delivery mode
+   Delivery mode          : timely online
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER latency limit:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter    : latency limit
+   Returned parameter     : latency limit
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 1
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER permitted global VcId Set:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter    : permitted global VcId Set
+   Returned parameter     : permitted global VcId Set
+   Delivery mode          : invalid
+   Global VC              :
+   Permitted VC list      :
+   Permitted VC type         : master channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 0
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER reporting cycle:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter    : reporting cycle
+   Returned parameter     : reporting cycle
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER requested global VcId:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter    : requested global VcId
+   Returned parameter     : requested global VcId
+   Delivery mode          : invalid
+   Global VC type         : virtual channel
+   Global VC scId         : 100
+   Global VC version      : 0
+   Global VC channel ID   : 1
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER timeout period:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter    : timeout period
+   Returned parameter     : timeout period
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 30
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received invoke STATUS-REPORT:
+   Operation              : RCF - STATUS-REPORT
+   Version                : 2
+   Confirmed Operation    : false
+   Number of frames       : 0
+   Frame sync lock        : in lock
+   Symbol sync lock       : in lock
+   Carrier demod lock     : in lock
+   Subcarrier demod lock  : in lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RCF - SCHEDULE-STATUS-REPORT
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : RCF - STOP
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+user received STOP return:
+   Operation              : RCF - STOP
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+provider received UNBIND:
+   Operation              : RCF - UNBIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : RCF - UNBIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== RCF version 3
+provider received BIND:
+   Operation              : RCF - BIND
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 3
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : RCF - BIND
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 3
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : RCF - START
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+user received START return:
+   Operation              : RCF - START
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+user received TRANSFER-DATA 0:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 3
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:00.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeaf
+user received TRANSFER-DATA 1:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 3
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:01.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 88898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7
+user received TRANSFER-DATA 2:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 3
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:02.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf
+user received TRANSFER-DATA 3:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 3
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:03.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 98999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7
+user received GET-PARAMETER buffer size:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter    : buffer size
+   Returned parameter     : buffer size
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 3
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER delivery mode:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter    : delivery mode
+   Returned parameter     : delivery mode
+   Delivery mode          : timely online
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER latency limit:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter    : latency limit
+   Returned parameter     : latency limit
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 1
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER permitted global VcId Set:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter    : permitted global VcId Set
+   Returned parameter     : permitted global VcId Set
+   Delivery mode          : invalid
+   Global VC              :
+   Permitted VC list      :
+   Permitted VC type         : master channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 0
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER reporting cycle:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter    : reporting cycle
+   Returned parameter     : reporting cycle
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER requested global VcId:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter    : requested global VcId
+   Returned parameter     : requested global VcId
+   Delivery mode          : invalid
+   Global VC type         : virtual channel
+   Global VC scId         : 100
+   Global VC version      : 0
+   Global VC channel ID   : 1
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER timeout period:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter    : timeout period
+   Returned parameter     : timeout period
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 30
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received invoke STATUS-REPORT:
+   Operation              : RCF - STATUS-REPORT
+   Version                : 3
+   Confirmed Operation    : false
+   Number of frames       : 0
+   Frame sync lock        : in lock
+   Symbol sync lock       : in lock
+   Carrier demod lock     : in lock
+   Subcarrier demod lock  : in lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RCF - SCHEDULE-STATUS-REPORT
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : RCF - STOP
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+user received STOP return:
+   Operation              : RCF - STOP
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+provider received UNBIND:
+   Operation              : RCF - UNBIND
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : RCF - UNBIND
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== RCF version 4
+provider received BIND:
+   Operation              : RCF - BIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 4
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : RCF - BIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 4
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : RCF - START
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+user received START return:
+   Operation              : RCF - START
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+user received TRANSFER-DATA 0:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 4
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:00.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeaf
+user received TRANSFER-DATA 1:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 4
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:01.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 88898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7
+user received TRANSFER-DATA 2:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 4
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:02.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf
+user received TRANSFER-DATA 3:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 4
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:03.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 98999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7
+user received GET-PARAMETER buffer size:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter    : buffer size
+   Returned parameter     : buffer size
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 3
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER delivery mode:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter    : delivery mode
+   Returned parameter     : delivery mode
+   Delivery mode          : timely online
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER latency limit:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter    : latency limit
+   Returned parameter     : latency limit
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 1
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER permitted global VcId Set:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter    : permitted global VcId Set
+   Returned parameter     : permitted global VcId Set
+   Delivery mode          : invalid
+   Global VC              :
+   Permitted VC list      :
+   Permitted VC type         : master channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 0
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER reporting cycle:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter    : reporting cycle
+   Returned parameter     : reporting cycle
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER requested global VcId:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter    : requested global VcId
+   Returned parameter     : requested global VcId
+   Delivery mode          : invalid
+   Global VC type         : virtual channel
+   Global VC scId         : 100
+   Global VC version      : 0
+   Global VC channel ID   : 1
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER timeout period:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter    : timeout period
+   Returned parameter     : timeout period
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 30
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received invoke STATUS-REPORT:
+   Operation              : RCF - STATUS-REPORT
+   Version                : 4
+   Confirmed Operation    : false
+   Number of frames       : 0
+   Frame sync lock        : in lock
+   Symbol sync lock       : in lock
+   Carrier demod lock     : in lock
+   Subcarrier demod lock  : in lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RCF - SCHEDULE-STATUS-REPORT
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : RCF - STOP
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+user received STOP return:
+   Operation              : RCF - STOP
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+provider received UNBIND:
+   Operation              : RCF - UNBIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : RCF - UNBIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== RCF version 5
+provider received BIND:
+   Operation              : RCF - BIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 5
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : RCF - BIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 5
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : RCF - START
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+user received START return:
+   Operation              : RCF - START
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+user received TRANSFER-DATA 0:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 5
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:00.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeaf
+user received TRANSFER-DATA 1:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 5
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:01.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 88898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7
+user received TRANSFER-DATA 2:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 5
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:02.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf
+user received TRANSFER-DATA 3:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 5
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T13:00:03.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : 98999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7
+user received GET-PARAMETER buffer size:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter    : buffer size
+   Returned parameter     : buffer size
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 3
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER delivery mode:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter    : delivery mode
+   Returned parameter     : delivery mode
+   Delivery mode          : timely online
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER latency limit:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter    : latency limit
+   Returned parameter     : latency limit
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 1
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER permitted global VcId Set:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter    : permitted global VcId Set
+   Returned parameter     : permitted global VcId Set
+   Delivery mode          : invalid
+   Global VC              :
+   Permitted VC list      :
+   Permitted VC type         : master channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 0
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER reporting cycle:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter    : reporting cycle
+   Returned parameter     : reporting cycle
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER requested global VcId:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter    : requested global VcId
+   Returned parameter     : requested global VcId
+   Delivery mode          : invalid
+   Global VC type         : virtual channel
+   Global VC scId         : 100
+   Global VC version      : 0
+   Global VC channel ID   : 1
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER timeout period:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter    : timeout period
+   Returned parameter     : timeout period
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 30
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER minimum reporting cycle:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Requested parameter    : minimum reporting cycle
+   Returned parameter     : minimum reporting cycle
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 8
+user received invoke STATUS-REPORT:
+   Operation              : RCF - STATUS-REPORT
+   Version                : 5
+   Confirmed Operation    : false
+   Number of frames       : 0
+   Frame sync lock        : in lock
+   Symbol sync lock       : in lock
+   Carrier demod lock     : in lock
+   Subcarrier demod lock  : in lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RCF - SCHEDULE-STATUS-REPORT
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : RCF - STOP
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 11
+user received STOP return:
+   Operation              : RCF - STOP
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 11
+provider received UNBIND:
+   Operation              : RCF - UNBIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : RCF - UNBIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end

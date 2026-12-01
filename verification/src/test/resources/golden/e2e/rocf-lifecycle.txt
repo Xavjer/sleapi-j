@@ -1,0 +1,1781 @@
+
+== ROCF version 1
+provider received BIND:
+   Operation              : RCOCF - BIND
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+   Service Type           : RCOCF
+   Version                : 1
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : RCOCF - BIND
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+   Service Type           : RCOCF
+   Version                : 1
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : RCOCF - START
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+    Stop time              :
+    Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+   Control word           : CLCW
+   TC virtual channel id  : 1
+   Update mode            : continuous
+user received START return:
+   Operation              : RCOCF - START
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+    Stop time              :
+    Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+   Control word           : CLCW
+   TC virtual channel id  : 1
+   Update mode            : continuous
+user received TRANSFER-DATA 0:
+   Earth Receive Time     : 2026-12-01T14:00:00.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001000
+user received TRANSFER-DATA 1:
+   Earth Receive Time     : 2026-12-01T14:00:01.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001101
+user received TRANSFER-DATA 2:
+   Earth Receive Time     : 2026-12-01T14:00:02.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001202
+user received TRANSFER-DATA 3:
+   Earth Receive Time     : 2026-12-01T14:00:03.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001303
+user received GET-PARAMETER transfer buffer size:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter     : transfer buffer size
+   Returned parameter      : transfer buffer size
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 3
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER delivery mode:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter     : delivery mode
+   Returned parameter      : delivery mode
+   Delivery mode           : timely online
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER latency limit:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter     : latency limit
+   Returned parameter      : latency limit
+   Delivery mode           : invalid
+   Latency limit           : 1
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted global VCID set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter     : permitted global VCID set
+   Returned parameter      : permitted global VCID set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Permitted VC set       :
+   Permitted VC type          : master channel
+   Permitted VC scId          : 100
+   Permitted VC version       : 0
+   Permitted VC channel ID    : 0
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted control word type set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter     : permitted control word type set
+   Returned parameter      : permitted control word type set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Perm. control word set  : all control words, CLCW, not CLCW
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted TC VCID set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter     : permitted TC VCID set
+   Returned parameter      : permitted TC VCID set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Permitted TC VCID set   : 1, 2
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted update mode set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter     : permitted update mode set
+   Returned parameter      : permitted update mode set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Perm. update mode set  : continuous, change based
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER reporting cycle:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Requested parameter     : reporting cycle
+   Returned parameter      : reporting cycle
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested global VCID:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+   Requested parameter     : requested global VCID
+   Returned parameter      : requested global VCID
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC type          : virtual channel
+   Global VC scId          : 100
+   Global VC version       : 0
+   Global VC channel ID    : 1
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested control word type:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 11
+   Requested parameter     : requested control word type
+   Returned parameter      : requested control word type
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : CLCW
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested TC VCID:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 12
+   Requested parameter     : requested TC VCID
+   Returned parameter      : requested TC VCID
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       : 1
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested update mode:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 13
+   Requested parameter     : requested update mode
+   Returned parameter      : requested update mode
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : continuous
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER return timeout period:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 14
+   Requested parameter     : return timeout period
+   Returned parameter      : return timeout period
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 30
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received invoke STATUS-REPORT:
+   Operation              : RCOCF - STATUS-REPORT
+   Version                : 1
+   Confirmed Operation    : false
+   Number of frames       : 0
+   Number of OCF delivered: 0
+   Frame sync lock        : in-lock
+   Symbol sync lock       : in-lock
+   Carrier demod lock     : in-lock
+   Subcarrier demod lock  : in-lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 15
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : RCOCF - STOP
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 16
+user received STOP return:
+   Operation              : RCOCF - STOP
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 16
+provider received UNBIND:
+   Operation              : RCOCF - UNBIND
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : RCOCF - UNBIND
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== ROCF version 2
+provider received BIND:
+   Operation              : RCOCF - BIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+   Service Type           : RCOCF
+   Version                : 2
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : RCOCF - BIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+   Service Type           : RCOCF
+   Version                : 2
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : RCOCF - START
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+    Stop time              :
+    Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+   Control word           : CLCW
+   TC virtual channel id  : 1
+   Update mode            : continuous
+user received START return:
+   Operation              : RCOCF - START
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+    Stop time              :
+    Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+   Control word           : CLCW
+   TC virtual channel id  : 1
+   Update mode            : continuous
+user received TRANSFER-DATA 0:
+   Earth Receive Time     : 2026-12-01T14:00:00.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001000
+user received TRANSFER-DATA 1:
+   Earth Receive Time     : 2026-12-01T14:00:01.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001101
+user received TRANSFER-DATA 2:
+   Earth Receive Time     : 2026-12-01T14:00:02.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001202
+user received TRANSFER-DATA 3:
+   Earth Receive Time     : 2026-12-01T14:00:03.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001303
+user received GET-PARAMETER transfer buffer size:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter     : transfer buffer size
+   Returned parameter      : transfer buffer size
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 3
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER delivery mode:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter     : delivery mode
+   Returned parameter      : delivery mode
+   Delivery mode           : timely online
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER latency limit:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter     : latency limit
+   Returned parameter      : latency limit
+   Delivery mode           : invalid
+   Latency limit           : 1
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted global VCID set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter     : permitted global VCID set
+   Returned parameter      : permitted global VCID set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Permitted VC set       :
+   Permitted VC type          : master channel
+   Permitted VC scId          : 100
+   Permitted VC version       : 0
+   Permitted VC channel ID    : 0
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted control word type set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter     : permitted control word type set
+   Returned parameter      : permitted control word type set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Perm. control word set  : all control words, CLCW, not CLCW
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted TC VCID set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter     : permitted TC VCID set
+   Returned parameter      : permitted TC VCID set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Permitted TC VCID set   : 1, 2
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted update mode set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter     : permitted update mode set
+   Returned parameter      : permitted update mode set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Perm. update mode set  : continuous, change based
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER reporting cycle:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Requested parameter     : reporting cycle
+   Returned parameter      : reporting cycle
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested global VCID:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+   Requested parameter     : requested global VCID
+   Returned parameter      : requested global VCID
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC type          : virtual channel
+   Global VC scId          : 100
+   Global VC version       : 0
+   Global VC channel ID    : 1
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested control word type:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 11
+   Requested parameter     : requested control word type
+   Returned parameter      : requested control word type
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : CLCW
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested TC VCID:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 12
+   Requested parameter     : requested TC VCID
+   Returned parameter      : requested TC VCID
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       : 1
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested update mode:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 13
+   Requested parameter     : requested update mode
+   Returned parameter      : requested update mode
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : continuous
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER return timeout period:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 14
+   Requested parameter     : return timeout period
+   Returned parameter      : return timeout period
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 30
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received invoke STATUS-REPORT:
+   Operation              : RCOCF - STATUS-REPORT
+   Version                : 2
+   Confirmed Operation    : false
+   Number of frames       : 0
+   Number of OCF delivered: 0
+   Frame sync lock        : in-lock
+   Symbol sync lock       : in-lock
+   Carrier demod lock     : in-lock
+   Subcarrier demod lock  : in-lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 15
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : RCOCF - STOP
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 16
+user received STOP return:
+   Operation              : RCOCF - STOP
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 16
+provider received UNBIND:
+   Operation              : RCOCF - UNBIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : RCOCF - UNBIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== ROCF version 4
+provider received BIND:
+   Operation              : RCOCF - BIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+   Service Type           : RCOCF
+   Version                : 4
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : RCOCF - BIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+   Service Type           : RCOCF
+   Version                : 4
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : RCOCF - START
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+    Stop time              :
+    Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+   Control word           : CLCW
+   TC virtual channel id  : 1
+   Update mode            : continuous
+user received START return:
+   Operation              : RCOCF - START
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+    Stop time              :
+    Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+   Control word           : CLCW
+   TC virtual channel id  : 1
+   Update mode            : continuous
+user received TRANSFER-DATA 0:
+   Earth Receive Time     : 2026-12-01T14:00:00.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001000
+user received TRANSFER-DATA 1:
+   Earth Receive Time     : 2026-12-01T14:00:01.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001101
+user received TRANSFER-DATA 2:
+   Earth Receive Time     : 2026-12-01T14:00:02.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001202
+user received TRANSFER-DATA 3:
+   Earth Receive Time     : 2026-12-01T14:00:03.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001303
+user received GET-PARAMETER transfer buffer size:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter     : transfer buffer size
+   Returned parameter      : transfer buffer size
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 3
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER delivery mode:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter     : delivery mode
+   Returned parameter      : delivery mode
+   Delivery mode           : timely online
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER latency limit:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter     : latency limit
+   Returned parameter      : latency limit
+   Delivery mode           : invalid
+   Latency limit           : 1
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted global VCID set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter     : permitted global VCID set
+   Returned parameter      : permitted global VCID set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Permitted VC set       :
+   Permitted VC type          : master channel
+   Permitted VC scId          : 100
+   Permitted VC version       : 0
+   Permitted VC channel ID    : 0
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted control word type set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter     : permitted control word type set
+   Returned parameter      : permitted control word type set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Perm. control word set  : all control words, CLCW, not CLCW
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted TC VCID set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter     : permitted TC VCID set
+   Returned parameter      : permitted TC VCID set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Permitted TC VCID set   : 1, 2
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted update mode set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter     : permitted update mode set
+   Returned parameter      : permitted update mode set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Perm. update mode set  : continuous, change based
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER reporting cycle:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Requested parameter     : reporting cycle
+   Returned parameter      : reporting cycle
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested global VCID:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+   Requested parameter     : requested global VCID
+   Returned parameter      : requested global VCID
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC type          : virtual channel
+   Global VC scId          : 100
+   Global VC version       : 0
+   Global VC channel ID    : 1
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested control word type:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 11
+   Requested parameter     : requested control word type
+   Returned parameter      : requested control word type
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : CLCW
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested TC VCID:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 12
+   Requested parameter     : requested TC VCID
+   Returned parameter      : requested TC VCID
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       : 1
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested update mode:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 13
+   Requested parameter     : requested update mode
+   Returned parameter      : requested update mode
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : continuous
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER return timeout period:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 14
+   Requested parameter     : return timeout period
+   Returned parameter      : return timeout period
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 30
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received invoke STATUS-REPORT:
+   Operation              : RCOCF - STATUS-REPORT
+   Version                : 4
+   Confirmed Operation    : false
+   Number of frames       : 0
+   Number of OCF delivered: 0
+   Frame sync lock        : in-lock
+   Symbol sync lock       : in-lock
+   Carrier demod lock     : in-lock
+   Subcarrier demod lock  : in-lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 15
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : RCOCF - STOP
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 16
+user received STOP return:
+   Operation              : RCOCF - STOP
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 16
+provider received UNBIND:
+   Operation              : RCOCF - UNBIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : RCOCF - UNBIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== ROCF version 5
+provider received BIND:
+   Operation              : RCOCF - BIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+   Service Type           : RCOCF
+   Version                : 5
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : RCOCF - BIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+   Service Type           : RCOCF
+   Version                : 5
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : RCOCF - START
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+    Stop time              :
+    Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+   Control word           : CLCW
+   TC virtual channel id  : 1
+   Update mode            : continuous
+user received START return:
+   Operation              : RCOCF - START
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Start time             :
+    Stop time              :
+    Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 100
+   Version number         : 0
+   Virtual channel id     : 1
+   Control word           : CLCW
+   TC virtual channel id  : 1
+   Update mode            : continuous
+user received TRANSFER-DATA 0:
+   Earth Receive Time     : 2026-12-01T14:00:00.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001000
+user received TRANSFER-DATA 1:
+   Earth Receive Time     : 2026-12-01T14:00:01.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001101
+user received TRANSFER-DATA 2:
+   Earth Receive Time     : 2026-12-01T14:00:02.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001202
+user received TRANSFER-DATA 3:
+   Earth Receive Time     : 2026-12-01T14:00:03.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3033
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data                    : 01001303
+user received GET-PARAMETER transfer buffer size:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter     : transfer buffer size
+   Returned parameter      : transfer buffer size
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 3
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER delivery mode:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter     : delivery mode
+   Returned parameter      : delivery mode
+   Delivery mode           : timely online
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER latency limit:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter     : latency limit
+   Returned parameter      : latency limit
+   Delivery mode           : invalid
+   Latency limit           : 1
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER minimum reporting cycle:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter     : minimum reporting cycle
+   Returned parameter      : minimum reporting cycle
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 8
+user received GET-PARAMETER permitted global VCID set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter     : permitted global VCID set
+   Returned parameter      : permitted global VCID set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Permitted VC set       :
+   Permitted VC type          : master channel
+   Permitted VC scId          : 100
+   Permitted VC version       : 0
+   Permitted VC channel ID    : 0
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted control word type set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter     : permitted control word type set
+   Returned parameter      : permitted control word type set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Perm. control word set  : all control words, CLCW, not CLCW
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted TC VCID set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter     : permitted TC VCID set
+   Returned parameter      : permitted TC VCID set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Permitted TC VCID set   : 1, 2
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER permitted update mode set:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Requested parameter     : permitted update mode set
+   Returned parameter      : permitted update mode set
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Perm. update mode set  : continuous, change based
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER reporting cycle:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+   Requested parameter     : reporting cycle
+   Returned parameter      : reporting cycle
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested global VCID:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 11
+   Requested parameter     : requested global VCID
+   Returned parameter      : requested global VCID
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC type          : virtual channel
+   Global VC scId          : 100
+   Global VC version       : 0
+   Global VC channel ID    : 1
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested control word type:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 12
+   Requested parameter     : requested control word type
+   Returned parameter      : requested control word type
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : CLCW
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested TC VCID:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 13
+   Requested parameter     : requested TC VCID
+   Returned parameter      : requested TC VCID
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       : 1
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER requested update mode:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 14
+   Requested parameter     : requested update mode
+   Returned parameter      : requested update mode
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : continuous
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received GET-PARAMETER return timeout period:
+   Operation              : RCOCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 15
+   Requested parameter     : return timeout period
+   Returned parameter      : return timeout period
+   Delivery mode           : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Global VC               :
+   Req. control word type  : invalid
+   Requested TC VCID       :
+   Requested update mode   : invalid
+   Reporting cycle         : 0
+   Return timeout period   : 30
+   Get parameter diag.     : invalid
+   Minimum reporting cycle : 0
+user received invoke STATUS-REPORT:
+   Operation              : RCOCF - STATUS-REPORT
+   Version                : 5
+   Confirmed Operation    : false
+   Number of frames       : 0
+   Number of OCF delivered: 0
+   Frame sync lock        : in-lock
+   Symbol sync lock       : in-lock
+   Carrier demod lock     : in-lock
+   Subcarrier demod lock  : in-lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 16
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : RCOCF - STOP
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 17
+user received STOP return:
+   Operation              : RCOCF - STOP
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 17
+provider received UNBIND:
+   Operation              : RCOCF - UNBIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : RCOCF - UNBIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
