@@ -46,8 +46,11 @@ jobs:
           tar xzf "${file}"
           echo "$RUNNER_TEMP/apache-maven-${MAVEN_VERSION}/bin" >> "$GITHUB_PATH"
 
+      # esa.sle.java.api.feature.p2 is ESA's release publishing: it clones
+      # esa/sleapi-j-p2 and commits into it during 'verify' (push on 'deploy').
+      # Not part of the library, dropped in P1.1 (decision D2), so excluded here.
       - name: Build and run unit tests
-        run: mvn -B -ntp -e -V install
+        run: mvn -B -ntp -e -V install -pl '!esa.sle.java.api.feature.p2'
 
       - name: Upload jars
         if: always()

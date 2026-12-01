@@ -160,6 +160,7 @@ Purpose: be able to prove later that nothing changed.
 - [ ] **P0.2 Baseline CI** (M)
   GitHub Actions workflow that runs the **current** build unchanged (Tycho 2.7.0, Temurin 11, Maven 3.8.8 as documented upstream), runs the 28 unit tests and uploads jars and test reports as artifacts.
   *Accept:* green run on the unmodified 5.1.8 code. Known failures, if any, documented here.
+  *Known deviation:* module `esa.sle.java.api.feature.p2` is excluded (`-pl '!esa.sle.java.api.feature.p2'`). It is ESA's release publishing and binds `git clone` of `esa/sleapi-j-p2` and `git commit` to the `verify` phase (push on `deploy`). First run without the exclusion: all other modules built and 95 unit tests in 28 classes passed, then the commit step failed for lack of a git identity.
 
   > **Where the Phase 0 tests live.** P0.3 to P0.6 go into a separate Gradle build `verification/` that consumes the jars of the baseline build (plus `com.beanit:jasn1:1.11.2` from Maven Central, because the Tycho bundle nests its jars). The production build stays untouched in Phase 0, and in P1.1 the same test code simply switches to project dependencies.
 
