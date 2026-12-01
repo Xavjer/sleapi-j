@@ -17,4 +17,6 @@ esa.sle.java.api.core/lib/
 
 # Gradle (verification build, later the main build)
 .gradle/
-build/
+# build output of the root project and of each project (not packages named build)
+/build/
+/*/build/
