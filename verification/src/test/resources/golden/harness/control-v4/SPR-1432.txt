@@ -536,6 +536,8 @@ API Test Harness
 ######P-SE>
 
 #### harness returned, but non-daemon threads keep the JVM alive:
+####   SLE EE_APIPX_TCPCommMng.ReceivingThread
+####   SLE EE_APIPX_TCPCommMng.SendingThread
 ####   Timer-N
 
 ## user
@@ -1362,6 +1364,8 @@ Message received from component: service element
    message id: 1522
    message: Stop status report requested
 
+<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_Channel peerAbortReq
+INFO: URGENT DATA SENT: 4
 -------------------------------------------------
 <time>
 Message received from component: proxy
@@ -1370,8 +1374,6 @@ Message received from component: proxy
    message id: 1003
    message: The link to the application process is broken. communications failure
 
-<log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_Channel peerAbortReq
-INFO: URGENT DATA SENT: 2
 -------------------------------------------------
 <time>
 Notification of a communications failure
@@ -1387,4 +1389,4 @@ INFO: SLE API: Use connect timeout 2000 for port Harness_Port_1
 <log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_Channel peerAbortReq
 INFO: URGENT DATA SENT: 0
 <log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_TMLMessageFactory decodeFrom
-INFO: 1 byte read from the socket - assume a PEER ABORT received with diagnostic 2
+INFO: 1 byte read from the socket - assume a PEER ABORT received with diagnostic 4

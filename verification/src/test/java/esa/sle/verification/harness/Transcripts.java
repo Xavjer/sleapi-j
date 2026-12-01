@@ -46,6 +46,9 @@ final class Transcripts
     private static final Pattern TIMESTAMP = Pattern
             .compile("\\d{4}-(\\d{2}-\\d{2}|\\d{3})T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z?");
 
+    /** Times this close to the real date come from the system clock. */
+    private static final int NEAR_TODAY_DAYS = 31;
+
     private static final DateTimeFormatter DAY_OF_YEAR = DateTimeFormatter.ofPattern("uuuu-DDD'T'HH:mm:ss");
 
     /** A run takes a few minutes; this is how far after the reference time a clock reading is masked. */
@@ -59,7 +62,7 @@ final class Transcripts
     /**
      * Standard output of a harness process. With a reference time, readings of the (shifted) harness
      * clock between one minute before and {@link #CLOCK_WINDOW} after it become {@code <clock>}, and so
-     * do times within a day of the real date.
+     * do times within {@link #NEAR_TODAY_DAYS} days of the real date.
      */
     static String normalise(String output, LocalDateTime reference)
     {
@@ -98,8 +101,10 @@ final class Transcripts
             LocalDateTime t = m.group(1).length() == 3 ? LocalDateTime.parse(text.substring(0, 17), DAY_OF_YEAR)
                     : LocalDateTime.parse(text.substring(0, 19));
             boolean fromClock = !t.isBefore(reference.minusMinutes(1)) && t.isBefore(reference.plus(CLOCK_WINDOW));
-            // some values come from the unshifted system clock (e.g. earth receive times in raf-st)
-            boolean today = Math.abs(ChronoUnit.DAYS.between(t.toLocalDate(), LocalDate.now(ZoneOffset.UTC))) <= 1;
+            // some values come from the unshifted system clock (earth receive times in raf-st, provision
+            // periods a week ahead in control-v4/fsp*); the procedures' own dates are years in the past
+            long daysFromToday = ChronoUnit.DAYS.between(t.toLocalDate(), LocalDate.now(ZoneOffset.UTC));
+            boolean today = Math.abs(daysFromToday) <= NEAR_TODAY_DAYS;
             return fromClock || today ? "<clock>" : Matcher.quoteReplacement(m.group());
         });
     }

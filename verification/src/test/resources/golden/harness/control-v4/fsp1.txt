@@ -43,7 +43,7 @@ void
 Stop time:
 void
 Start time :  <clock>
-Stop time :  2026-12-08T17:35:15Z
+Stop time :  <clock>
 ######P-SI fsp=fsp1
 set_bind_ini
 Bind initiative (user=u/provider=p):
@@ -440,7 +440,7 @@ void
 Stop time:
 void
 Start time :  <clock>
-Stop time :  2026-12-08T17:35:18Z
+Stop time :  <clock>
 ######U-SI fsp=fsp1
 set_rsp_port_id
 Responder port identifier:
