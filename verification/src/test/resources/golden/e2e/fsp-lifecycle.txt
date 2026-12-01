@@ -1,0 +1,4716 @@
+
+== FSP version 1
+provider received BIND:
+   Operation              : FSP - BIND
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+   Service Type           : FSP
+   Version                : 1
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : FSP - BIND
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+   Service Type           : FSP
+   Version                : 1
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : FSP - START
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   First packet id        : 1
+   Start production time  :
+   Stop production time  :
+   Start diagnostic       : invalid
+user received START return:
+   Operation              : FSP - START
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   First packet id        : 1
+   Start production time  : 2026-12-01T16:00:00.000000Z
+   Stop production time  : 2026-12-01T16:00:59.000000Z
+   Start diagnostic       : invalid
+provider received TRANSFER-DATA:
+   Operation              : FSP - TRANSFER-DATA
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Packet ID              : 1
+   Expected Packet ID     : 0
+   Earliest Production time:
+   Latest Production time :
+   Delay time             : 0
+   MAP ID                 : 1
+   Transmission mode      : expedited
+   Blocking               : yes
+   Processing started Not.: Sldu, produce notification
+   Radiation Notification : Sldu, produce notification
+   Acknowledged Not.      : Sldu, do not produce notification
+   Data                   : 1001c0000009060708090a0b0c0d0e0f
+   Packet Buffer Available: 0
+   Transfer Diagnostic    : invalid
+user received TRANSFER-DATA return:
+   Operation              : FSP - TRANSFER-DATA
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Packet ID              : 1
+   Expected Packet ID     : 2
+   Earliest Production time:
+   Latest Production time :
+   Delay time             : 0
+   MAP ID                 : 1
+   Transmission mode      : expedited
+   Blocking               : no
+   Processing started Not.: Sldu, produce notification
+   Radiation Notification : Sldu, produce notification
+   Acknowledged Not.      : Sldu, do not produce notification
+   Data                   : 1001c0000009060708090a0b0c0d0e0f
+   Packet Buffer Available: 99984
+   Transfer Diagnostic    : invalid
+user received ASYNC-NOTIFY:
+   Operation              : FSP - ASYNC-NOTIFY
+   Version                : 1
+   Confirmed Operation    : false
+   Notification type      : action list not completed
+   Production status      : operational BD
+   Directive executed ID  : 0
+   Event thrown ID        : 0
+   Packet identification list: <not set>
+   FOP alert              : invalid
+   Packets processed      : true
+   Packet last processed  : 1
+   Production start time  : 2026-12-01T16:00:01.000000Z
+   Packet status          : production started
+   Packets completed      : false
+   Packet last ok         : 0
+   Production stop time   :
+user received ASYNC-NOTIFY:
+   Operation              : FSP - ASYNC-NOTIFY
+   Version                : 1
+   Confirmed Operation    : false
+   Notification type      : packet radiated
+   Production status      : operational BD
+   Directive executed ID  : 0
+   Event thrown ID        : 0
+   Packet identification list: 1
+   FOP alert              : invalid
+   Packets processed      : true
+   Packet last processed  : 1
+   Production start time  : 2026-12-01T16:00:01.000000Z
+   Packet status          : radiated
+   Packets completed      : true
+   Packet last ok         : 1
+   Production stop time   : 2026-12-01T16:00:02.000000Z
+user received GET-PARAMETER blocking timeout period:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter    : blocking timeout period
+   Returned Paramter      : blocking timeout period
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 1000
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER blocking usage:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter    : blocking usage
+   Returned Paramter      : blocking usage
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER delivery mode:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter    : delivery mode
+   Returned Paramter      : delivery mode
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : online
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER directive invocation enabled:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter    : directive invocation enabled
+   Returned Paramter      : directive invocation enabled
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: yes
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER expected SLDU identification:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter    : expected SLDU identification
+   Returned Paramter      : expected SLDU identification
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 2
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER FOP sliding window:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter    : FOP sliding window
+   Returned Paramter      : FOP sliding window
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 3
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 3
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER FOP state:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Requested parameter    : FOP state
+   Returned Paramter      : FOP state
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : active
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER map list:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+   Requested parameter    : map list
+   Returned Paramter      : map list
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            : 2 3 4 1
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER map multiplexing scheme:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 11
+   Requested parameter    : map multiplexing scheme
+   Returned Paramter      : map multiplexing scheme
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : FIFO
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER maximum frame length:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 12
+   Requested parameter    : maximum frame length
+   Returned Paramter      : maximum frame length
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 1024
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER maximum packet length:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 13
+   Requested parameter    : maximum packet length
+   Returned Paramter      : maximum packet length
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 500
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER permitted transmission mode:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 14
+   Requested parameter    : permitted transmission mode
+   Returned Paramter      : permitted transmission mode
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : any
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER reporting cycle:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 15
+   Requested parameter    : reporting cycle
+   Returned Paramter      : reporting cycle
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER return timeout period:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 16
+   Requested parameter    : return timeout period
+   Returned Paramter      : return timeout period
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 30
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER segment header:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 17
+   Requested parameter    : segment header
+   Returned Paramter      : segment header
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : yes
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER timeout type:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 18
+   Requested parameter    : timeout type
+   Returned Paramter      : timeout type
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : generate alert
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER T1 initial:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 19
+   Requested parameter    : T1 initial
+   Returned Paramter      : T1 initial
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 1000
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER transmission limit:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 20
+   Requested parameter    : transmission limit
+   Returned Paramter      : transmission limit
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 1
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER transmitter frame sequence number:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 21
+   Requested parameter    : transmitter frame sequence number
+   Returned Paramter      : transmitter frame sequence number
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 1
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER VC multiplexing scheme:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 22
+   Requested parameter    : VC multiplexing scheme
+   Returned Paramter      : VC multiplexing scheme
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : FIFO
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received invoke STATUS-REPORT:
+   Operation              : FSP - STATUS-REPORT
+   Version                : 1
+   Confirmed Operation    : false
+   Packets processed      : true
+   Packet Last Processed  : 1
+   Production status      : operational BD
+   Production start time  : 2026-12-01T16:00:01.000000Z
+   Packet status          : radiated
+   Packets completed      : true
+   Packet Last OK         : 1
+   Production stop time   : 2026-12-01T16:00:02.000000Z
+   No. AD packets received : 0
+   No. BD packets received : 1
+   No. AD packets processed: 0
+   No. BD packets processed: 1
+   No. AD packets radiated : 0
+   No. BD packets radiated : 1
+   No. AD packets ack.     : 0
+   Packet buffer available : 99984
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : FSP - SCHEDULE-STATUS-REPORT
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 23
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : FSP - STOP
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 24
+user received STOP return:
+   Operation              : FSP - STOP
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 24
+provider received UNBIND:
+   Operation              : FSP - UNBIND
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : FSP - UNBIND
+   Version                : 1
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== FSP version 2
+provider received BIND:
+   Operation              : FSP - BIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+   Service Type           : FSP
+   Version                : 2
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : FSP - BIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+   Service Type           : FSP
+   Version                : 2
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : FSP - START
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   First packet id        : 1
+   Start production time  :
+   Stop production time  :
+   Start diagnostic       : invalid
+user received START return:
+   Operation              : FSP - START
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   First packet id        : 1
+   Start production time  : 2026-12-01T16:00:00.000000Z
+   Stop production time  : 2026-12-01T16:00:59.000000Z
+   Start diagnostic       : invalid
+provider received TRANSFER-DATA:
+   Operation              : FSP - TRANSFER-DATA
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Packet ID              : 1
+   Expected Packet ID     : 0
+   Earliest Production time:
+   Latest Production time :
+   Delay time             : 0
+   MAP ID                 : 1
+   Transmission mode      : expedited
+   Blocking               : yes
+   Processing started Not.: Sldu, produce notification
+   Radiation Notification : Sldu, produce notification
+   Acknowledged Not.      : Sldu, do not produce notification
+   Data                   : 1001c0000009060708090a0b0c0d0e0f
+   Packet Buffer Available: 0
+   Transfer Diagnostic    : invalid
+user received TRANSFER-DATA return:
+   Operation              : FSP - TRANSFER-DATA
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Packet ID              : 1
+   Expected Packet ID     : 2
+   Earliest Production time:
+   Latest Production time :
+   Delay time             : 0
+   MAP ID                 : 1
+   Transmission mode      : expedited
+   Blocking               : no
+   Processing started Not.: Sldu, produce notification
+   Radiation Notification : Sldu, produce notification
+   Acknowledged Not.      : Sldu, do not produce notification
+   Data                   : 1001c0000009060708090a0b0c0d0e0f
+   Packet Buffer Available: 99984
+   Transfer Diagnostic    : invalid
+user received ASYNC-NOTIFY:
+   Operation              : FSP - ASYNC-NOTIFY
+   Version                : 2
+   Confirmed Operation    : false
+   Notification type      : action list not completed
+   Production status      : operational BD
+   Directive executed ID  : 0
+   Event thrown ID        : 0
+   Packet identification list: <not set>
+   FOP alert              : invalid
+   Packets processed      : true
+   Packet last processed  : 1
+   Production start time  : 2026-12-01T16:00:01.000000Z
+   Packet status          : production started
+   Packets completed      : false
+   Packet last ok         : 0
+   Production stop time   :
+user received ASYNC-NOTIFY:
+   Operation              : FSP - ASYNC-NOTIFY
+   Version                : 2
+   Confirmed Operation    : false
+   Notification type      : packet radiated
+   Production status      : operational BD
+   Directive executed ID  : 0
+   Event thrown ID        : 0
+   Packet identification list: 1
+   FOP alert              : invalid
+   Packets processed      : true
+   Packet last processed  : 1
+   Production start time  : 2026-12-01T16:00:01.000000Z
+   Packet status          : radiated
+   Packets completed      : true
+   Packet last ok         : 1
+   Production stop time   : 2026-12-01T16:00:02.000000Z
+user received GET-PARAMETER blocking timeout period:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter    : blocking timeout period
+   Returned Paramter      : blocking timeout period
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 1000
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER blocking usage:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter    : blocking usage
+   Returned Paramter      : blocking usage
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER delivery mode:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter    : delivery mode
+   Returned Paramter      : delivery mode
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : online
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER directive invocation enabled:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter    : directive invocation enabled
+   Returned Paramter      : directive invocation enabled
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: yes
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER expected SLDU identification:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter    : expected SLDU identification
+   Returned Paramter      : expected SLDU identification
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 2
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER FOP sliding window:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter    : FOP sliding window
+   Returned Paramter      : FOP sliding window
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 3
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 3
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER FOP state:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Requested parameter    : FOP state
+   Returned Paramter      : FOP state
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : active
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER map list:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+   Requested parameter    : map list
+   Returned Paramter      : map list
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            : 2 3 4 1
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER map multiplexing scheme:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 11
+   Requested parameter    : map multiplexing scheme
+   Returned Paramter      : map multiplexing scheme
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : FIFO
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER maximum frame length:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 12
+   Requested parameter    : maximum frame length
+   Returned Paramter      : maximum frame length
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 1024
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER maximum packet length:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 13
+   Requested parameter    : maximum packet length
+   Returned Paramter      : maximum packet length
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 500
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER permitted transmission mode:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 14
+   Requested parameter    : permitted transmission mode
+   Returned Paramter      : permitted transmission mode
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : any
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER reporting cycle:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 15
+   Requested parameter    : reporting cycle
+   Returned Paramter      : reporting cycle
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER return timeout period:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 16
+   Requested parameter    : return timeout period
+   Returned Paramter      : return timeout period
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 30
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER segment header:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 17
+   Requested parameter    : segment header
+   Returned Paramter      : segment header
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : yes
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER timeout type:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 18
+   Requested parameter    : timeout type
+   Returned Paramter      : timeout type
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : generate alert
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER T1 initial:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 19
+   Requested parameter    : T1 initial
+   Returned Paramter      : T1 initial
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 1000
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER transmission limit:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 20
+   Requested parameter    : transmission limit
+   Returned Paramter      : transmission limit
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 1
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER transmitter frame sequence number:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 21
+   Requested parameter    : transmitter frame sequence number
+   Returned Paramter      : transmitter frame sequence number
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 1
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER VC multiplexing scheme:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 22
+   Requested parameter    : VC multiplexing scheme
+   Returned Paramter      : VC multiplexing scheme
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : FIFO
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received invoke STATUS-REPORT:
+   Operation              : FSP - STATUS-REPORT
+   Version                : 2
+   Confirmed Operation    : false
+   Packets processed      : true
+   Packet Last Processed  : 1
+   Production status      : operational BD
+   Production start time  : 2026-12-01T16:00:01.000000Z
+   Packet status          : radiated
+   Packets completed      : true
+   Packet Last OK         : 1
+   Production stop time   : 2026-12-01T16:00:02.000000Z
+   No. AD packets received : 0
+   No. BD packets received : 1
+   No. AD packets processed: 0
+   No. BD packets processed: 1
+   No. AD packets radiated : 0
+   No. BD packets radiated : 1
+   No. AD packets ack.     : 0
+   Packet buffer available : 99984
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : FSP - SCHEDULE-STATUS-REPORT
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 23
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : FSP - STOP
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 24
+user received STOP return:
+   Operation              : FSP - STOP
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 24
+provider received UNBIND:
+   Operation              : FSP - UNBIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : FSP - UNBIND
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== FSP version 4
+provider received BIND:
+   Operation              : FSP - BIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+   Service Type           : FSP
+   Version                : 4
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : FSP - BIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+   Service Type           : FSP
+   Version                : 4
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : FSP - START
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   First packet id        : 1
+   Start production time  :
+   Stop production time  :
+   Start diagnostic       : invalid
+user received START return:
+   Operation              : FSP - START
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   First packet id        : 1
+   Start production time  : 2026-12-01T16:00:00.000000Z
+   Stop production time  : 2026-12-01T16:00:59.000000Z
+   Start diagnostic       : invalid
+provider received TRANSFER-DATA:
+   Operation              : FSP - TRANSFER-DATA
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Packet ID              : 1
+   Expected Packet ID     : 0
+   Earliest Production time:
+   Latest Production time :
+   Delay time             : 0
+   MAP ID                 : 1
+   Transmission mode      : expedited
+   Blocking               : yes
+   Processing started Not.: Sldu, produce notification
+   Radiation Notification : Sldu, produce notification
+   Acknowledged Not.      : Sldu, do not produce notification
+   Data                   : 1001c0000009060708090a0b0c0d0e0f
+   Packet Buffer Available: 0
+   Transfer Diagnostic    : invalid
+user received TRANSFER-DATA return:
+   Operation              : FSP - TRANSFER-DATA
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Packet ID              : 1
+   Expected Packet ID     : 2
+   Earliest Production time:
+   Latest Production time :
+   Delay time             : 0
+   MAP ID                 : 1
+   Transmission mode      : expedited
+   Blocking               : no
+   Processing started Not.: Sldu, produce notification
+   Radiation Notification : Sldu, produce notification
+   Acknowledged Not.      : Sldu, do not produce notification
+   Data                   : 1001c0000009060708090a0b0c0d0e0f
+   Packet Buffer Available: 99984
+   Transfer Diagnostic    : invalid
+user received ASYNC-NOTIFY:
+   Operation              : FSP - ASYNC-NOTIFY
+   Version                : 4
+   Confirmed Operation    : false
+   Notification type      : action list not completed
+   Production status      : operational BD
+   Directive executed ID  : 0
+   Event thrown ID        : 0
+   Packet identification list: <not set>
+   FOP alert              : invalid
+   Packets processed      : true
+   Packet last processed  : 1
+   Production start time  : 2026-12-01T16:00:01.000000Z
+   Packet status          : production started
+   Packets completed      : false
+   Packet last ok         : 0
+   Production stop time   :
+user received ASYNC-NOTIFY:
+   Operation              : FSP - ASYNC-NOTIFY
+   Version                : 4
+   Confirmed Operation    : false
+   Notification type      : packet radiated
+   Production status      : operational BD
+   Directive executed ID  : 0
+   Event thrown ID        : 0
+   Packet identification list: 1
+   FOP alert              : invalid
+   Packets processed      : true
+   Packet last processed  : 1
+   Production start time  : 2026-12-01T16:00:01.000000Z
+   Packet status          : radiated
+   Packets completed      : true
+   Packet last ok         : 1
+   Production stop time   : 2026-12-01T16:00:02.000000Z
+user received GET-PARAMETER blocking timeout period:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter    : blocking timeout period
+   Returned Paramter      : blocking timeout period
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 1000
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER blocking usage:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter    : blocking usage
+   Returned Paramter      : blocking usage
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER delivery mode:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter    : delivery mode
+   Returned Paramter      : delivery mode
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : online
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER directive invocation enabled:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter    : directive invocation enabled
+   Returned Paramter      : directive invocation enabled
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: yes
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER expected SLDU identification:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter    : expected SLDU identification
+   Returned Paramter      : expected SLDU identification
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 2
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER FOP sliding window:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter    : FOP sliding window
+   Returned Paramter      : FOP sliding window
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 3
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 3
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER FOP state:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Requested parameter    : FOP state
+   Returned Paramter      : FOP state
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : active
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER map list:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+   Requested parameter    : map list
+   Returned Paramter      : map list
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            : 2 3 4 1
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER map multiplexing scheme:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 11
+   Requested parameter    : map multiplexing scheme
+   Returned Paramter      : map multiplexing scheme
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : FIFO
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER maximum frame length:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 12
+   Requested parameter    : maximum frame length
+   Returned Paramter      : maximum frame length
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 1024
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER maximum packet length:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 13
+   Requested parameter    : maximum packet length
+   Returned Paramter      : maximum packet length
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 500
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER permitted transmission mode:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 14
+   Requested parameter    : permitted transmission mode
+   Returned Paramter      : permitted transmission mode
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : any
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER reporting cycle:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 15
+   Requested parameter    : reporting cycle
+   Returned Paramter      : reporting cycle
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER return timeout period:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 16
+   Requested parameter    : return timeout period
+   Returned Paramter      : return timeout period
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 30
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER segment header:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 17
+   Requested parameter    : segment header
+   Returned Paramter      : segment header
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : yes
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER timeout type:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 18
+   Requested parameter    : timeout type
+   Returned Paramter      : timeout type
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : generate alert
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER T1 initial:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 19
+   Requested parameter    : T1 initial
+   Returned Paramter      : T1 initial
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 1000
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER transmission limit:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 20
+   Requested parameter    : transmission limit
+   Returned Paramter      : transmission limit
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 1
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER transmitter frame sequence number:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 21
+   Requested parameter    : transmitter frame sequence number
+   Returned Paramter      : transmitter frame sequence number
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 1
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER VC multiplexing scheme:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 22
+   Requested parameter    : VC multiplexing scheme
+   Returned Paramter      : VC multiplexing scheme
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : FIFO
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received invoke STATUS-REPORT:
+   Operation              : FSP - STATUS-REPORT
+   Version                : 4
+   Confirmed Operation    : false
+   Packets processed      : true
+   Packet Last Processed  : 1
+   Production status      : operational BD
+   Production start time  : 2026-12-01T16:00:01.000000Z
+   Packet status          : radiated
+   Packets completed      : true
+   Packet Last OK         : 1
+   Production stop time   : 2026-12-01T16:00:02.000000Z
+   No. AD packets received : 0
+   No. BD packets received : 1
+   No. AD packets processed: 0
+   No. BD packets processed: 1
+   No. AD packets radiated : 0
+   No. BD packets radiated : 1
+   No. AD packets ack.     : 0
+   Packet buffer available : 99984
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : FSP - SCHEDULE-STATUS-REPORT
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 23
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : FSP - STOP
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 24
+user received STOP return:
+   Operation              : FSP - STOP
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 24
+provider received UNBIND:
+   Operation              : FSP - UNBIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : FSP - UNBIND
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== FSP version 5
+provider received BIND:
+   Operation              : FSP - BIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+   Service Type           : FSP
+   Version                : 5
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : FSP - BIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.fsp=fsp1
+   Service Type           : FSP
+   Version                : 5
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : FSP - START
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   First packet id        : 1
+   Start production time  :
+   Stop production time  :
+   Start diagnostic       : invalid
+user received START return:
+   Operation              : FSP - START
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   First packet id        : 1
+   Start production time  : 2026-12-01T16:00:00.000000Z
+   Stop production time  : 2026-12-01T16:00:59.000000Z
+   Start diagnostic       : invalid
+provider received TRANSFER-DATA:
+   Operation              : FSP - TRANSFER-DATA
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Packet ID              : 1
+   Expected Packet ID     : 0
+   Earliest Production time:
+   Latest Production time :
+   Delay time             : 0
+   MAP ID                 : 1
+   Transmission mode      : expedited
+   Blocking               : yes
+   Processing started Not.: Sldu, produce notification
+   Radiation Notification : Sldu, produce notification
+   Acknowledged Not.      : Sldu, do not produce notification
+   Data                   : 1001c0000009060708090a0b0c0d0e0f
+   Packet Buffer Available: 0
+   Transfer Diagnostic    : invalid
+user received TRANSFER-DATA return:
+   Operation              : FSP - TRANSFER-DATA
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Packet ID              : 1
+   Expected Packet ID     : 2
+   Earliest Production time:
+   Latest Production time :
+   Delay time             : 0
+   MAP ID                 : 1
+   Transmission mode      : expedited
+   Blocking               : no
+   Processing started Not.: Sldu, produce notification
+   Radiation Notification : Sldu, produce notification
+   Acknowledged Not.      : Sldu, do not produce notification
+   Data                   : 1001c0000009060708090a0b0c0d0e0f
+   Packet Buffer Available: 99984
+   Transfer Diagnostic    : invalid
+user received ASYNC-NOTIFY:
+   Operation              : FSP - ASYNC-NOTIFY
+   Version                : 5
+   Confirmed Operation    : false
+   Notification type      : action list not completed
+   Production status      : operational BD
+   Directive executed ID  : 0
+   Event thrown ID        : 0
+   Packet identification list: <not set>
+   FOP alert              : invalid
+   Packets processed      : true
+   Packet last processed  : 1
+   Production start time  : 2026-12-01T16:00:01.000000Z
+   Packet status          : production started
+   Packets completed      : false
+   Packet last ok         : 0
+   Production stop time   :
+user received ASYNC-NOTIFY:
+   Operation              : FSP - ASYNC-NOTIFY
+   Version                : 5
+   Confirmed Operation    : false
+   Notification type      : packet radiated
+   Production status      : operational BD
+   Directive executed ID  : 0
+   Event thrown ID        : 0
+   Packet identification list: 1
+   FOP alert              : invalid
+   Packets processed      : true
+   Packet last processed  : 1
+   Production start time  : 2026-12-01T16:00:01.000000Z
+   Packet status          : radiated
+   Packets completed      : true
+   Packet last ok         : 1
+   Production stop time   : 2026-12-01T16:00:02.000000Z
+user received GET-PARAMETER blocking timeout period:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter    : blocking timeout period
+   Returned Paramter      : blocking timeout period
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 1000
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER blocking usage:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter    : blocking usage
+   Returned Paramter      : blocking usage
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER delivery mode:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter    : delivery mode
+   Returned Paramter      : delivery mode
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : online
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER directive invocation enabled:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter    : directive invocation enabled
+   Returned Paramter      : directive invocation enabled
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: yes
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER expected SLDU identification:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter    : expected SLDU identification
+   Returned Paramter      : expected SLDU identification
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 2
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER FOP sliding window:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter    : FOP sliding window
+   Returned Paramter      : FOP sliding window
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 3
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 3
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER FOP state:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Requested parameter    : FOP state
+   Returned Paramter      : FOP state
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : active
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER map list:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+   Requested parameter    : map list
+   Returned Paramter      : map list
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            : 2 3 4 1
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER map multiplexing scheme:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 11
+   Requested parameter    : map multiplexing scheme
+   Returned Paramter      : map multiplexing scheme
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : FIFO
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER maximum frame length:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 12
+   Requested parameter    : maximum frame length
+   Returned Paramter      : maximum frame length
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 1024
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER maximum packet length:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 13
+   Requested parameter    : maximum packet length
+   Returned Paramter      : maximum packet length
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 500
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER permitted transmission mode:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 14
+   Requested parameter    : permitted transmission mode
+   Returned Paramter      : permitted transmission mode
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : any
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER reporting cycle:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 15
+   Requested parameter    : reporting cycle
+   Returned Paramter      : reporting cycle
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER return timeout period:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 16
+   Requested parameter    : return timeout period
+   Returned Paramter      : return timeout period
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 30
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER segment header:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 17
+   Requested parameter    : segment header
+   Returned Paramter      : segment header
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : yes
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER timeout type:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 18
+   Requested parameter    : timeout type
+   Returned Paramter      : timeout type
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : generate alert
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER T1 initial:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 19
+   Requested parameter    : T1 initial
+   Returned Paramter      : T1 initial
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 1000
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER transmission limit:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 20
+   Requested parameter    : transmission limit
+   Returned Paramter      : transmission limit
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 1
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER transmitter frame sequence number:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 21
+   Requested parameter    : transmitter frame sequence number
+   Returned Paramter      : transmitter frame sequence number
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 1
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : invalid
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received GET-PARAMETER VC multiplexing scheme:
+   Operation              : FSP - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 22
+   Requested parameter    : VC multiplexing scheme
+   Returned Paramter      : VC multiplexing scheme
+   Application ID list    :
+   Bit lock required      : invalid YN field
+   Blocking timeout       : 0
+   Blocking usage         : null
+   Dir. invocation enabled: invalid YN field
+   Dir. invocation online : invalid YN field
+   Delivery mode          : invalid
+   Expected directive ID  : 0
+   Expected event inv. ID : 0
+   Expected SLDU ID       : 0
+   FOP sliding window     : 0
+   FOP state              : invalid
+   MAP ID list            :
+   MAP priority list (map/pri):
+   MAP polling vector     :
+   MAP mux scheme             : invalid
+   Maximum frame length       : 0
+   Maximum packet length      : 0
+   Perm. transmission mode    : invalid
+   Reporting cycle            : 0
+   Return timeout period      : 0
+   Rf available required      : invalid YN field
+   Segment header present     : invalid YN field
+   Timeout type               : invalid
+   Timer initial              : 0
+   Transmission limit         : 0
+   Trans. frame sequ. no.     : 0
+   FOP sliding window         : 0
+   VC priority list (VC/pri)  :
+   VC polling vector          :
+   VC mux scheme              : FIFO
+   Virtual channel            : 0
+   Parameter Diagnostic       : invalid
+   CLCW Global VC             : Invalid
+   CLCW Physical Channel      : Not configured
+   COP ctrl frames rep        : 0
+   Min report cycle           : 1
+   Seq ctrl frame rep         : 0
+   Throw event operation      : no
+user received invoke STATUS-REPORT:
+   Operation              : FSP - STATUS-REPORT
+   Version                : 5
+   Confirmed Operation    : false
+   Packets processed      : true
+   Packet Last Processed  : 1
+   Production status      : operational BD
+   Production start time  : 2026-12-01T16:00:01.000000Z
+   Packet status          : radiated
+   Packets completed      : true
+   Packet Last OK         : 1
+   Production stop time   : 2026-12-01T16:00:02.000000Z
+   No. AD packets received : 0
+   No. BD packets received : 1
+   No. AD packets processed: 0
+   No. BD packets processed: 1
+   No. AD packets radiated : 0
+   No. BD packets radiated : 1
+   No. AD packets ack.     : 0
+   Packet buffer available : 99984
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : FSP - SCHEDULE-STATUS-REPORT
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 23
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received STOP:
+   Operation              : FSP - STOP
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 24
+user received STOP return:
+   Operation              : FSP - STOP
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 24
+provider received UNBIND:
+   Operation              : FSP - UNBIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : FSP - UNBIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end

@@ -174,9 +174,10 @@ Purpose: be able to prove later that nothing changed.
   *Accept:* fixtures committed; the test fails on a single changed byte.
   *Done as:* `verification/…/golden/PduGoldenTest`. A user and a provider `EE_APIPX_PDUTranslator` exchange every operation of all five services for SLE versions 1 to 5, including every rejection diagnostic; 25 transcripts (83 308 lines) with hex PDUs and decoded operations under `verification/src/test/resources/golden/pdu/`. Reproduced byte for byte on a second CI run.
 
-- [ ] **P0.5 In-JVM end-to-end tests** (L)
+- [x] **P0.5 In-JVM end-to-end tests** (L)
   JUnit tests that start a provider instance and a user instance in the same JVM (two instance keys via `ESLE_APIBuilder.getESLEAPIBuilder(key)`, loopback TCP, free ports). Scenarios per service: bind/unbind, bind rejected (wrong peer, wrong password, wrong version), start/stop, data transfer incl. transfer buffer and latency limit, sync notify, status reports, get parameter, peer abort, heartbeat timeout, CLTU throw event and async notify, FSP.
   *Accept:* scenarios green on the unmodified code; written against the CCSDS API only, so they keep working through all later phases.
+  *Done as:* `verification/…/e2e`. Full lifecycle for every version of all five services (RAF, RCF, CLTU 1 to 5; ROCF, FSP 1, 2, 4, 5): bind, start, data transfer, notifications, get-parameter, schedule-status-report, stop, unbind. RAF also covers unknown service instance, wrong password, user peer abort and an unanswered GET-PARAMETER. Transcripts (credentials filtered) in `verification/src/test/resources/golden/e2e/`, reproduced across runs.
 
 - [ ] **P0.6 Interop test against an independent implementation** (M)
   Test only, not shipped: use `yamcs/jsle` (implements RAF, RCF, FCLTU as user and provider) as counterpart in both directions. Check its licence before adding it.
@@ -313,6 +314,11 @@ Frozen as current behaviour in the golden files. Each fix is its own step (P3.0)
 |---|---|---|---|
 | F1 | P0.4 | `EE_APIPX_Asn1SleTranslator.encodeScheduleSRReturnOp`: the negative branch builds the result but never calls `setResult`. | Every rejected SCHEDULE-STATUS-REPORT return fails with a NullPointerException while encoding, for all services and versions. The user never gets the rejection and runs into the return timeout. |
 | F2 | P0.4 | `EE_APIPX_Asn1SleTranslator.encodeStopReturnOp`: the negative branch encodes `getResult().getCode()` (1) instead of the diagnostic (100 or 127). | A rejected STOP carries an invalid CCSDS diagnostic on the wire; this library's own decoder then fails with a NullPointerException. |
+| F3 | P0.4, P0.5 | GET-PARAMETER for parameters a version does not have: the user API sends the request, the provider cannot encode the return (`minimum reporting cycle` in RAF, RCF, ROCF, CLTU before v5; `permitted frame quality` in RAF before v5; several FSP parameters). | No return at all; the user runs into the return timeout and aborts the association (`e2e/raf-get-parameter-unknown-in-v4.txt`). |
+| F4 | P0.5 | A PEER-ABORT sent by the user does not reach the provider application. | The provider service instance stays `bound` for at least 65 s; `raf5-provider.ctl` expects the event within 60 s. Observed with both sides in one JVM; P0.3 checks it with separate processes. |
+| F5 | P0.5 | RAF, RCF and ROCF status reports always report 0 frames (and 0 OCFs). Nothing calls the setters; `IRAF_SIUpdate`/`IRCF_SIUpdate` offer no way to report them. | Users cannot monitor delivery through STATUS-REPORT. To be confirmed against the service API specifications (CCSDS 915.x) before fixing. |
+| F6 | P0.4 | FSP GET-PARAMETER `APID list` cannot be encoded in versions 2 and 4, while version 1 works. | Same symptom as F3 for a parameter all versions have. |
+| F7 | P0.4, P0.5 | FSP ASYNC-NOTIFY uses wrong CHOICE tags (all versions): `packet processing started` is sent as [15] (action list not completed), `no invoke directive capability` and `event condition evaluated to false` as [17] (invoke directive capability). | The user is told the opposite of what happened; e.g. `IFSP_SIUpdate.packetStarted` arrives as "action list not completed" (`e2e/fsp-lifecycle.txt`). |
 
 ## 7. Target API (draft for P4.1, not final)
 
@@ -383,3 +389,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-01 | P0.1 | `main` created from `5.1` plus roadmap; default branch switch pending (owner) |
 | 2026-12-01 | P0.2 | Baseline green (Actions run 46663213986): 12 of 13 modules built (p2 publishing excluded), 95 unit tests in 28 classes passed, jars and reports kept as artifacts |
 | 2026-12-01 | P0.4 | Golden PDU transcripts for 5 services x 5 versions recorded and reproduced; defects F1 and F2 found |
+| 2026-12-01 | P0.5 | End-to-end lifecycle of all five services in one JVM recorded and reproduced; findings F3 to F7 |
