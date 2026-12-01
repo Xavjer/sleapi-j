@@ -115,6 +115,20 @@ final class EventSink implements ISLE_ServiceInform
         return next(TIMEOUT);
     }
 
+    /** The next event, or empty if nothing arrives in time. */
+    java.util.Optional<Event> poll(Duration timeout)
+    {
+        try
+        {
+            return java.util.Optional.ofNullable(this.events.poll(timeout.toMillis(), TimeUnit.MILLISECONDS));
+        }
+        catch (InterruptedException e)
+        {
+            Thread.currentThread().interrupt();
+            return java.util.Optional.empty();
+        }
+    }
+
     /** Waits for an invoke of the given type, failing on anything else. */
     <T extends ISLE_Operation> T expectInvoke(Class<T> iid, SLE_OpType type)
     {

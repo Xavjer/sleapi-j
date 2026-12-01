@@ -10,6 +10,10 @@ final class Transcript
 {
     private static final int DUMP_LENGTH = 256;
 
+    /** Credential headers and their content (time, random number, hash) change on every run. */
+    private static final java.util.List<String> VOLATILE = java.util.List.of(
+            "Credentials", "Random Number", "Generation Time", "Hash Code");
+
     private final StringBuilder out = new StringBuilder();
 
     void section(String title)
@@ -27,7 +31,8 @@ final class Transcript
     {
         line(label + ":");
         op.print(DUMP_LENGTH).lines()
-                .filter(l -> !l.contains("Credentials"))
+                .filter(l -> !l.isBlank())
+                .filter(l -> VOLATILE.stream().noneMatch(l::contains))
                 .forEach(l -> line("   " + l.stripTrailing()));
     }
 

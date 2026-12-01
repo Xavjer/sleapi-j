@@ -329,16 +329,17 @@ class RafEndToEndTest
             abort.setPeerAbortDiagnostic(SLE_PeerAbortDiagnostic.slePAD_operationalRequirement);
             user.invoke(abort);
             t.line("user state after abort: " + user.state());
-            // characterisation: record what the provider application is told, if anything
-            for (EventSink.Event seen : provider.events.drain(Duration.ofSeconds(5)))
+            // characterisation: the ESA procedure raf5-provider.ctl waits up to 60 s for this
+            long t0 = System.nanoTime();
+            java.util.Optional<EventSink.Event> seen = provider.events.poll(Duration.ofSeconds(65));
+            long seconds = Duration.ofNanos(System.nanoTime() - t0).toSeconds();
+            t.line("provider informed: " + seen.map(EventSink::describe).orElse("no, within 65 s")
+                   + (seen.isPresent() ? (seconds < 5 ? " (within 5 s)" : " (after " + (seconds / 5 * 5) + " s or more)") : ""));
+            if (seen.isPresent() && seen.get() instanceof EventSink.Invoke(ccsds.sle.api.isle.iop.ISLE_Operation op, long seq))
             {
-                t.line("provider event: " + EventSink.describe(seen));
-                if (seen instanceof EventSink.Invoke(ccsds.sle.api.isle.iop.ISLE_Operation op, long seq))
-                {
-                    t.op("provider received", op);
-                }
+                t.op("provider received", op);
             }
-            t.line("provider state after 5 s: " + provider.state());
+            t.line("provider state: " + provider.state());
             t.line("user events: " + user.events.drain(Duration.ofSeconds(1)).stream().map(EventSink::describe).toList());
             assertEquals(SLE_SIState.sleSIS_unbound, user.state());
         }
