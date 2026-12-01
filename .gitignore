@@ -14,3 +14,7 @@ esa.sle.java.api.core/lib/
 **/generated/**
 **/src_generated/**
 .DS_Store
+
+# Gradle (verification build, later the main build)
+.gradle/
+build/
