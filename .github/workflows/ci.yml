@@ -16,6 +16,10 @@ on:
         description: Run the harness procedures (one job per control folder)
         type: boolean
         default: true
+      harness_coverage:
+        description: Measure coverage in the harness processes too (slows them; golden differences tolerated)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -231,10 +235,12 @@ jobs:
         run: mkdir -p ~/.gradle/caches && tar -C ~/.gradle/caches -xf "$RUNNER_TEMP/gradle-modules.tar"
 
       - name: Run harness procedures
+        continue-on-error: ${{ inputs.harness_coverage == true }}
         run: >
           gradle -p verification test --offline --stacktrace
           --tests 'esa.sle.verification.harness.*'
           -Pharness.folders=${{ matrix.folder }}
+          -Pcoverage.harness=${{ inputs.harness_coverage == true }}
 
       - name: List harness pairs that needed another attempt
         if: always()

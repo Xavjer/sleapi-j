@@ -57,12 +57,16 @@ tasks.test {
     val peerClasspath = jslePeer.runtimeClasspath
     inputs.files(peerClasspath).withPropertyName("jslePeerClasspath").withNormalizer(ClasspathNormalizer::class)
     jvmArgumentProviders.add(CommandLineArgumentProvider { listOf("-Djsle.classpath=${peerClasspath.asPath}") })
-    val agent = jacocoAgentRuntime
-    val harnessExec = layout.buildDirectory.dir("jacoco/harness")
-    inputs.files(agent).withPropertyName("jacocoAgent")
-    jvmArgumentProviders.add(CommandLineArgumentProvider {
-        listOf("-Djacoco.agent=${agent.singleFile}", "-Djacoco.harnessDir=${harnessExec.get().asFile}")
-    })
+    // The agent slows the harness processes down enough to change the outcome of timing dependent
+    // procedures, so harness coverage is opt-in (-Pcoverage.harness=true) and never used for goldens.
+    if (providers.gradleProperty("coverage.harness").getOrElse("false") == "true") {
+        val agent = jacocoAgentRuntime
+        val harnessExec = layout.buildDirectory.dir("jacoco/harness")
+        inputs.files(agent).withPropertyName("jacocoAgent")
+        jvmArgumentProviders.add(CommandLineArgumentProvider {
+            listOf("-Djacoco.agent=${agent.singleFile}", "-Djacoco.harnessDir=${harnessExec.get().asFile}")
+        })
+    }
     testLogging {
         events("failed", "skipped")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
