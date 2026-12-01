@@ -12,6 +12,13 @@ Contributor: European Space Agency
 Contact: codev-support@esa.int
 Modifications: Original Release from ESA
 --------------------------------------------------------------------------------
+Date: 01/12/2026
+Contributor: Xavjer
+Contact: https://github.com/Xavjer
+Modifications: Fork of esa/sleapi-j 5.1.8 (commit d683093). Modernisation
+towards Java 25 and a simplified client API as planned in ROADMAP.md; each
+change is described in the git history of https://github.com/Xavjer/sleapi-j
+--------------------------------------------------------------------------------
 Date: <Date>
 Contributor: <Name>, <Organisation>
 Contact: <Email address>
