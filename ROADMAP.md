@@ -180,9 +180,10 @@ Purpose: be able to prove later that nothing changed.
   *Accept:* scenarios green on the unmodified code; written against the CCSDS API only, so they keep working through all later phases.
   *Done as:* `verification/…/e2e`. Full lifecycle for every version of all five services (RAF, RCF, CLTU 1 to 5; ROCF, FSP 1, 2, 4, 5): bind, start, data transfer, notifications, get-parameter, schedule-status-report, stop, unbind. RAF also covers unknown service instance, wrong password, user peer abort and an unanswered GET-PARAMETER. Transcripts (credentials filtered) in `verification/src/test/resources/golden/e2e/`, reproduced across runs.
 
-- [ ] **P0.6 Interop test against an independent implementation** (M)
+- [x] **P0.6 Interop test against an independent implementation** (M)
   Test only, not shipped: use `yamcs/jsle` (implements RAF, RCF, FCLTU as user and provider) as counterpart in both directions. Check its licence before adding it.
   *Accept:* RAF, RCF and CLTU interop green in CI.
+  *Done as:* `verification/…/e2e/JsleInteropTest` with `org.yamcs:jsle:1.1.2` (LGPL, declared in its POM; used in tests only, never shipped). jsle ships ASN.1 classes with the same names as this library's, so its side runs in its own JVM (`src/jslePeer`, a scripted jsle provider or user). 21 cases: this library as user against a jsle provider (RAF, RCF, CLTU, versions 2 to 4, the versions jsle accepts) and a jsle user against this library as provider (versions 2 to 5). Each golden transcript under `verification/src/test/resources/golden/interop/` shows both sides. Where jsle itself fails, the test avoids the operation and says so (J1 to J3 below); where this library fails, the transcript records it (F10, F11).
 
 - [ ] **P0.7 Coverage report** (S)
   JaCoCo over unit, end-to-end and harness runs; publish as CI artifact.
@@ -322,6 +323,19 @@ Frozen as current behaviour in the golden files. Each fix is its own step (P3.0)
 | F7 | P0.4, P0.5 | FSP ASYNC-NOTIFY uses wrong CHOICE tags (all versions): `packet processing started` is sent as [15] (action list not completed), `no invoke directive capability` and `event condition evaluated to false` as [17] (invoke directive capability). | The user is told the opposite of what happened; e.g. `IFSP_SIUpdate.packetStarted` arrives as "action list not completed" (`e2e/fsp-lifecycle.txt`). |
 | F8 | P0.3 | `initiateOpInvoke` can block the calling thread forever in `EE_APIOpSequencer.serialise`, which suspends a caller until its sequence count is next and the previous operation is done; there is no timeout. | `control-v1/SPR-1262`: the user harness hangs on an immediate SCHEDULE-STATUS-REPORT for FSP version 1 (main thread stack in the transcript). Cause still open: a gap in the procedure's sequence counts or an earlier operation that never completes. |
 | F9 | P0.3 | `ESLE_APIBuilder.shutdown()` returns `S_OK` while a service instance is still bound; the communication threads (`EE_APIPX_TCPCommMng` receiving/sending, a `Timer`) keep running. | The JVM does not exit (`control-v2/SPR-1254`). |
+| F10 | P0.6 | Yes/no parameter values are inverted on the wire: the CLTU translator puts `SLE_YesNo.getCode()` (no = 0, yes = 1) into GET-PARAMETER fields that the ASN.1 defines as `yes (0), no (1)` (`bit-lock-required`, `rf-available-required`) and reads them back the same way. The FSP translator follows the same pattern (`directive-invocation-enabled`/`-online`, `bit-lock-required`, `rf-available-required`). | Two instances of this library agree with each other, other implementations do not: a CLTU provider configured with bit lock required = yes reports "no" to jsle (`interop/cltu-v4-jsle-user.txt`). |
+| F11 | P0.6 | `EE_APIPX_Asn1CommonTranslator.decodeTime` accepts only `ccsdsFormat`; a `Time` in `ccsdsPicoFormat` decodes to null and the PDU is rejected. Earth receive times are decoded elsewhere and accept both. | jsle answers a CLTU START in versions 3 and 4 with a pico-second start time; this library aborts the association with "encoding-decoding error" (`interop/cltu-v3-jsle-provider.txt`). Which versions allow `ccsdsPicoFormat` there is to be checked against CCSDS 912.1. |
+
+## 6b. Defects of the interop counterpart (jsle 1.1.2)
+
+Not ours to fix; the interop test works around them and names them. Candidates for a report to `yamcs/jsle` (the owner decides).
+
+| ID | Defect | Work-around in `JsleInteropTest` |
+|---|---|---|
+| J1 | RAF and RCF provider: the GET-PARAMETER return has no performer credentials; encoding fails with a NullPointerException and no return is sent. | No GET-PARAMETER against jsle RAF and RCF providers. |
+| J2 | CLTU GET-PARAMETER returns are encoded and decoded with the version 4 CHOICE in every version; versions 1 to 3 use a different CHOICE (`bit-lock-required` is [0] there, [1] from version 4). | CLTU GET-PARAMETER with jsle only from version 4. |
+| J3 | Provider: an immediate SCHEDULE-STATUS-REPORT gets no return (the result CHOICE is never set, encoding fails). | Periodic report (60 s) and stop instead. |
+| J4 | RAF user: `getParameter` completes its `CompletableFuture<SleParameter>` with a `RafGetParameter`; callers get a ClassCastException. | The peer reads the result as a plain object. |
 
 ## 7. Target API (draft for P4.1, not final)
 
@@ -394,3 +408,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-01 | P0.4 | Golden PDU transcripts for 5 services x 5 versions recorded and reproduced; defects F1 and F2 found |
 | 2026-12-01 | P0.5 | End-to-end lifecycle of all five services in one JVM recorded and reproduced; findings F3 to F7 |
 | 2026-12-01 | P0.3 | 139 harness pairs recorded and reproduced in CI (one job per control folder, retries listed); findings F8 and F9, F4 not reproduced across processes |
+| 2026-12-01 | P0.6 | Interop with jsle 1.1.2 in both directions (21 cases: RAF, RCF, CLTU) recorded and reproduced; findings F10 and F11, jsle defects J1 to J4 |
