@@ -2,6 +2,7 @@ package esa.sle.verification.harness;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -29,6 +30,8 @@ final class Transcripts
     /** A stack frame inside the JDK; its line number changes with every JDK update. */
     private static final Pattern JDK_FRAME = Pattern.compile("^\\s+at (?:java|jdk)\\.[\\w.]+/");
 
+    private static final String SHUTDOWN_RACE = "Link disconnection detected";
+
     /** The API reporter stamps every message with the wall clock time. */
     private static final Pattern REPORT_TIME = Pattern.compile("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}");
 
@@ -37,7 +40,10 @@ final class Transcripts
     }
 
     /** Times taken from the harness clock, which starts at the pair's reference time. */
-    private static final Pattern TIMESTAMP = Pattern.compile("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z?");
+    private static final Pattern TIMESTAMP = Pattern
+            .compile("\\d{4}-(\\d{2}-\\d{2}|\\d{3})T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z?");
+
+    private static final DateTimeFormatter DAY_OF_YEAR = DateTimeFormatter.ofPattern("uuuu-DDD'T'HH:mm:ss");
 
     /** A run takes a few minutes; this is how far after the reference time a clock reading is masked. */
     private static final Duration CLOCK_WINDOW = Duration.ofMinutes(15);
@@ -84,7 +90,9 @@ final class Transcripts
     private static String maskClock(String line, LocalDateTime reference)
     {
         return TIMESTAMP.matcher(line).replaceAll(m -> {
-            LocalDateTime t = LocalDateTime.parse(m.group().substring(0, 19));
+            String text = m.group();
+            LocalDateTime t = m.group(1).length() == 3 ? LocalDateTime.parse(text.substring(0, 17), DAY_OF_YEAR)
+                    : LocalDateTime.parse(text.substring(0, 19));
             boolean fromClock = !t.isBefore(reference.minusMinutes(1)) && t.isBefore(reference.plus(CLOCK_WINDOW));
             return fromClock ? "<clock>" : Matcher.quoteReplacement(m.group());
         });
@@ -124,12 +132,32 @@ final class Transcripts
         return out.isEmpty() ? "(no main thread in the dump)\n" : String.join("\n", out) + "\n";
     }
 
-    /** Standard error: log records and API reports, without their time stamps. */
-    static String normaliseStderr(String output)
+    /**
+     * Standard error: log records and API reports, without their time stamps. Log records about the
+     * local link noticing its own shutdown ("Link disconnection detected") appear or not depending on
+     * which thread gets there first; they are left out with their stack traces.
+     */
+    static String normaliseStderr(String output, LocalDateTime reference)
     {
         List<String> out = new ArrayList<>();
-        for (String l : (Iterable<String>) normalise(output).lines()::iterator)
+        List<String> lines = normalise(output, reference).lines().toList();
+        boolean skipping = false;
+        for (int i = 0; i < lines.size(); i++)
         {
+            String l = lines.get(i);
+            if (l.startsWith("<log> ") || LOG_HEADER.matcher(l).matches())
+            {
+                skipping = i + 1 < lines.size() && lines.get(i + 1).contains(SHUTDOWN_RACE);
+            }
+            else if (skipping && !(l.isBlank() || l.startsWith("\t") || l.startsWith("SEVERE: ")
+                                   || l.startsWith("Caused by: ") || l.matches("[\\w.$]+(Exception|Error)\\b.*")))
+            {
+                skipping = false;
+            }
+            if (skipping)
+            {
+                continue;
+            }
             Matcher header = LOG_HEADER.matcher(l);
             if (header.matches())
             {

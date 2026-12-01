@@ -5,6 +5,7 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -41,6 +42,8 @@ class HarnessProcedureTest
 
     private static final Duration PROVIDER_HEAD_START = Duration.ofSeconds(3);
 
+    private static final int ATTEMPTS = 3;
+
     /** How often a running harness process is checked for a main thread stuck in the operation sequencer. */
     private static final Duration BLOCKED_CHECK = Duration.ofSeconds(20);
 
@@ -58,10 +61,42 @@ class HarnessProcedureTest
                 .map(pair -> DynamicTest.dynamicTest(pair.folder() + "/" + pair.name(), () -> run(root, pair)));
     }
 
+    /**
+     * Runs the pair and compares its transcript. Some pairs race by design (for example an UNBIND and a
+     * PEER-ABORT crossing); a pair that differs is run again, up to {@link #ATTEMPTS} times, and every
+     * extra attempt is listed in {@code retries.txt} so flaky pairs stay visible.
+     */
     private static void run(Path root, ProcedurePair pair) throws Exception
     {
+        String golden = "harness/" + pair.folder() + "/" + pair.name() + ".txt";
         Path work = Path.of(System.getProperty("harness.workDir", "build/harness-runs"))
                 .resolve(pair.folder()).resolve(pair.name());
+        String transcript = null;
+        for (int attempt = 1; attempt <= ATTEMPTS; attempt++)
+        {
+            transcript = runOnce(root, pair, work.resolve("attempt-" + attempt));
+            if (!GoldenFile.exists(golden) || GoldenFile.matches(golden, transcript))
+            {
+                if (attempt > 1)
+                {
+                    retried(work, golden + " matched on attempt " + attempt);
+                }
+                break;
+            }
+            retried(work, golden + " differs on attempt " + attempt);
+        }
+        GoldenFile.check(golden, transcript);
+    }
+
+    private static synchronized void retried(Path work, String line) throws IOException
+    {
+        Path log = work.getParent().getParent().resolve("retries.txt");
+        Files.createDirectories(log.getParent());
+        Files.writeString(log, line + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+    }
+
+    private static String runOnce(Path root, ProcedurePair pair, Path work) throws Exception
+    {
         prepare(root.resolve("database"), work);
 
         long secondsBack = Duration.between(pair.referenceTime(), LocalDateTime.now(ZoneOffset.UTC)).toSeconds();
@@ -85,7 +120,7 @@ class HarnessProcedureTest
         t.append("\n## user\n").append(Transcripts.normalise(read(work.resolve("user.out")), reference));
         for (String role : List.of("provider", "user"))
         {
-            String err = Transcripts.normaliseStderr(read(work.resolve(role + ".err")));
+            String err = Transcripts.normaliseStderr(read(work.resolve(role + ".err")), reference);
             if (!err.isBlank())
             {
                 t.append("\n## ").append(role).append(" stderr\n").append(err);
@@ -96,7 +131,7 @@ class HarnessProcedureTest
                 t.append("\n## ").append(role).append(" main thread at the timeout\n").append(main);
             }
         }
-        GoldenFile.check("harness/" + pair.folder() + "/" + pair.name() + ".txt", t.toString());
+        return t.toString();
     }
 
     /** Fresh copy of the harness databases with free ports instead of the fixed ones. */

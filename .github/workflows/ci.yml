@@ -176,6 +176,10 @@ jobs:
           --tests 'esa.sle.verification.harness.*'
           -Pharness.folders=${{ matrix.folder }}
 
+      - name: List harness pairs that needed another attempt
+        if: always()
+        run: cat verification/build/harness-runs/retries.txt 2>/dev/null || echo "none"
+
       - name: Print produced golden files
         if: failure()
         run: |
