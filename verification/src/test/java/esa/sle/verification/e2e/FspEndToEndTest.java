@@ -144,14 +144,16 @@ class FspEndToEndTest
         configure(provider);
         provider.configCompleted();
         IFSP_SIUpdate update = provider.admin.queryInterface(IFSP_SIUpdate.class);
-        // from 'configured' the API only accepts 'operational BD' (expedited service) as next state
-        update.productionStatusChange(FSP_ProductionStatus.fspPS_operationalBd, null, FSP_FopAlert.fspFA_noAlert,
-                                      MAX_BUFFER, false);
 
         SleNode.ServiceInstance user = userNode.create(FSP, version, userNode.siiFor(FSP, version));
         user.configCompleted();
 
         Flows.bind(t, provider, user);
+
+        // From 'configured' the API only accepts 'operational BD' (expedited service). While
+        // unbound it applies the change but reports SLE_E_STATE, so this is done once bound.
+        update.productionStatusChange(FSP_ProductionStatus.fspPS_operationalBd, null, FSP_FopAlert.fspFA_noAlert,
+                                      MAX_BUFFER, false);
 
         IFSP_Start start = user.op(IFSP_Start.class, SLE_OpType.sleOT_start);
         start.setFirstPacketId(1);
