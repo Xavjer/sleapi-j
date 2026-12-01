@@ -14,6 +14,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
@@ -68,28 +69,57 @@ class HarnessProcedureTest
     /**
      * Runs the pair and compares its transcript. Some pairs race by design (for example an UNBIND and a
      * PEER-ABORT crossing); a pair that differs is run again, up to {@link #ATTEMPTS} times, and every
-     * extra attempt is listed in {@code retries.txt} so flaky pairs stay visible.
+     * extra attempt is listed in {@code retries.txt} so flaky pairs stay visible. A pair with more than
+     * one legitimate outcome keeps each further outcome as {@code <name>~<n>.txt} next to its golden file.
      */
     private static void run(Path root, ProcedurePair pair) throws Exception
     {
         String golden = "harness/" + pair.folder() + "/" + pair.name() + ".txt";
+        List<String> accepted = new ArrayList<>(List.of(golden));
+        accepted.addAll(variants(pair));
         Path work = Path.of(System.getProperty("harness.workDir", "build/harness-runs"))
                 .resolve(pair.folder()).resolve(pair.name());
         String transcript = null;
         for (int attempt = 1; attempt <= ATTEMPTS; attempt++)
         {
-            transcript = runOnce(root, pair, work.resolve("attempt-" + attempt));
-            if (!GoldenFile.exists(golden) || GoldenFile.matches(golden, transcript))
+            String t = runOnce(root, pair, work.resolve("attempt-" + attempt));
+            transcript = t;
+            if (!GoldenFile.exists(golden))
             {
-                if (attempt > 1)
-                {
-                    retried(work, golden + " matched on attempt " + attempt);
-                }
                 break;
+            }
+            Optional<String> match = accepted.stream().filter(g -> GoldenFile.matches(g, t)).findFirst();
+            if (match.isPresent())
+            {
+                if (attempt > 1 || !match.get().equals(golden))
+                {
+                    retried(work, match.get() + " matched on attempt " + attempt);
+                }
+                GoldenFile.writeActual(golden, t);
+                return;
             }
             retried(work, golden + " differs on attempt " + attempt);
         }
         GoldenFile.check(golden, transcript);
+    }
+
+    /** Further accepted outcomes of a pair: {@code <name>~<n>.txt}, relative to the golden directory. */
+    private static List<String> variants(ProcedurePair pair) throws IOException
+    {
+        Path folder = Path.of(System.getProperty("golden.dir", "src/test/resources/golden"))
+                .resolve("harness").resolve(pair.folder());
+        if (!Files.isDirectory(folder))
+        {
+            return List.of();
+        }
+        try (Stream<Path> files = Files.list(folder))
+        {
+            return files.map(f -> f.getFileName().toString())
+                    .filter(n -> n.startsWith(pair.name() + "~") && n.endsWith(".txt"))
+                    .sorted()
+                    .map(n -> "harness/" + pair.folder() + "/" + n)
+                    .toList();
+        }
     }
 
     private static synchronized void retried(Path work, String line) throws IOException
