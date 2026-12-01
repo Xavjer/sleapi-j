@@ -60,21 +60,27 @@ class HarnessProcedureTest
         Thread.sleep(PROVIDER_HEAD_START.toMillis());
         Process user = start(work, "user", "-u", "DBSEUser.txt", "DBProxyUser.txt");
 
-        String userExit = await(user);
-        String providerExit = await(provider);
+        String userExit = await(user, work.resolve("user.main"));
+        String providerExit = await(provider, work.resolve("provider.main"));
 
         StringBuilder t = new StringBuilder();
         t.append("# ").append(pair.folder()).append('/').append(pair.name()).append('\n');
         t.append("# reference time ").append(pair.referenceTime()).append('\n');
         t.append("# provider exit: ").append(providerExit).append(", user exit: ").append(userExit).append('\n');
-        t.append("\n## provider\n").append(Transcripts.normalise(read(work.resolve("provider.out"))));
-        t.append("\n## user\n").append(Transcripts.normalise(read(work.resolve("user.out"))));
+        LocalDateTime reference = pair.referenceTime();
+        t.append("\n## provider\n").append(Transcripts.normalise(read(work.resolve("provider.out")), reference));
+        t.append("\n## user\n").append(Transcripts.normalise(read(work.resolve("user.out")), reference));
         for (String role : List.of("provider", "user"))
         {
-            String err = Transcripts.normalise(read(work.resolve(role + ".err")));
+            String err = Transcripts.normaliseStderr(read(work.resolve(role + ".err")));
             if (!err.isBlank())
             {
                 t.append("\n## ").append(role).append(" stderr\n").append(err);
+            }
+            String main = read(work.resolve(role + ".main"));
+            if (!main.isBlank())
+            {
+                t.append("\n## ").append(role).append(" main thread at the timeout\n").append(main);
             }
         }
         GoldenFile.check("harness/" + pair.folder() + "/" + pair.name() + ".txt", t.toString());
@@ -111,16 +117,37 @@ class HarnessProcedureTest
                 .start();
     }
 
-    private static String await(Process process) throws InterruptedException
+    /** Waits for the process; if it hangs, its main thread stack goes to {@code mainStack} before it is killed. */
+    private static String await(Process process, Path mainStack) throws InterruptedException, IOException
     {
         if (process.waitFor(PROCESS_TIMEOUT.toMillis(), TimeUnit.MILLISECONDS))
         {
             return Integer.toString(process.exitValue());
         }
+        Files.writeString(mainStack, Transcripts.mainThread(threadDump(process)));
         process.descendants().forEach(ProcessHandle::destroyForcibly);
         process.destroyForcibly();
         process.waitFor(10, TimeUnit.SECONDS);
         return "timeout after " + PROCESS_TIMEOUT.toMinutes() + " min";
+    }
+
+    private static String threadDump(Process process) throws InterruptedException
+    {
+        Path java = Path.of(ProcessHandle.current().info().command().orElse("java"));
+        Path jcmd = java.resolveSibling(java.getFileName().toString().replace("java", "jcmd"));
+        try
+        {
+            Process p = new ProcessBuilder(jcmd.toString(), Long.toString(process.pid()), "Thread.print")
+                    .redirectErrorStream(true)
+                    .start();
+            String dump = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+            p.waitFor(30, TimeUnit.SECONDS);
+            return dump;
+        }
+        catch (IOException e)
+        {
+            return "jcmd failed: " + e;
+        }
     }
 
     private static String read(Path file)
