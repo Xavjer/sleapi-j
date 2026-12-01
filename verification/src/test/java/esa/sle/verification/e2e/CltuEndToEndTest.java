@@ -75,7 +75,7 @@ class CltuEndToEndTest
         GoldenFile.check("e2e/cltu-lifecycle.txt", t.toString());
     }
 
-    /** Production parameters as in the harness procedure cltu1 (both sides configure them). */
+    /** Production parameters as in the harness procedure cltu1. */
     private static void configure(ICLTU_SIAdmin admin)
     {
         admin.setBitLockRequired(SLE_YesNo.sleYN_Yes);
@@ -115,11 +115,10 @@ class CltuEndToEndTest
     {
         SleNode.ServiceInstance provider = providerNode.create(CLTU, version, providerNode.siiFor(CLTU, version));
         configure(provider.admin.queryInterface(ICLTU_SIAdmin.class));
-        provider.admin.configCompleted();
+        provider.configCompleted();
 
         SleNode.ServiceInstance user = userNode.create(CLTU, version, userNode.siiFor(CLTU, version));
-        configure(user.admin.queryInterface(ICLTU_SIAdmin.class));
-        user.admin.configCompleted();
+        user.configCompleted();
 
         Flows.bind(t, provider, user);
 

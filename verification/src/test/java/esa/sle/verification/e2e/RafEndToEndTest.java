@@ -95,14 +95,14 @@ class RafEndToEndTest
                                                                  RAF_ParFrameQuality.rafPQ_erredFramesOnly,
                                                                  RAF_ParFrameQuality.rafPQ_allFrames });
         raf.setMinimumReportCycle(8);
-        si.admin.configCompleted();
+        si.configCompleted();
         return si;
     }
 
     private static SleNode.ServiceInstance userInstance(SleNode user, int version, ISLE_SII sii) throws SleApiException
     {
         SleNode.ServiceInstance si = user.create(RAF, version, sii);
-        si.admin.configCompleted();
+        si.configCompleted();
         return si;
     }
 
@@ -227,7 +227,7 @@ class RafEndToEndTest
         {
             SleNode.ServiceInstance provider = providerInstance(providerNode, 4);
             SleNode.ServiceInstance user = userNode.create(RAF, 4, userNode.siiFor(RAF, 4), 5);
-            user.admin.configCompleted();
+            user.configCompleted();
             user.invoke(user.op(ISLE_Bind.class, SLE_OpType.sleOT_bind));
             ISLE_Bind bind = provider.events.expectInvoke(ISLE_Bind.class, SLE_OpType.sleOT_bind);
             bind.setPositiveResult();

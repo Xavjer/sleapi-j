@@ -99,6 +99,9 @@ class FspEndToEndTest
         admin.setMaximumBufferSize(MAX_BUFFER);
         admin.setInitialProductionStatus(FSP_ProductionStatus.fspPS_configured);
         admin.setInitialDirectiveInvocationOnline(SLE_YesNo.sleYN_No);
+        // required since FSP version 2 (API 3.4), not set in the harness procedure fsp1
+        admin.setBitLockRequired(SLE_YesNo.sleYN_No);
+        admin.setRfAvailableRequired(SLE_YesNo.sleYN_No);
 
         IFSP_FOPMonitor fop = provider.admin.queryInterface(IFSP_FOPMonitor.class);
         fop.setFopState(FSP_FopState.fspFS_active);
@@ -139,13 +142,13 @@ class FspEndToEndTest
     {
         SleNode.ServiceInstance provider = providerNode.create(FSP, version, providerNode.siiFor(FSP, version));
         configure(provider);
-        provider.admin.configCompleted();
+        provider.configCompleted();
         IFSP_SIUpdate update = provider.admin.queryInterface(IFSP_SIUpdate.class);
         update.productionStatusChange(FSP_ProductionStatus.fspPS_operationalAdAndBd, null, FSP_FopAlert.fspFA_noAlert,
                                       MAX_BUFFER, false);
 
         SleNode.ServiceInstance user = userNode.create(FSP, version, userNode.siiFor(FSP, version));
-        user.admin.configCompleted();
+        user.configCompleted();
 
         Flows.bind(t, provider, user);
 

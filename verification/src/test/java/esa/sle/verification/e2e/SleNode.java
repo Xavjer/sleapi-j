@@ -89,6 +89,20 @@ final class SleNode implements AutoCloseable
         {
             return this.initiate.getSIState();
         }
+
+        /** configCompleted() with the API's own alarm messages in the failure. */
+        void configCompleted()
+        {
+            try
+            {
+                this.admin.configCompleted();
+            }
+            catch (SleApiException e)
+            {
+                throw new AssertionError(SleNode.this.name + " configCompleted: " + e.getHResult() + " "
+                                         + SleNode.this.reporter.records(), e);
+            }
+        }
     }
 
     private SleNode(String name, SLE_AppRole role, Path seConfig, Path proxyConfig)

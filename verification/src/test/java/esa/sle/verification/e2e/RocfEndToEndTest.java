@@ -105,10 +105,10 @@ class RocfEndToEndTest
         admin.setInitialSubCarrierDemodLock(ROCF_LockStatus.rocfLS_inLock);
         admin.setInitialSymbolSyncLock(ROCF_LockStatus.rocfLS_inLock);
         admin.setMinimumReportCycle(8);
-        provider.admin.configCompleted();
+        provider.configCompleted();
 
         SleNode.ServiceInstance user = userNode.create(ROCF, version, userNode.siiFor(ROCF, version));
-        user.admin.configCompleted();
+        user.configCompleted();
 
         Flows.bind(t, provider, user);
 
