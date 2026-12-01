@@ -363,7 +363,8 @@ public final class JslePeer
                 out("CLTU-TRANSFER-DATA id " + cltu.transferCltu(cltu(1)));
                 monitor.awaitCltus();
                 step("THROW-EVENT", cltu.throwEvent(7, new byte[] { 1, 2, 3 }));
-                for (ParameterName p : CLTU_PARAMETERS)
+                // jsle decodes GET-PARAMETER returns with the version 4 CHOICE only (finding J2)
+                for (ParameterName p : this.version >= 4 ? CLTU_PARAMETERS : List.<ParameterName> of())
                 {
                     parameter(p, cltu.getParameter(p));
                 }
@@ -403,12 +404,18 @@ public final class JslePeer
         }
     }
 
-    private static void parameter(ParameterName name, CompletableFuture<SleParameter> result) throws Exception
+    /**
+     * The future is declared as {@code SleParameter}, but jsle 1.1.2 completes it with the ASN.1 type
+     * ({@code RafGetParameter}) for RAF; it is read as a plain object.
+     */
+    private static void parameter(ParameterName name, CompletableFuture<?> result) throws Exception
     {
         try
         {
-            SleParameter p = result.get(STEP_TIMEOUT_SECONDS, TimeUnit.SECONDS);
-            out("GET-PARAMETER " + name + " = " + p.getParameterName() + " " + value(p.getParameterValue()));
+            Object p = result.get(STEP_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+            out("GET-PARAMETER " + name + " = " + (p instanceof SleParameter sp
+                    ? sp.getParameterName() + " " + value(sp.getParameterValue())
+                    : value(p)));
         }
         catch (ExecutionException e)
         {
@@ -433,6 +440,12 @@ public final class JslePeer
         return String.valueOf(v).replaceAll("\\s+", " ").strip();
     }
 
+    private static String antenna(AntennaId id)
+    {
+        return id.getLocal() != null ? new String(id.getLocal(), StandardCharsets.US_ASCII)
+                : Arrays.toString(id.getGlobal());
+    }
+
     private static final class Consumer implements FrameConsumer
     {
         private final CountDownLatch frames;
@@ -446,7 +459,7 @@ public final class JslePeer
         public void acceptFrame(CcsdsTime ert, AntennaId antennaId, int dataLinkContinuity, FrameQuality frameQuality,
                                 byte[] privAnn, byte[] data)
         {
-            out("TRANSFER-DATA ert " + ert.toStringPico() + ", antenna " + antennaId + ", continuity "
+            out("TRANSFER-DATA ert " + ert.toStringPico() + ", antenna " + antenna(antennaId) + ", continuity "
                 + dataLinkContinuity + ", " + frameQuality + ", annotation "
                 + (privAnn == null ? "none" : HexFormat.of().formatHex(privAnn)) + ", data "
                 + HexFormat.of().formatHex(data));

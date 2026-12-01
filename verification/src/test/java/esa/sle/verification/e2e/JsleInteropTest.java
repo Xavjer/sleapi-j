@@ -36,7 +36,6 @@ import ccsds.sle.api.isrv.icltu.ICLTU_Start;
 import ccsds.sle.api.isrv.icltu.ICLTU_ThrowEvent;
 import ccsds.sle.api.isrv.icltu.ICLTU_TransferData;
 import ccsds.sle.api.isrv.icltu.types.CLTU_ParameterName;
-import ccsds.sle.api.isrv.iraf.IRAF_GetParameter;
 import ccsds.sle.api.isrv.iraf.IRAF_SIAdmin;
 import ccsds.sle.api.isrv.iraf.IRAF_Start;
 import ccsds.sle.api.isrv.iraf.IRAF_TransferData;
@@ -44,10 +43,8 @@ import ccsds.sle.api.isrv.iraf.types.RAF_DeliveryMode;
 import ccsds.sle.api.isrv.iraf.types.RAF_FrameQuality;
 import ccsds.sle.api.isrv.iraf.types.RAF_LockStatus;
 import ccsds.sle.api.isrv.iraf.types.RAF_ParFrameQuality;
-import ccsds.sle.api.isrv.iraf.types.RAF_ParameterName;
 import ccsds.sle.api.isrv.iraf.types.RAF_ProductionStatus;
 import ccsds.sle.api.isrv.iraf.types.RAF_RequestedFrameQuality;
-import ccsds.sle.api.isrv.ircf.IRCF_GetParameter;
 import ccsds.sle.api.isrv.ircf.IRCF_SIAdmin;
 import ccsds.sle.api.isrv.ircf.IRCF_Start;
 import ccsds.sle.api.isrv.ircf.IRCF_TransferData;
@@ -55,7 +52,6 @@ import ccsds.sle.api.isrv.ircf.types.RCF_ChannelType;
 import ccsds.sle.api.isrv.ircf.types.RCF_DeliveryMode;
 import ccsds.sle.api.isrv.ircf.types.RCF_Gvcid;
 import ccsds.sle.api.isrv.ircf.types.RCF_LockStatus;
-import ccsds.sle.api.isrv.ircf.types.RCF_ParameterName;
 import ccsds.sle.api.isrv.ircf.types.RCF_ProductionStatus;
 import esa.sle.verification.support.CdsTime;
 import esa.sle.verification.support.Enums;
@@ -121,12 +117,17 @@ class JsleInteropTest
                 try
                 {
                     peer.await("listening");
-                    userSession(t, user, si, service);
+                    userSession(t, si, service, version);
                     user.destroy(si);
+                    exit = peer.finish();
                 }
                 finally
                 {
-                    exit = peer.finish();
+                    if (peer.alive())
+                    {
+                        exit = "killed, the test failed first";
+                    }
+                    peer.stop();
                     peerOutput = peer.output();
                 }
             }
@@ -138,8 +139,8 @@ class JsleInteropTest
         GoldenFile.check(golden, transcript(t, "user", exit, peerOutput));
     }
 
-    private static void userSession(Transcript t, SleNode node, SleNode.ServiceInstance user, String service)
-            throws Exception
+    private static void userSession(Transcript t, SleNode.ServiceInstance user, String service,
+                                    int version) throws Exception
     {
         user.invoke(user.op(ISLE_Bind.class, SLE_OpType.sleOT_bind));
         ISLE_ConfirmedOperation bound = user.events.expectReturn(SLE_OpType.sleOT_bind);
@@ -161,13 +162,7 @@ class JsleInteropTest
                 t.op("user received TRANSFER-DATA " + i,
                      user.events.expectInvoke(IRAF_TransferData.class, SLE_OpType.sleOT_transferData));
             }
-            for (RAF_ParameterName name : Enums.valid(RAF_ParameterName.class))
-            {
-                IRAF_GetParameter gp = user.op(IRAF_GetParameter.class, SLE_OpType.sleOT_getParameter);
-                gp.setRequestedParameter(name);
-                user.invoke(gp);
-                t.op("user received GET-PARAMETER " + name, user.events.expectReturn(SLE_OpType.sleOT_getParameter));
-            }
+            // no GET-PARAMETER: the jsle 1.1.2 RAF provider cannot encode its return (finding J1)
         }
         case "rcf" -> {
             IRCF_Start start = user.op(IRCF_Start.class, SLE_OpType.sleOT_start);
@@ -179,13 +174,7 @@ class JsleInteropTest
                 t.op("user received TRANSFER-DATA " + i,
                      user.events.expectInvoke(IRCF_TransferData.class, SLE_OpType.sleOT_transferData));
             }
-            for (RCF_ParameterName name : Enums.valid(RCF_ParameterName.class))
-            {
-                IRCF_GetParameter gp = user.op(IRCF_GetParameter.class, SLE_OpType.sleOT_getParameter);
-                gp.setRequestedParameter(name);
-                user.invoke(gp);
-                t.op("user received GET-PARAMETER " + name, user.events.expectReturn(SLE_OpType.sleOT_getParameter));
-            }
+            // no GET-PARAMETER: the jsle 1.1.2 RCF provider cannot encode its return (finding J1)
         }
         default -> {
             ICLTU_Start start = user.op(ICLTU_Start.class, SLE_OpType.sleOT_start);
@@ -212,7 +201,9 @@ class JsleInteropTest
             event.setEventQualifier(new byte[] { 1, 2, 3 });
             user.invoke(event);
             t.op("user received THROW-EVENT return", user.events.expectReturn(SLE_OpType.sleOT_throwEvent));
-            for (CLTU_ParameterName name : Enums.valid(CLTU_ParameterName.class))
+            // jsle encodes GET-PARAMETER returns with the version 4 CHOICE only (finding J2)
+            for (CLTU_ParameterName name : version >= 4 ? Enums.valid(CLTU_ParameterName.class)
+                    : List.<CLTU_ParameterName> of())
             {
                 ICLTU_GetParameter gp = user.op(ICLTU_GetParameter.class, SLE_OpType.sleOT_getParameter);
                 gp.setRequestedParameter(name);
@@ -259,10 +250,15 @@ class JsleInteropTest
                 try
                 {
                     providerSession(t, provider, si, service);
+                    exit = peer.finish();
                 }
                 finally
                 {
-                    exit = peer.finish();
+                    if (peer.alive())
+                    {
+                        exit = "killed, the test failed first";
+                    }
+                    peer.stop();
                     peerOutput = peer.output();
                 }
             }
