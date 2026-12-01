@@ -28,6 +28,7 @@ import ccsds.sle.api.isle.iutl.ISLE_UtilFactory;
 import esa.sle.impl.eapi.bld.ESLE_APIBuilder;
 import esa.sle.verification.support.CdsTime;
 import esa.sle.verification.support.RecordingReporter;
+import esa.sle.verification.support.Sii;
 import esa.sle.verification.support.TestTimeSource;
 
 /**
@@ -137,16 +138,22 @@ final class SleNode implements AutoCloseable
         return sii;
     }
 
+    /** The identifier the test harness uses for this service and version. */
+    ISLE_SII siiFor(SLE_ApplicationIdentifier service, int version) throws SleApiException
+    {
+        return Sii.forService(util(), service, version);
+    }
+
     /**
      * Creates a service instance with the common parameters set. Service specific parameters
      * are set by the caller before {@code configCompleted()}.
      */
-    ServiceInstance create(SLE_ApplicationIdentifier service, int version, String sii) throws SleApiException
+    ServiceInstance create(SLE_ApplicationIdentifier service, int version, ISLE_SII sii) throws SleApiException
     {
         ISLE_SIFactory factory = this.builder.getSIFactory();
         EventSink events = new EventSink(this.name);
         ISLE_SIAdmin admin = factory.createServiceInstance(ISLE_SIAdmin.class, service, version, this.role, events);
-        admin.setServiceInstanceId(sii(sii));
+        admin.setServiceInstanceId(sii);
         admin.setPeerIdentifier(this.role == SLE_AppRole.sleAR_provider ? ConfigFiles.USER_ID : ConfigFiles.PROVIDER_ID);
         admin.setProvisionPeriod(timeFromNow(-1), timeFromNow(24));
         if (this.role == SLE_AppRole.sleAR_provider)

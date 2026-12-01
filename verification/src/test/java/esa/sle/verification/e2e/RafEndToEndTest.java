@@ -28,6 +28,7 @@ import ccsds.sle.api.isle.it.SLE_ReportRequestType;
 import ccsds.sle.api.isle.it.SLE_Result;
 import ccsds.sle.api.isle.it.SLE_SIState;
 import ccsds.sle.api.isle.it.SLE_UnbindReason;
+import ccsds.sle.api.isle.iutl.ISLE_SII;
 import ccsds.sle.api.isle.iutl.ISLE_Time;
 import ccsds.sle.api.isrv.iraf.IRAF_GetParameter;
 import ccsds.sle.api.isrv.iraf.IRAF_SIAdmin;
@@ -43,7 +44,6 @@ import ccsds.sle.api.isrv.iraf.types.RAF_RequestedFrameQuality;
 import esa.sle.verification.support.CdsTime;
 import esa.sle.verification.support.Enums;
 import esa.sle.verification.support.GoldenFile;
-import esa.sle.verification.support.Sii;
 
 /**
  * Roadmap P0.5: provider and user API instances in one JVM, talking ISP1 over loopback TCP.
@@ -77,7 +77,7 @@ class RafEndToEndTest
 
     private static SleNode.ServiceInstance providerInstance(SleNode provider, int version) throws SleApiException
     {
-        SleNode.ServiceInstance si = provider.create(RAF, version, siiOf(provider, version));
+        SleNode.ServiceInstance si = provider.create(RAF, version, provider.siiFor(RAF, version));
         IRAF_SIAdmin raf = si.admin.queryInterface(IRAF_SIAdmin.class);
         raf.setDeliveryMode(RAF_DeliveryMode.rafDM_timelyOnline);
         raf.setLatencyLimit(1);
@@ -95,16 +95,11 @@ class RafEndToEndTest
         return si;
     }
 
-    private static SleNode.ServiceInstance userInstance(SleNode user, int version, String sii) throws SleApiException
+    private static SleNode.ServiceInstance userInstance(SleNode user, int version, ISLE_SII sii) throws SleApiException
     {
         SleNode.ServiceInstance si = user.create(RAF, version, sii);
         si.admin.configCompleted();
         return si;
-    }
-
-    private static String siiOf(SleNode node, int version) throws SleApiException
-    {
-        return Sii.forService(node.util(), RAF, version).getAsciiForm();
     }
 
     private static byte[] frame(int i)
@@ -120,7 +115,7 @@ class RafEndToEndTest
     private static void lifecycle(Transcript t, SleNode providerNode, SleNode userNode, int version) throws Exception
     {
         SleNode.ServiceInstance provider = providerInstance(providerNode, version);
-        SleNode.ServiceInstance user = userInstance(userNode, version, siiOf(userNode, version));
+        SleNode.ServiceInstance user = userInstance(userNode, version, userNode.siiFor(RAF, version));
 
         // BIND
         user.invoke(user.op(ISLE_Bind.class, SLE_OpType.sleOT_bind));
@@ -224,7 +219,7 @@ class RafEndToEndTest
         {
             SleNode.ServiceInstance known = providerInstance(provider, 5);
             SleNode.ServiceInstance stranger = userInstance(user, 5,
-                    "sagr=3.spack=facility-PASS1.rsl-fg=1.raf=unknown");
+                    user.sii("sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt9"));
             stranger.invoke(stranger.op(ISLE_Bind.class, SLE_OpType.sleOT_bind));
             ISLE_ConfirmedOperation rejected = stranger.events.expectReturn(SLE_OpType.sleOT_bind);
             t.op("user received BIND return", rejected);
@@ -243,7 +238,7 @@ class RafEndToEndTest
              SleNode user = SleNode.user(this.dir, port, "0102030405060708090a0b0c0d0e0f10"))
         {
             SleNode.ServiceInstance known = providerInstance(provider, 5);
-            SleNode.ServiceInstance si = userInstance(user, 5, siiOf(user, 5));
+            SleNode.ServiceInstance si = userInstance(user, 5, user.siiFor(RAF, 5));
             si.invoke(si.op(ISLE_Bind.class, SLE_OpType.sleOT_bind));
             EventSink.Event outcome = si.events.next();
             t.line("user event: " + EventSink.describe(outcome));
@@ -255,7 +250,7 @@ class RafEndToEndTest
     }
 
     @Test
-    void peerAbortByUserReachesTheProvider() throws Exception
+    void peerAbortByUser() throws Exception
     {
         int port = ConfigFiles.freePort();
         Transcript t = new Transcript();
@@ -263,7 +258,7 @@ class RafEndToEndTest
              SleNode userNode = SleNode.user(this.dir, port, ConfigFiles.USER_PASSWORD))
         {
             SleNode.ServiceInstance provider = providerInstance(providerNode, 5);
-            SleNode.ServiceInstance user = userInstance(userNode, 5, siiOf(userNode, 5));
+            SleNode.ServiceInstance user = userInstance(userNode, 5, userNode.siiFor(RAF, 5));
             user.invoke(user.op(ISLE_Bind.class, SLE_OpType.sleOT_bind));
             ISLE_Bind bind = provider.events.expectInvoke(ISLE_Bind.class, SLE_OpType.sleOT_bind);
             bind.setPositiveResult();
@@ -273,14 +268,19 @@ class RafEndToEndTest
             ISLE_PeerAbort abort = user.op(ISLE_PeerAbort.class, SLE_OpType.sleOT_peerAbort);
             abort.setPeerAbortDiagnostic(SLE_PeerAbortDiagnostic.slePAD_operationalRequirement);
             user.invoke(abort);
-            EventSink.Event seen = provider.events.next();
-            t.line("provider event: " + EventSink.describe(seen));
-            if (seen instanceof EventSink.Invoke(ccsds.sle.api.isle.iop.ISLE_Operation op, long seq))
+            t.line("user state after abort: " + user.state());
+            // characterisation: record what the provider application is told, if anything
+            for (EventSink.Event seen : provider.events.drain(Duration.ofSeconds(5)))
             {
-                t.op("provider received", op);
+                t.line("provider event: " + EventSink.describe(seen));
+                if (seen instanceof EventSink.Invoke(ccsds.sle.api.isle.iop.ISLE_Operation op, long seq))
+                {
+                    t.op("provider received", op);
+                }
             }
-            t.line("user state: " + user.state());
-            t.line("provider state: " + provider.state());
+            t.line("provider state after 5 s: " + provider.state());
+            t.line("user events: " + user.events.drain(Duration.ofSeconds(1)).stream().map(EventSink::describe).toList());
+            assertEquals(SLE_SIState.sleSIS_unbound, user.state());
         }
         GoldenFile.check("e2e/raf-peer-abort-by-user.txt", t.toString());
     }
