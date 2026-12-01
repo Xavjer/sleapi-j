@@ -76,7 +76,7 @@ class CltuEndToEndTest
     }
 
     /** Production parameters as in the harness procedure cltu1. */
-    private static void configure(ICLTU_SIAdmin admin)
+    static void configure(ICLTU_SIAdmin admin)
     {
         admin.setBitLockRequired(SLE_YesNo.sleYN_Yes);
         admin.setMaximumSlduLength(512);

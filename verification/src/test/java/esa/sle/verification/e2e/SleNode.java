@@ -93,6 +93,12 @@ final class SleNode implements AutoCloseable
             return this.initiate.getSIState();
         }
 
+        /** The service instance identifier in ASCII form, for peers outside this API. */
+        String sii()
+        {
+            return this.admin.getServiceInstanceIdentifier().getAsciiForm();
+        }
+
         /** configCompleted() with the API's own alarm messages in the failure. */
         void configCompleted()
         {
