@@ -185,9 +185,25 @@ Purpose: be able to prove later that nothing changed.
   *Accept:* RAF, RCF and CLTU interop green in CI.
   *Done as:* `verification/…/e2e/JsleInteropTest` with `org.yamcs:jsle:1.1.2` (LGPL, declared in its POM; used in tests only, never shipped). jsle ships ASN.1 classes with the same names as this library's, so its side runs in its own JVM (`src/jslePeer`, a scripted jsle provider or user). 21 cases: this library as user against a jsle provider (RAF, RCF, CLTU, versions 2 to 4, the versions jsle accepts) and a jsle user against this library as provider (versions 2 to 5). Each golden transcript under `verification/src/test/resources/golden/interop/` shows both sides. Where jsle itself fails, the test avoids the operation and says so (J1 to J3 below); where this library fails, the transcript records it (F11, F12).
 
-- [ ] **P0.7 Coverage report** (S)
+- [x] **P0.7 Coverage report** (S)
   JaCoCo over unit, end-to-end and harness runs; publish as CI artifact.
   *Accept:* report exists; blind spots listed in this file and either covered or accepted.
+  *Done as:* JaCoCo 0.8.15 in the verification build and a CI job `coverage` that merges the execution data of all jobs, prints line coverage per package and keeps the HTML report. Generated ASN.1 classes are left out. The JaCoCo agent slows the harness processes enough to change timing dependent outcomes, so harness coverage is measured only on request (`workflow_dispatch` with `harness_coverage`); pull requests measure the verification job. The 95 Tycho unit tests are not measured yet; they join in P1.1 when they run under Gradle.
+  Line coverage of the core (run 46757803882): 62.7 % from the verification tests alone, **69.3 %** (24 781 of 35 759 lines) with the harness.
+  Blind spots (below 60 %), accepted for now; a later step that changes one of these packages adds tests for it first:
+
+  | Package | Lines | What is not exercised |
+  |---|---|---|
+  | `esa.sle.impl.eapi.dfl` | 10 % | Default reporter and logger; replaced in P3.2 (`System.Logger`). |
+  | `esa.sle.impl.api.apipx.pxcs` | 51 % | The stand-alone communication server process (`slecs`); every test uses the in-process `LOCAL-` server. |
+  | `esa.sle.impl.api.apise.slese` | 53 % | Error paths of the service element (invalid states, configuration errors). |
+  | `esa.sle.impl.eapi.dcw` | 54 % | Parts of the down-call wrapper only the harness uses. |
+  | `esa.sle.impl.api.apipx.pxtml` | 54 % | Heartbeat timeouts, dead factor and TCP error handling. |
+  | `esa.sle.impl.api.apipx.pxdb` | 56 % | Rarely used configuration file keys and their error messages. |
+  | `esa.sle.impl.api.apiop.sleop` | 56 % | Printing and copying of operation fields not set in the scenarios. |
+  | `esa.sle.impl.api.apipx.pxspl` | 58 % | Proxy error paths (link loss during operations). |
+  | `esa.sle.impl.api.apiop.fspop` | 59 % | FSP directives (THROW-EVENT, INVOKE-DIRECTIVE variants). |
+  | `esa.sle.impl.eapi.bld` | 60 % | Builder error paths (double start, shutdown while bound, see F9). |
 
 ### Phase 1: replace Tycho, same Java level, same dependencies
 
@@ -410,3 +426,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-01 | P0.5 | End-to-end lifecycle of all five services in one JVM recorded and reproduced; findings F3 to F7 |
 | 2026-12-01 | P0.3 | 139 harness pairs recorded and reproduced in CI (one job per control folder, retries listed); findings F8 and F9, F4 not reproduced across processes |
 | 2026-12-01 | P0.6 | Interop with jsle 1.1.2 in both directions (21 cases: RAF, RCF, CLTU) recorded and reproduced; findings F11 and F12, jsle defects J1 to J4 |
+| 2026-12-02 | P0.7 | Coverage job in CI; core line coverage 62.7 % (verification), 69.3 % with harness; blind spots listed and accepted |
