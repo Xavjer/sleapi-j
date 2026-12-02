@@ -20,7 +20,7 @@ class SleConfigTest
         p.put("sle.local.password", "0011223344556677");
         p.put("sle.peer.GS1.password", "8899aabbccddeeff");
         p.put("sle.peer.GS1.authentication", "bind");
-        p.put("sle.peer.GS.2.password", "0102");
+        p.put("sle.peer.GS.2.password", "010203040506");
         p.put("sle.peer.GS.2.authentication", "NONE");
         p.put("sle.responder-port.GS1_TM.host", "gs1.example.org");
         p.put("sle.responder-port.GS1_TM.port", "5100");
@@ -106,9 +106,23 @@ class SleConfigTest
     void valuesThatWouldBreakTheFileFormatAreRejected()
     {
         assertThrows(IllegalArgumentException.class, () -> ConfigFiles.userProxy(SleConfig.builder()
-                .local("MCS } LOCAL_ID = X", Secret.hex("00"))
-                .peer("GS1", Secret.hex("01"), Authentication.NONE)
+                .local("MCS}X", Secret.hex("000000000000"))
+                .peer("GS1", Secret.hex("010101010101"), Authentication.NONE)
                 .responderPort("P", "h", 1)
                 .build()));
+    }
+
+    @Test
+    void identifiersAndPasswordsHaveTheLengthsOfTheApi()
+    {
+        Secret secret = Secret.hex("000102030405");
+        assertThrows(IllegalArgumentException.class, () -> Secret.hex("0001020304"));
+        assertThrows(IllegalArgumentException.class, () -> Secret.of(new byte[17]));
+        assertThrows(IllegalArgumentException.class, () -> new Peer("GS", secret, Authentication.NONE));
+        assertThrows(IllegalArgumentException.class, () -> SleConfig.builder()
+                .local("A-VERY-LONG-USER-ID", secret)
+                .peer("GS1", secret, Authentication.NONE)
+                .responderPort("P", "h", 1)
+                .build());
     }
 }

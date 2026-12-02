@@ -68,18 +68,69 @@ that is back pressure towards the provider, in timely online delivery the provid
 and reports it with `ReturnEvent.DataDiscarded`. An exception thrown by a listener is logged and
 does not reach the API.
 
+The provider side has the same shape: `SleProvider` holds the service instances of a station,
+policies decide on BIND, START and each CLTU, packet or directive, and the station application
+reports what happened. A CLTU station:
+
+```java
+BlockingQueue<CltuProvider.ReceivedCltu> uplink = new LinkedBlockingQueue<>();
+try (SleProvider station = SleProvider.start(stationConfig);
+     CltuProvider cltu = station.cltu(InstanceConfig.of("sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1"),
+                                      CltuProviderSettings.defaults()))
+{
+    // sequence and buffer are checked before; empty accepts, a rejection carries its diagnostic
+    cltu.onCltu(received -> uplink.offer(received) ? Optional.empty()
+            : Optional.of(CltuProvider.TransferRejection.UNABLE_TO_STORE));
+    CltuProvider.ReceivedCltu next = uplink.take();
+    cltu.radiationStarted(next.id(), Instant.now());
+    radiate(next.data());
+    cltu.radiated(next.id(), Instant.now());   // the user gets the notification it asked for
+}
+```
+
+`station.raf(...)`, `rcf`, `rocf` and `fsp` give the other services; `transferData` of a return
+provider blocks while the user's buffer is full in complete online delivery.
+
+### Testing a client
+
+`esa.sle.java.api.testing` runs a provider in the test JVM on a free port of 127.0.0.1, with
+generated identifiers and passwords and the matching user configuration, so an application can
+test its SLE client without a ground station. With JUnit:
+
+```java
+@RegisterExtension
+static final SleProviderExtension SLE = SleProviderExtension.perClass();
+
+@Test
+void archivesFrames() throws Exception
+{
+    try (RafProvider station = SLE.provider().raf(InstanceConfig.of(SII), ReturnProviderSettings.timelyOnline()))
+    {
+        Archiver archiver = new Archiver(SLE.userConfig(), SII);   // the application under test
+        archiver.connect();
+        station.transferData(frame);
+        // ... assert on what the archiver stored ...
+    }
+}
+```
+
+`SleProviderExtension.perTest()` gives each test its own provider; test methods may take
+`SleProvider`, `SleUser` or `SleTestEnvironment` parameters. Without JUnit,
+`SleTestEnvironment.start()` does the same in a try-with-resources block.
+
 ### Modules
 
 | Module | Content |
 |---|---|
-| `esa.sle.java.api.client` | Simplified API for the user side of all five services (`esa.sle.client`): typed configuration, futures, records |
+| `esa.sle.java.api.client` | Simplified API for the user and the provider side of all five services (`esa.sle.client`): typed configuration, futures, records, policies |
+| `esa.sle.java.api.testing` | Test support: a provider in the test JVM and a JUnit extension around it (`esa.sle.testing`); not an OSGi bundle |
 | `esa.sle.java.api.core` | CCSDS SLE API interfaces, ESA implementation, ASN.1 classes generated at build time |
 | `esa.sle.java.api.si.config` | Service instance descriptors and their file parser |
 | `esa.sle.java.api.osgi` | Optional OSGi integration: library instance and service loader as DS components, service instance repository |
 | `esa.sle.java.api.core.test.harness` | ESA's test harness `THApiexe` and the control procedures in `procedures/` |
 | `verification` | Tests of the jars above (golden PDUs, end to end sessions, interop with yamcs/jsle, harness procedures, OSGi resolution); not shipped |
 
-All jars are OSGi bundles. Documents of the original release (reference manual, release notes, test
+All other jars are OSGi bundles. Documents of the original release (reference manual, release notes, test
 specification) are in `docs/`, licences of the dependencies in `licenses/`.
 
 ### Build

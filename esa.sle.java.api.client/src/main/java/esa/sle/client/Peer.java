@@ -13,5 +13,6 @@ public record Peer(String id, Secret password, Authentication authentication)
         Objects.requireNonNull(id, "id");
         Objects.requireNonNull(password, "password");
         Objects.requireNonNull(authentication, "authentication");
+        SleConfig.checkId(id);
     }
 }

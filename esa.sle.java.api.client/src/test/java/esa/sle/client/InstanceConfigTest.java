@@ -16,8 +16,8 @@ class InstanceConfigTest
     private static SleConfig one()
     {
         return SleConfig.builder()
-                .local("MCS", Secret.hex("00"))
-                .peer("GS1", Secret.hex("01"), Authentication.BIND)
+                .local("MCS", Secret.hex("000000000000"))
+                .peer("GS1", Secret.hex("010101010101"), Authentication.BIND)
                 .responderPort("GS1_TM", "gs1", 5100)
                 .build();
     }
@@ -25,9 +25,9 @@ class InstanceConfigTest
     private static SleConfig two()
     {
         return SleConfig.builder()
-                .local("MCS", Secret.hex("00"))
-                .peer("GS1", Secret.hex("01"), Authentication.BIND)
-                .peer("GS2", Secret.hex("02"), Authentication.BIND)
+                .local("MCS", Secret.hex("000000000000"))
+                .peer("GS1", Secret.hex("010101010101"), Authentication.BIND)
+                .peer("GS2", Secret.hex("020202020202"), Authentication.BIND)
                 .responderPort("GS1_TM", "gs1", 5100)
                 .responderPort("GS2_TM", "gs2", 5100)
                 .build();

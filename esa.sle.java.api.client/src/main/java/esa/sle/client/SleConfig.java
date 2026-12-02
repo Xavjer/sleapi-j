@@ -19,6 +19,7 @@ public record SleConfig(String localId, Secret localPassword, List<Peer> peers, 
     {
         Objects.requireNonNull(localId, "localId");
         Objects.requireNonNull(localPassword, "localPassword");
+        checkId(localId);
         peers = List.copyOf(peers);
         responderPorts = List.copyOf(responderPorts);
         if (peers.isEmpty())
@@ -28,6 +29,15 @@ public record SleConfig(String localId, Secret localPassword, List<Peer> peers, 
         if (responderPorts.isEmpty())
         {
             throw new IllegalArgumentException("no responder port");
+        }
+    }
+
+    /** Identifiers of applications have 3 to 16 characters in the API's configuration. */
+    static void checkId(String id)
+    {
+        if (id.length() < 3 || id.length() > 16)
+        {
+            throw new IllegalArgumentException("an identifier has 3 to 16 characters: '" + id + "'");
         }
     }
 

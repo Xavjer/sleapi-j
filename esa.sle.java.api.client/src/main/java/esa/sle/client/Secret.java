@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.HexFormat;
 
 /**
- * A password of the ISP1 authentication, as bytes. {@link #toString()} never shows it.
+ * A password of the ISP1 authentication, 6 to 16 octets. {@link #toString()} never shows it.
  */
 public final class Secret
 {
@@ -12,9 +12,10 @@ public final class Secret
 
     private Secret(byte[] bytes)
     {
-        if (bytes.length == 0)
+        // what the API's configuration takes, checked here so the error names the cause
+        if (bytes.length < 6 || bytes.length > 16)
         {
-            throw new IllegalArgumentException("empty password");
+            throw new IllegalArgumentException("a password has 6 to 16 octets, not " + bytes.length);
         }
         this.bytes = bytes.clone();
     }

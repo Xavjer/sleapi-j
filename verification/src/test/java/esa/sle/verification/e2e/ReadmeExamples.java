@@ -1,20 +1,27 @@
 package esa.sle.verification.e2e;
 
 import java.time.Instant;
+import java.util.Optional;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 
 import esa.sle.client.Authentication;
 import esa.sle.client.CltuEvent;
+import esa.sle.client.CltuProvider;
+import esa.sle.client.CltuProviderSettings;
 import esa.sle.client.CltuReceipt;
 import esa.sle.client.CltuUser;
+import esa.sle.client.InstanceConfig;
 import esa.sle.client.RafStart;
 import esa.sle.client.RafUser;
 import esa.sle.client.ReturnEvent;
 import esa.sle.client.Secret;
 import esa.sle.client.SleConfig;
+import esa.sle.client.SleProvider;
 import esa.sle.client.SleUser;
 
 /**
- * The quick start of the README, kept here so that the build compiles it. Not run: it needs a
+ * The quick start and the provider example of the README, kept here so that the build compiles it. Not run: it needs a
  * ground station. Keep both in step.
  */
 final class ReadmeExamples
@@ -57,6 +64,28 @@ final class ReadmeExamples
                 cltu.unbind().join();
             }
         }
+    }
+
+    static void cltuStation(SleConfig stationConfig) throws InterruptedException
+    {
+        BlockingQueue<CltuProvider.ReceivedCltu> uplink = new LinkedBlockingQueue<>();
+        try (SleProvider station = SleProvider.start(stationConfig);
+             CltuProvider cltu = station.cltu(InstanceConfig.of("sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1"),
+                                              CltuProviderSettings.defaults()))
+        {
+            // sequence and buffer are checked before; empty accepts, a rejection carries its diagnostic
+            cltu.onCltu(received -> uplink.offer(received) ? Optional.empty()
+                    : Optional.of(CltuProvider.TransferRejection.UNABLE_TO_STORE));
+            CltuProvider.ReceivedCltu next = uplink.take();
+            cltu.radiationStarted(next.id(), Instant.now());
+            radiate(next.data());
+            cltu.radiated(next.id(), Instant.now()); // the user gets the notification it asked for
+        }
+    }
+
+    private static void radiate(byte[] cltu)
+    {
+        log(cltu.length);
     }
 
     private static void archive(Instant earthReceiveTime, byte[] data)
