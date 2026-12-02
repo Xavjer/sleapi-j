@@ -6,6 +6,7 @@ plugins {
 dependencies {
     implementation(libs.bnd.gradle)
     implementation(libs.cyclonedx.gradle)
+    implementation(libs.errorprone.gradle)
 }
 
 tasks.withType<JavaCompile>().configureEach {
@@ -22,6 +23,10 @@ gradlePlugin {
         register("asn1") {
             id = "sle.asn1"
             implementationClass = "esa.sle.build.Asn1Plugin"
+        }
+        register("strictChecks") {
+            id = "sle.strict-checks"
+            implementationClass = "esa.sle.build.StrictChecksPlugin"
         }
         register("osgi") {
             id = "sle.osgi"

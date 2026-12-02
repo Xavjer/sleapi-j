@@ -3,6 +3,11 @@
 // without a ground station. JUnit is the consumer's: compile only here.
 plugins {
     id("sle.java-library")
+    id("sle.strict-checks")
+}
+
+strictChecks {
+    nullSafePackages = listOf("esa.sle.testing")
 }
 
 dependencies {
