@@ -1,5 +1,6 @@
 package esa.sle.verification.harness;
 
+import java.time.DateTimeException;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -49,6 +50,9 @@ final class Transcripts
     /** Times this close to the real date come from the system clock. */
     private static final int NEAR_TODAY_DAYS = 31;
 
+    /** A date without time of day, such as the end of a provision period ({@code Stop Time : 2026-12-08}). */
+    private static final Pattern DATE = Pattern.compile("(?<![\\d-])(\\d{4})-(\\d{2})-(\\d{2})(?![\\dT:-])");
+
     private static final DateTimeFormatter DAY_OF_YEAR = DateTimeFormatter.ofPattern("uuuu-DDD'T'HH:mm:ss");
 
     /** A run takes a few minutes; this is how far after the reference time a clock reading is masked. */
@@ -62,7 +66,8 @@ final class Transcripts
     /**
      * Standard output of a harness process. With a reference time, readings of the (shifted) harness
      * clock between one minute before and {@link #CLOCK_WINDOW} after it become {@code <clock>}, and so
-     * do times within {@link #NEAR_TODAY_DAYS} days of the real date.
+     * do times within {@link #NEAR_TODAY_DAYS} days of the real date. Dates without a time of day that
+     * close to the real date become {@code <date>}.
      */
     static String normalise(String output, LocalDateTime reference)
     {
@@ -88,6 +93,7 @@ final class Transcripts
             {
                 l = maskClock(l, reference);
             }
+            l = maskDate(l);
             offsetFollows = l.equals("Offset:");
             out.add(l);
         }
@@ -106,6 +112,28 @@ final class Transcripts
             long daysFromToday = ChronoUnit.DAYS.between(t.toLocalDate(), LocalDate.now(ZoneOffset.UTC));
             boolean today = Math.abs(daysFromToday) <= NEAR_TODAY_DAYS;
             return fromClock || today ? "<clock>" : Matcher.quoteReplacement(m.group());
+        });
+    }
+
+    /**
+     * Dates near the real date come from the system clock: the provision periods in control-v4/fsp* and
+     * control-v51 end a week after the day the procedure runs. Masked so the transcripts do not change
+     * at midnight.
+     */
+    private static String maskDate(String line)
+    {
+        return DATE.matcher(line).replaceAll(m -> {
+            LocalDate date;
+            try
+            {
+                date = LocalDate.of(Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)), Integer.parseInt(m.group(3)));
+            }
+            catch (DateTimeException e)
+            {
+                return Matcher.quoteReplacement(m.group());
+            }
+            long daysFromToday = ChronoUnit.DAYS.between(date, LocalDate.now(ZoneOffset.UTC));
+            return Math.abs(daysFromToday) <= NEAR_TODAY_DAYS ? "<date>" : Matcher.quoteReplacement(m.group());
         });
     }
 

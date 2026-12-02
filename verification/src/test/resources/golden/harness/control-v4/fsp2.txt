@@ -154,7 +154,7 @@ Role           : provider
 Peer Identifier: tester1
 Return Timeout : tester1
 Start Time     : 2019-01-01
-Stop Time      : 2026-12-08
+Stop Time      : <date>
 Config completed: false
 Max buffer size       : 60000
 Max Packet length     : 500
@@ -349,7 +349,7 @@ Role           : user
 Peer Identifier: tester1
 Return Timeout : tester1
 Start Time     : 2019-01-01
-Stop Time      : 2026-12-08
+Stop Time      : <date>
 Config completed: false
 Interface IFSP_SIAdmin not available
 Interface IFSP_FOPMonitor not available
