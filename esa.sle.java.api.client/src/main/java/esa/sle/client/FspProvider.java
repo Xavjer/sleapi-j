@@ -53,6 +53,8 @@ import ccsds.sle.api.isrv.ifsp.types.FSP_TimeoutType;
 import ccsds.sle.api.isrv.ifsp.types.FSP_TransferDataDiagnostic;
 import ccsds.sle.api.isrv.ifsp.types.FSP_TransmissionMode;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Forward Space Packet, provider side (CCSDS 912.3). The provider checks that packets come in
  * sequence, are TC space packets of a permitted APID and fit the buffer it accounts for; the
@@ -616,7 +618,7 @@ public final class FspProvider extends ProviderInstance
                 }
             }
         }
-        FspPacket packet = null;
+        @Nullable FspPacket packet = null;
         if (!refused && rejection.isEmpty())
         {
             packet = packet(td, data);
@@ -624,7 +626,8 @@ public final class FspProvider extends ProviderInstance
         }
         synchronized (this.account)
         {
-            if (!refused && rejection.isEmpty())
+            // packet is set exactly when the API and the checks above let it through
+            if (packet != null && rejection.isEmpty())
             {
                 this.stored.put(id, new Stored(packet.mode(), data.length, packet.notifications()));
                 this.bufferUsed += data.length;
@@ -650,7 +653,7 @@ public final class FspProvider extends ProviderInstance
             rejection = id != this.expectedDirectiveId ? Optional.of(DirectiveRejection.OUT_OF_SEQUENCE)
                     : Optional.empty();
         }
-        FspDirective directive = null;
+        @Nullable FspDirective directive = null;
         if (rejection.isEmpty())
         {
             try
@@ -664,12 +667,12 @@ public final class FspProvider extends ProviderInstance
         }
         if (rejection.isEmpty())
         {
-            rejection = decide(this.directivePolicy, new ReceivedDirective(id, directive),
-                               DirectiveRejection.DIRECTIVE_ERROR);
+            rejection = directive == null ? Optional.of(DirectiveRejection.DIRECTIVE_ERROR)
+                    : decide(this.directivePolicy, new ReceivedDirective(id, directive), DirectiveRejection.DIRECTIVE_ERROR);
         }
         synchronized (this.account)
         {
-            if (rejection.isEmpty())
+            if (directive != null && rejection.isEmpty())
             {
                 this.directives.put(id, directive);
                 this.expectedDirectiveId++;
@@ -728,7 +731,7 @@ public final class FspProvider extends ProviderInstance
     /** Guarded by {@link #account}: a whole TC space packet of a permitted APID (CCSDS 133.0). */
     private Optional<TransferRejection> packetCheck(byte[] data)
     {
-        if (data.length < 7 || ((data[4] & 0xFF) << 8 | data[5] & 0xFF) + 7 != data.length)
+        if (data.length < 7 || (((data[4] & 0xFF) << 8) | (data[5] & 0xFF)) + 7 != data.length)
         {
             return Optional.of(TransferRejection.UNABLE_TO_PROCESS);
         }
@@ -740,7 +743,7 @@ public final class FspProvider extends ProviderInstance
         {
             return Optional.of(TransferRejection.INCORRECT_PACKET_TYPE);
         }
-        int apid = (data[0] & 0x07) << 8 | data[1] & 0xFF;
+        int apid = ((data[0] & 0x07) << 8) | (data[1] & 0xFF);
         if (!this.settings.apids().contains(apid))
         {
             return Optional.of(TransferRejection.INVALID_PACKET_APID);
@@ -835,9 +838,9 @@ public final class FspProvider extends ProviderInstance
         }
     }
 
-    private static Instant instant(ISLE_Time time)
+    private static @Nullable Instant instant(@Nullable ISLE_Time time)
     {
-        return time == null ? null : CdsTimes.toInstant(time);
+        return CdsTimes.toInstantOrNull(time);
     }
 
     private static FSP_TransferDataDiagnostic diagnostic(TransferRejection r)
@@ -884,8 +887,8 @@ public final class FspProvider extends ProviderInstance
         {
             notifications.add(FspPacket.Notification.ACKNOWLEDGED);
         }
-        Instant earliest = instant(td.getEarliestProdTime());
-        Instant latest = instant(td.getLatestProdTime());
+        @Nullable Instant earliest = instant(td.getEarliestProdTime());
+        @Nullable Instant latest = instant(td.getLatestProdTime());
         return new FspPacket(data, mode, td.getMapIdUsed() ? OptionalInt.of((int) td.getMapId()) : OptionalInt.empty(),
                              td.getBlocking() == SLE_YesNo.sleYN_Yes, earliest, latest,
                              Duration.ofNanos(Math.multiplyExact(td.getDelayTime(), 1_000L)), notifications);

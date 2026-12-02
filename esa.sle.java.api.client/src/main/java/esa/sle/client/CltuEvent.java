@@ -4,6 +4,8 @@ import java.time.Instant;
 import java.util.Optional;
 import java.util.OptionalLong;
 
+import org.jspecify.annotations.Nullable;
+
 /** Notifications and status reports of a CLTU provider. */
 public sealed interface CltuEvent
 {
@@ -27,7 +29,7 @@ public sealed interface CltuEvent
      *
      * @param radiationStart {@code null} if the provider did not give it
      */
-    record Radiated(long cltuId, Instant radiationStart, Instant radiationStop) implements CltuEvent
+    record Radiated(long cltuId, @Nullable Instant radiationStart, @Nullable Instant radiationStop) implements CltuEvent
     {
     }
 
@@ -61,6 +63,8 @@ public sealed interface CltuEvent
     }
 
     /**
+     * The answer to SCHEDULE-STATUS-REPORT.
+     *
      * @param lastProcessed the CLTU processed last, empty if none yet
      * @param lastProcessedStatus its status
      * @param lastRadiated the CLTU radiated last, empty if none yet

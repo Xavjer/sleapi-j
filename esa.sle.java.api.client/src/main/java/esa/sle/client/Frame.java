@@ -16,6 +16,7 @@ import java.util.Objects;
  * @param data the frame
  * @param privateAnnotation provider specific, empty if none
  */
+@SuppressWarnings("ArrayRecordComponent") // copied in and out, compared by content
 public record Frame(Instant earthReceiveTime, String antennaId, int dataLinkContinuity, Quality quality, byte[] data,
         byte[] privateAnnotation)
 {

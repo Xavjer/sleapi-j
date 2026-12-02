@@ -1703,7 +1703,7 @@ public class EE_SYSTST_CLTUSIClient extends EE_SYSTST_SIClient implements ISLE_T
 
         for (int i = 0; i < T_CLTUCmd.T_CLTUCmd_Max.getCode(); i++)
         {
-            System.out.println("   " + this.helpCommand[i]);
+            System.out.println("   " + String.join(" ", this.helpCommand[i]));
         }
         System.out.println();
     }

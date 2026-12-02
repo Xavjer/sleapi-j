@@ -310,6 +310,7 @@ public class EE_DurationTest
      * . Still to implement <= and >=
      */
     @Test
+    @SuppressWarnings({ "CompareToZero", "SelfComparison" }) // pins the values compareTo returns, itself included
     public final void testCompareTo()
     {
         EE_Duration a = new EE_Duration(800, 1, EE_TIME_Prec.eeTIME_PrecTENMILLISEC);

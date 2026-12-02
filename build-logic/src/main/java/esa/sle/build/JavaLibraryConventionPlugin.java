@@ -9,6 +9,7 @@ import org.gradle.api.artifacts.Configuration;
 import org.gradle.api.artifacts.VersionCatalog;
 import org.gradle.api.artifacts.VersionCatalogsExtension;
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier;
+import org.gradle.api.plugins.ExtensionAware;
 import org.gradle.api.plugins.JavaLibraryPlugin;
 import org.gradle.api.plugins.JavaPlugin;
 import org.gradle.api.plugins.JavaPluginExtension;
@@ -16,6 +17,8 @@ import org.gradle.api.tasks.bundling.AbstractArchiveTask;
 import org.gradle.api.tasks.compile.JavaCompile;
 import org.gradle.api.tasks.testing.Test;
 import org.gradle.jvm.toolchain.JavaLanguageVersion;
+
+import net.ltgt.gradle.errorprone.ErrorProneOptions;
 
 /**
  * {@code sle.java-library}: a Java library of this repository.
@@ -47,12 +50,25 @@ public final class JavaLibraryConventionPlugin implements Plugin<Project>
             compile.getOptions().getCompilerArgs().addAll(List.of("-Xlint:all,-this-escape", "-Werror"));
         });
 
+        // P3.6: Error Prone. The code taken over from 5.1.8 gets the checks of error level only;
+        // new modules apply sle.strict-checks for all of them and NullAway. Generated ASN.1 code is
+        // left out.
+        project.getPluginManager().apply("net.ltgt.errorprone");
+        VersionCatalog catalog = project.getExtensions().getByType(VersionCatalogsExtension.class).named("libs");
+        project.getDependencies().add("errorprone", catalog.findLibrary("errorprone-core").orElseThrow());
+        project.getTasks().withType(JavaCompile.class).configureEach(compile -> {
+            ErrorProneOptions errorProne = errorProne(compile);
+            errorProne.getDisableWarningsInGeneratedCode().set(true);
+            errorProne.getExcludedPaths().set(".*/build/generated/.*");
+            errorProne.getDisableAllWarnings().convention(true);
+        });
+
         project.getTasks().withType(AbstractArchiveTask.class).configureEach(archive -> {
             archive.setPreserveFileTimestamps(false);
             archive.setReproducibleFileOrder(true);
         });
 
-        VersionCatalog libs = project.getExtensions().getByType(VersionCatalogsExtension.class).named("libs");
+        VersionCatalog libs = catalog;
         project.getDependencies().add("testImplementation",
                                       project.getDependencies().platform(libs.findLibrary("junit-bom").orElseThrow()));
         project.getDependencies().add("testImplementation", libs.findLibrary("junit-jupiter").orElseThrow());
@@ -70,5 +86,10 @@ public final class JavaLibraryConventionPlugin implements Plugin<Project>
                     .getFiles()
                     .getFiles()));
         });
+    }
+
+    static ErrorProneOptions errorProne(JavaCompile compile)
+    {
+        return ((ExtensionAware) compile.getOptions()).getExtensions().getByType(ErrorProneOptions.class);
     }
 }

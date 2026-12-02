@@ -19,7 +19,11 @@ public sealed interface MuxControl
         }
     }
 
-    /** @param channel the MAP or virtual channel */
+    /**
+     * The priority of one channel.
+     *
+     * @param channel the MAP or virtual channel
+     */
     record Priority(int channel, int priority)
     {
     }

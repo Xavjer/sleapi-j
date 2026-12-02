@@ -14,6 +14,7 @@ import java.util.Objects;
  * @param data the four octets of the OCF (a CLCW or another control word)
  * @param privateAnnotation provider specific, empty if none
  */
+@SuppressWarnings("ArrayRecordComponent") // copied in and out, compared by content
 public record ControlWord(Instant earthReceiveTime, String antennaId, int dataLinkContinuity, byte[] data,
         byte[] privateAnnotation)
 {

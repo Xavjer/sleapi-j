@@ -10,6 +10,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.TreeMap;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Everything a user application needs besides its service instances: its own identity, the peers
  * it talks to and the responder ports of the providers. Replaces the service element and proxy
@@ -198,9 +200,9 @@ public record SleConfig(String localId, Secret localPassword, List<Peer> peers, 
 
     public static final class Builder
     {
-        private String localId;
+        private @Nullable String localId;
 
-        private Secret localPassword;
+        private @Nullable Secret localPassword;
 
         private final List<Peer> peers = new ArrayList<>();
 
@@ -238,6 +240,10 @@ public record SleConfig(String localId, Secret localPassword, List<Peer> peers, 
 
         public SleConfig build()
         {
+            if (this.localId == null || this.localPassword == null)
+            {
+                throw new IllegalStateException("local(id, password) is required");
+            }
             return new SleConfig(this.localId, this.localPassword, this.peers, this.responderPorts);
         }
     }

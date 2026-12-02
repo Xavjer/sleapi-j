@@ -14,6 +14,8 @@ import esa.sle.client.SleConfig;
 import esa.sle.client.SleProvider;
 import esa.sle.client.SleUser;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * JUnit extension around a {@link SleTestEnvironment}: an SLE provider in the test JVM on a free
  * port, for the test class or for each test.
@@ -40,7 +42,7 @@ public final class SleProviderExtension
 {
     private final boolean perClass;
 
-    private volatile SleTestEnvironment environment;
+    private volatile @Nullable SleTestEnvironment environment;
 
     /** Classes running, the outer one and its {@code @Nested} ones; guarded by {@code this}. */
     private int classes;

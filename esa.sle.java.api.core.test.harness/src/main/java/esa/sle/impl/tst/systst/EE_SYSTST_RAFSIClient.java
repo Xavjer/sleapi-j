@@ -614,7 +614,7 @@ public class EE_SYSTST_RAFSIClient extends EE_SYSTST_SIClient
 
         for (int i = 0; i < T_RAFCmd.T_RAFCmd_Max.getCode(); i++)
         {
-            System.out.println("   " + this.helpCommand[i]);
+            System.out.println("   " + String.join(" ", this.helpCommand[i]));
         }
         System.out.println();
     }

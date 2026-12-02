@@ -4,13 +4,15 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.OptionalInt;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Arguments of a ROCF START: the channel, which control words, for CLCWs optionally the TC
  * virtual channel they report on, and whether every control word or only changes are delivered.
  * For offline delivery (online optional) the period of earth receive times; {@code null} leaves
  * an end open.
  */
-public record RocfStart(Instant startTime, Instant stopTime, Gvcid gvcid, ControlWords controlWords,
+public record RocfStart(@Nullable Instant startTime, @Nullable Instant stopTime, Gvcid gvcid, ControlWords controlWords,
         OptionalInt tcVirtualChannel, UpdateMode updateMode)
 {
     public enum ControlWords
@@ -67,7 +69,7 @@ public record RocfStart(Instant startTime, Instant stopTime, Gvcid gvcid, Contro
                              UpdateMode.CHANGE_BASED);
     }
 
-    public RocfStart between(Instant start, Instant stop)
+    public RocfStart between(@Nullable Instant start, @Nullable Instant stop)
     {
         return new RocfStart(start, stop, this.gvcid, this.controlWords, this.tcVirtualChannel, this.updateMode);
     }

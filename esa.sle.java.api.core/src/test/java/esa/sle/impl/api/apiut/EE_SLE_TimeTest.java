@@ -191,4 +191,24 @@ public class EE_SLE_TimeTest
         assertEquals(timeAux.compareTo(time), -1);
         assertEquals(timeAux.compareTo(timeAux2), 0);
     }
+
+    /** F30: the digits after the milliseconds were read as picoseconds instead of being scaled. */
+    @Test
+    public void subMillisecondDigits() throws SleApiException
+    {
+        EE_SLE_Time t = new EE_SLE_Time(new EE_SLE_TimeSource());
+        t.setDateAndTime("2026-12-02T10:00:00.123456");
+        byte[] cds = t.getCDS();
+        assertEquals(456, ((cds[6] & 0xFF) << 8) | (cds[7] & 0xFF));
+
+        t.setDateAndTime("2026-12-02T10:00:00.1234567");
+        byte[] pico = t.getCDSToPicosecondsRes();
+        long ps = ((long) (pico[6] & 0xFF) << 24) | ((pico[7] & 0xFF) << 16) | ((pico[8] & 0xFF) << 8) | (pico[9] & 0xFF);
+        assertEquals(456_700_000L, ps);
+
+        t.setDateAndTime("2026-12-02T10:00:00.123456789012");
+        pico = t.getCDSToPicosecondsRes();
+        ps = ((long) (pico[6] & 0xFF) << 24) | ((pico[7] & 0xFF) << 16) | ((pico[8] & 0xFF) << 8) | (pico[9] & 0xFF);
+        assertEquals(456_789_012L, ps);
+    }
 }
