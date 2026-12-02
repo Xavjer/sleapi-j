@@ -151,7 +151,7 @@ Role           : provider
 Peer Identifier: tester1
 Return Timeout : tester1
 Start Time     : 2019-09-05
-Stop Time      : 2026-12-08
+Stop Time      : <date>
 Config completed: false
 Max buffer size       : 1000000
 Max Packet length     : 500
@@ -226,7 +226,7 @@ Role           : provider
 Peer Identifier: tester1
 Return Timeout : tester1
 Start Time     : 2019-09-05
-Stop Time      : 2026-12-08
+Stop Time      : <date>
 Config completed: false
 Max buffer size       : 512000
 Max Packet length     : 500

@@ -1,7 +1,8 @@
 # Job 'tycho': baseline build of the unmodified upstream code (roadmap P0.2),
 # exactly as documented upstream (Maven 3.8.x, Java 11). Removed in P1.4.
+# Job 'gradle': the main build (P1.1); job 'compare' checks its jars against Tycho's.
 # Job 'verification': Phase 0 safety net (P0.4 to P0.7) run against the
-# jars of the baseline build, on Java 25.
+# jars of the Gradle build, on Java 25.
 # Job 'harness': the ESA harness procedures (P0.3), one job per control folder.
 # Job 'coverage': JaCoCo over the verification and harness jobs (P0.7).
 name: ci
@@ -32,6 +33,108 @@ env:
   MAVEN_VERSION: 3.8.8
 
 jobs:
+  gradle:
+    name: Gradle build (JDK 21, release 8)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # The wrapper (gradle/wrapper) is validated against Gradle's published checksums.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: Build and run unit tests
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew build --stacktrace && exit 0
+            sleep $((attempt * 60))
+          done
+          exit 1
+
+      # P1.2: the ASN.1 compiler and ANTLR are build tools, not runtime dependencies
+      - name: Check the runtime classpath
+        run: |
+          ./gradlew -q :esa.sle.java.api.core:dependencies --configuration runtimeClasspath | tee "$RUNNER_TEMP/runtime.txt"
+          if grep -E 'jasn1-compiler|antlr' "$RUNNER_TEMP/runtime.txt"; then exit 1; fi
+
+      - name: Upload generated ASN.1 sources
+        uses: actions/upload-artifact@v6
+        with:
+          name: gradle-generated
+          path: esa.sle.java.api.core/build/generated/sources/asn1/java/main/
+
+      # Same layout as the Tycho artifact, so the verification build tests these jars unchanged.
+      - name: Stage jars
+        run: |
+          for p in esa.sle.java.api.core esa.sle.java.api.core.test.harness esa.sle.sicf.si.descriptors \
+                   esa.sle.sicf.si.parser.file esa.sle.osgi esa.sle.service.loader esa.sle.si.repository; do
+            mkdir -p "staged/$p/target"
+            cp "$p/build/libs/$p-5.1.8.jar" "staged/$p/target/"
+          done
+          find staged -name '*.jar' | sort
+
+      - name: Upload jars
+        uses: actions/upload-artifact@v6
+        with:
+          name: gradle-jars
+          path: staged/
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: gradle-test-reports
+          path: '*/build/reports/tests/'
+          if-no-files-found: ignore
+
+  # P1.1 acceptance: the Gradle jars hold the same entries as the Tycho jars, apart from listed ones.
+  compare:
+    name: Compare Gradle and Tycho jars
+    needs: [tycho, gradle]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Fetch Tycho jars
+        uses: actions/download-artifact@v7
+        with:
+          name: baseline-jars
+          path: tycho
+
+      - name: Fetch Gradle jars
+        uses: actions/download-artifact@v7
+        with:
+          name: gradle-jars
+          path: gradle-jars
+
+      - name: Fetch generated sources of both builds
+        uses: actions/download-artifact@v7
+        with:
+          pattern: '*-generated'
+          path: generated
+
+      # P1.2: same jASN1 version, same modules, so the same sources
+      - name: Compare generated ASN.1 sources
+        run: |
+          echo "$(find generated/tycho-generated -name '*.java' | wc -l) Tycho, $(find generated/gradle-generated -name '*.java' | wc -l) Gradle"
+          diff -r generated/tycho-generated generated/gradle-generated
+
+      - name: Compare entries and manifests
+        if: always()
+        run: .github/scripts/compare-jars.sh tycho gradle-jars
+
   tycho:
     name: Tycho build (Java 11, Maven 3.8)
     runs-on: ubuntu-24.04
@@ -76,6 +179,14 @@ jobs:
         with:
           name: baseline-jars
           path: '*/target/*.jar'
+          if-no-files-found: warn
+
+      - name: Upload generated ASN.1 sources
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: tycho-generated
+          path: esa.sle.java.api.core/src/main/generated/
           if-no-files-found: warn
 
       - name: Upload test reports
@@ -126,18 +237,18 @@ jobs:
           retention-days: 1
 
   verification:
-    name: Verification (Java 25, baseline jars)
-    needs: [tycho, dependencies]
+    name: Verification (Java 25, Gradle jars)
+    needs: [gradle, dependencies]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Fetch baseline jars
+      - name: Fetch Gradle jars
         uses: actions/download-artifact@v7
         with:
-          name: baseline-jars
+          name: gradle-jars
           path: .
 
       - name: Set up Java 25
@@ -194,8 +305,8 @@ jobs:
           if-no-files-found: ignore
 
   harness:
-    name: Harness ${{ matrix.folder }} (baseline jars)
-    needs: [tycho, dependencies]
+    name: Harness ${{ matrix.folder }} (Gradle jars)
+    needs: [gradle, dependencies]
     if: github.event_name != 'workflow_dispatch' || inputs.harness
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -207,10 +318,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Fetch baseline jars
+      - name: Fetch Gradle jars
         uses: actions/download-artifact@v7
         with:
-          name: baseline-jars
+          name: gradle-jars
           path: .
 
       - name: Set up Java 25
@@ -276,18 +387,18 @@ jobs:
 
   coverage:
     name: Coverage (P0.7)
-    needs: [tycho, dependencies, verification, harness]
-    if: always() && needs.tycho.result == 'success' && needs.dependencies.result == 'success'
+    needs: [gradle, dependencies, verification, harness]
+    if: always() && needs.gradle.result == 'success' && needs.dependencies.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Fetch baseline jars
+      - name: Fetch Gradle jars
         uses: actions/download-artifact@v7
         with:
-          name: baseline-jars
+          name: gradle-jars
           path: .
 
       - name: Fetch coverage data

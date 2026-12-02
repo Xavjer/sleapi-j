@@ -108,7 +108,7 @@ Role           : provider
 Peer Identifier: tester1
 Return Timeout : tester1
 Start Time     : 2019-01-01
-Stop Time      : 2026-12-08
+Stop Time      : <date>
 Config completed: false
 Bit Lock required: yes
 Max Sldu length  : 512
@@ -160,7 +160,7 @@ Role           : provider
 Peer Identifier: tester1
 Return Timeout : tester1
 Start Time     : 2019-01-01
-Stop Time      : 2026-12-08
+Stop Time      : <date>
 Config completed: false
 Bit Lock required: yes
 Max Sldu length  : 512
@@ -374,7 +374,7 @@ Role           : user
 Peer Identifier: tester1
 Return Timeout : tester1
 Start Time     : 2019-01-01
-Stop Time      : 2026-12-08
+Stop Time      : <date>
 Config completed: false
 Interface ICLTU_SIAdmin not available
 Interface ICLTU_SIUpdate not available

@@ -1032,7 +1032,7 @@ Message received from component: service element
    message: Stop status report requested
 
 java.lang.RuntimeException: Control file malformed: expected one of y, n, r, but got wait_event
-	at esa.sle.impl.tst.systst.EE_SYSTST_SIClient.rcvOpInvoke(EE_SYSTST_SIClient.java:522)
+	at esa.sle.impl.tst.systst.EE_SYSTST_SIClient.rcvOpInvoke(EE_SYSTST_SIClient.java:523)
 	at esa.sle.impl.tst.systst.EE_SYSTST_SIClient.processSLECommand(EE_SYSTST_SIClient.java:1118)
 	at esa.sle.impl.tst.systst.EE_SYSTST_ROCFSIClient.getNextCommand(EE_SYSTST_ROCFSIClient.java:1377)
 	at esa.sle.impl.tst.systst.EE_SYSTST_ROCFSIClient.startUIF(EE_SYSTST_ROCFSIClient.java:158)
