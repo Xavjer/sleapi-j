@@ -1,18 +1,17 @@
 package esa.sle.client;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.Comparator;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.stream.Stream;
+
+import esa.sle.impl.ifs.gen.EE_ConfigSource;
 
 /**
- * Renders a {@link SleConfig} into the service element and proxy configuration files of the API
- * (P4.2, step A: the API's own parser reads them, nothing in the core changes).
+ * The service element and proxy configuration of the API for a {@link SleConfig}, in the API's
+ * text format. The API reads them from memory (P4.2 step B): no file is written.
+ *
+ * @param serviceElementConfig the service element configuration
+ * @param proxyConfig the proxy configuration
  */
-final class ConfigFiles implements AutoCloseable
+record ApiConfigText(String serviceElementConfig, String proxyConfig)
 {
     /** The proxy needs addresses for its in-process communication server, unique within the JVM. */
     private static final AtomicInteger LOCAL_ADDRESS = new AtomicInteger(23000);
@@ -60,36 +59,27 @@ final class ConfigFiles implements AutoCloseable
             }
             """;
 
-    final Path directory;
-
-    final Path serviceElement;
-
-    final Path proxy;
-
-    private ConfigFiles(Path directory, Path serviceElement, Path proxy)
+    static ApiConfigText user(SleConfig config)
     {
-        this.directory = directory;
-        this.serviceElement = serviceElement;
-        this.proxy = proxy;
+        return new ApiConfigText(serviceElement(), userProxy(config));
     }
 
-    static ConfigFiles user(SleConfig config) throws IOException
+    static ApiConfigText provider(SleConfig config)
     {
-        Path directory = Files.createTempDirectory("sle-client-");
-        Path se = Files.writeString(directory.resolve("service-element.txt"), serviceElement(),
-                                    StandardCharsets.US_ASCII);
-        Path proxy = Files.writeString(directory.resolve("proxy.txt"), userProxy(config), StandardCharsets.US_ASCII);
-        return new ConfigFiles(directory, se, proxy);
+        return new ApiConfigText(serviceElement().replace("APPLICATION_ROLE = USER", "APPLICATION_ROLE = PROVIDER"),
+                                 providerProxy(config));
     }
 
-    static ConfigFiles provider(SleConfig config) throws IOException
+    /** The service element configuration for the API, named after the instance in messages. */
+    EE_ConfigSource serviceElementSource(String instance)
     {
-        Path directory = Files.createTempDirectory("sle-provider-");
-        Path se = Files.writeString(directory.resolve("service-element.txt"),
-                                    serviceElement().replace("APPLICATION_ROLE = USER", "APPLICATION_ROLE = PROVIDER"),
-                                    StandardCharsets.US_ASCII);
-        Path proxy = Files.writeString(directory.resolve("proxy.txt"), providerProxy(config), StandardCharsets.US_ASCII);
-        return new ConfigFiles(directory, se, proxy);
+        return EE_ConfigSource.text(instance + " service element configuration", this.serviceElementConfig);
+    }
+
+    /** The proxy configuration for the API, named after the instance in messages. */
+    EE_ConfigSource proxySource(String instance)
+    {
+        return EE_ConfigSource.text(instance + " proxy configuration", this.proxyConfig);
     }
 
     /**
@@ -196,7 +186,7 @@ final class ConfigFiles implements AutoCloseable
         return b.toString();
     }
 
-    /** Values become tokens of the file format: no blanks, braces, comments or assignments. */
+    /** Values become tokens of the text format: no blanks, braces, comments or assignments. */
     private static String token(String value)
     {
         if (value.isEmpty() || !value.chars().allMatch(c -> c > ' ' && c < 127 && "{}=#".indexOf(c) < 0))
@@ -204,18 +194,5 @@ final class ConfigFiles implements AutoCloseable
             throw new IllegalArgumentException("not usable in the API configuration: '" + value + "'");
         }
         return value;
-    }
-
-    @Override
-    public void close()
-    {
-        try (Stream<Path> files = Files.walk(this.directory))
-        {
-            files.sorted(Comparator.reverseOrder()).forEach(f -> f.toFile().delete());
-        }
-        catch (IOException e)
-        {
-            // temporary files; nothing else to do
-        }
     }
 }

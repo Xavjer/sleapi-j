@@ -47,6 +47,10 @@ The manifests come from bnd and require `osgi.ee` JavaSE 25.
   makes them virtual threads, which are daemon threads.
 - **Instances.** An API instance that shut down leaves nothing behind, and a builder initialised
   again under its key starts from new objects (F34).
+- **Configuration without files.** `ESLE_APIBuilder.initialise` and `ESLE_Builder.initialise` also
+  take two `EE_ConfigSource`s: `EE_ConfigSource.text(name, text)` for a configuration the
+  application holds (built in code, read from a database or a classpath resource),
+  `EE_ConfigSource.file(path)` for a file. The overloads with file names work as before.
 - **Credentials.** The random number of ISP1 credentials comes from `SecureRandom`; passwords are
   no longer logged in clear at debug level.
 - **Defects fixed.** Section 6a of the roadmap lists them (F1 to F37), each with a test. Most of them
@@ -84,7 +88,7 @@ configuration files, no `HRESULT` checks and no `queryInterface`:
 
 | CCSDS API | Client API |
 |---|---|
-| SE and proxy configuration files | `SleConfig` (builder, `fromProperties`, or `fromProxyFile` for an existing proxy file) |
+| SE and proxy configuration files | `SleConfig` (builder, `fromProperties`, or `fromProxyFile` for an existing proxy file); nothing is written to disk |
 | `ESLE_APIBuilder.initialise`, `start`, `terminate`, `shutdown` | `SleUser.start(config)` / `SleProvider.start(config)`, `close()` |
 | `createServiceInstance`, `setServiceInstanceId`, `setPeerIdentifier`, `setResponderPortIdentifier`, `setReturnTimeout`, `configCompleted` | `sle.raf(sii)` or `sle.raf(InstanceConfig.builder(sii)...build())` |
 | `createOperation`, `initiateOpInvoke` with a sequence count, waiting in `informOpReturn` | `bind()`, `start(...)`, `transferData(...)` return `CompletableFuture`s; the client counts |

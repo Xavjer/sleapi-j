@@ -4,7 +4,6 @@
 
 package esa.sle.impl.api.apipx.pxspl;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -45,6 +44,8 @@ import esa.sle.impl.api.apipx.pxdb.EE_APIPX_SrvType;
 import esa.sle.impl.api.apipx.pxdb.EE_APIPX_SrvTypeList;
 import esa.sle.impl.ifs.gen.EE_MessageRepository;
 import esa.sle.impl.ifs.gen.EE_Reference;
+import esa.sle.impl.ifs.gen.EE_ConfigSource;
+import java.io.IOException;
 
 /**
  * The class EE_APIPX_Proxy implements the interfaces exported by the component
@@ -175,6 +176,19 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
         return pProxyInstance;
     }
 
+    private static boolean readable(EE_ConfigSource source)
+    {
+        try
+        {
+            source.open().close();
+            return true;
+        }
+        catch (IOException | SecurityException e)
+        {
+            return false;
+        }
+    }
+
     private EE_APIPX_Proxy(String instanceKey)
     {
     	this.instanceId = instanceKey;
@@ -249,10 +263,24 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
                           ISLE_UtilFactory putilFactory,
                           ISLE_Reporter preporter) throws SleApiException
     {
+        configure(configFilePath == null ? null : EE_ConfigSource.file(configFilePath), plocator, popFactory,
+                  putilFactory, preporter);
+    }
+
+    /**
+     * As {@link #configure(String, ISLE_Locator, ISLE_OperationFactory, ISLE_UtilFactory, ISLE_Reporter)},
+     * with the configuration from a file or from text the application holds (P4.2 step B).
+     */
+    public void configure(EE_ConfigSource configSource,
+                          ISLE_Locator plocator,
+                          ISLE_OperationFactory popFactory,
+                          ISLE_UtilFactory putilFactory,
+                          ISLE_Reporter preporter) throws SleApiException
+    {
         this.objMutex.lock();
         HRESULT res = HRESULT.E_FAIL;
 
-        if (configFilePath == null || plocator == null || popFactory == null || putilFactory == null
+        if (configSource == null || plocator == null || popFactory == null || putilFactory == null
             || preporter == null)
         {
             this.objMutex.unlock();
@@ -275,8 +303,7 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
         this.locator = plocator;
         this.utilFactory = putilFactory;
 
-        File configFile = new File(configFilePath);
-        if (!configFile.exists() || configFile.isDirectory())
+        if (!readable(configSource))
         {
             this.objMutex.unlock();
             if (this.reporter != null)
@@ -306,7 +333,7 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
         this.database = new EE_APIPX_Database();
         if (this.database != null)
         {
-            if ((res = this.database.open(configFilePath)) == HRESULT.S_OK)
+            if ((res = this.database.open(configSource)) == HRESULT.S_OK)
             {
                 EE_Reference<String> diag = new EE_Reference<String>();
                 EE_Reference<Integer> lineNumber = new EE_Reference<Integer>();

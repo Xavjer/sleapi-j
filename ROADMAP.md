@@ -306,10 +306,11 @@ Built only on `ccsds.sle.api.*`; no implementation changes needed. Lives in its 
   README driven: write the target examples first, review them with you, then implement. Draft below in section 7.
   *Done as:* section 7 now shows the API as built; the README quick start is compiled by the build (`ReadmeExamples`). Changes against the draft: one `InstanceConfig` for all services instead of `RafInstance` (the peer and responder port default to the only ones configured, so `sle.raf(sii)` suffices); `onData` for frames and control words; `ReturnEvent` shared by RAF, RCF and ROCF; the delivery mode is the provider's and is read with `getParameter`, not set by the user.
 
-- [ ] **P4.2 Typed configuration** (M)
+- [x] **P4.2 Typed configuration** (M)
   Records with builders for local identity, peers (id, password, authentication mode), responder ports (host, port, heartbeat, dead factor, buffers), service instances. Loaders: from the legacy SE/proxy files, from SI files (`esa.sle.java.api.si.config`), from a flat property map (for Spring Boot or plain properties).
   Implementation step A: render the typed config into the existing text format and feed the existing parser (no risk). Step B, later: in-memory database without files.
   *Progress:* records with builders and step A are in (`SleConfig`, `Peer`, `ResponderPort`, `InstanceConfig`, `Secret`), with the property map loader `SleConfig.fromProperties`. `SleConfig.fromProxyFile` reads the identity, peers and ports of an existing proxy file (the role decides between foreign and local ports); the API's tuning values in it are not taken. A responder port has a list of addresses, as the proxy files allow: the user API connects to all of them at once and keeps the first connection (`ClientProviderReturnTest.redundantAddresses`); a provider listens on the port of the first one, on every interface. The service element file holds nothing the client takes from the application. Open: loader from SI files, step B.
+  *Done as (step B):* the API reads its configuration from an `EE_ConfigSource`: a file as before, or text the application holds. `EE_Database.open`, the `configure` of the service element and of the proxy and both builders take one; the overloads with file names stay and wrap a file. The client passes the rendered text in memory and writes no file any more. `ConfigSourceTest`: the client leaves no file in the temporary directory, and a provider on the CCSDS API starts from text whose files were deleted first and takes a BIND; `EE_DatabaseTest`: text and file give the same tokens. The parser is the same for both, so text and file cannot drift apart. Not done: the loader from SI configuration files (SICF), until there are real sample files to test against.
 
 - [x] **P4.3 Lifecycle** (S)
   `SleUser` (and later `SleProvider`) is `AutoCloseable` and hides `initialise/start/terminate/shutdown`, instance keys, reporter and time source.
@@ -347,7 +348,7 @@ Built only on `ccsds.sle.api.*`; no implementation changes needed. Lives in its 
 
 ### Phase 6: integrations (optional)
 
-- [ ] **P6.1 Spring Boot starter** (M): `@ConfigurationProperties` mapped to the typed config, managed lifecycle, health indicator (association state), Micrometer metrics (frames, CLTUs, buffer fill, bind failures).
+- [ ] ~~**P6.1 Spring Boot starter** (M): `@ConfigurationProperties` mapped to the typed config, managed lifecycle, health indicator (association state), Micrometer metrics (frames, CLTUs, buffer fill, bind failures).~~ Dropped: the owner runs several API instances side by side and configures them in code; one SLE configuration in `application.yml` does not fit.
 - [ ] **P6.2 JPMS** (M): `module-info.java` for `esa.sle.java.api.client` and, if feasible, the core.
 - [ ] **P6.3 JFR events** (S) for PDU send and receive.
 

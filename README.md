@@ -68,6 +68,12 @@ try (SleUser sle = SleUser.start(config);
 }
 ```
 
+The configuration comes from code as above, from a property map (`SleConfig.fromProperties`, for
+example from environment variables or a configuration service) or from a proxy file of 5.1.x
+(`SleConfig.fromProxyFile`). The API takes it from memory: nothing is written to disk. Any number
+of `SleUser` and `SleProvider` instances can run side by side in one JVM; each is an API instance
+of its own, and a provider needs a TCP port of its own.
+
 A CLTU user on the same `SleUser`; the client numbers the CLTUs:
 
 ```java
