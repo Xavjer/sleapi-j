@@ -192,11 +192,19 @@ public final class JslePeer
         r.sleService = switch (this.service)
         {
         case "raf" -> new RafServiceProvider(new Frames());
-        case "rcf" -> new RcfServiceProvider(new Frames());
+        case "rcf" -> rcfProvider();
         case "cltu" -> cltuProvider();
         default -> throw new IllegalArgumentException(this.service);
         };
         return r;
+    }
+
+    /** Permits the virtual channel the user requests, which the permitted GVCID set then lists. */
+    private static RcfServiceProvider rcfProvider()
+    {
+        RcfServiceProvider rsp = new RcfServiceProvider(new Frames());
+        rsp.getParameters().addPermittedGvcid(new GVCID(0, 100, 1));
+        return rsp;
     }
 
     /** With the CLCW parameters configured: versions 2 to 4 have no 'not configured' for them. */

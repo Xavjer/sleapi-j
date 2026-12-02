@@ -65,6 +65,126 @@ user received return START positive no diagnostics:
    Last Frame Delivered   :
    Start Diagnostic       : invalid
    Requested Frame Quality: all frames
+GET-PARAMETER buffer size
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter     : buffer size
+   Returned parameter      : buffer size
+   Delivery mode           : invalid
+   Requested frame quality : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 1
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 0
+GET-PARAMETER delivery mode
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter     : delivery mode
+   Returned parameter      : delivery mode
+   Delivery mode           : timely online
+   Requested frame quality : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 0
+GET-PARAMETER latency limit
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter     : latency limit
+   Returned parameter      : latency limit
+   Delivery mode           : invalid
+   Requested frame quality : invalid
+   Latency limit           : 1
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 0
+GET-PARAMETER reporting cycle
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter     : reporting cycle
+   Returned parameter      : reporting cycle
+   Delivery mode           : invalid
+   Requested frame quality : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 0
+GET-PARAMETER request frame quality
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter     : request frame quality
+   Returned parameter      : request frame quality
+   Delivery mode           : invalid
+   Requested frame quality : all frames
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 0
+GET-PARAMETER return timeout period
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter     : return timeout period
+   Returned parameter      : return timeout period
+   Delivery mode           : invalid
+   Requested frame quality : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 30
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 0
 user received invoke STATUS-REPORT:
    Operation              : RAF - STATUS-REPORT
    Version                : 2
@@ -83,7 +203,29 @@ user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
    Operation Result       : positive
    Diagnostic Type        : no diagnostics
    Common Diagnostics     : invalid
-   Invocation Identifier  : 2
+   Invocation Identifier  : 8
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+user received invoke STATUS-REPORT:
+   Operation              : RAF - STATUS-REPORT
+   Version                : 2
+   Confirmed Operation    : false
+   Num  error free frames : 0
+   Number of frames       : 0
+   Frame sync lock        : in lock
+   Symbol sync lock       : in lock
+   Carrier demod lock     : in lock
+   Subcarrier demod lock  : in lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RAF - SCHEDULE-STATUS-REPORT
+   Version                : 2
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
    Report Request Type    : periodically
    Reporting Cycle        : 60 seconds
    SSR Diagnostic         : invalid
@@ -94,7 +236,7 @@ user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
    Operation Result       : positive
    Diagnostic Type        : no diagnostics
    Common Diagnostics     : invalid
-   Invocation Identifier  : 3
+   Invocation Identifier  : 10
    Report Request Type    : stop
    Reporting Cycle        : 0 seconds
    SSR Diagnostic         : invalid
@@ -105,7 +247,7 @@ user received return STOP positive no diagnostics:
    Operation Result       : positive
    Diagnostic Type        : no diagnostics
    Common Diagnostics     : invalid
-   Invocation Identifier  : 4
+   Invocation Identifier  : 11
 user received return UNBIND positive no diagnostics:
    Operation              : RAF - UNBIND
    Version                : 2

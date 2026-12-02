@@ -33,7 +33,7 @@ provider received STOP:
    Operation Result       : invalid
    Diagnostic Type        : no diagnostics
    Common Diagnostics     : invalid
-   Invocation Identifier  : 9
+   Invocation Identifier  : 10
 provider received UNBIND:
    Operation              : RAF - UNBIND
    Version                : 2
@@ -55,12 +55,14 @@ jsle START positive
 jsle TRANSFER-DATA ert 2020-06-01T16:00:00.000000000000Z, antenna ANT-01, continuity 0, good, annotation none, data 101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f
 jsle TRANSFER-DATA ert 2020-06-01T16:00:01.000000000000Z, antenna ANT-01, continuity 0, good, annotation none, data 18191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637
 jsle TRANSFER-DATA ert 2020-06-01T16:00:02.000000000000Z, antenna ANT-01, continuity 0, good, annotation none, data 202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f
-jsle GET-PARAMETER bufferSize = parBufferSize: { parameterName: 4, parameterValue: 3 }
-jsle GET-PARAMETER deliveryMode = parDeliveryMode: { parameterName: 6, parameterValue: 0 }
-jsle GET-PARAMETER latencyLimit = parLatencyLimit: { parameterName: 15, parameterValue: online: 1 }
-jsle GET-PARAMETER reportingCycle = parReportingCycle: { parameterName: 26, parameterValue: periodicReportingOff: ASN1_NULL }
-jsle GET-PARAMETER requestedFrameQuality = parReqFrameQuality: { parameterName: 27, parameterValue: 0 }
-jsle GET-PARAMETER returnTimeoutPeriod = parReturnTimeout: { parameterName: 29, parameterValue: 30 }
+jsle GET-PARAMETER bufferSize = bufferSize 3
+jsle GET-PARAMETER deliveryMode = deliveryMode rtnTimelyOnline
+jsle GET-PARAMETER latencyLimit = latencyLimit 1
+jsle GET-PARAMETER reportingCycle = reportingCycle null
+jsle GET-PARAMETER requestedFrameQuality = requestedFrameQuality goodFramesOnly
+jsle GET-PARAMETER returnTimeoutPeriod = returnTimeoutPeriod 30
+jsle SCHEDULE-STATUS-REPORT immediately positive
+jsle STATUS-REPORT delivered 3, error free 3, frame sync inLock, symbol sync inLock, subcarrier inLock, carrier inLock, production running
 jsle SCHEDULE-STATUS-REPORT positive
 jsle STATUS-REPORT delivered 3, error free 3, frame sync inLock, symbol sync inLock, subcarrier inLock, carrier inLock, production running
 jsle STOP-STATUS-REPORT positive

@@ -81,7 +81,7 @@ provider received STOP:
    Operation Result       : invalid
    Diagnostic Type        : no diagnostics
    Common Diagnostics     : invalid
-   Invocation Identifier  : 13
+   Invocation Identifier  : 14
 provider received UNBIND:
    Operation              : FCLTU - UNBIND
    Version                : 5
@@ -112,6 +112,8 @@ jsle GET-PARAMETER expectedEventInvocationIdentification = expectedEventInvocati
 jsle GET-PARAMETER maximumSlduLength = maximumSlduLength 512
 jsle GET-PARAMETER reportingCycle = reportingCycle null
 jsle GET-PARAMETER returnTimeoutPeriod = returnTimeoutPeriod 30
+jsle SCHEDULE-STATUS-REPORT immediately positive
+jsle STATUS-REPORT last processed noCltuProcessed: ASN1_NULL, last ok noCltuOk: ASN1_NULL, production 0, uplink 3, received 2, processed 0, radiated 0, buffer 1000
 jsle SCHEDULE-STATUS-REPORT positive
 jsle STATUS-REPORT last processed noCltuProcessed: ASN1_NULL, last ok noCltuOk: ASN1_NULL, production 0, uplink 3, received 2, processed 0, radiated 0, buffer 1000
 jsle STOP-STATUS-REPORT positive

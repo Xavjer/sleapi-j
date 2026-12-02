@@ -36,7 +36,7 @@ provider received STOP:
    Operation Result       : invalid
    Diagnostic Type        : no diagnostics
    Common Diagnostics     : invalid
-   Invocation Identifier  : 9
+   Invocation Identifier  : 10
 provider received UNBIND:
    Operation              : RCF - UNBIND
    Version                : 4
@@ -64,6 +64,8 @@ jsle GET-PARAMETER latencyLimit = latencyLimit 1
 jsle GET-PARAMETER reportingCycle = reportingCycle null
 jsle GET-PARAMETER requestedGvcid = requestedGvcid gvcid: { spacecraftId: 100, versionNumber: 0, vcId: virtualChannel: 1 }
 jsle GET-PARAMETER returnTimeoutPeriod = returnTimeoutPeriod 30
+jsle SCHEDULE-STATUS-REPORT immediately positive
+jsle STATUS-REPORT delivered 3, error free 3, frame sync inLock, symbol sync inLock, subcarrier inLock, carrier inLock, production running
 jsle SCHEDULE-STATUS-REPORT positive
 jsle STATUS-REPORT delivered 3, error free 3, frame sync inLock, symbol sync inLock, subcarrier inLock, carrier inLock, production running
 jsle STOP-STATUS-REPORT positive

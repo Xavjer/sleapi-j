@@ -716,9 +716,11 @@ public class EE_CLTU_GetParameter extends IEE_SLE_ConfirmedOperation implements 
             }
             break;
         case cltuPN_minimumDelayTime:
-            if (this.minimumDelayTime == 0)
+            // a Duration (IntUnsignedLong) in microseconds: 0 is a valid guard time (F38). That a value was
+            // set at all is known from the returned parameter, checked above.
+            if (this.minimumDelayTime < 0 || this.minimumDelayTime > 4294967295L)
             {
-                throw new SleApiException(HRESULT.SLE_E_INCONSISTENT);
+                throw new SleApiException(HRESULT.SLE_E_RANGE);
             }
             break;
         case cltuPN_minimumReportingCycle:
