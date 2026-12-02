@@ -157,7 +157,7 @@ Max buffer size       : 60000
 Max Packet length     : 500
 Max Frame length      : 123
 Blocking Timeout      : 1000
-Blocking Usage        : null
+Blocking Usage        : permitted
 Dir. Inv. Enabled     : yes
 Segm. Hdr present     : yes
 Bit Lock Required     : no

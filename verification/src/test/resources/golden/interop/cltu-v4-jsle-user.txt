@@ -105,7 +105,7 @@ jsle CLTU-TRANSFER-DATA 1 positive
 jsle CLTU-TRANSFER-DATA 434c54552d312d46524f4d2d4a534c45
 jsle CLTU-TRANSFER-DATA 2 positive
 jsle THROW-EVENT positive
-jsle GET-PARAMETER bitLockRequired = bitLockRequired no
+jsle GET-PARAMETER bitLockRequired = bitLockRequired yes
 jsle GET-PARAMETER deliveryMode = deliveryMode fwdOnline
 jsle GET-PARAMETER expectedSlduIdentification = expectedSlduIdentification 3
 jsle GET-PARAMETER expectedEventInvocationIdentification = expectedEventInvocationIdentification 1

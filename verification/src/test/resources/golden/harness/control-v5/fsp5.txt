@@ -203,7 +203,7 @@ Max buffer size       : 4711
 Max Packet length     : 28000
 Max Frame length      : 1024
 Blocking Timeout      : 200
-Blocking Usage        : null
+Blocking Usage        : not permitted
 Dir. Inv. Enabled     : no
 Segm. Hdr present     : yes
 Bit Lock Required     : no
@@ -619,7 +619,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -729,7 +729,7 @@ Returned Paramter      : APID list
 Application ID list    : 7 8 9
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -783,7 +783,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -893,7 +893,7 @@ Returned Paramter      : blocking timeout period
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 200
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -947,7 +947,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -1057,7 +1057,7 @@ Returned Paramter      : blocking usage
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : not permitted
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -1111,7 +1111,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -1221,7 +1221,7 @@ Returned Paramter      : bit lock required
 Application ID list    :
 Bit lock required      : no
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -1275,7 +1275,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -1385,7 +1385,7 @@ Returned Paramter      : clcw global VCID
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -1442,7 +1442,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -1552,7 +1552,7 @@ Returned Paramter      :  clcw physical channel
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -1606,7 +1606,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -1716,7 +1716,7 @@ Returned Paramter      : COP counter frames repetition
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -1770,7 +1770,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -1880,7 +1880,7 @@ Returned Paramter      : delivery mode
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : online
@@ -1934,7 +1934,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -2044,7 +2044,7 @@ Returned Paramter      : directive invocation enabled
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: no
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -2098,7 +2098,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -2208,7 +2208,7 @@ Returned Paramter      : expected directive ID
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -2262,7 +2262,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -2372,7 +2372,7 @@ Returned Paramter      : expected event invocation ID
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -2426,7 +2426,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -2536,7 +2536,7 @@ Returned Paramter      : expected SLDU identification
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -2590,7 +2590,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -2700,7 +2700,7 @@ Returned Paramter      : FOP sliding window
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -2754,7 +2754,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -2864,7 +2864,7 @@ Returned Paramter      : FOP state
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -2918,7 +2918,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -3028,7 +3028,7 @@ Returned Paramter      : map list
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -3082,7 +3082,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -3192,7 +3192,7 @@ Returned Paramter      : map multiplexing control
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -3246,7 +3246,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -3356,7 +3356,7 @@ Returned Paramter      : map multiplexing scheme
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -3410,7 +3410,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -3520,7 +3520,7 @@ Returned Paramter      : maximum frame length
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -3574,7 +3574,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -3684,7 +3684,7 @@ Returned Paramter      : maximum packet length
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -3738,7 +3738,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -3848,7 +3848,7 @@ Returned Paramter      : minimum reporting cycle
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -3902,7 +3902,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4012,7 +4012,7 @@ Returned Paramter      : permitted transmission mode
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4066,7 +4066,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4176,7 +4176,7 @@ Returned Paramter      : reporting cycle
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4230,7 +4230,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4340,7 +4340,7 @@ Returned Paramter      : return timeout period
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4394,7 +4394,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4504,7 +4504,7 @@ Returned Paramter      : rf available required
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4558,7 +4558,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4668,7 +4668,7 @@ Returned Paramter      : segment header
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4722,7 +4722,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4832,7 +4832,7 @@ Returned Paramter      : sequence counter frames repetition
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4886,7 +4886,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -4996,7 +4996,7 @@ Returned Paramter      : throw event operation
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -5050,7 +5050,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -5160,7 +5160,7 @@ Returned Paramter      : timeout type
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -5214,7 +5214,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -5324,7 +5324,7 @@ Returned Paramter      : T1 initial
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -5378,7 +5378,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -5488,7 +5488,7 @@ Returned Paramter      : transmission limit
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -5542,7 +5542,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -5652,7 +5652,7 @@ Returned Paramter      : transmitter frame sequence number
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -5706,7 +5706,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -5816,7 +5816,7 @@ Returned Paramter      : VC multiplexing control
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -5870,7 +5870,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -5980,7 +5980,7 @@ Returned Paramter      : VC multiplexing scheme
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -6034,7 +6034,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -6144,7 +6144,7 @@ Returned Paramter      : VC
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -6198,7 +6198,7 @@ Returned Paramter      : invalid
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : invalid YN field
 Delivery mode          : invalid
@@ -6308,7 +6308,7 @@ Returned Paramter      : directive invocation online
 Application ID list    :
 Bit lock required      : invalid YN field
 Blocking timeout       : 0
-Blocking usage         : null
+Blocking usage         : invalid
 Dir. invocation enabled: invalid YN field
 Dir. invocation online : yes
 Delivery mode          : invalid

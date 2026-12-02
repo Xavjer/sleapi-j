@@ -373,6 +373,7 @@ Not ours to fix; the interop test works around them and names them. Candidates f
 | J2 | CLTU GET-PARAMETER returns are encoded and decoded with the version 4 CHOICE in every version; versions 1 to 3 use a different CHOICE (`bit-lock-required` is [0] there, [1] from version 4). | CLTU GET-PARAMETER with jsle only from version 4. |
 | J3 | Provider: an immediate SCHEDULE-STATUS-REPORT gets no return (the result CHOICE is never set, encoding fails). | Periodic report (60 s) and stop instead. |
 | J4 | RAF user: `getParameter` completes its `CompletableFuture<SleParameter>` with a `RafGetParameter`; callers get a ClassCastException. | The peer reads the result as a plain object. |
+| J5 | CLTU provider, version 4: since F12 the user gets past START; its GET-PARAMETER return for `maximum SLDU length` fails the return check of this library (`EE_CLTU_GetParameter.verifyReturnArguments`, which rejects a length of 0 and a returned parameter other than the requested one), and the user aborts the association (`interop/cltu-v4-jsle-provider.txt`). Which of the two jsle sends is still to be read from its PDU. | The CLTU version 4 interop run ends there; the parameters after it are not exercised against jsle. |
 
 ## 7. Target API (draft for P4.1, not final)
 
