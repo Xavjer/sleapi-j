@@ -1,4 +1,5 @@
-# Job 'dependencies': resolves every external dependency once; the Gradle jobs run --offline from it.
+# Job 'dependencies': resolves every external dependency once and checks the checksums in
+# gradle/verification-metadata.xml; the Gradle jobs run --offline from its module cache.
 # Job 'gradle': the build (P1.1), unit tests and the Phase 0 safety net (P0.4 to P0.6, P1.3) on Java 25.
 # Job 'harness': the ESA harness procedures (P0.3), one job per control folder.
 # Job 'coverage': JaCoCo over the gradle and harness jobs (P0.7).
@@ -37,7 +38,7 @@ jobs:
   dependencies:
     name: Gradle dependencies (once for all jobs)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -49,13 +50,22 @@ jobs:
 
       # Seven jobs resolving from Maven Central at the same moment get 429 (too many requests).
       # This job resolves once; the others run offline from its module cache.
-      - name: Resolve
+      # P1.4: while resolving, Gradle writes the checksums of everything it downloads; they have to
+      # equal gradle/verification-metadata.xml. The offline jobs verify every artifact against it.
+      - name: Resolve and check the checksums
         run: |
+          cp gradle/verification-metadata.xml "$RUNNER_TEMP/committed.xml"
           for attempt in 1 2 3 4 5; do
-            ./gradlew resolveDependencies --no-daemon --stacktrace && break
+            ./gradlew --write-verification-metadata sha256 --no-daemon --no-configuration-cache --stacktrace \
+              resolveDependencies assemble cyclonedxDirectBom && break
             [ "$attempt" = 5 ] && exit 1
             sleep $((attempt * 60))
           done
+          if ! diff -u "$RUNNER_TEMP/committed.xml" gradle/verification-metadata.xml; then
+            echo "::error::gradle/verification-metadata.xml is not up to date; the file Gradle wrote follows as @@METADATA lines (base64 of gzip)"
+            gzip -c gradle/verification-metadata.xml | base64 -w 3000 | awk '{ print "@@METADATA " NR " " $0 }'
+            exit 1
+          fi
           tar -C ~/.gradle/caches -cf "$RUNNER_TEMP/gradle-modules.tar" modules-2
 
       - name: Upload module cache

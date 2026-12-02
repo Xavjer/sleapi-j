@@ -1,5 +1,7 @@
-# Dependency updates (P1.4). Gradle updates also need new checksums in
-# gradle/verification-metadata.xml: run the workflow 'verification-metadata' on the Dependabot branch.
+# Dependency updates (P1.4). Gradle updates also need new checksums in gradle/verification-metadata.xml:
+# CI job 'dependencies' fails on the Dependabot branch and prints the file Gradle wrote; commit it after
+# checking the changed entries (or run ./gradlew --write-verification-metadata sha256 resolveDependencies
+# assemble cyclonedxDirectBom locally).
 version: 2
 updates:
   - package-ecosystem: gradle
