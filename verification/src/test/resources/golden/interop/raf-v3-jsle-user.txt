@@ -62,7 +62,7 @@ jsle GET-PARAMETER reportingCycle = parReportingCycle: { parameterName: 26, para
 jsle GET-PARAMETER requestedFrameQuality = parReqFrameQuality: { parameterName: 27, parameterValue: 0 }
 jsle GET-PARAMETER returnTimeoutPeriod = parReturnTimeout: { parameterName: 29, parameterValue: 30 }
 jsle SCHEDULE-STATUS-REPORT positive
-jsle STATUS-REPORT delivered 0, error free 0, frame sync inLock, symbol sync inLock, subcarrier inLock, carrier inLock, production running
+jsle STATUS-REPORT delivered 3, error free 3, frame sync inLock, symbol sync inLock, subcarrier inLock, carrier inLock, production running
 jsle STOP-STATUS-REPORT positive
 jsle state STOPPING
 jsle state READY
