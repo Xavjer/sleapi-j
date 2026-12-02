@@ -429,8 +429,14 @@ public class ESLE_Builder
                             try
                             {
                                 EE_DFL_DefaultLogger.initialiseInstance(this.instanceId);
-                                EE_DFL_DefaultLogger.getInstance(this.instanceId).connect(database.getIPCConfigData()
-                                        .getDefaultReportingAddress());
+                                EE_DFL_DefaultLogger logger = EE_DFL_DefaultLogger.getInstance(this.instanceId);
+                                // F24: connect refuses a logger without reporter (SLE_E_CONFIG), so the
+                                // records of the communication server went nowhere
+                                if (this.pReporter != null)
+                                {
+                                    logger.setReporter(this.pReporter);
+                                }
+                                logger.connect(database.getIPCConfigData().getDefaultReportingAddress());
                                 this.localDflStarted = true;
                             }
                             catch (SleApiException e)

@@ -1459,7 +1459,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
             }
         }
         
-        if(res == HRESULT.SLE_S_SUSPEND || res == HRESULT.SLE_S_QUEUED) // SLEAPIJ-26 propagate SUSPEND or QUEUED
+        // SLEAPIJ-26 propagate SUSPEND or QUEUED. F23: and every failure of the pre-processing or the
+        // state processing, which was dropped before, so the application was told of success
+        if (res != HRESULT.S_OK && res != HRESULT.SLE_S_TRANSMITTED)
         {
         	throw new SleApiException(res);
         }
