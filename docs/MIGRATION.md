@@ -45,7 +45,7 @@ The manifests come from bnd and require `osgi.ee` JavaSE 25.
   again under its key starts from new objects (F34).
 - **Credentials.** The random number of ISP1 credentials comes from `SecureRandom`; passwords are
   no longer logged in clear at debug level.
-- **Defects fixed.** Section 6a of the roadmap lists them (F1 to F36), each with a test. Most of them
+- **Defects fixed.** Section 6a of the roadmap lists them (F1 to F37), each with a test. Most of them
   turned a failure into the intended behaviour. Those an application may notice:
 
 | Finding | Before | Now |
@@ -67,6 +67,7 @@ The manifests come from bnd and require `osgi.ee` JavaSE 25.
 | F34 | A builder shut down and initialised again under its key got the factories of its first life; every closed instance stayed reachable | A key used again starts from new objects; a closed instance leaves nothing behind |
 | F35 | A reset or abort crossing incoming data could end the receiving thread with a NullPointerException; every rejected BIND printed a stack trace to standard error | Neither |
 | F36 | A station reporting on a CLTU, packet or directive its policy had just accepted could get "not stored" (client provider) | The report waits until the return went out |
+| F37 | With `ESLE_Builder` (down call wrapper), an event could arrive without its service instance once that instance had flushed its queue | Always with its service instance |
 
 The fixes that change bytes on the wire (F2, F7, F11, F14, F17, F20, F25, F27) correct what 5.1.8
 sent against the CCSDS ASN.1; a peer running 5.1.8 may read some of these values differently
