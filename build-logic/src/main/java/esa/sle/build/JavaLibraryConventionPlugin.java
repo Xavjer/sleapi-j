@@ -42,6 +42,9 @@ public final class JavaLibraryConventionPlugin implements Plugin<Project>
         project.getTasks().withType(JavaCompile.class).configureEach(compile -> {
             compile.getOptions().getRelease().set(JAVA);
             compile.getOptions().setEncoding("UTF-8");
+            // P2.2: every lint warning is an error. 'this-escape' (constructors that hand out 'this'
+            // before a subclass is initialised) waits for the thread and state work in P3.2 and P3.4.
+            compile.getOptions().getCompilerArgs().addAll(List.of("-Xlint:all,-this-escape", "-Werror"));
         });
 
         project.getTasks().withType(AbstractArchiveTask.class).configureEach(archive -> {

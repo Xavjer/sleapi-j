@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_FSP_ThrowEvent.java
  */
 

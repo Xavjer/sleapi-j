@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_InitiatingAssoc.java
  */
 
@@ -436,7 +436,7 @@ public class EE_APIPX_InitiatingAssoc extends EE_APIPX_Association
 
         if (LOG.isLoggable(Level.FINEST))
         {
-            LOG.finest("TH" + Thread.currentThread().getId() + " is calling initAssoc()");
+            LOG.finest("TH" + Thread.currentThread().threadId() + " is calling initAssoc()");
         }
         initAssoc();
         HRESULT res = HRESULT.S_OK;

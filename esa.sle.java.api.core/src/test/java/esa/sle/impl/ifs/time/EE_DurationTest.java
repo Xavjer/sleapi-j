@@ -153,7 +153,7 @@ public class EE_DurationTest
         long secondsNew = secs[i];
         strFrac = getFracNanoSecondsRepresentation(String.valueOf(frac[i]), i);
         long nanosGranularity = Long.parseLong(strFrac);
-        secondsNew += nanosGranularity / Math.pow(10, EE_TIME_Prec.eeTIME_PrecNANOSEC.getCode());
+        secondsNew = (long) (secondsNew + nanosGranularity / Math.pow(10, EE_TIME_Prec.eeTIME_PrecNANOSEC.getCode()));
         return secondsNew;
     }
 

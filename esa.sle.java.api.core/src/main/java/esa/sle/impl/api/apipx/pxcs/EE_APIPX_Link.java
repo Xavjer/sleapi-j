@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_BaseLink.java
  */
 
@@ -238,7 +238,7 @@ public class EE_APIPX_Link
     {
         HRESULT res = HRESULT.E_FAIL;
         EE_Reference<Integer> dataToBeRead = new EE_Reference<Integer>();
-        dataToBeRead.setReference(new Integer(0));
+        dataToBeRead.setReference(Integer.valueOf(0));
         EE_Reference<Integer> messId = new EE_Reference<Integer>();
         EE_Reference<Boolean> lastPdu = new EE_Reference<Boolean>();
         boolean readHeader = true;

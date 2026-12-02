@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APISE_CLTU_Limits.java
  */
 

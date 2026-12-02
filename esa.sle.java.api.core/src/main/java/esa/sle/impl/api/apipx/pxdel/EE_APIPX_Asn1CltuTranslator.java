@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_Asn1CltuTranslator.java
  */
 
@@ -449,7 +449,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
                 SleBindInvocationPdu obj = new SleBindInvocationPdu();
                 obj.decode(is, false);
                 decodeBindInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -459,7 +459,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
             SleBindReturnPdu obj = new SleBindReturnPdu();
             obj.decode(is, false);
             pOp = decodeBindReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -470,14 +470,14 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
             SleUnbindInvocationPdu obj = new SleUnbindInvocationPdu();
             obj.decode(is, false);
             pOperation = decodeUnbindInvokeOp(obj);
-            isInvoke.setReference(new Boolean(true));
+            isInvoke.setReference(Boolean.valueOf(true));
         }
         else if (tag.equals(SleUnbindReturnPdu.tag))
         {
             SleUnbindReturnPdu obj = new SleUnbindReturnPdu();
             obj.decode(is, false);
             pOperation = decodeUnbindReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
         }
         else if (tag.equals(CltuStartInvocationPdu.tag))
         {
@@ -502,7 +502,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
                     decodeStartInvokeOp(obj, pOp);
                 }
 
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -512,7 +512,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
             CltuStartReturnPdu obj = new CltuStartReturnPdu();
             obj.decode(is, false);
             pOp = decodeStartReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -523,28 +523,28 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
             CltuStopInvocationPdu obj = new CltuStopInvocationPdu();
             obj.decode(is, false);
             pOperation = decodeStopInvokeOp(obj);
-            isInvoke.setReference(new Boolean(true));
+            isInvoke.setReference(Boolean.valueOf(true));
         }
         else if (tag.equals(CltuStopReturnPdu.tag))
         {
             CltuStopReturnPdu obj = new CltuStopReturnPdu();
             obj.decode(is, false);
             pOperation = decodeStopReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
         }
         else if (tag.equals(CltuScheduleStatusReportInvocationPdu.tag))
         {
             CltuScheduleStatusReportInvocationPdu obj = new CltuScheduleStatusReportInvocationPdu();
             obj.decode(is, false);
             pOperation = decodeScheduleSRInvokeOp(obj);
-            isInvoke.setReference(new Boolean(true));
+            isInvoke.setReference(Boolean.valueOf(true));
         }
         else if (tag.equals(CltuScheduleStatusReportReturnPdu.tag))
         {
             CltuScheduleStatusReportReturnPdu obj = new CltuScheduleStatusReportReturnPdu();
             obj.decode(is, false);
             pOperation = decodeScheduleSRReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
         }
         else if (tag.equals(CltuGetParameterInvocationPdu.tag))
         {
@@ -559,7 +559,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
                 CltuGetParameterInvocationPdu obj = new CltuGetParameterInvocationPdu();
                 obj.decode(is, false);
                 decodeGetParameterInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -585,7 +585,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
                 obj.decode(is, false);
                 pOp = decodeGetParameterReturnOpV1to3(obj);
             }
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -604,7 +604,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
                 CltuStatusReportInvocationPdu obj = new CltuStatusReportInvocationPdu();
                 obj.decode(is, false);
                 decodeStatusReportOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -621,7 +621,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
                 CltuAsyncNotifyInvocationPdu obj = new CltuAsyncNotifyInvocationPdu();
                 obj.decode(is, false);
                 decodeAsyncNotifyOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -638,7 +638,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
                 CltuThrowEventInvocationPdu obj = new CltuThrowEventInvocationPdu();
                 obj.decode(is, false);
                 decodeThrowEventInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -648,7 +648,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
             CltuThrowEventReturnPdu obj = new CltuThrowEventReturnPdu();
             obj.decode(is, false);
             pOp = decodeThrowEventReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -667,7 +667,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
                 CltuTransferDataInvocationPdu obj = new CltuTransferDataInvocationPdu();
                 obj.decode(is, false);
                 decodeTransferDataInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -677,7 +677,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
             CltuTransferDataReturnPdu obj = new CltuTransferDataReturnPdu();
             obj.decode(is, false);
             pOp = decodeTransferDataReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -734,7 +734,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         }
 
         // the invoker id
-        pStartOperation.setInvokeId((int) eeaCltuO.getInvokeId().value.intValue());
+        pStartOperation.setInvokeId(eeaCltuO.getInvokeId().value.intValue());
 
         // the first cltu identification
         pStartOperation.setFirstCltuId(eeaCltuO.getFirstCltuIdentification().value.longValue());
@@ -898,13 +898,13 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
                     // negative result
                     if (eeaCltuO.getResult().getNegativeResult().getSpecific() != null)
                     {
-                        int specValue = (int) eeaCltuO.getResult().getNegativeResult().getSpecific().value.intValue();
+                        int specValue = eeaCltuO.getResult().getNegativeResult().getSpecific().value.intValue();
                         pStartOperation.setStartDiagnostic(CLTU_StartDiagnostic.getStartDiagnosticByCode(specValue));
                     }
                     else
                     {
                         // common diagnostic
-                        int commValue = (int) eeaCltuO.getResult().getNegativeResult().getCommon().value.intValue();
+                        int commValue = eeaCltuO.getResult().getNegativeResult().getCommon().value.intValue();
                         pStartOperation.setDiagnostics(SLE_Diagnostics.getDiagnosticsByCode(commValue));
                     }
                 }
@@ -1193,14 +1193,14 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
                     // negative result
                     if (eeaCltuO.getResult().getNegativeResult().getSpecific() != null)
                     {
-                        int specValue = (int) eeaCltuO.getResult().getNegativeResult().getSpecific().value.intValue();
+                        int specValue = eeaCltuO.getResult().getNegativeResult().getSpecific().value.intValue();
                         pGetParameterOperation.setGetParameterDiagnostic(CLTU_GetParameterDiagnostic
                                 .getGetParamDiagByCode(specValue));
                     }
                     else
                     {
                         // common diagnostic
-                        int commValue = (int) eeaCltuO.getResult().getNegativeResult().getCommon().intValue();
+                        int commValue = eeaCltuO.getResult().getNegativeResult().getCommon().intValue();
                         pGetParameterOperation.setDiagnostics(SLE_Diagnostics.getDiagnosticsByCode(commValue));
                     }
                 }
@@ -1256,14 +1256,14 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
                     // negative result
                     if (eeaCltuO.getResult().getNegativeResult().getSpecific() != null)
                     {
-                        int specValue = (int) eeaCltuO.getResult().getNegativeResult().getSpecific().value.intValue();
+                        int specValue = eeaCltuO.getResult().getNegativeResult().getSpecific().value.intValue();
                         pGetParameterOperation.setGetParameterDiagnostic(CLTU_GetParameterDiagnostic
                                 .getGetParamDiagByCode(specValue));
                     }
                     else
                     {
                         // common diagnostic
-                        int commValue = (int) eeaCltuO.getResult().getNegativeResult().getCommon().intValue();
+                        int commValue = eeaCltuO.getResult().getNegativeResult().getCommon().intValue();
                         pGetParameterOperation.setDiagnostics(SLE_Diagnostics.getDiagnosticsByCode(commValue));
                     }
                 }
@@ -1415,7 +1415,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
 
         // the invoke id
         //pTransferDataOperation.setInvokeId((int) eeaCltuO.invokeId.value);
-        pTransferDataOperation.setInvokeId((int) eeaCltuO.getInvokeId().value.intValue());
+        pTransferDataOperation.setInvokeId(eeaCltuO.getInvokeId().value.intValue());
 
         // the cltu identification
         //pTransferDataOperation.setCltuId(eeaCltuO.cltuIdentification.value);
@@ -1444,7 +1444,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         // the sldu status notification
         SLE_SlduStatusNotification productionStatus = SLE_SlduStatusNotification
                 //.getSlduStatusNotificationByCode((int) eeaCltuO.slduRadiationNotification.value);
-        		.getSlduStatusNotificationByCode((int) eeaCltuO.getSlduRadiationNotification().value.intValue());
+        		.getSlduStatusNotificationByCode(eeaCltuO.getSlduRadiationNotification().value.intValue());
         pTransferDataOperation.setRadiationNotification(productionStatus);
 
         // the space link data unit
@@ -1591,7 +1591,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
             }
 
             // the invoke id
-            pTransferDataOperation.setInvokeId((int) eeaCltuO.getInvokeId().value.intValue());
+            pTransferDataOperation.setInvokeId(eeaCltuO.getInvokeId().value.intValue());
 
             // the cltu identification
             pTransferDataOperation.setExpectedCltuId(eeaCltuO.getCltuIdentification().value.longValue());
@@ -1982,10 +1982,10 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
 
         // the production status
         pStatusReportOperation.setProductionStatus(CLTU_ProductionStatus
-                .getProductionStatusByCode((int) eeaCltuO.getCltuProductionStatus().value.intValue()));
+                .getProductionStatusByCode(eeaCltuO.getCltuProductionStatus().value.intValue()));
         // the uplink status
         pStatusReportOperation.setUplinkStatus(CLTU_UplinkStatus
-                .getUplinkStatusByCode((int) eeaCltuO.getUplinkStatus().value.intValue()));
+                .getUplinkStatusByCode(eeaCltuO.getUplinkStatus().value.intValue()));
         // the number of cltu received
         pStatusReportOperation.setNumberOfCltusReceived(eeaCltuO.getNumberOfCltusReceived().value.longValue());
         // the number of cltu processed
@@ -2357,7 +2357,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
     	ClcwGvcId eeaO = new ClcwGvcId();
     	if(clcwgvcid.getConfigType() == CLTU_ConfType.cltuCT_configured){
     		
-    		CLTU_GvcId cltuGvcId = ((CLTU_ClcwGvcId)clcwgvcid).getCltuGvcId();
+    		CLTU_GvcId cltuGvcId = clcwgvcid.getCltuGvcId();
     		if(cltuGvcId != null){
     			
     			gvcid.setSpacecraftId( new BerInteger(cltuGvcId.getScid()));
@@ -2854,12 +2854,12 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         if (eea_o.getParBitLockRequired() != null)
         {
             pGetParameterOperation.setBitLockRequired(SLE_YesNo
-                    .getYesNoByCode((int) eea_o.getParBitLockRequired().getParameterValue().value.intValue()));
+                    .getYesNoByCode(eea_o.getParBitLockRequired().getParameterValue().value.intValue()));
         }
         else if (eea_o.getParDeliveryMode() != null)
         {
             SLE_DeliveryMode delMode = SLE_DeliveryMode
-                    .getDelModeByCode((int) eea_o.getParDeliveryMode().getParameterValue().value.intValue());
+                    .getDelModeByCode(eea_o.getParDeliveryMode().getParameterValue().value.intValue());
             if (delMode == SLE_DeliveryMode.sleDM_fwdOnline)
             {
                 pGetParameterOperation.setDeliveryMode();
@@ -2910,32 +2910,32 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eea_o.getParRfAvailableRequired() != null)
         {
             pGetParameterOperation.setRfAvailableRequired(SLE_YesNo
-                    .getYesNoByCode((int) eea_o.getParRfAvailableRequired().getParameterValue().value.intValue()));
+                    .getYesNoByCode(eea_o.getParRfAvailableRequired().getParameterValue().value.intValue()));
         }
         else if (eea_o.getParSubcarrierToBitRateRatio() != null)
         {
             pGetParameterOperation
-                    .setSubcarrierToBitRateRatio((int) eea_o.getParSubcarrierToBitRateRatio().getParameterValue().value.intValue());
+                    .setSubcarrierToBitRateRatio(eea_o.getParSubcarrierToBitRateRatio().getParameterValue().value.intValue());
         }
         else if (eea_o.getParAcquisitionSequenceLength() != null)
         {
             pGetParameterOperation
-                    .setAcquisitionSequenceLength((int) eea_o.getParAcquisitionSequenceLength().getParameterValue().value.intValue());
+                    .setAcquisitionSequenceLength(eea_o.getParAcquisitionSequenceLength().getParameterValue().value.intValue());
         }
         else if (eea_o.getParPlop1IdleSequenceLength() != null)
         {
             pGetParameterOperation
-                    .setPlop1IdleSequenceLength((int) eea_o.getParPlop1IdleSequenceLength().getParameterValue().value.intValue());
+                    .setPlop1IdleSequenceLength(eea_o.getParPlop1IdleSequenceLength().getParameterValue().value.intValue());
         }
         else if (eea_o.getParProtocolAbortMode() != null)
         {
             pGetParameterOperation.setProtocolAbortMode(CLTU_ProtocolAbortMode
-                    .getProtAbportModeByCode((int) eea_o.getParProtocolAbortMode().getParameterValue().value.intValue()));
+                    .getProtAbportModeByCode(eea_o.getParProtocolAbortMode().getParameterValue().value.intValue()));
         }
         else if (eea_o.getParNotificationMode() != null)
         {
             pGetParameterOperation.setNotificationMode(CLTU_NotificationMode
-                    .getNotificationModeByCode((int) eea_o.getParNotificationMode().getParameterValue().value.intValue()));
+                    .getNotificationModeByCode(eea_o.getParNotificationMode().getParameterValue().value.intValue()));
         }
         else if (eea_o.getParGlobalVcid() != null)
         {
@@ -2945,8 +2945,8 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         	if(eeaO != null)
         	{
         		
-        		gvcid.setScid((int) eeaO.getSpacecraftId().value.intValue());
-        		gvcid.setVersion((int) eeaO.getVersionNumber().value.intValue());
+        		gvcid.setScid(eeaO.getSpacecraftId().value.intValue());
+        		gvcid.setVersion(eeaO.getVersionNumber().value.intValue());
         		if (eeaO.getVcId().getMasterChannel() != null)
         		{
         			gvcid.setType(CLTU_ChannelType.cltuCT_MasterChannel);
@@ -2955,7 +2955,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         		else if (eeaO.getVcId().getVirtualChannel() != null)
         		{
         			gvcid.setType(CLTU_ChannelType.cltuCT_VirtualChannel);
-        			gvcid.setVcid((int) eeaO.getVcId().getVirtualChannel().value.intValue());
+        			gvcid.setVcid(eeaO.getVcId().getVirtualChannel().value.intValue());
         		}
         	}
             else
@@ -2994,7 +2994,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eea_o.getParDeliveryMode() != null)
         {
             SLE_DeliveryMode delMode = SLE_DeliveryMode
-                    .getDelModeByCode((int) eea_o.getParDeliveryMode().getParameterValue().value.intValue());
+                    .getDelModeByCode(eea_o.getParDeliveryMode().getParameterValue().value.intValue());
             if (delMode == SLE_DeliveryMode.sleDM_fwdOnline)
             {
                 pGetParameterOperation.setDeliveryMode();
@@ -3080,8 +3080,8 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         	if(eeaO != null)
         	{
         		
-        		gvcid.setScid((int) eeaO.getSpacecraftId().value.intValue());
-        		gvcid.setVersion((int) eeaO.getVersionNumber().value.intValue());
+        		gvcid.setScid(eeaO.getSpacecraftId().value.intValue());
+        		gvcid.setVersion(eeaO.getVersionNumber().value.intValue());
         		if (eeaO.getVcId().getMasterChannel() != null)
         		{
         			gvcid.setType(CLTU_ChannelType.cltuCT_MasterChannel);
@@ -3090,7 +3090,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         		else if (eeaO.getVcId().getVirtualChannel() != null)
         		{
         			gvcid.setType(CLTU_ChannelType.cltuCT_VirtualChannel);
-        			gvcid.setVcid((int) eeaO.getVcId().getVirtualChannel().value.intValue());
+        			gvcid.setVcid(eeaO.getVcId().getVirtualChannel().value.intValue());
         		}
         	}
             else
@@ -3129,7 +3129,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eea_o.getParDeliveryMode() != null)
         {
             SLE_DeliveryMode delMode = SLE_DeliveryMode
-                    .getDelModeByCode((int) eea_o.getParDeliveryMode().getParameterValue().value.intValue());
+                    .getDelModeByCode(eea_o.getParDeliveryMode().getParameterValue().value.intValue());
             if (delMode == SLE_DeliveryMode.sleDM_fwdOnline)
             {
                 pGetParameterOperation.setDeliveryMode();
@@ -3229,7 +3229,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
             		else if (eeaO.getCongigured().getVcId().getVirtualChannel() != null)
             		{
             			gvcid.setType(CLTU_ChannelType.cltuCT_VirtualChannel);
-            			gvcid.setVcid((int) eeaO.getCongigured().getVcId().getVirtualChannel().value.intValue());
+            			gvcid.setVcid(eeaO.getCongigured().getVcId().getVirtualChannel().value.intValue());
             			gvcid.setScid(eeaO.getCongigured().getSpacecraftId().value.intValue());
             			gvcid.setVersion(eeaO.getCongigured().getVersionNumber().value.intValue());
             			clcwgvcid = new CLTU_ClcwGvcId(gvcid, CLTU_ConfType.cltuCT_configured);

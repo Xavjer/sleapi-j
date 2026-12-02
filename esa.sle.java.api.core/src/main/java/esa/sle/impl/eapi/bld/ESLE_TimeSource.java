@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) ESLE_TimeSource.java
  */
 

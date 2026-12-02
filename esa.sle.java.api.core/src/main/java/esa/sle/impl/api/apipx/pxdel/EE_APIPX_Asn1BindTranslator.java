@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_Asn1BindTranslator.java
  */
 
@@ -108,7 +108,7 @@ public class EE_APIPX_Asn1BindTranslator extends EE_APIPX_Asn1CommonTranslator
         }
 
         decodeBindInvokeOp(eea_bind_o, pOp);
-        isInvoke.setReference(new Boolean(true));
+        isInvoke.setReference(Boolean.valueOf(true));
         retOp = pOp.queryInterface(ISLE_Operation.class);
 
         return retOp;

@@ -1,11 +1,17 @@
 package esa.sle.build;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.gradle.api.Plugin;
 import org.gradle.api.Project;
 import org.gradle.api.artifacts.Configuration;
 import org.gradle.api.artifacts.VersionCatalogsExtension;
+import org.gradle.api.file.ConfigurableFileCollection;
 import org.gradle.api.plugins.JavaPlugin;
+import org.gradle.api.tasks.SourceSet;
 import org.gradle.api.tasks.SourceSetContainer;
+import org.gradle.api.tasks.compile.JavaCompile;
 import org.gradle.api.tasks.TaskProvider;
 
 /**
@@ -13,7 +19,8 @@ import org.gradle.api.tasks.TaskProvider;
  * <p>
  * The compiler comes from its own configuration {@code asn1Compiler} and runs in a separate worker
  * process, so neither it nor ANTLR reaches the library's classpath. The generated sources go to
- * {@code build/generated/sources/asn1} and into the main source set.
+ * {@code build/generated/sources/asn1}, are compiled as source set {@code asn1} and become part of the
+ * main classes.
  */
 public final class Asn1Plugin implements Plugin<Project>
 {
@@ -43,9 +50,20 @@ public final class Asn1Plugin implements Plugin<Project>
             task.getOutputDirectory().set(project.getLayout().getBuildDirectory().dir("generated/sources/asn1/java/main"));
         });
 
-        project.getExtensions()
-                .getByType(SourceSetContainer.class)
-                .named("main")
-                .configure(main -> main.getJava().srcDir(generate.flatMap(GenerateAsn1::getOutputDirectory)));
+        // The generated classes compile on their own (source set 'asn1', P2.2) with the main compile
+        // classpath (the ASN.1 runtime) and without lint: javac's warnings are about the generator's
+        // output, which this build does not maintain. They are part of the main classes, so the jar,
+        // the tests and other projects see them as before.
+        SourceSetContainer sourceSets = project.getExtensions().getByType(SourceSetContainer.class);
+        SourceSet main = sourceSets.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
+        SourceSet asn1 = sourceSets.create("asn1", set -> {
+            set.getJava().srcDir(generate.flatMap(GenerateAsn1::getOutputDirectory));
+            set.setCompileClasspath(project.getConfigurations().getByName(main.getCompileClasspathConfigurationName()));
+        });
+        project.getTasks().named(asn1.getCompileJavaTaskName(), JavaCompile.class, compile -> compile.getOptions()
+                .setCompilerArgs(new ArrayList<>(List.of("-Xlint:none"))));
+        main.setCompileClasspath(main.getCompileClasspath().plus(asn1.getOutput().getClassesDirs()));
+        // the same mechanism Gradle's Groovy and Scala plugins use to add their classes
+        ((ConfigurableFileCollection) main.getOutput().getClassesDirs()).from(asn1.getOutput().getClassesDirs());
     }
 }

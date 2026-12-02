@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_RespondingAssoc.java
  */
 

@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) IEE_APIPX_LoggerAdapter.java
  */
 

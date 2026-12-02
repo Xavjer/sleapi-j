@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_RAF_GetParameter.java
  */
 

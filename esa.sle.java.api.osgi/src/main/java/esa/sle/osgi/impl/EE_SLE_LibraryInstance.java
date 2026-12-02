@@ -65,7 +65,7 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().getId() + " Service EE_SLE_LibraryInstance activate method called for @"
+            LOG.info(Thread.currentThread().threadId() + " Service EE_SLE_LibraryInstance activate method called for @"
             		+ Integer.toHexString(hashCode()));
         }
 
@@ -80,7 +80,7 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
         {
         	scFile = new File(System.getProperty(SLE_CONFIG_DIR_SYSTEM_PROPERTY) + File.separatorChar + 
         					  context.getProperties().get(SE_CONFIG_PROPERTY).toString());
-        	LOG.info(Thread.currentThread().getId() + " Use  " + SLE_CONFIG_DIR_SYSTEM_PROPERTY + ": " +
+        	LOG.info(Thread.currentThread().threadId() + " Use  " + SLE_CONFIG_DIR_SYSTEM_PROPERTY + ": " +
         			System.getProperty(SLE_CONFIG_DIR_SYSTEM_PROPERTY));
         	this.seConfigFilePath = scFile.getAbsolutePath();
         }
@@ -103,7 +103,7 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
 
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().getId()
+            LOG.info(Thread.currentThread().threadId()
                      + " Service EE_SLE_LibraryInstance initialised: seConfigFilePath = " + this.seConfigFilePath
                      + ", proxyConfigFilePath=" + this.proxyConfigFilePath + ", instanceName = " + this.instanceName);
         }
@@ -117,7 +117,7 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
         {
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info(Thread.currentThread().getId() + " *** WARNING: Open Configuration File <"
+                LOG.info(Thread.currentThread().threadId() + " *** WARNING: Open Configuration File <"
                          + this.seConfigFilePath + "> failed: ");
             }
 
@@ -125,14 +125,14 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
             {
                 if (LOG.isLoggable(Level.INFO))
                 {
-                    LOG.info(Thread.currentThread().getId() + " : access denied");
+                    LOG.info(Thread.currentThread().threadId() + " : access denied");
                 }
             }
             else if (rc == HRESULT.SLE_E_NOFILE)
             {
                 if (LOG.isLoggable(Level.INFO))
                 {
-                    LOG.info(Thread.currentThread().getId() + " : no such file");
+                    LOG.info(Thread.currentThread().threadId() + " : no such file");
                 }
             }
             else
@@ -150,11 +150,11 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
         {
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info(Thread.currentThread().getId() + " ");
-                LOG.info(Thread.currentThread().getId() + " *** WARNING: Read Configuration Parameters failed. ");
-                LOG.info(Thread.currentThread().getId() + "     File:  " + this.seConfigFilePath);
-                LOG.info(Thread.currentThread().getId() + "     Error: " + db.getErrorText());
-                LOG.info(Thread.currentThread().getId() + " ");
+                LOG.info(Thread.currentThread().threadId() + " ");
+                LOG.info(Thread.currentThread().threadId() + " *** WARNING: Read Configuration Parameters failed. ");
+                LOG.info(Thread.currentThread().threadId() + "     File:  " + this.seConfigFilePath);
+                LOG.info(Thread.currentThread().threadId() + "     Error: " + db.getErrorText());
+                LOG.info(Thread.currentThread().threadId() + " ");
             }
             return;
         }
@@ -205,7 +205,7 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().getId() + " Service EE_SLE_LibraryInstance deactivate method called");
+            LOG.info(Thread.currentThread().threadId() + " Service EE_SLE_LibraryInstance deactivate method called");
         }
 
         this.siFactory = null;

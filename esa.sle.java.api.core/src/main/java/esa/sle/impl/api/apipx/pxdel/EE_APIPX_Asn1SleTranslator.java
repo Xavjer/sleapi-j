@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_Asn1SleTranslator.java
  */
 
@@ -112,7 +112,7 @@ public class EE_APIPX_Asn1SleTranslator extends EE_APIPX_Asn1BindTranslator
                 }
 
                 // the invoker id
-                pStopOperation.setInvokeId((int) eea_stop_o.getInvokeId().value.intValue());
+                pStopOperation.setInvokeId(eea_stop_o.getInvokeId().value.intValue());
             }
         }
 
@@ -185,7 +185,7 @@ public class EE_APIPX_Asn1SleTranslator extends EE_APIPX_Asn1BindTranslator
                 }
 
                 // the invoke id
-                pStopOperation.setInvokeId((int) eea_stop_o.getInvokeId().value.intValue());
+                pStopOperation.setInvokeId(eea_stop_o.getInvokeId().value.intValue());
 
                 if (eea_stop_o.getResult().getPositiveResult() != null)
                 {
@@ -422,7 +422,7 @@ public class EE_APIPX_Asn1SleTranslator extends EE_APIPX_Asn1BindTranslator
                 }
 
                 // the invoke id
-                pSSROperation.setInvokeId((int) eea_scheduleSR_o.getInvokeId().value.intValue());
+                pSSROperation.setInvokeId(eea_scheduleSR_o.getInvokeId().value.intValue());
 
                 // the report request
                 if (eea_scheduleSR_o.getReportRequestType().getImmediately() != null)
@@ -555,7 +555,7 @@ public class EE_APIPX_Asn1SleTranslator extends EE_APIPX_Asn1BindTranslator
                 }
 
                 // the invoke id
-                pSSROperation.setInvokeId((int) eea_scheduleSR_o.getInvokeId().value.intValue());
+                pSSROperation.setInvokeId(eea_scheduleSR_o.getInvokeId().value.intValue());
 
                 // the result
                 if (eea_scheduleSR_o.getResult().getPositiveResult() != null)
@@ -567,14 +567,14 @@ public class EE_APIPX_Asn1SleTranslator extends EE_APIPX_Asn1BindTranslator
                     // negative result
                     if (eea_scheduleSR_o.getResult().getNegativeResult().getSpecific() != null)
                     {
-                        int specValue = (int) eea_scheduleSR_o.getResult().getNegativeResult().getSpecific().value.intValue();
+                        int specValue = eea_scheduleSR_o.getResult().getNegativeResult().getSpecific().value.intValue();
                         pSSROperation.setSSRDiagnostic(SLE_ScheduleStatusReportDiagnostic
                                 .getSSRDiagnosticsByCode(specValue));
                     }
                     else
                     {
                         // common diagnostic
-                        int commValue = (int) eea_scheduleSR_o.getResult().getNegativeResult().getCommon().value.intValue();
+                        int commValue = eea_scheduleSR_o.getResult().getNegativeResult().getCommon().value.intValue();
                         pSSROperation.setDiagnostics(SLE_Diagnostics.getDiagnosticsByCode(commValue));
                     }
                 }

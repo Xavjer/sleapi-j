@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APISE_RAF_URSI.java
  */
 
