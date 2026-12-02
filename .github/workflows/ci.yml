@@ -1,365 +1,38 @@
-# Job 'dependencies': resolves every external dependency once and checks the checksums in
-# gradle/verification-metadata.xml; the Gradle jobs run --offline from its module cache.
-# Job 'gradle': the build (P1.1), unit tests and the Phase 0 safety net (P0.4 to P0.6, P1.3) on Java 25.
-# Job 'harness': the ESA harness procedures (P0.3), one job per control folder.
-# Job 'coverage': JaCoCo over the gradle and harness jobs (P0.7).
-# Job 'tycho': baseline build of the unmodified upstream release 5.1.8 (P0.2);
-# job 'compare' checks the Gradle jars against it (P1.1 to P1.3).
+# Trial branch for P2.2: OpenRewrite dry run, the patch is printed as @@PATCH lines (base64 of gzip).
 name: ci
 
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
     inputs:
       harness:
-        description: Run the harness procedures (one job per control folder)
         type: boolean
-        default: true
+        default: false
       harness_coverage:
-        description: Measure coverage in the harness processes too (slows them; golden differences tolerated)
         type: boolean
         default: false
 
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
-env:
-  MAVEN_VERSION: 3.8.8
-  # Upstream commit 'Release 5.1.8' (branch 5.1), the baseline the Gradle jars are compared with
-  BASELINE_REF: d683093476cb688a7a843998131477467a2e0f1c
-
 jobs:
-  dependencies:
-    name: Gradle dependencies (once for all jobs)
+  rewrite:
+    name: OpenRewrite UpgradeToJava25 (dry run)
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Gradle setup
-        uses: ./.github/actions/gradle
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/gradle
         with:
           module-cache: 'false'
-
-      # Seven jobs resolving from Maven Central at the same moment get 429 (too many requests).
-      # This job resolves once; the others run offline from its module cache.
-      # P1.4: while resolving, Gradle writes the checksums of everything it downloads; they have to
-      # equal gradle/verification-metadata.xml. The offline jobs verify every artifact against it.
-      - name: Resolve and check the checksums
-        run: |
-          cp gradle/verification-metadata.xml "$RUNNER_TEMP/committed.xml"
-          for attempt in 1 2 3 4 5; do
-            ./gradlew --write-verification-metadata sha256 --no-daemon --no-configuration-cache --stacktrace \
-              resolveDependencies assemble cyclonedxDirectBom && break
-            [ "$attempt" = 5 ] && exit 1
-            sleep $((attempt * 60))
-          done
-          if ! diff -u "$RUNNER_TEMP/committed.xml" gradle/verification-metadata.xml; then
-            echo "::error::gradle/verification-metadata.xml is not up to date; the file Gradle wrote follows as @@METADATA lines (base64 of gzip)"
-            gzip -c gradle/verification-metadata.xml | base64 -w 3000 | awk '{ print "@@METADATA " NR " " $0 }'
-            exit 1
-          fi
-          tar -C ~/.gradle/caches -cf "$RUNNER_TEMP/gradle-modules.tar" modules-2
-
-      - name: Upload module cache
-        uses: actions/upload-artifact@v6
-        with:
-          name: gradle-modules
-          path: ${{ runner.temp }}/gradle-modules.tar
-          retention-days: 1
-
-  gradle:
-    name: Gradle build and verification
-    needs: [dependencies]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Gradle setup
-        uses: ./.github/actions/gradle
-
-      - name: Build, unit tests and verification tests
-        run: ./gradlew build --offline --stacktrace --warning-mode all
-
-      # P1.4: CycloneDX SBOM of each module's runtime classpath
-      - name: SBOM
-        run: ./gradlew cyclonedxDirectBom --offline --stacktrace
-
-      - name: Upload SBOMs
-        uses: actions/upload-artifact@v6
-        with:
-          name: sbom
-          path: '*/build/reports/cyclonedx-direct/'
-
-      # P1.2: the ASN.1 compiler and ANTLR are build tools, not runtime dependencies
-      - name: Check the runtime classpath
-        run: |
-          ./gradlew -q --offline :esa.sle.java.api.core:dependencies --configuration runtimeClasspath | tee "$RUNNER_TEMP/runtime.txt"
-          if grep -E 'jasn1-compiler|antlr' "$RUNNER_TEMP/runtime.txt"; then exit 1; fi
-
-      # Golden files cannot be downloaded from the cloud workspace that maintains this
-      # fork, so on failure they are printed as chunked base64 (tar.gz) for review.
-      - name: Print produced golden files
-        if: failure()
-        run: |
-          if [ -d verification/build/golden-actual ]; then
-            tar -C verification/build -czf "$RUNNER_TEMP/golden-actual.tgz" golden-actual
-            base64 -w 3000 "$RUNNER_TEMP/golden-actual.tgz" | awk '{ print "@@GOLDEN " NR " " $0 }'
-          fi
-
-      - name: Upload generated ASN.1 sources
-        uses: actions/upload-artifact@v6
-        with:
-          name: gradle-generated
-          path: esa.sle.java.api.core/build/generated/sources/asn1/java/main/
-
-      # Same layout as the Tycho artifact, for job 'compare'
-      - name: Stage jars
-        run: |
-          for p in esa.sle.java.api.core esa.sle.java.api.core.test.harness esa.sle.java.api.si.config \
-                   esa.sle.java.api.osgi; do
-            mkdir -p "staged/$p/target"
-            cp "$p/build/libs/$p-5.1.8.jar" "staged/$p/target/"
-          done
-          find staged -name '*.jar' | sort
-
-      - name: Upload jars
-        uses: actions/upload-artifact@v6
-        with:
-          name: gradle-jars
-          path: staged/
-
-      - name: Upload test reports
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: gradle-test-reports
-          path: |
-            */build/reports/tests/
-            verification/build/golden-actual/
-          if-no-files-found: ignore
-
-      - name: Upload coverage data
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: coverage-verification
-          path: verification/build/jacoco/
-          retention-days: 3
-          if-no-files-found: ignore
-
-      # P1.4: a second clean build produces the same jars, byte for byte (last: clean removes reports)
-      - name: Reproducible jars
-        run: |
-          sha256sum */build/libs/*.jar | tee "$RUNNER_TEMP/jars.sha256"
-          ./gradlew clean assemble --offline --no-build-cache --stacktrace
-          sha256sum -c "$RUNNER_TEMP/jars.sha256"
-
-  harness:
-    name: Harness ${{ matrix.folder }}
-    needs: [dependencies]
-    if: github.event_name != 'workflow_dispatch' || inputs.harness
-    runs-on: ubuntu-24.04
-    timeout-minutes: 150
-    strategy:
-      fail-fast: false
-      matrix:
-        folder: [control-v1, control-v2, control-v3, control-v4, control-v5, control-v51]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Gradle setup
-        uses: ./.github/actions/gradle
-
-      - name: Run harness procedures
-        continue-on-error: ${{ inputs.harness_coverage == true }}
+      - name: Dry run
         run: >
-          ./gradlew :verification:test --offline --stacktrace
-          --tests 'esa.sle.verification.harness.*'
-          -Pharness.folders=${{ matrix.folder }}
-          -Pcoverage.harness=${{ inputs.harness_coverage == true }}
-
-      - name: List harness pairs that needed another attempt
+          ./gradlew rewriteDryRun --init-script .github/rewrite/rewrite.init.gradle.kts
+          --dependency-verification=off --no-configuration-cache --stacktrace
+      - name: Print patch
         if: always()
-        run: cat verification/build/harness-runs/retries.txt 2>/dev/null || echo "none"
-
-      - name: Print produced golden files
-        if: failure()
         run: |
-          if [ -d verification/build/golden-actual ]; then
-            tar -C verification/build -czf "$RUNNER_TEMP/golden-actual.tgz" golden-actual
-            base64 -w 3000 "$RUNNER_TEMP/golden-actual.tgz" | awk '{ print "@@GOLDEN " NR " " $0 }'
-          fi
-
-      - name: Upload harness runs
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: harness-${{ matrix.folder }}
-          path: |
-            verification/build/reports/tests/
-            verification/build/golden-actual/
-            verification/build/harness-runs/
-          if-no-files-found: warn
-
-      - name: Upload coverage data
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: coverage-harness-${{ matrix.folder }}
-          path: verification/build/jacoco/
-          retention-days: 3
-          if-no-files-found: ignore
-
-  coverage:
-    name: Coverage (P0.7)
-    needs: [gradle, harness]
-    if: always() && needs.gradle.result == 'success'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Gradle setup
-        uses: ./.github/actions/gradle
-
-      - name: Fetch coverage data
-        uses: actions/download-artifact@v7
-        with:
-          pattern: coverage-*
-          path: verification/build/jacoco
-
-      - name: Coverage report
-        run: ./gradlew :verification:coverageReport --offline --stacktrace
-
-      # Line coverage per package, smallest first, so blind spots are visible in the log.
-      - name: Summary
-        run: |
-          csv=verification/build/reports/jacoco/coverageReport/coverageReport.csv
-          find verification/build/jacoco -name '*.exec' | sed 's|.*/jacoco/||' | sort
-          awk -F, 'NR > 1 { m[$2] += $8; c[$2] += $9; tm += $8; tc += $9 }
-            END {
-              for (p in m) if (m[p] + c[p] > 0) printf "%6.1f%%  %6d/%-6d  %s\n", 100 * c[p] / (m[p] + c[p]), c[p], m[p] + c[p], p
-              printf "%6.1f%%  %6d/%-6d  %s\n", 100 * tc / (tm + tc), tc, tm + tc, "TOTAL (lines)"
-            }' "$csv" | sort -n > "$RUNNER_TEMP/coverage.txt"
-          cat "$RUNNER_TEMP/coverage.txt"
-          { echo '```'; cat "$RUNNER_TEMP/coverage.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload coverage report
-        uses: actions/upload-artifact@v6
-        with:
-          name: coverage-report
-          path: verification/build/reports/jacoco/coverageReport/
-
-  tycho:
-    name: Tycho baseline (upstream 5.1.8, Java 11, Maven 3.8)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    steps:
-      - name: Checkout upstream 5.1.8
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ env.BASELINE_REF }}
-
-      - name: Set up Java 11
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '11'
-          cache: maven
-
-      - name: Install Maven ${{ env.MAVEN_VERSION }}
-        run: |
-          base="https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries"
-          file="apache-maven-${MAVEN_VERSION}-bin.tar.gz"
-          cd "$RUNNER_TEMP"
-          curl -fsSLO "${base}/${file}"
-          curl -fsSLO "${base}/${file}.sha512"
-          echo "$(cut -d' ' -f1 "${file}.sha512")  ${file}" | sha512sum -c -
-          tar xzf "${file}"
-          echo "$RUNNER_TEMP/apache-maven-${MAVEN_VERSION}/bin" >> "$GITHUB_PATH"
-
-      # esa.sle.java.api.feature.p2 is ESA's release publishing: it clones
-      # esa/sleapi-j-p2 and commits into it during 'verify' (push on 'deploy').
-      # Not part of the library, dropped (decision D2), so excluded here.
-      # Maven Central sometimes answers runner IPs with 429; -U makes Maven retry what failed.
-      - name: Build and run unit tests
-        run: |
-          for attempt in 1 2 3; do
-            mvn -B -ntp -e -V -U install -pl '!esa.sle.java.api.feature.p2' && exit 0
-            sleep $((attempt * 60))
-          done
-          exit 1
-
-      - name: Upload jars
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: baseline-jars
-          path: '*/target/*.jar'
-          if-no-files-found: warn
-
-      - name: Upload generated ASN.1 sources
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: tycho-generated
-          path: esa.sle.java.api.core/src/main/generated/
-          if-no-files-found: warn
-
-      - name: Upload test reports
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: baseline-test-reports
-          path: '**/target/surefire-reports/**'
-          if-no-files-found: warn
-
-  # P1.1 acceptance: the Gradle jars hold the same entries as the Tycho jars, apart from listed ones.
-  compare:
-    name: Compare Gradle and Tycho jars
-    needs: [tycho, gradle]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Fetch Tycho jars
-        uses: actions/download-artifact@v7
-        with:
-          name: baseline-jars
-          path: tycho
-
-      - name: Fetch Gradle jars
-        uses: actions/download-artifact@v7
-        with:
-          name: gradle-jars
-          path: gradle-jars
-
-      - name: Fetch generated sources of both builds
-        uses: actions/download-artifact@v7
-        with:
-          pattern: '*-generated'
-          path: generated
-
-      # P1.2: same jASN1 version, same modules, so the same sources
-      - name: Compare generated ASN.1 sources
-        run: |
-          echo "$(find generated/tycho-generated -name '*.java' | wc -l) Tycho, $(find generated/gradle-generated -name '*.java' | wc -l) Gradle"
-          diff -r generated/tycho-generated generated/gradle-generated
-
-      - name: Compare entries and manifests
-        if: always()
-        run: .github/scripts/compare-jars.sh tycho gradle-jars
+          find . -name 'rewrite.patch' -path '*/reports/*' | head
+          p=$(find . -name 'rewrite.patch' -path '*/reports/*' | head -1)
+          [ -n "$p" ] || exit 0
+          wc -l "$p"; grep -c '^diff --git' "$p" || true
+          gzip -c "$p" | base64 -w 3000 | awk '{ print "@@PATCH " NR " " $0 }'
