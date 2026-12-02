@@ -136,7 +136,7 @@ Role           : provider
 Peer Identifier: tester1
 Return Timeout : tester1
 Start Time     : 2019-09-01
-Stop Time      : 2026-12-08
+Stop Time      : <date>
 Config completed: false
 Delivery Mode    : timely online
 Min report cycle : 1
