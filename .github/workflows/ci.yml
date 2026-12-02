@@ -1,10 +1,4 @@
-# Job 'dependencies': resolves every external dependency once and checks the checksums in
-# gradle/verification-metadata.xml; the Gradle jobs run --offline from its module cache.
-# Job 'gradle': the build, unit tests and the safety net (P0.4 to P0.6, P1.3) on Java 25.
-# Job 'harness': the ESA harness procedures (P0.3), one job per control folder.
-# Job 'coverage': JaCoCo over the gradle and harness jobs (P0.7).
-# The Tycho baseline of 5.1.8 and the jar comparison with it (P0.2, P1.1 to P1.3) ended with P2.3,
-# when the ASN.1 classes started to come from ASN1bean.
+# Trial branch (not for merging): Gradle wrapper 9.9.2, printed as @@WRAPPER lines (base64 of tar.gz).
 name: ci
 
 on:
@@ -20,225 +14,24 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  lint:
-    name: javac -Xlint:all
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v6
-      - uses: ./.github/actions/gradle
-        with:
-          module-cache: 'false'
-
-      # Seven jobs resolving from Maven Central at the same moment get 429 (too many requests).
-      # This job resolves once; the others run offline from its module cache.
-      # P1.4: while resolving, Gradle writes the checksums of everything it downloads; they have to
-      # equal gradle/verification-metadata.xml. The offline jobs verify every artifact against it.
-      - name: Resolve and check the checksums
-        run: |
-          cp gradle/verification-metadata.xml "$RUNNER_TEMP/committed.xml"
-          for attempt in 1 2 3 4 5; do
-            ./gradlew --write-verification-metadata sha256 --no-daemon --no-configuration-cache --stacktrace \
-              resolveDependencies assemble cyclonedxDirectBom && break
-            [ "$attempt" = 5 ] && exit 1
-            sleep $((attempt * 60))
-          done
-          if ! diff -u "$RUNNER_TEMP/committed.xml" gradle/verification-metadata.xml; then
-            echo "::error::gradle/verification-metadata.xml is not up to date; the file Gradle wrote follows as @@METADATA lines (base64 of gzip)"
-            gzip -c gradle/verification-metadata.xml | base64 -w 3000 | awk '{ print "@@METADATA " NR " " $0 }'
-            exit 1
-          fi
-          tar -C ~/.gradle/caches -cf "$RUNNER_TEMP/gradle-modules.tar" modules-2
-
-      - name: Upload module cache
-        uses: actions/upload-artifact@v6
-        with:
-          name: gradle-modules
-          path: ${{ runner.temp }}/gradle-modules.tar
-          retention-days: 1
-
-  gradle:
-    name: Gradle build and verification
-    needs: [dependencies]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Gradle setup
-        uses: ./.github/actions/gradle
-
-      - name: Build, unit tests and verification tests
-        run: ./gradlew build --offline --stacktrace --warning-mode all
-
-      - name: Test counts
-        if: always()
-        run: |
-          for d in */build/test-results/test; do
-            [ -d "$d" ] || continue
-            cat "$d"/*.xml | grep -o '<testsuite [^>]*>' | sed -E 's/.* tests="([0-9]+)" skipped="([0-9]+)" failures="([0-9]+)" errors="([0-9]+)".*/\1 \2 \3 \4/' \
-              | awk -v p="${d%%/*}" '{ t += $1; s += $2; f += $3 + $4 } END { printf "%-40s %5d tests, %d skipped, %d failed\n", p, t, s, f }'
-          done | tee -a "$GITHUB_STEP_SUMMARY"
-
-      # P1.4: CycloneDX SBOM of each module's runtime classpath
-      - name: SBOM
-        run: ./gradlew cyclonedxDirectBom --offline --stacktrace
-
-      - name: Upload SBOMs
-        uses: actions/upload-artifact@v6
-        with:
-          name: sbom
-          path: '*/build/reports/cyclonedx-direct/'
-
-      # P1.2: the ASN.1 compiler and ANTLR are build tools, not runtime dependencies
-      - name: Check the runtime classpath
-        run: |
-          ./gradlew -q --offline :esa.sle.java.api.core:dependencies --configuration runtimeClasspath | tee "$RUNNER_TEMP/runtime.txt"
-          if grep -E 'asn1bean-compiler|antlr' "$RUNNER_TEMP/runtime.txt"; then exit 1; fi
-
-      # Golden files cannot be downloaded from the cloud workspace that maintains this
-      # fork, so on failure they are printed as chunked base64 (tar.gz) for review.
-      - name: Print produced golden files
-        if: failure()
-        run: |
-          if [ -d verification/build/golden-actual ]; then
-            tar -C verification/build -czf "$RUNNER_TEMP/golden-actual.tgz" golden-actual
-            base64 -w 3000 "$RUNNER_TEMP/golden-actual.tgz" | awk '{ print "@@GOLDEN " NR " " $0 }'
-          fi
-
-      - name: Upload jars
-        uses: actions/upload-artifact@v6
-        with:
-          name: jars
-          path: |
-            esa.sle.java.api.*/build/libs/*.jar
-
-      - name: Upload test reports
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: gradle-test-reports
-          path: |
-            */build/reports/tests/
-            verification/build/golden-actual/
-          if-no-files-found: ignore
-
-      - name: Upload coverage data
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: coverage-verification
-          path: verification/build/jacoco/
-          retention-days: 3
-          if-no-files-found: ignore
-
-      # P1.4: a second clean build produces the same jars, byte for byte (last: clean removes reports)
-      - name: Reproducible jars
-        run: |
-          sha256sum */build/libs/*.jar | tee "$RUNNER_TEMP/jars.sha256"
-          ./gradlew clean assemble --offline --no-build-cache --stacktrace
-          sha256sum -c "$RUNNER_TEMP/jars.sha256"
-
-  harness:
-    name: Harness ${{ matrix.folder }}
-    needs: [dependencies]
-    if: github.event_name != 'workflow_dispatch' || inputs.harness
-    runs-on: ubuntu-24.04
-    timeout-minutes: 150
-    strategy:
-      fail-fast: false
-      matrix:
-        folder: [control-v1, control-v2, control-v3, control-v4, control-v5, control-v51]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Gradle setup
-        uses: ./.github/actions/gradle
-
-      - name: Run harness procedures
-        continue-on-error: ${{ inputs.harness_coverage == true }}
-        run: >
-          ./gradlew :verification:test --offline --stacktrace
-          --tests 'esa.sle.verification.harness.*'
-          -Pharness.folders=${{ matrix.folder }}
-          -Pcoverage.harness=${{ inputs.harness_coverage == true }}
-
-      - name: List harness pairs that needed another attempt
-        if: always()
-        run: cat verification/build/harness-runs/retries.txt 2>/dev/null || echo "none"
-
-      - name: Print produced golden files
-        if: failure()
-        run: |
-          if [ -d verification/build/golden-actual ]; then
-            tar -C verification/build -czf "$RUNNER_TEMP/golden-actual.tgz" golden-actual
-            base64 -w 3000 "$RUNNER_TEMP/golden-actual.tgz" | awk '{ print "@@GOLDEN " NR " " $0 }'
-          fi
-
-      - name: Upload harness runs
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: harness-${{ matrix.folder }}
-          path: |
-            verification/build/reports/tests/
-            verification/build/golden-actual/
-            verification/build/harness-runs/
-          if-no-files-found: warn
-
-      - name: Upload coverage data
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: coverage-harness-${{ matrix.folder }}
-          path: verification/build/jacoco/
-          retention-days: 3
-          if-no-files-found: ignore
-
-  coverage:
-    name: Coverage (P0.7)
-    needs: [gradle, harness]
-    if: always() && needs.gradle.result == 'success'
+  wrapper:
+    name: Gradle wrapper 9.9.2
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Gradle setup
-        uses: ./.github/actions/gradle
-
-      - name: Fetch coverage data
-        uses: actions/download-artifact@v7
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
         with:
-          pattern: coverage-*
-          path: verification/build/jacoco
-
-      - name: Coverage report
-        run: ./gradlew :verification:coverageReport --offline --stacktrace
-
-      # Line coverage per package, smallest first, so blind spots are visible in the log.
-      - name: Summary
+          distribution: temurin
+          java-version: '25'
+      - name: Wrapper
         run: |
-          csv=verification/build/reports/jacoco/coverageReport/coverageReport.csv
-          find verification/build/jacoco -name '*.exec' | sed 's|.*/jacoco/||' | sort
-          awk -F, 'NR > 1 { m[$2] += $8; c[$2] += $9; tm += $8; tc += $9 }
-            END {
-              for (p in m) if (m[p] + c[p] > 0) printf "%6.1f%%  %6d/%-6d  %s\n", 100 * c[p] / (m[p] + c[p]), c[p], m[p] + c[p], p
-              printf "%6.1f%%  %6d/%-6d  %s\n", 100 * tc / (tm + tc), tc, tm + tc, "TOTAL (lines)"
-            }' "$csv" | sort -n > "$RUNNER_TEMP/coverage.txt"
-          cat "$RUNNER_TEMP/coverage.txt"
-          { echo '```'; cat "$RUNNER_TEMP/coverage.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload coverage report
-        uses: actions/upload-artifact@v6
-        with:
-          name: coverage-report
-          path: verification/build/reports/jacoco/coverageReport/
+          sum=$(curl -fsSL https://services.gradle.org/distributions/gradle-9.9.2-bin.zip.sha256)
+          echo "sha256 $sum"
+          ./gradlew --no-configuration-cache wrapper --gradle-version 9.9.2 --distribution-type bin --gradle-distribution-sha256-sum "$sum"
+          ./gradlew --no-configuration-cache wrapper --gradle-version 9.9.2 --distribution-type bin --gradle-distribution-sha256-sum "$sum"
+          cat gradle/wrapper/gradle-wrapper.properties
+          sha256sum gradle/wrapper/gradle-wrapper.jar
+          tar -czf "$RUNNER_TEMP/w.tgz" gradlew gradlew.bat gradle/wrapper
+          base64 -w 3000 "$RUNNER_TEMP/w.tgz" | awk '{ print "@@WRAPPER " NR " " $0 }'
