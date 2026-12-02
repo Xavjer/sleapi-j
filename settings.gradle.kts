@@ -10,8 +10,8 @@ pluginManagement {
     }
 }
 
-// JDKs a toolchain asks for (21 for the library, 25 for the verification tests) are downloaded when
-// not installed; CI installs both and switches downloading off.
+// The JDK the toolchains ask for (25) is downloaded when not installed; CI installs it and switches
+// downloading off.
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
