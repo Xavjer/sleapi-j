@@ -121,8 +121,8 @@ class SleConfigTest
                                                                    new ResponderPort.Address("::1", 5101)),
                                                  Duration.ZERO, 5))
                 .build();
-        assertEquals(config, read(ConfigFiles.userProxy(config)));
-        SleConfig provider = read(ConfigFiles.providerProxy(config));
+        assertEquals(config, read(ApiConfigText.userProxy(config)));
+        SleConfig provider = read(ApiConfigText.providerProxy(config));
         assertEquals(config.peers(), provider.peers());
         assertEquals(config.responderPorts().getFirst().addresses(), provider.responderPorts().getFirst().addresses());
     }
@@ -230,7 +230,7 @@ class SleConfigTest
     @Test
     void renderedProxyFile()
     {
-        String proxy = ConfigFiles.userProxy(SleConfig.fromProperties(example()));
+        String proxy = ApiConfigText.userProxy(SleConfig.fromProperties(example()));
         assertTrue(proxy.contains("PROXY_ROLE = INITIATOR\n"), proxy);
         assertTrue(proxy.contains("LOCAL_ID = MCS\n"), proxy);
         assertTrue(proxy.contains("LOCAL_PASSWORD = 0011223344556677\n"), proxy);
@@ -248,7 +248,7 @@ class SleConfigTest
     @Test
     void valuesThatWouldBreakTheFileFormatAreRejected()
     {
-        assertThrows(IllegalArgumentException.class, () -> ConfigFiles.userProxy(SleConfig.builder()
+        assertThrows(IllegalArgumentException.class, () -> ApiConfigText.userProxy(SleConfig.builder()
                 .local("MCS}X", Secret.hex("000000000000"))
                 .peer("GS1", Secret.hex("010101010101"), Authentication.NONE)
                 .responderPort("P", "h", 1)

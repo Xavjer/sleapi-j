@@ -5,11 +5,9 @@
 package esa.sle.impl.ifs.gen;
 
 import java.io.BufferedReader;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.UnsupportedEncodingException;
+import java.nio.file.NoSuchFileException;
 import java.lang.System.Logger.Level;
 import java.lang.System.Logger;
 
@@ -27,7 +25,6 @@ public class EE_Database implements AutoCloseable
     /**
      * This is set when the file is opened.
      */
-    private FileInputStream file = null;
 
     private BufferedReader reader = null;
 
@@ -93,7 +90,6 @@ public class EE_Database implements AutoCloseable
 
     public EE_Database()
     {
-        this.file = null;
         this.reader = null;
         this.lineNumber = 0;
         this.currentLine = "";
@@ -102,7 +98,7 @@ public class EE_Database implements AutoCloseable
 
     private EE_Database(final EE_Database database)
     {
-        this.file = database.file;
+        this.reader = database.reader;
         this.lineNumber = database.lineNumber;
         this.currentLine = database.currentLine;
         this.currentError = database.currentError;
@@ -129,15 +125,22 @@ public class EE_Database implements AutoCloseable
      */
     public HRESULT open(String filename)
     {
+        return open(EE_ConfigSource.file(filename));
+    }
+
+    /**
+     * Opens the database from a file or from text the application holds (P4.2 step B). Result
+     * codes as {@link #open(String)}.
+     */
+    public HRESULT open(EE_ConfigSource source)
+    {
         // a file still open from an earlier call is closed, not dropped (P3.3)
         close();
         try
         {
-
-            this.file = new FileInputStream(filename);
-            this.reader = new BufferedReader(new InputStreamReader(this.file, "utf-8"));
+            this.reader = new BufferedReader(source.open());
         }
-        catch (FileNotFoundException e)
+        catch (FileNotFoundException | NoSuchFileException e)
         {
             return HRESULT.SLE_E_NOFILE;
         }
@@ -145,9 +148,9 @@ public class EE_Database implements AutoCloseable
         {
             return HRESULT.E_ACCESSDENIED;
         }
-        catch (UnsupportedEncodingException e)
+        catch (IOException e)
         {
-            LOG.log(Level.DEBUG, "UnsupportedEncodingException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
             return HRESULT.SLE_E_NOFILE;
         }
 
@@ -168,10 +171,6 @@ public class EE_Database implements AutoCloseable
             {
                 this.reader.close(); // closes the file stream as well
             }
-            else if (this.file != null)
-            {
-                this.file.close();
-            }
         }
         catch (IOException e)
         {
@@ -180,7 +179,6 @@ public class EE_Database implements AutoCloseable
         finally
         {
             this.reader = null;
-            this.file = null;
         }
     }
 
@@ -238,7 +236,7 @@ public class EE_Database implements AutoCloseable
         boolean thrownException = false;
         this.currentError = "";
 
-        if (this.file == null)
+        if (this.reader == null)
         {
             this.currentError = "File was not opened, error ocurred";
             return EEGEN_TokenTypes.eeGEN_TTinvalidState;

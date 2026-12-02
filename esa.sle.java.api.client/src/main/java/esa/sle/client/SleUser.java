@@ -47,7 +47,7 @@ public final class SleUser implements AutoCloseable
     public static SleUser start(SleConfig config)
     {
         Objects.requireNonNull(config, "config");
-        return new SleUser(config, ApiInstance.start(config, ConfigFiles::user, SLE_BindRole.sleBR_initiator));
+        return new SleUser(config, ApiInstance.start(config, ApiConfigText::user, SLE_BindRole.sleBR_initiator));
     }
 
     /** A RAF service instance with the defaults of {@link InstanceConfig#of(String)}; not yet bound. */

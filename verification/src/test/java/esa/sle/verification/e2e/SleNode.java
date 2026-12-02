@@ -30,6 +30,9 @@ import esa.sle.verification.support.CdsTime;
 import esa.sle.verification.support.RecordingReporter;
 import esa.sle.verification.support.Sii;
 import esa.sle.verification.support.TestTimeSource;
+import esa.sle.impl.ifs.gen.EE_ConfigSource;
+import java.io.IOException;
+import java.nio.file.Files;
 
 /**
  * One SLE API instance (user or provider) with its own instance key, as the multi-instance
@@ -122,13 +125,17 @@ final class SleNode implements AutoCloseable
 
     private SleNode(String name, SLE_AppRole role, Path seConfig, Path proxyConfig)
     {
+        this(name, role, EE_ConfigSource.file(seConfig.toString()), EE_ConfigSource.file(proxyConfig.toString()));
+    }
+
+    private SleNode(String name, SLE_AppRole role, EE_ConfigSource seConfig, EE_ConfigSource proxyConfig)
+    {
         this.name = name;
         this.role = role;
         this.reporter = new RecordingReporter(name);
         this.builder = ESLE_APIBuilder.getESLEAPIBuilder(name);
         SLE_BindRole bindRole = role == SLE_AppRole.sleAR_provider ? SLE_BindRole.sleBR_responder : SLE_BindRole.sleBR_initiator;
-        HRESULT rc = this.builder.initialise(seConfig.toString(), proxyConfig.toString(), this.reporter, bindRole,
-                                             new TestTimeSource());
+        HRESULT rc = this.builder.initialise(seConfig, proxyConfig, this.reporter, bindRole, new TestTimeSource());
         assertEquals(HRESULT.S_OK, rc, () -> name + " initialise: " + this.reporter.records());
         rc = this.builder.start();
         assertEquals(HRESULT.S_OK, rc, () -> name + " start: " + this.reporter.records());
@@ -151,6 +158,23 @@ final class SleNode implements AutoCloseable
         String name = "e2e-provider-" + INSTANCES.incrementAndGet();
         return new SleNode(name, SLE_AppRole.sleAR_provider, ConfigFiles.serviceElement(dir, name, true),
                            ConfigFiles.providerProxy(dir, name, port));
+    }
+
+    /**
+     * A provider configured from text (P4.2 step B): the configuration files are read and
+     * deleted before the builder starts.
+     */
+    static SleNode providerFromText(Path dir, int port) throws IOException
+    {
+        String name = "e2e-provider-" + INSTANCES.incrementAndGet();
+        Path se = ConfigFiles.serviceElement(dir, name, true);
+        Path proxy = ConfigFiles.providerProxy(dir, name, port);
+        String seText = Files.readString(se);
+        String proxyText = Files.readString(proxy);
+        Files.delete(se);
+        Files.delete(proxy);
+        return new SleNode(name, SLE_AppRole.sleAR_provider, EE_ConfigSource.text(name + " service element", seText),
+                           EE_ConfigSource.text(name + " proxy", proxyText));
     }
 
     static SleNode user(Path dir, int port, String ownPassword)

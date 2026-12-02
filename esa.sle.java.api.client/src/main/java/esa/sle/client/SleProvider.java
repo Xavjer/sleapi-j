@@ -48,7 +48,7 @@ public final class SleProvider implements AutoCloseable
     public static SleProvider start(SleConfig config)
     {
         Objects.requireNonNull(config, "config");
-        return new SleProvider(config, ApiInstance.start(config, ConfigFiles::provider, SLE_BindRole.sleBR_responder));
+        return new SleProvider(config, ApiInstance.start(config, ApiConfigText::provider, SLE_BindRole.sleBR_responder));
     }
 
     public SleConfig config()
