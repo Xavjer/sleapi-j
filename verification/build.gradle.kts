@@ -57,7 +57,7 @@ dependencies {
 
     // OSGi (P1.3): the bundles are installed into Equinox, with the DS API bundle and Felix SCR
     testImplementation(libs.equinox)
-    osgiRuntime(libs.osgi.component.runtime)
+    osgiRuntime(libs.osgi.component)
     osgiRuntime(libs.felix.scr)
     osgiRuntime(libs.osgi.promise)
     osgiRuntime(libs.osgi.function)

@@ -6,6 +6,9 @@ inputs:
   module-cache:
     description: Restore the module cache uploaded by job 'dependencies'
     default: 'true'
+  gradle-cache:
+    description: Use the GitHub Actions cache of setup-gradle (written on main only)
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -27,9 +30,17 @@ runs:
 
     # The wrapper (gradle/wrapper) is validated against Gradle's published checksums.
     - name: Set up Gradle
+      if: inputs.gradle-cache != 'true'
       uses: gradle/actions/setup-gradle@v6
       with:
         cache-disabled: true
+
+    # fewer requests to Maven Central and the plugin portal, which now and then refuse runners
+    - name: Set up Gradle with cache
+      if: inputs.gradle-cache == 'true'
+      uses: gradle/actions/setup-gradle@v6
+      with:
+        cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
     - name: Fetch Gradle module cache
       if: inputs.module-cache == 'true'

@@ -42,6 +42,7 @@ jobs:
         uses: ./.github/actions/gradle
         with:
           module-cache: 'false'
+          gradle-cache: 'true'
 
       # Seven jobs resolving from Maven Central at the same moment get 429 (too many requests).
       # This job resolves once; the others run offline from its module cache.

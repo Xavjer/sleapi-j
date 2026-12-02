@@ -256,8 +256,9 @@ Purpose: a normal library build, with zero behaviour change.
   *Accept:* same test count, all green.
   *Done as:* the core's 28 test classes run on Jupiter (imports and lifecycle annotations; the one `@Test(expected = ...)` became `assertThrows`); JUnit 4, Hamcrest and the Vintage engine are gone from the build and from the checksums. `sle.java-library` adds Jupiter to every project's tests. AssertJ and Awaitility were not added: the converted tests compare plain values, and the asynchronous verification tests already wait on queues with time-outs, so neither library would be used yet. CI prints the test count per project (95 in the core, as before).
 
-- [ ] **P2.5 Dependency and plugin refresh** (S)
+- [x] **P2.5 Dependency and plugin refresh** (S)
   Everything on current releases; update automation active.
+  *Done as:* Gradle 9.9.2 (patch release with security fixes; wrapper jar unchanged), OSGi compile APIs `osgi.core` 8.0.0 and `org.osgi.service.component` 1.5.1 (the bundles' import ranges are explicit, so the manifests do not change). Checked current: bnd 7.4.0, JUnit 6.1.3, JaCoCo 0.8.15, ASN1bean 1.16.0, CycloneDX plugin 3.6.1, Felix SCR 2.2.18. The Foojay toolchain plugin is gone: with the Gradle daemon pinned to Java 25 it could not provision anything a developer lacks, and resolving it from the plugin portal failed in CI now and then. Job `dependencies` uses the Actions cache of `setup-gradle` for the same reason. Dependabot (P1.4) only runs from the default branch, so it starts once `main` is the default branch (owner action).
 
 ### Phase 3: best practices inside the implementation (behaviour preserving, small PRs)
 
@@ -450,3 +451,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | P2.2 | Deprecated APIs replaced, `-Xlint:all -Werror` (except `this-escape`); findings F14, F15 |
 | 2026-12-02 | P2.3 | ASN1bean 1.16.0 instead of jASN1 1.11.2; golden PDUs identical; Tycho baseline and jar comparison retired |
 | 2026-12-02 | P2.4 | Core unit tests on JUnit Jupiter; JUnit 4 and Vintage removed |
+| 2026-12-02 | P2.5 | Gradle 9.9.2, current OSGi compile APIs, Foojay plugin removed; Phase 2 complete |
