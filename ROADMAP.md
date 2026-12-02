@@ -5,7 +5,7 @@
 | Fork | `Xavjer/sleapi-j` |
 | Upstream | `esa/sleapi-j`, branch `5.1` |
 | Base commit | `d683093` (Release 5.1.8, 2026-06-11) |
-| Status | Phases 0 to 5 done except P3.2, P3.4 and step B of P4.2; Phase 6 optional; Phase 7 in progress |
+| Status | Phases 0 to 5 done except P3.2 and step B of P4.2; Phase 6 optional; Phase 7 in progress |
 | Last update | 2026-12-02 |
 
 This file is the working plan. Every step has an ID (`P2.3` etc.), one branch and one pull request. A step is only ticked off when its acceptance criteria are met on CI.
