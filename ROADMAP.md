@@ -303,6 +303,7 @@ Built only on `ccsds.sle.api.*`; no implementation changes needed. Lives in its 
 - [ ] **P4.2 Typed configuration** (M)
   Records with builders for local identity, peers (id, password, authentication mode), responder ports (host, port, heartbeat, dead factor, buffers), service instances. Loaders: from the legacy SE/proxy files, from SI files (`esa.sle.java.api.si.config`), from a flat property map (for Spring Boot or plain properties).
   Implementation step A: render the typed config into the existing text format and feed the existing parser (no risk). Step B, later: in-memory database without files.
+  *Progress:* records with builders and step A are in (`SleConfig`, `Peer`, `ResponderPort`, `InstanceConfig`, `Secret`), with the property map loader `SleConfig.fromProperties`. Open: loaders from the legacy SE/proxy files and from SI files, step B.
 
 - [x] **P4.3 Lifecycle** (S)
   `SleUser` (and later `SleProvider`) is `AutoCloseable` and hides `initialise/start/terminate/shutdown`, instance keys, reporter and time source.

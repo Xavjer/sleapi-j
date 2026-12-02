@@ -1,0 +1,77 @@
+package esa.sle.client;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.Duration;
+import java.time.Instant;
+
+import org.junit.jupiter.api.Test;
+
+class InstanceConfigTest
+{
+    private static final String SII = "sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt1";
+
+    private static SleConfig one()
+    {
+        return SleConfig.builder()
+                .local("MCS", Secret.hex("00"))
+                .peer("GS1", Secret.hex("01"), Authentication.BIND)
+                .responderPort("GS1_TM", "gs1", 5100)
+                .build();
+    }
+
+    private static SleConfig two()
+    {
+        return SleConfig.builder()
+                .local("MCS", Secret.hex("00"))
+                .peer("GS1", Secret.hex("01"), Authentication.BIND)
+                .peer("GS2", Secret.hex("02"), Authentication.BIND)
+                .responderPort("GS1_TM", "gs1", 5100)
+                .responderPort("GS2_TM", "gs2", 5100)
+                .build();
+    }
+
+    @Test
+    void defaultsToTheOnlyPeerAndPort()
+    {
+        InstanceConfig c = InstanceConfig.of(SII).resolvedIn(one());
+        assertEquals("GS1", c.peer());
+        assertEquals("GS1_TM", c.responderPort());
+        assertEquals(5, c.version());
+        assertEquals(Duration.ofSeconds(30), c.returnTimeout());
+        assertTrue(c.provisionStart().isBefore(Instant.now()));
+        assertTrue(c.provisionStop().isAfter(Instant.now().plus(Duration.ofDays(3600))));
+    }
+
+    @Test
+    void severalPeersMustBeNamed()
+    {
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+                                                  () -> InstanceConfig.of(SII).resolvedIn(two()));
+        assertTrue(e.getMessage().contains("name the peer"), e.getMessage());
+        InstanceConfig c = InstanceConfig.builder(SII).peer("GS2").responderPort("GS2_TM").build().resolvedIn(two());
+        assertEquals("GS2", c.peer());
+        assertEquals("GS2_TM", c.responderPort());
+    }
+
+    @Test
+    void unknownNamesAreRejected()
+    {
+        assertThrows(IllegalArgumentException.class,
+                     () -> InstanceConfig.builder(SII).peer("GS9").build().resolvedIn(one()));
+        assertThrows(IllegalArgumentException.class,
+                     () -> InstanceConfig.builder(SII).responderPort("NOPE").build().resolvedIn(one()));
+    }
+
+    @Test
+    void invalidValues()
+    {
+        assertThrows(IllegalArgumentException.class, () -> InstanceConfig.builder(SII).version(6).build());
+        assertThrows(IllegalArgumentException.class, () -> InstanceConfig.builder(SII).returnTimeout(Duration.ZERO).build());
+        Instant now = Instant.now();
+        assertThrows(IllegalArgumentException.class,
+                     () -> InstanceConfig.builder(SII).provisionPeriod(now, now.minusSeconds(1)).build());
+    }
+}
