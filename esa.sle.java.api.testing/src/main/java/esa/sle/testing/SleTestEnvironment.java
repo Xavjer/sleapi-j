@@ -12,6 +12,8 @@ import esa.sle.client.SleConfig;
 import esa.sle.client.SleProvider;
 import esa.sle.client.SleUser;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * An SLE provider in this JVM on a free port, and the configuration a user needs to reach it on
  * 127.0.0.1. (The API listens on every interface; the generated passwords and authentication of
@@ -56,7 +58,7 @@ public final class SleTestEnvironment implements AutoCloseable
     private final Object lock = new Object();
 
     /** Guarded by {@link #lock}. */
-    private SleUser user;
+    private @Nullable SleUser user;
 
     /** Guarded by {@link #lock}. */
     private boolean closed;
