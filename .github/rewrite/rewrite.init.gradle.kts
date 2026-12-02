@@ -1,6 +1,7 @@
 // One-off (roadmap P2.2): OpenRewrite's Java 25 migration as a dry run, without changing the build.
 initscript {
     repositories {
+        mavenCentral()
         gradlePluginPortal()
     }
     dependencies {
