@@ -3,7 +3,10 @@
 // esa.sle.service.loader and esa.sle.si.repository.
 plugins {
     id("sle.osgi")
+    id("sle.publish")
 }
+
+description = "Optional OSGi integration of the SLE API: library instance, service loader and service instance repository as DS components"
 
 dependencies {
     api(project(":esa.sle.java.api.core"))

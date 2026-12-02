@@ -32,5 +32,9 @@ gradlePlugin {
             id = "sle.osgi"
             implementationClass = "esa.sle.build.OsgiBundlePlugin"
         }
+        register("publish") {
+            id = "sle.publish"
+            implementationClass = "esa.sle.build.PublishConventionPlugin"
+        }
     }
 }

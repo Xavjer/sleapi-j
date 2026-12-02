@@ -2,7 +2,10 @@
 // bundles esa.sle.sicf.si.descriptors and esa.sle.sicf.si.parser.file (decision D2).
 plugins {
     id("sle.osgi")
+    id("sle.publish")
 }
+
+description = "Service instance descriptors and the parser of SLE service instance configuration files"
 
 dependencies {
     api(project(":esa.sle.java.api.core"))

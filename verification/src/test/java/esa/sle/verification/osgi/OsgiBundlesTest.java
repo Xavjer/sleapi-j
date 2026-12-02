@@ -92,7 +92,8 @@ class OsgiBundlesTest
             }
             for (Bundle bundle : ours.values())
             {
-                assertEquals("5.1.8", bundle.getVersion().toString(), bundle.getSymbolicName());
+                // the version of the build (gradle.properties), passed in by verification/build.gradle.kts
+                assertEquals(System.getProperty("sle.version"), bundle.getVersion().toString(), bundle.getSymbolicName());
             }
 
             // generated ASN.1 types extend classes from the nested lib/asn1bean.jar (Bundle-ClassPath)

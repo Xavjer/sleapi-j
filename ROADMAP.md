@@ -5,7 +5,7 @@
 | Fork | `Xavjer/sleapi-j` |
 | Upstream | `esa/sleapi-j`, branch `5.1` |
 | Base commit | `d683093` (Release 5.1.8, 2026-06-11) |
-| Status | Phases 0 to 5 done except step B of P4.2 (no SI files to test against); Phase 6 optional; Phase 7 in progress |
+| Status | Phases 0 to 5 done (the SICF import waits for sample files); Phase 6: Spring Boot starter dropped, JPMS and JFR open; Phase 7: 6.0.0 ready to tag |
 | Last update | 2026-12-02 |
 
 This file is the working plan. Every step has an ID (`P2.3` etc.), one branch and one pull request. A step is only ticked off when its acceptance criteria are met on CI.
@@ -142,6 +142,8 @@ Taken on 2026-12-01.
 | D4 | Relationship to upstream | **Soft fork** until Phase 3: no mass reformatting, no renames in legacy code, upstream fixes ported by JIRA id (`SLEAPIJ-xxx`). Reassess after Phase 3. |
 | D5 | Scope and order of the simplified API | **All five services, user and provider side.** Order: RAF, RCF, CLTU first, then ROCF and FSP, then the provider side for all five. |
 | D6 | Branch model | `5.1` stays an untouched mirror of upstream. `main` is the development branch and becomes the default branch. One branch and PR per step. |
+| D7 | First release | **6.0.0** (2026-12-02). |
+| D8 | Upstream contributions | **None** (2026-12-02): P7.3 is dropped. |
 
 ---
 
@@ -156,7 +158,7 @@ Purpose: be able to prove later that nothing changed.
 - [x] **P0.1 Repository setup** (S)
   Branch model per D6, decisions recorded in this roadmap, contributor notice in `CHANGELOG`, remove nothing yet. The fork base is commit `d683093`; a tag `upstream-5.1.8` is optional and has to be pushed by the owner (tag pushes are blocked from the cloud workspace).
   *Accept:* `main` exists and is the default branch (owner sets it in the repository settings); `5.1` equals `upstream/5.1`.
-  *Done as:* `main` is the default branch since 2026-12-02; `5.1` is at `d683093`, as `upstream/5.1`. The tag `upstream-5.1.8` is still optional.
+  *Done as:* `main` is the default branch since 2026-12-02; `5.1` is at `d683093`, as `upstream/5.1`. The tag `upstream-5.1.8` is not made: the branch `5.1` marks the base already.
 
 - [x] **P0.2 Baseline CI** (M)
   GitHub Actions workflow that runs the **current** build unchanged (Tycho 2.7.0, Temurin 11, Maven 3.8.8 as documented upstream), runs the 28 unit tests and uploads jars and test reports as artifacts.
@@ -352,10 +354,11 @@ Built only on `ccsds.sle.api.*`; no implementation changes needed. Lives in its 
 
 ### Phase 7: release and documentation
 
-- [ ] **P7.1 Publishing** (S): GitHub Packages on tag, signed tags, SBOM attached, release notes generated from `CHANGELOG`.
+- [x] **P7.1 Publishing** (S): GitHub Packages on tag, signed tags, SBOM attached, release notes generated from `CHANGELOG`.
+  *Done as:* version 6.0.0 (D7). Convention plugin `sle.publish` (core, si.config, osgi, client, testing; not the harness): sources and Javadoc jars, a POM with licence and repository, GitHub Packages as the repository. Workflow `release` on a tag `v<version>`: checks tag against `gradle.properties`, builds and tests, publishes, and attaches jars, sources, Javadoc and an SBOM per module to the GitHub release. The release notes are `docs/releases/<version>.md`: `CHANGELOG` is the contributor notice the licence asks for, not a list of changes. CI runs `publishToMavenLocal` and prints the POMs on every pull request. The tag itself is the owner's (tag pushes are blocked from the workspace; a signed tag or the GitHub release page).
 - [ ] **P7.2 Documentation** (M): README quick start, migration guide 5.1.x to 6.x, architecture overview (layers: wire, CCSDS API, client API), Javadoc.
-  *Progress:* README quick start (user and provider side, testing), [docs/MIGRATION.md](docs/MIGRATION.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) are in. Open: published Javadoc, which goes with P7.1; the guide names the new version once P7.1 has decided it.
-- [ ] **P7.3 Upstream contributions** (S): offer small, uncontroversial fixes found on the way back to `esa/sleapi-j` via pull request, as their `CONTRIBUTING.md` asks.
+  *Progress:* README quick start (user and provider side, testing), [docs/MIGRATION.md](docs/MIGRATION.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) are in; the guide is for 6.0. Javadoc jars are built and published with P7.1; doclint checks the comments of the new modules (`all,-missing`), the code from 5.1.8 is documented as it is.
+- [ ] ~~**P7.3 Upstream contributions** (S): offer small, uncontroversial fixes found on the way back to `esa/sleapi-j` via pull request, as their `CONTRIBUTING.md` asks.~~ Dropped (D8).
 
 ---
 
