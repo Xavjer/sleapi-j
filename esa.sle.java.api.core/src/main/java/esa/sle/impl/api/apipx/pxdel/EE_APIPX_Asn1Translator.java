@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_Asn1Translator.java
  */
 
@@ -12,7 +12,7 @@ import java.io.InputStream;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import com.beanit.jasn1.ber.BerTag;
+import com.beanit.asn1bean.ber.BerTag;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;

@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APISE_RCF_Configuration.java
  */
 

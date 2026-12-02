@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_Asn1RafTranslator.java
  */
 
@@ -26,12 +26,12 @@ import java.io.InputStream;
 import java.util.Iterator;
 import java.util.List;
 
-import com.beanit.jasn1.ber.ReverseByteArrayOutputStream ;
-import com.beanit.jasn1.ber.BerTag;
-import com.beanit.jasn1.ber.types.BerInteger;
-import com.beanit.jasn1.ber.types.BerNull;
-import com.beanit.jasn1.ber.types.BerObjectIdentifier;
-import com.beanit.jasn1.ber.types.BerOctetString;
+import com.beanit.asn1bean.ber.ReverseByteArrayOutputStream ;
+import com.beanit.asn1bean.ber.BerTag;
+import com.beanit.asn1bean.ber.types.BerInteger;
+import com.beanit.asn1bean.ber.types.BerNull;
+import com.beanit.asn1bean.ber.types.BerObjectIdentifier;
+import com.beanit.asn1bean.ber.types.BerOctetString;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -356,7 +356,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
                 SleBindInvocationPdu obj = new SleBindInvocationPdu();
                 obj.decode(is, false);
                 decodeBindInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -366,7 +366,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
             SleBindReturnPdu obj = new SleBindReturnPdu();
             obj.decode(is, false); 
             pOp = decodeBindReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -377,14 +377,14 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
             SleUnbindInvocationPdu obj = new SleUnbindInvocationPdu();
             obj.decode(is, false);
             pOperation = decodeUnbindInvokeOp(obj);
-            isInvoke.setReference(new Boolean(true));
+            isInvoke.setReference(Boolean.valueOf(true));
         }
         else if (tag.equals(SleUnbindReturnPdu.tag))
         {
             SleUnbindReturnPdu obj = new SleUnbindReturnPdu();
             obj.decode(is, false);
             pOperation = decodeUnbindReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
         }
         else if (tag.equals(RafStartInvocationPdu.tag))
         {
@@ -399,7 +399,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
                 RafStartInvocationPdu obj = new RafStartInvocationPdu();
                 obj.decode(is, false);
                 decodeStartInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -409,7 +409,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
             RafStartReturnPdu obj = new RafStartReturnPdu();
             obj.decode(is, false);
             pOp = decodeStartReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -420,28 +420,28 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
             RafStopInvocationPdu obj = new RafStopInvocationPdu();
             obj.decode(is, false);
             pOperation = decodeStopInvokeOp(obj);
-            isInvoke.setReference(new Boolean(true));
+            isInvoke.setReference(Boolean.valueOf(true));
         }
         else if (tag.equals(RafStopReturnPdu.tag))
         {
             RafStopReturnPdu obj = new RafStopReturnPdu();
             obj.decode(is, false);
             pOperation = decodeStopReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
         }
         else if (tag.equals(RafScheduleStatusReportInvocationPdu.tag))
         {
             RafScheduleStatusReportInvocationPdu obj = new RafScheduleStatusReportInvocationPdu();
             obj.decode(is, false);
             pOperation = decodeScheduleSRInvokeOp(obj);
-            isInvoke.setReference(new Boolean(true));
+            isInvoke.setReference(Boolean.valueOf(true));
         }
         else if (tag.equals(RafScheduleStatusReportReturnPdu.tag))
         {
             RafScheduleStatusReportReturnPdu obj = new RafScheduleStatusReportReturnPdu();
             obj.decode(is, false);
             pOperation = decodeScheduleSRReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
         }
         else if (tag.equals(RafGetParameterInvocationPdu.tag))
         {
@@ -456,7 +456,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
                 RafGetParameterInvocationPdu obj = new RafGetParameterInvocationPdu();
                 obj.decode(is, false);
                 decodeGetParameterInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -466,7 +466,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
             RafGetParameterReturnPdu obj = new RafGetParameterReturnPdu();
             obj.decode(is, false);
             pOp = decodeGetParameterReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -485,7 +485,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
                 RafTransferBufferPdu obj = new RafTransferBufferPdu();
                 obj.decode(is, false);
                 decodeTransferBufferOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -512,7 +512,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
                     decodeStatusReportOp(obj, pOp);
                 }
 
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -573,7 +573,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
         }
 
         // the invoker id
-        pStartOperation.setInvokeId((int) eeaRafO.getInvokeId().value.intValue());
+        pStartOperation.setInvokeId(eeaRafO.getInvokeId().value.intValue());
 
         // the start time
         ISLE_Time pTime = null;
@@ -595,7 +595,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
 
         // the frame quality
         pStartOperation.setRequestedFrameQuality(RAF_RequestedFrameQuality
-                .getRequestedFrameQualityByCode((int) eeaRafO.getRequestedFrameQuality().value.intValue()));
+                .getRequestedFrameQualityByCode(eeaRafO.getRequestedFrameQuality().value.intValue()));
     }
 
     /**
@@ -706,7 +706,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
                 }
 
                 // the invoke id
-                pStartOperation.setInvokeId((int) eeaRafO.getInvokeId().value.intValue());
+                pStartOperation.setInvokeId(eeaRafO.getInvokeId().value.intValue());
 
                 // the result
                 if (eeaRafO.getResult().getPositiveResult() != null)
@@ -718,13 +718,13 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
                     // negative result
                     if (eeaRafO.getResult().getNegativeResult().getSpecific() != null)
                     {
-                        int specValue = (int) eeaRafO.getResult().getNegativeResult().getSpecific().value.intValue();
+                        int specValue = eeaRafO.getResult().getNegativeResult().getSpecific().value.intValue();
                         pStartOperation.setStartDiagnostic(RAF_StartDiagnostic.getStartDiagnosticByCode(specValue));
                     }
                     else
                     {
                         // common diagnostic
-                        int commValue = (int) eeaRafO.getResult().getNegativeResult().getCommon().value.intValue();
+                        int commValue = eeaRafO.getResult().getNegativeResult().getCommon().value.intValue();
                         pStartOperation.setDiagnostics(SLE_Diagnostics.getDiagnosticsByCode(commValue));
                     }
                 }
@@ -779,11 +779,11 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
         }
 
         // the invoke id
-        pGetParameterOperation.setInvokeId((int) eeaRafO.getInvokeId().value.intValue());
+        pGetParameterOperation.setInvokeId(eeaRafO.getInvokeId().value.intValue());
 
         // the parameter
         pGetParameterOperation.setRequestedParameter(RAF_ParameterName
-                .getRAFParamNameByCode((int) eeaRafO.getRafParameter().value.intValue()));
+                .getRAFParamNameByCode(eeaRafO.getRafParameter().value.intValue()));
     }
 
     /**
@@ -937,7 +937,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
                 }
 
                 // the invoke id
-                pGetParameterOperation.setInvokeId((int) eeaRafO.getInvokeId().value.intValue());
+                pGetParameterOperation.setInvokeId(eeaRafO.getInvokeId().value.intValue());
 
                 // the result
                 if (eeaRafO.getResult().getPositiveResult() != null)
@@ -950,14 +950,14 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
                     // negative result
                     if (eeaRafO.getResult().getNegativeResult().getSpecific() != null)
                     {
-                        int specValue = (int) eeaRafO.getResult().getNegativeResult().getSpecific().value.intValue();
+                        int specValue = eeaRafO.getResult().getNegativeResult().getSpecific().value.intValue();
                         pGetParameterOperation.setGetParameterDiagnostic(RAF_GetParameterDiagnostic
                                 .getGetParamDiagByCode(specValue));
                     }
                     else
                     {
                         // common diagnostic
-                        int commValue = (int) eeaRafO.getResult().getNegativeResult().getCommon().value.intValue();
+                        int commValue = eeaRafO.getResult().getNegativeResult().getCommon().value.intValue();
                         pGetParameterOperation.setDiagnostics(SLE_Diagnostics.getDiagnosticsByCode(commValue));
                     }
                 }
@@ -1054,19 +1054,19 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
         pStatusReportOperation.setNumFrames(eeaRafO.getDeliveredFrameNumber().value.longValue());
         // the frame sync lock status
         pStatusReportOperation.setFrameSyncLock(RAF_LockStatus
-                .getLockStatusByCode((int) eeaRafO.getFrameSyncLockStatus().value.intValue()));
+                .getLockStatusByCode(eeaRafO.getFrameSyncLockStatus().value.intValue()));
         // the symbol sync lock status
         pStatusReportOperation.setSymbolSyncLock(RAF_LockStatus
-                .getLockStatusByCode((int) eeaRafO.getSymbolSyncLockStatus().value.intValue()));
+                .getLockStatusByCode(eeaRafO.getSymbolSyncLockStatus().value.intValue()));
         // the sub carrier lock status
         pStatusReportOperation.setSubCarrierDemodLock(RAF_LockStatus
-                .getLockStatusByCode((int) eeaRafO.getSubcarrierLockStatus().value.intValue()));
+                .getLockStatusByCode(eeaRafO.getSubcarrierLockStatus().value.intValue()));
         // the carrier lock status
         pStatusReportOperation.setCarrierDemodLock(RAF_LockStatus
-                .getLockStatusByCode((int) eeaRafO.getCarrierLockStatus().value.intValue()));
+                .getLockStatusByCode(eeaRafO.getCarrierLockStatus().value.intValue()));
         // the production status
         pStatusReportOperation.setProductionStatus(RAF_ProductionStatus
-                .getProductionStatusByCode((int) eeaRafO.getProductionStatus().value.intValue()));
+                .getProductionStatusByCode(eeaRafO.getProductionStatus().value.intValue()));
     }
 
     /**
@@ -1092,19 +1092,19 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
         pStatusReportOperation.setNumFrames(eeaRafO.getDeliveredFrameNumber().value.longValue());
         // the frame sync lock status
         pStatusReportOperation.setFrameSyncLock(RAF_LockStatus
-                .getLockStatusByCode((int) eeaRafO.getFrameSyncLockStatus().value.intValue()));
+                .getLockStatusByCode(eeaRafO.getFrameSyncLockStatus().value.intValue()));
         // the symbol sync lock status
         pStatusReportOperation.setSymbolSyncLock(RAF_LockStatus
-                .getLockStatusByCode((int) eeaRafO.getSymbolSyncLockStatus().value.intValue()));
+                .getLockStatusByCode(eeaRafO.getSymbolSyncLockStatus().value.intValue()));
         // the sub carrier lock status
         pStatusReportOperation.setSubCarrierDemodLock(RAF_LockStatus
-                .getLockStatusByCode((int) eeaRafO.getSubcarrierLockStatus().value.intValue()));
+                .getLockStatusByCode(eeaRafO.getSubcarrierLockStatus().value.intValue()));
         // the carrier lock status
         pStatusReportOperation.setCarrierDemodLock(RAF_LockStatus
-                .getLockStatusByCode((int) eeaRafO.getCarrierLockStatus().value.intValue()));
+                .getLockStatusByCode(eeaRafO.getCarrierLockStatus().value.intValue()));
         // the production status
         pStatusReportOperation.setProductionStatus(RAF_ProductionStatus
-                .getProductionStatusByCode((int) eeaRafO.getProductionStatus().value.intValue()));
+                .getProductionStatusByCode(eeaRafO.getProductionStatus().value.intValue()));
     }
 
     /**
@@ -1242,11 +1242,11 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
         }
 
         // the data link continuity
-        pTransferDataOperation.setDataLinkContinuity((int) eeaRafO.getDataLinkContinuity().value.intValue());
+        pTransferDataOperation.setDataLinkContinuity(eeaRafO.getDataLinkContinuity().value.intValue());
 
         // the delivered frame quality
         pTransferDataOperation.setFrameQuality(RAF_FrameQuality
-                .getFrameQualityByCode((int) eeaRafO.getDeliveredFrameQuality().value.intValue()));
+                .getFrameQualityByCode(eeaRafO.getDeliveredFrameQuality().value.intValue()));
 
         // the private annotation
         if (eeaRafO.getPrivateAnnotation().getNull() != null)
@@ -1360,20 +1360,20 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
 
             // the carrier lock status
             RAF_LockStatus carrierDemodLock = RAF_LockStatus
-                    .getLockStatusByCode((int) eeaRafO.getNotification().getLossFrameSync().getCarrierLockStatus().value.intValue());
+                    .getLockStatusByCode(eeaRafO.getNotification().getLossFrameSync().getCarrierLockStatus().value.intValue());
             // the sub carrier lock status
             RAF_LockStatus subCarrierDemodLock = RAF_LockStatus
-                    .getLockStatusByCode((int) eeaRafO.getNotification().getLossFrameSync().getSubcarrierLockStatus().value.intValue());
+                    .getLockStatusByCode(eeaRafO.getNotification().getLossFrameSync().getSubcarrierLockStatus().value.intValue());
             // the symbol sync lock status
             RAF_LockStatus symbolSyncLock = RAF_LockStatus
-                    .getLockStatusByCode((int) eeaRafO.getNotification().getLossFrameSync().getSymbolSyncLockStatus().value.intValue());
+                    .getLockStatusByCode(eeaRafO.getNotification().getLossFrameSync().getSymbolSyncLockStatus().value.intValue());
 
             pSyncNotifyOperation.setLossOfFrameSync(pTime, symbolSyncLock, subCarrierDemodLock, carrierDemodLock);
         }
         else if (eeaRafO.getNotification().getProductionStatusChange() != null)
         {
             RAF_ProductionStatus productionStatus = RAF_ProductionStatus
-                    .getProductionStatusByCode((int) eeaRafO.getNotification().getProductionStatusChange().value.intValue());
+                    .getProductionStatusByCode(eeaRafO.getNotification().getProductionStatusChange().value.intValue());
             pSyncNotifyOperation.setProductionStatusChange(productionStatus);
         }
         else if (eeaRafO.getNotification().getExcessiveDataBacklog() != null)
@@ -1729,13 +1729,13 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParDeliveryMode() != null)
         {
             pGetParameterOperation.setDeliveryMode(RAF_DeliveryMode
-                    .getRAFDelModeByCode((int) eeaO.getParDeliveryMode().getParameterValue().value.intValue()));
+                    .getRAFDelModeByCode(eeaO.getParDeliveryMode().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParLatencyLimit() != null)
         {
             if (eeaO.getParLatencyLimit().getParameterValue().getOnline() != null)
             {
-                pGetParameterOperation.setLatencyLimit((int) eeaO.getParLatencyLimit().getParameterValue().getOnline().value.intValue());
+                pGetParameterOperation.setLatencyLimit(eeaO.getParLatencyLimit().getParameterValue().getOnline().value.intValue());
             }
             else
             {
@@ -1757,7 +1757,7 @@ public class EE_APIPX_Asn1RafTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParReqFrameQuality() != null)
         {
             pGetParameterOperation.setRequestedFrameQuality(RAF_ParFrameQuality
-                    .getRAFParFrameQualByCode((int) eeaO.getParReqFrameQuality().getParameterValue().value.intValue()));
+                    .getRAFParFrameQualByCode(eeaO.getParReqFrameQuality().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParReturnTimeout() != null)
         {

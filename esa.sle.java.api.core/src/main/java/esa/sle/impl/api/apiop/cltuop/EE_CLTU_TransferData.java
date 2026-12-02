@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_CLTU_TransferData.java
  */
 

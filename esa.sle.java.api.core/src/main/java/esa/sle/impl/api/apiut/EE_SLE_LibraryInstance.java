@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_SLE_LibraryInstance.java
  */
 package esa.sle.impl.api.apiut;

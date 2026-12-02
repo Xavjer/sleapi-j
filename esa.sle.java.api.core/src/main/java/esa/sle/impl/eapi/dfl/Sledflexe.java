@@ -84,6 +84,7 @@ public class Sledflexe
                 else
                 {
                     argcheck = false;
+                    break;
                 }
             default:
                 argcheck = false;

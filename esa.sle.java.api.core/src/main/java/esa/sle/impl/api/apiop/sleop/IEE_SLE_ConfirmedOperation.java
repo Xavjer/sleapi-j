@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) IEE_SLE_ConfirmedOperation.java
  */
 

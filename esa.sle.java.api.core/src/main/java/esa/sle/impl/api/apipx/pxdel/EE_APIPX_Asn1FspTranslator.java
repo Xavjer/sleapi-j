@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_Asn1FspTranslator.java
  */
 
@@ -36,13 +36,13 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import com.beanit.jasn1.ber.BerTag;
-import com.beanit.jasn1.ber.ReverseByteArrayOutputStream ;
-//import com.beanit.jasn1.ber.BerIdentifier;
-import com.beanit.jasn1.ber.types.BerInteger;
-import com.beanit.jasn1.ber.types.BerNull;
-import com.beanit.jasn1.ber.types.BerOctetString;
-import com.beanit.jasn1.ber.types.string.BerVisibleString;
+import com.beanit.asn1bean.ber.BerTag;
+import com.beanit.asn1bean.ber.ReverseByteArrayOutputStream ;
+//import com.beanit.asn1bean.ber.BerIdentifier;
+import com.beanit.asn1bean.ber.types.BerInteger;
+import com.beanit.asn1bean.ber.types.BerNull;
+import com.beanit.asn1bean.ber.types.BerOctetString;
+import com.beanit.asn1bean.ber.types.string.BerVisibleString;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -557,7 +557,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 SleBindInvocationPdu obj = new SleBindInvocationPdu();
                 obj.decode(is, false);
                 decodeBindInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -567,7 +567,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             SleBindReturnPdu obj = new SleBindReturnPdu();
             obj.decode(is, false);
             pOp = decodeBindReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -578,14 +578,14 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             SleUnbindInvocationPdu obj = new SleUnbindInvocationPdu();
             obj.decode(is, false);
             pOperation = decodeUnbindInvokeOp(obj);
-            isInvoke.setReference(new Boolean(true));
+            isInvoke.setReference(Boolean.valueOf(true));
         }
         else if (identifier.equals(SleUnbindReturnPdu.tag))
         {
             SleUnbindReturnPdu obj = new SleUnbindReturnPdu();
             obj.decode(is, false);
             pOperation = decodeUnbindReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
         }
         else if (identifier.equals(FspStartInvocationPdu.tag))
         {
@@ -601,7 +601,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 obj.decode(is, false);
                 decodeStartInvokeOp(obj, pOp);
 
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -616,7 +616,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             FspStartReturnPdu obj = new FspStartReturnPdu();
             obj.decode(is, false);
             pOp = decodeStartReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
 
             if (LOG.isLoggable(Level.FINEST))
             {
@@ -633,28 +633,28 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             FspStopInvocationPdu obj = new FspStopInvocationPdu();
             obj.decode(is, false);
             pOperation = decodeStopInvokeOp(obj);
-            isInvoke.setReference(new Boolean(true));
+            isInvoke.setReference(Boolean.valueOf(true));
         }
         else if (identifier.equals(FspStopReturnPdu.tag))
         {
             FspStopReturnPdu obj = new FspStopReturnPdu();
             obj.decode(is, false);
             pOperation = decodeStopReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
         }
         else if (identifier.equals(FspScheduleStatusReportInvocationPdu.tag))
         {
             FspScheduleStatusReportInvocationPdu obj = new FspScheduleStatusReportInvocationPdu();
             obj.decode(is, false);
             pOperation = decodeScheduleSRInvokeOp(obj);
-            isInvoke.setReference(new Boolean(true));
+            isInvoke.setReference(Boolean.valueOf(true));
         }
         else if (identifier.equals(FspScheduleStatusReportReturnPdu.tag))
         {
             FspScheduleStatusReportReturnPdu obj = new FspScheduleStatusReportReturnPdu();
             obj.decode(is, false);
             pOperation = decodeScheduleSRReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
         }
         else if (identifier.equals(FspGetParameterInvocationPdu.tag))
         {
@@ -669,7 +669,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 FspGetParameterInvocationPdu obj = new FspGetParameterInvocationPdu();
                 obj.decode(is, false);
                 decodeGetParameterInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -698,7 +698,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 pOp = decodeGetParameterReturnOp(obj);
             }
 
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -725,7 +725,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 FspStatusReportInvocationPdu obj = new FspStatusReportInvocationPdu();
                 obj.decode(is, false);
                 decodeStatusReportOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -762,7 +762,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
 	                decodeAsyncNotifyOpV1To4(obj, pOp);
             		
             	}
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -779,7 +779,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 FspThrowEventInvocationPdu obj = new FspThrowEventInvocationPdu();
                 obj.decode(is, false);
                 decodeThrowEventInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -789,7 +789,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             FspThrowEventReturnPdu obj = new FspThrowEventReturnPdu();
             obj.decode(is, false);
             pOp = decodeThrowEventReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -808,7 +808,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 FspTransferDataInvocationPdu obj = new FspTransferDataInvocationPdu();
                 obj.decode(is, false);
                 decodeTransferDataInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -823,7 +823,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             FspTransferDataReturnPdu obj = new FspTransferDataReturnPdu();
             obj.decode(is, false);
             pOp = decodeTransferDataReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (LOG.isLoggable(Level.FINEST))
             {
                 LOG.finest("pOp: " + pOp);
@@ -851,7 +851,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 FspInvokeDirectiveInvocationPdu obj = new FspInvokeDirectiveInvocationPdu();
                 obj.decode(is, false);
                 decodeInvokeDirectiveInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -861,7 +861,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             FspInvokeDirectiveReturnPdu obj = new FspInvokeDirectiveReturnPdu();
             obj.decode(is, false);
             pOp = decodeInvokeDirectiveReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -914,7 +914,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
 
         // the invoker id
-        pStartOperation.setInvokeId((int) eeaFspO.getInvokeId().value.intValue());
+        pStartOperation.setInvokeId(eeaFspO.getInvokeId().value.intValue());
 
         // the first packet identification
         pStartOperation.setFirstPacketId(eeaFspO.getFirstPacketIdentification().value.longValue());
@@ -1042,7 +1042,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 }
 
                 // the invoke id
-                pStartOperation.setInvokeId((int) eeaFspO.getInvokeId().value.intValue());
+                pStartOperation.setInvokeId(eeaFspO.getInvokeId().value.intValue());
 
                 // the result
                 if (eeaFspO.getResult().getPositiveResult() != null)
@@ -1086,13 +1086,13 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                     // negative result
                     if (eeaFspO.getResult().getNegativeResult().getSpecific() != null)
                     {
-                        int specValue = (int) eeaFspO.getResult().getNegativeResult().getSpecific().value.intValue();
+                        int specValue = eeaFspO.getResult().getNegativeResult().getSpecific().value.intValue();
                         pStartOperation.setStartDiagnostic(FSP_StartDiagnostic.getStartDiagnosticByCode(specValue));
                     }
                     else
                     {
                         // common diagnostic
-                        int commValue = (int) eeaFspO.getResult().getNegativeResult().getCommon().value.intValue();
+                        int commValue = eeaFspO.getResult().getNegativeResult().getCommon().value.intValue();
                         pStartOperation.setDiagnostics(SLE_Diagnostics.getDiagnosticsByCode(commValue));
                     }
                 }
@@ -1152,11 +1152,11 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
 
         // the invoke id
-        pGetParameterOperation.setInvokeId((int) eeaFspO.getInvokeId().value.intValue());
+        pGetParameterOperation.setInvokeId(eeaFspO.getInvokeId().value.intValue());
 
         // the parameter
         pGetParameterOperation.setRequestedParameter(FSP_ParameterName
-                .getParameterNameByCode((int) eeaFspO.getFspParameterName().value.intValue()));
+                .getParameterNameByCode(eeaFspO.getFspParameterName().value.intValue()));
     }
     
     /**
@@ -1321,7 +1321,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 }
 
                 // the invoke id
-                pGetParameterOperation.setInvokeId((int) eeaFspO.getInvokeId().value.intValue());
+                pGetParameterOperation.setInvokeId(eeaFspO.getInvokeId().value.intValue());
 
                 // the result
                 if (eeaFspO.getResult().getPositiveResult() != null)
@@ -1334,14 +1334,14 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                     // negative result
                     if (eeaFspO.getResult().getNegativeResult().getSpecific() != null)
                     {
-                        int specValue = (int) eeaFspO.getResult().getNegativeResult().getSpecific().value.intValue();
+                        int specValue = eeaFspO.getResult().getNegativeResult().getSpecific().value.intValue();
                         pGetParameterOperation.setGetParameterDiagnostic(FSP_GetParameterDiagnostic
                                 .getGetParamDiagByCode(specValue));
                     }
                     else
                     {
                         // common diagnostic
-                        int commValue = (int) eeaFspO.getResult().getNegativeResult().getCommon().value.intValue();
+                        int commValue = eeaFspO.getResult().getNegativeResult().getCommon().value.intValue();
                         pGetParameterOperation.setDiagnostics(SLE_Diagnostics.getDiagnosticsByCode(commValue));
                     }
                 }
@@ -1383,7 +1383,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 }
 
                 // the invoke id
-                pGetParameterOperation.setInvokeId((int) eeaFspO.getInvokeId().value.intValue());
+                pGetParameterOperation.setInvokeId(eeaFspO.getInvokeId().value.intValue());
 
                 // the result
                 if (eeaFspO.getResult().getPositiveResult() != null)
@@ -1396,14 +1396,14 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                     // negative result
                     if (eeaFspO.getResult().getNegativeResult().getSpecific() != null)
                     {
-                        int specValue = (int) eeaFspO.getResult().getNegativeResult().getSpecific().value.intValue();
+                        int specValue = eeaFspO.getResult().getNegativeResult().getSpecific().value.intValue();
                         pGetParameterOperation.setGetParameterDiagnostic(FSP_GetParameterDiagnostic
                                 .getGetParamDiagByCode(specValue));
                     }
                     else
                     {
                         // common diagnostic
-                        int commValue = (int) eeaFspO.getResult().getNegativeResult().getCommon().value.intValue();
+                        int commValue = eeaFspO.getResult().getNegativeResult().getCommon().value.intValue();
                         pGetParameterOperation.setDiagnostics(SLE_Diagnostics.getDiagnosticsByCode(commValue));
                     }
                 }
@@ -1571,7 +1571,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
 
         // the invoke id
-        pTransferDataOperation.setInvokeId((int) eeaFspO.getInvokeId().value.intValue());
+        pTransferDataOperation.setInvokeId(eeaFspO.getInvokeId().value.intValue());
 
         // the fsp identification
         pTransferDataOperation.setPacketId(eeaFspO.getPacketIdentification().value.longValue());
@@ -1625,14 +1625,14 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
 
         // the sldu status notification
         SLE_SlduStatusNotification notify = SLE_SlduStatusNotification
-                .getSlduStatusNotificationByCode((int) eeaFspO.getProcessingStartedNotification().value.intValue());
+                .getSlduStatusNotificationByCode(eeaFspO.getProcessingStartedNotification().value.intValue());
         pTransferDataOperation.setProcessingStartedNotification(notify);
 
-        notify = SLE_SlduStatusNotification.getSlduStatusNotificationByCode((int) eeaFspO.getRadiatedNotification().value.intValue());
+        notify = SLE_SlduStatusNotification.getSlduStatusNotificationByCode(eeaFspO.getRadiatedNotification().value.intValue());
         pTransferDataOperation.setRadiatedNotification(notify);
 
         notify = SLE_SlduStatusNotification
-                .getSlduStatusNotificationByCode((int) eeaFspO.getAcknowledgedNotification().value.intValue());
+                .getSlduStatusNotificationByCode(eeaFspO.getAcknowledgedNotification().value.intValue());
         pTransferDataOperation.setAcknowledgedNotification(notify);
 
         // the space link data unit
@@ -1812,7 +1812,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             }
 
             // the invoke id
-            pTransferDataOperation.setInvokeId((int) eeaFspO.getInvokeId().value.intValue());
+            pTransferDataOperation.setInvokeId(eeaFspO.getInvokeId().value.intValue());
 
             // the fsp identification
             pTransferDataOperation.setExpectedPacketId(eeaFspO.getExpectedPacketIdentification().value.longValue());
@@ -1832,14 +1832,14 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 if (eeaFspO.getResult().getNegativeResult().getSpecific() != null)
                 {
                     // specific
-                    int specDiag = (int) eeaFspO.getResult().getNegativeResult().getSpecific().value.intValue();
+                    int specDiag = eeaFspO.getResult().getNegativeResult().getSpecific().value.intValue();
                     pTransferDataOperation.setTransferDataDiagnostic(FSP_TransferDataDiagnostic
                             .getTransferDataDiagnosticByCode(specDiag));
                 }
                 else
                 {
                     // common
-                    int commDiag = (int) eeaFspO.getResult().getNegativeResult().getCommon().value.intValue();
+                    int commDiag = eeaFspO.getResult().getNegativeResult().getCommon().value.intValue();
                     pTransferDataOperation.setDiagnostics(SLE_Diagnostics.getDiagnosticsByCode(commDiag));
                 }
             }
@@ -1868,16 +1868,16 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
     		{
     			gvcid.setType(FSP_ChannelType.fspCT_MasterChannel);
     			gvcid.setVcid(0);
-    			gvcid.setScid((int) eeaO.getCongigured().getSpacecraftId().value.intValue());
-    			gvcid.setVersion((int) eeaO.getCongigured().getVersionNumber().value.intValue());
+    			gvcid.setScid(eeaO.getCongigured().getSpacecraftId().value.intValue());
+    			gvcid.setVersion(eeaO.getCongigured().getVersionNumber().value.intValue());
     			clcwgvcid = new FSP_ClcwGvcId(gvcid, FSP_ConfType.fspCT_configured);
     		}
     		else if (eeaO.getCongigured().getVcId().getVirtualChannel() != null)
     		{
     			gvcid.setType(FSP_ChannelType.fspCT_VirtualChannel);
-    			gvcid.setVcid((int) eeaO.getCongigured().getVcId().getVirtualChannel().value.intValue());
-    			gvcid.setScid((int) eeaO.getCongigured().getSpacecraftId().value.intValue());
-    			gvcid.setVersion((int) eeaO.getCongigured().getVersionNumber().value.intValue());
+    			gvcid.setVcid(eeaO.getCongigured().getVcId().getVirtualChannel().value.intValue());
+    			gvcid.setScid(eeaO.getCongigured().getSpacecraftId().value.intValue());
+    			gvcid.setVersion(eeaO.getCongigured().getVersionNumber().value.intValue());
     			clcwgvcid = new FSP_ClcwGvcId(gvcid, FSP_ConfType.fspCT_configured);
     		}
     		else
@@ -1908,6 +1908,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
      * @throws SleApiException
      * @throws IOException 
      */
+    @SuppressWarnings("fallthrough")
     private void encodeAsyncNotifyOp(IFSP_AsyncNotify pAsyncNotifyOperation, FspAsyncNotifyInvocationPdu eeaFspO) throws SleApiException, IOException
     {
         // the invoker credentials
@@ -2032,6 +2033,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             EventInvocationId eiId = new EventInvocationId(pAsyncNotifyOperation.getEventThrownId());
             eeaFspO.getFspNotification().setEventConditionEvaluatedToFalse(eiId);
         }
+        // Finding F14: no break above, so eventConditionEvFalse also sets this alternative (P3.0)
         case fspNT_invokeDirectiveCapabilityOnThisVC:
         {
             eeaFspO.getFspNotification().setInvokeDirectiveCapabilityOnthisVC(new BerNull());
@@ -2095,6 +2097,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
      * @throws SleApiException
      * @throws IOException 
      */
+    @SuppressWarnings("fallthrough")
     private void encodeAsyncNotifyOpV1To4(IFSP_AsyncNotify pAsyncNotifyOperation, FspAsyncNotifyInvocationPduV1To4 eeaFspO) throws SleApiException, IOException
     {
         // the invoker credentials
@@ -2216,6 +2219,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             EventInvocationId eiId = new EventInvocationId(pAsyncNotifyOperation.getEventThrownId());
             eeaFspO.getFspNotification().setEventConditionEvaluatedToFalse(eiId);
         }
+        // Finding F14: no break above, so eventConditionEvFalse also sets this alternative (P3.0)
         case fspNT_invokeDirectiveCapabilityOnThisVC:
         {
             eeaFspO.getFspNotification().setInvokeDirectiveCapabilityOnthisVC(new BerNull());
@@ -2285,7 +2289,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
 
         // the production status
         pAsyncNotifyOperation.setProductionStatus(FSP_ProductionStatus
-                .getProductionStatusByCode((int) eeaFspO.getProductionStatus().value.intValue()));
+                .getProductionStatusByCode(eeaFspO.getProductionStatus().value.intValue()));
 
         if (pCredentials != null)
         {
@@ -2352,7 +2356,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         {
             pAsyncNotifyOperation.setNotificationType(FSP_NotificationType.fspNT_transmissionModeCapabilityChange);
             FSP_FopAlert alert = FSP_FopAlert
-                    .getFopAlertByCode((int) eeaFspO.getFspNotification().getTransmissionModeCapabilityChange().value.intValue());
+                    .getFopAlertByCode(eeaFspO.getFspNotification().getTransmissionModeCapabilityChange().value.intValue());
             pAsyncNotifyOperation.setFopAlert(alert);
         }
         else if (eeaFspO.getFspNotification().getNoInvokeDirectiveCapabilityOnthisVC() != null)
@@ -2367,7 +2371,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         {
             pAsyncNotifyOperation.setNotificationType(FSP_NotificationType.fspNT_positiveConfirmResponseToDirective);
             FSP_FopAlert alert = FSP_FopAlert
-                    .getFopAlertByCode((int) eeaFspO.getFspNotification().getPositiveConfirmResponceToDirective().value.intValue());
+                    .getFopAlertByCode(eeaFspO.getFspNotification().getPositiveConfirmResponceToDirective().value.intValue());
             pAsyncNotifyOperation.setFopAlert(alert);
             pAsyncNotifyOperation
                     .setDirectiveExecutedId(eeaFspO.getFspNotification().getPositiveConfirmResponceToDirective().value.longValue());
@@ -2376,7 +2380,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         {
             pAsyncNotifyOperation.setNotificationType(FSP_NotificationType.fspNT_negativeConfirmResponseToDirective);
             FSP_FopAlert alert = FSP_FopAlert
-                    .getFopAlertByCode((int) eeaFspO.getFspNotification().getNegativeConfirmResponseToDirective().getFopAlert().value.intValue());
+                    .getFopAlertByCode(eeaFspO.getFspNotification().getNegativeConfirmResponseToDirective().getFopAlert().value.intValue());
             pAsyncNotifyOperation.setFopAlert(alert);
             pAsyncNotifyOperation
                     .setDirectiveExecutedId(eeaFspO.getFspNotification().getNegativeConfirmResponseToDirective().getDirectiveExecutedId().value.longValue());
@@ -2412,7 +2416,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             }
             // the fsp status
             FSP_PacketStatus fspStatus = FSP_PacketStatus
-                    .getPacketStatusByCode((int) eeaFspO.getFspPacketLastProc().getPacketProcessed().getPacketStatus().value.intValue());
+                    .getPacketStatusByCode(eeaFspO.getFspPacketLastProc().getPacketProcessed().getPacketStatus().value.intValue());
             pAsyncNotifyOperation.setPacketStatus(fspStatus);
         }
 
@@ -2447,7 +2451,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
 
         // the production status
         pAsyncNotifyOperation.setProductionStatus(FSP_ProductionStatus
-                .getProductionStatusByCode((int) eeaFspO.getProductionStatus().value.intValue()));
+                .getProductionStatusByCode(eeaFspO.getProductionStatus().value.intValue()));
 
         if (pCredentials != null)
         {
@@ -2513,7 +2517,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         {
             pAsyncNotifyOperation.setNotificationType(FSP_NotificationType.fspNT_transmissionModeCapabilityChange);
             FSP_FopAlert alert = FSP_FopAlert
-                    .getFopAlertByCode((int) eeaFspO.getFspNotification().getTransmissionModeCapabilityChange().value.intValue());
+                    .getFopAlertByCode(eeaFspO.getFspNotification().getTransmissionModeCapabilityChange().value.intValue());
             pAsyncNotifyOperation.setFopAlert(alert);
         }
         else if (eeaFspO.getFspNotification().getNoInvokeDirectiveCapabilityOnthisVC() != null)
@@ -2528,7 +2532,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         {
             pAsyncNotifyOperation.setNotificationType(FSP_NotificationType.fspNT_positiveConfirmResponseToDirective);
             FSP_FopAlert alert = FSP_FopAlert
-                    .getFopAlertByCode((int) eeaFspO.getFspNotification().getPositiveConfirmResponceToDirective().value.intValue());
+                    .getFopAlertByCode(eeaFspO.getFspNotification().getPositiveConfirmResponceToDirective().value.intValue());
             pAsyncNotifyOperation.setFopAlert(alert);
             pAsyncNotifyOperation
                     .setDirectiveExecutedId(eeaFspO.getFspNotification().getPositiveConfirmResponceToDirective().value.longValue());
@@ -2537,7 +2541,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         {
             pAsyncNotifyOperation.setNotificationType(FSP_NotificationType.fspNT_negativeConfirmResponseToDirective);
             FSP_FopAlert alert = FSP_FopAlert
-                    .getFopAlertByCode((int) eeaFspO.getFspNotification().getNegativeConfirmResponseToDirective().getFopAlert().value.intValue());
+                    .getFopAlertByCode(eeaFspO.getFspNotification().getNegativeConfirmResponseToDirective().getFopAlert().value.intValue());
             pAsyncNotifyOperation.setFopAlert(alert);
             pAsyncNotifyOperation
                     .setDirectiveExecutedId(eeaFspO.getFspNotification().getNegativeConfirmResponseToDirective().getDirectiveExecutedId().value.longValue());
@@ -2573,7 +2577,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             }
             // the fsp status
             FSP_PacketStatus fspStatus = FSP_PacketStatus
-                    .getPacketStatusByCode((int) eeaFspO.getFspPacketLastProc().getPacketProcessed().getPacketStatus().value.intValue());
+                    .getPacketStatusByCode(eeaFspO.getFspPacketLastProc().getPacketProcessed().getPacketStatus().value.intValue());
             pAsyncNotifyOperation.setPacketStatus(fspStatus);
         }
 
@@ -2708,7 +2712,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             }
             // the fsp status
             pStatusReportOperation.setPacketStatus(FSP_PacketStatus
-                    .getPacketStatusByCode((int) eeaFspO.getFspPacketLastProcessed().getPacketProcessed().getPacketStatus().value.intValue()));
+                    .getPacketStatusByCode(eeaFspO.getFspPacketLastProcessed().getPacketProcessed().getPacketStatus().value.intValue()));
         }
 
         // the fsp last ok
@@ -2731,7 +2735,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
 
         // the production status
         pStatusReportOperation.setProductionStatus(FSP_ProductionStatus
-                .getProductionStatusByCode((int) eeaFspO.getProductionStatus().value.intValue()));
+                .getProductionStatusByCode(eeaFspO.getProductionStatus().value.intValue()));
         // the number of fsp received
         pStatusReportOperation.setNumberOfADPacketsReceived(eeaFspO.getNumberOfPacketsReceived().getAdCount().value.longValue());
         pStatusReportOperation.setNumberOfBDPacketsReceived(eeaFspO.getNumberOfPacketsReceived().getBdCount().value.longValue());
@@ -2794,13 +2798,13 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
 
         // the invoke id
-        pThrowEventOperation.setInvokeId((int) eeaFspO.getInvokeId().value.intValue());
+        pThrowEventOperation.setInvokeId(eeaFspO.getInvokeId().value.intValue());
 
         // the event thrown id
         pThrowEventOperation.setEventInvocationId(eeaFspO.getEventInvocationIdentification().value.intValue());
 
         // the event identification
-        pThrowEventOperation.setEventId((int) eeaFspO.getEventIdentifier().value.intValue());
+        pThrowEventOperation.setEventId(eeaFspO.getEventIdentifier().value.intValue());
 
         // the event argument
         pThrowEventOperation.setEventQualifier(eeaFspO.getEventQualifier().value);
@@ -2881,7 +2885,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 }
 
                 // the invoke id
-                pThrowEventOperation.setInvokeId((int) eeaFspO.getInvokeId().value.intValue());
+                pThrowEventOperation.setInvokeId(eeaFspO.getInvokeId().value.intValue());
 
                 // the event invocation id
                 pThrowEventOperation.setExpectedEventInvocationId(eeaFspO.getEventInvokeId().value.longValue());
@@ -2899,13 +2903,13 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                     {
                         // specific
                         pThrowEventOperation.setThrowEventDiagnostic(FSP_ThrowEventDiagnostic
-                                .getThrowEventDiagnosticByCode((int) eeaFspO.getResult().getNegativeResult().getSpecific().value.intValue()));
+                                .getThrowEventDiagnosticByCode(eeaFspO.getResult().getNegativeResult().getSpecific().value.intValue()));
                     }
                     else
                     {
                         // common
                         pThrowEventOperation.setDiagnostics(SLE_Diagnostics
-                                .getDiagnosticsByCode((int) eeaFspO.getResult().getNegativeResult().getCommon().value.intValue()));
+                                .getDiagnosticsByCode(eeaFspO.getResult().getNegativeResult().getCommon().value.intValue()));
                     }
                 }
             }
@@ -3064,7 +3068,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
 
         // decode the invocation id
-        pInvokeDirectiveOperation.setInvokeId((int) eeaFspO.getInvokeId().value.intValue());
+        pInvokeDirectiveOperation.setInvokeId(eeaFspO.getInvokeId().value.intValue());
 
         // decode the directive id
         pInvokeDirectiveOperation.setDirectiveId(eeaFspO.getDirectiveIdentification().value.longValue());
@@ -3139,8 +3143,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 for (AbsolutePriority i : eeaFspO.getDirective().getModifyMapMuxControl().getAbsolutePriority().getAbsolutePriority())
                 {
                     FSP_AbsolutePriority aps = new FSP_AbsolutePriority();
-                    aps.setMapOrVc((int) i.getVcOrMapId().value.intValue());
-                    aps.setPriority((int) i.getPriority().value.intValue());
+                    aps.setMapOrVc(i.getVcOrMapId().value.intValue());
+                    aps.setPriority(i.getPriority().value.intValue());
                     list[count++] = aps;
                 }
                 pInvokeDirectiveOperation.setModifyMapPriorityList(list);
@@ -3151,7 +3155,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 int counter = 0;
                 for (MapId i : eeaFspO.getDirective().getModifyMapMuxControl().getPollingVector().getMapId())
                 {
-                    list[counter] = new Long(i.value.longValue());
+                    list[counter] = Long.valueOf(i.value.longValue());
                     counter++;
                 }
                 pInvokeDirectiveOperation.setModifyMapPollingVector(list);
@@ -3226,7 +3230,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 }
 
                 // the invoke id
-                pInvokeDirectiveOperation.setInvokeId((int) eeaFspO.getInvokeId().value.intValue());
+                pInvokeDirectiveOperation.setInvokeId(eeaFspO.getInvokeId().value.intValue());
 
                 // the expected directive id
                 pInvokeDirectiveOperation.setExpectedDirectiveId(eeaFspO.getDirectiveIdentification().value.longValue());
@@ -3993,6 +3997,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
      * Fills the FSP Parameter of the Asn1 object of SLES V2 .. V4.
      * @throws IOException 
      */
+    @SuppressWarnings("fallthrough")
     private void encodeParameterV4(IFSP_GetParameter pGetParameterOperation, FspGetParameter eeaO) 
     {
         switch (pGetParameterOperation.getReturnedParameter())
@@ -4032,6 +4037,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
                 parBlockUsage.setParameterValue(new BlockingUsage(FSP_BlockingUsage.fspAU_notPermitted.getCode()));
             }
+            // Finding F14: no break above, so notPermitted is sent as invalid (P3.0)
             default:
             {
                 parBlockUsage.setParameterValue(new BlockingUsage(FSP_BlockingUsage.fspAU_invalid.getCode()));
@@ -4578,7 +4584,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParBlockingUsage() != null)
         {
             pGetParameterOperation.setBlockingUsage(FSP_BlockingUsage
-                    .getFSP_BlockingUsageByCode((int) eeaO.getParBlockingUsage().getParameterValue().value.intValue()));
+                    .getFSP_BlockingUsageByCode(eeaO.getParBlockingUsage().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParApidList() != null)
         {
@@ -4718,7 +4724,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParPermTransMode() != null)
         {
             pGetParameterOperation.setPermittedTransmissionMode(FSP_PermittedTransmissionMode
-                    .getFSPPermittedTransmissionModeByCode((int) eeaO.getParPermTransMode().getParameterValue().value.intValue()));
+                    .getFSPPermittedTransmissionModeByCode(eeaO.getParPermTransMode().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParReportingCycle() != null)
         {
@@ -4739,12 +4745,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParSegmHeader() != null)
         {
             pGetParameterOperation.setSegmentHeaderPresent(SLE_YesNo
-                    .getYesNoByCode((int) eeaO.getParSegmHeader().getParameterValue().value.intValue()));
+                    .getYesNoByCode(eeaO.getParSegmHeader().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParTimeoutType() != null)
         {
             pGetParameterOperation.setTimeoutType(FSP_TimeoutType
-                    .getFSPTimeoutTypeByCode((int) eeaO.getParTimeoutType().getParameterValue().value.intValue()));
+                    .getFSPTimeoutTypeByCode(eeaO.getParTimeoutType().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParTimerInitial() != null)
         {
@@ -4773,8 +4779,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 for (AbsolutePriority i : eeaO.getParVcMuxControl().getParameterValue().getMuxSchemeIsPriority().getAbsolutePriority())
                 {
                     FSP_AbsolutePriority ap = new FSP_AbsolutePriority();
-                    ap.setMapOrVc((int) i.getVcOrMapId().value.intValue());
-                    ap.setPriority((int) i.getPriority().value.intValue());
+                    ap.setMapOrVc(i.getVcOrMapId().value.intValue());
+                    ap.setPriority(i.getPriority().value.intValue());
                     plist[count++] = ap;
                 }
                 pGetParameterOperation.putVcPriorityList(plist);
@@ -4796,7 +4802,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParVcMuxScheme() != null)
         {
             pGetParameterOperation.setVcMuxScheme(FSP_MuxScheme
-                    .getFSP_MuxSchemeByCode((int) eeaO.getParVcMuxScheme().getParameterValue().value.intValue()));
+                    .getFSP_MuxSchemeByCode(eeaO.getParVcMuxScheme().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParVirtualChannel() != null)
         {
@@ -4860,7 +4866,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParBlockingUsage() != null)
         {
             pGetParameterOperation.setBlockingUsage(FSP_BlockingUsage
-                    .getFSP_BlockingUsageByCode((int) eeaO.getParBlockingUsage().getParameterValue().value.intValue()));
+                    .getFSP_BlockingUsageByCode(eeaO.getParBlockingUsage().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParApidList() != null)
         {
@@ -4993,7 +4999,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParPermTransMode() != null)
         {
             pGetParameterOperation.setPermittedTransmissionMode(FSP_PermittedTransmissionMode
-                    .getFSPPermittedTransmissionModeByCode((int) eeaO.getParPermTransMode().getParameterValue().value.intValue()));
+                    .getFSPPermittedTransmissionModeByCode(eeaO.getParPermTransMode().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParReportingCycle() != null)
         {
@@ -5014,12 +5020,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParSegmHeader() != null)
         {
             pGetParameterOperation.setSegmentHeaderPresent(SLE_YesNo
-                    .getYesNoByCode((int) eeaO.getParSegmHeader().getParameterValue().value.intValue()));
+                    .getYesNoByCode(eeaO.getParSegmHeader().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParTimeoutType() != null)
         {
             pGetParameterOperation.setTimeoutType(FSP_TimeoutType
-                    .getFSPTimeoutTypeByCode((int) eeaO.getParTimeoutType().getParameterValue().value.intValue()));
+                    .getFSPTimeoutTypeByCode(eeaO.getParTimeoutType().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParTimerInitial() != null)
         {
@@ -5048,8 +5054,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 for (AbsolutePriority i : eeaO.getParVcMuxControl().getParameterValue().getMuxSchemeIsPriority().getAbsolutePriority())
                 {
                     FSP_AbsolutePriority ap = new FSP_AbsolutePriority();
-                    ap.setMapOrVc((int) i.getVcOrMapId().value.intValue());
-                    ap.setPriority((int) i.getPriority().value.intValue());
+                    ap.setMapOrVc(i.getVcOrMapId().value.intValue());
+                    ap.setPriority(i.getPriority().value.intValue());
                     plist[count++] = ap;
                 }
                 pGetParameterOperation.putVcPriorityList(plist);
@@ -5071,7 +5077,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParVcMuxScheme() != null)
         {
             pGetParameterOperation.setVcMuxScheme(FSP_MuxScheme
-                    .getFSP_MuxSchemeByCode((int) eeaO.getParVcMuxScheme().getParameterValue().value.intValue()));
+                    .getFSP_MuxSchemeByCode(eeaO.getParVcMuxScheme().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParVirtualChannel() != null)
         {
@@ -5212,7 +5218,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 }
 
                 // the invoke id
-                pGetParameterOperation.setInvokeId((int) eeaFspO.getInvokeId().value.intValue());
+                pGetParameterOperation.setInvokeId(eeaFspO.getInvokeId().value.intValue());
 
                 // the result
                 if (eeaFspO.getResult().getPositiveResult() != null)
@@ -5225,14 +5231,14 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                     // negative result
                     if (eeaFspO.getResult().getNegativeResult().getSpecific() != null)
                     {
-                        int specValue = (int) eeaFspO.getResult().getNegativeResult().getSpecific().value.intValue();
+                        int specValue = eeaFspO.getResult().getNegativeResult().getSpecific().value.intValue();
                         pGetParameterOperation.setGetParameterDiagnostic(FSP_GetParameterDiagnostic
                                 .getGetParamDiagByCode(specValue));
                     }
                     else
                     {
                         // common diagnostic
-                        int commValue = (int) eeaFspO.getResult().getNegativeResult().getCommon().value.intValue();
+                        int commValue = eeaFspO.getResult().getNegativeResult().getCommon().value.intValue();
                         pGetParameterOperation.setDiagnostics(SLE_Diagnostics.getDiagnosticsByCode(commValue));
                     }
                 }
@@ -5250,6 +5256,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
      * Fills the FSP Parameter of the Asn1 object for FSP version 1.
      * @throws IOException 
      */
+    @SuppressWarnings("fallthrough")
     private void encodeParameterV1(IFSP_GetParameter pGetParameterOperation, FspGetParameterV1 eeaO) 
     {
         switch (pGetParameterOperation.getReturnedParameter())
@@ -5290,6 +5297,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
                 parBlockUsage.setParameterValue(new BlockingUsage(FSP_BlockingUsage.fspAU_notPermitted.getCode()));
             }
+            // Finding F14: no break above, so notPermitted is sent as invalid (P3.0)
             default:
             {
                 parBlockUsage.setParameterValue(new BlockingUsage(FSP_BlockingUsage.fspAU_invalid.getCode()));
@@ -5785,7 +5793,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParBlockingUsage() != null)
         {
             pGetParameterOperation.setBlockingUsage(FSP_BlockingUsage
-                    .getFSP_BlockingUsageByCode((int) eeaO.getParBlockingUsage().getParameterValue().value.intValue()));
+                    .getFSP_BlockingUsageByCode(eeaO.getParBlockingUsage().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParApidList() != null)
         {
@@ -5802,7 +5810,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParDeliveryMode() != null)
         {
             SLE_DeliveryMode delMode = SLE_DeliveryMode
-                    .getDelModeByCode((int) eeaO.getParDeliveryMode().getParameterValue().value.intValue());
+                    .getDelModeByCode(eeaO.getParDeliveryMode().getParameterValue().value.intValue());
             if (delMode == SLE_DeliveryMode.sleDM_fwdOnline)
             {
                 pGetParameterOperation.setDeliveryMode();
@@ -5811,12 +5819,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParDirectiveInvoc() != null)
         {
             pGetParameterOperation.setDirectiveInvocationEnabled(SLE_YesNo
-                    .getYesNoByCode((int) eeaO.getParDirectiveInvoc().getParameterValue().value.intValue()));
+                    .getYesNoByCode(eeaO.getParDirectiveInvoc().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParDirInvocOnl() != null)
         {
             pGetParameterOperation.setDirectiveInvocationOnline(SLE_YesNo
-                    .getYesNoByCode((int) eeaO.getParDirInvocOnl().getParameterValue().value.intValue()));
+                    .getYesNoByCode(eeaO.getParDirInvocOnl().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParExpectDirectiveId() != null)
         {
@@ -5837,7 +5845,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParFopState() != null)
         {
             pGetParameterOperation
-                    .setFopState(FSP_FopState.getFSPFopStateByCode((int) eeaO.getParFopState().getFopState().value.intValue()));
+                    .setFopState(FSP_FopState.getFSPFopStateByCode(eeaO.getParFopState().getFopState().value.intValue()));
         }
         else if (eeaO.getParMapList() != null)
         {
@@ -5872,8 +5880,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 for (AbsolutePriority i : eeaO.getParMapMuxControl().getParameterValue().getMuxSchemeIsPriority().getAbsolutePriority())
                 {
                     FSP_AbsolutePriority ap = new FSP_AbsolutePriority();
-                    ap.setMapOrVc((int) i.getVcOrMapId().value.intValue());
-                    ap.setPriority((int) i.getPriority().value.intValue());
+                    ap.setMapOrVc(i.getVcOrMapId().value.intValue());
+                    ap.setPriority(i.getPriority().value.intValue());
                     plist[count++] = ap;
                 }
                 pGetParameterOperation.putMapPriorityList(plist);
@@ -5897,7 +5905,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             if (eeaO.getParMapMuxScheme().getParameterValue().getMapsUsed() != null)
             {
                 pGetParameterOperation.setMapMuxScheme(FSP_MuxScheme
-                        .getFSP_MuxSchemeByCode((int) eeaO.getParMapMuxScheme().getParameterValue().getMapsUsed().value.intValue()));
+                        .getFSP_MuxSchemeByCode(eeaO.getParMapMuxScheme().getParameterValue().getMapsUsed().value.intValue()));
             }
             else
             {
@@ -5915,7 +5923,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParPermTransMode() != null)
         {
             pGetParameterOperation.setPermittedTransmissionMode(FSP_PermittedTransmissionMode
-                    .getFSPPermittedTransmissionModeByCode((int) eeaO.getParPermTransMode().getParameterValue().value.intValue()));
+                    .getFSPPermittedTransmissionModeByCode(eeaO.getParPermTransMode().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParReportingCycle() != null)
         {
@@ -5936,12 +5944,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParSegmHeader() != null)
         {
             pGetParameterOperation.setSegmentHeaderPresent(SLE_YesNo
-                    .getYesNoByCode((int) eeaO.getParSegmHeader().getParameterValue().value.intValue()));
+                    .getYesNoByCode(eeaO.getParSegmHeader().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParTimeoutType() != null)
         {
             pGetParameterOperation.setTimeoutType(FSP_TimeoutType
-                    .getFSPTimeoutTypeByCode((int) eeaO.getParTimeoutType().getParameterValue().value.intValue()));
+                    .getFSPTimeoutTypeByCode(eeaO.getParTimeoutType().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParTimerInitial() != null)
         {
@@ -5970,8 +5978,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                 for (AbsolutePriority i : eeaO.getParVcMuxControl().getParameterValue().getMuxSchemeIsPriority().getAbsolutePriority())
                 {
                     FSP_AbsolutePriority ap = new FSP_AbsolutePriority();
-                    ap.setMapOrVc((int) i.getVcOrMapId().value.intValue());
-                    ap.setPriority((int) i.getPriority().value.intValue());
+                    ap.setMapOrVc(i.getVcOrMapId().value.intValue());
+                    ap.setPriority(i.getPriority().value.intValue());
                     plist[count++] = ap;
                 }
                 pGetParameterOperation.putVcPriorityList(plist);
@@ -5993,7 +6001,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParVcMuxScheme() != null)
         {
             pGetParameterOperation.setVcMuxScheme(FSP_MuxScheme
-                    .getFSP_MuxSchemeByCode((int) eeaO.getParVcMuxScheme().getParameterValue().value.intValue()));
+                    .getFSP_MuxSchemeByCode(eeaO.getParVcMuxScheme().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParVirtualChannel() != null)
         {

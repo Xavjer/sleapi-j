@@ -1,9 +1,9 @@
 package esa.sle.impl.api.apise.rafse;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.iapl.ISLE_Reporter;
@@ -25,7 +25,7 @@ public class EE_APISE_RAF_ConfigurationTest
     IRAF_GetParameter irafGetParam;
 
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception
     {
         this.version = 1;

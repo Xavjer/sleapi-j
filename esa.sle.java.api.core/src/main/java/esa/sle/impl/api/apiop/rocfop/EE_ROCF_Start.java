@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_ROCF_Start.java
  */
 

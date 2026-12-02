@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) IEE_ChannelInform.java
  */
 

@@ -19,7 +19,7 @@ import org.gradle.api.tasks.PathSensitivity;
 import org.gradle.api.tasks.TaskAction;
 import org.gradle.workers.WorkerExecutor;
 
-/** Runs {@code com.beanit.jasn1.compiler.Compiler -o <dir> -f <modules>} in a worker process. */
+/** Runs {@code com.beanit.asn1bean.compiler.Compiler -o <dir> -f <modules>} in a worker process. */
 @CacheableTask
 public abstract class GenerateAsn1 extends DefaultTask
 {

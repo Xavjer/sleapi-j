@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIOpSeqElement.java
  */
 

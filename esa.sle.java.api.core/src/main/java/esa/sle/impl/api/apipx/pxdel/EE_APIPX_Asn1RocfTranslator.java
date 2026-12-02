@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_Asn1RocfTranslator.java
  */
 
@@ -27,12 +27,12 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import com.beanit.jasn1.ber.ReverseByteArrayOutputStream ;
-import com.beanit.jasn1.ber.BerTag;
-import com.beanit.jasn1.ber.types.BerInteger;
-import com.beanit.jasn1.ber.types.BerNull;
-import com.beanit.jasn1.ber.types.BerObjectIdentifier;
-import com.beanit.jasn1.ber.types.BerOctetString;
+import com.beanit.asn1bean.ber.ReverseByteArrayOutputStream ;
+import com.beanit.asn1bean.ber.BerTag;
+import com.beanit.asn1bean.ber.types.BerInteger;
+import com.beanit.asn1bean.ber.types.BerNull;
+import com.beanit.asn1bean.ber.types.BerObjectIdentifier;
+import com.beanit.asn1bean.ber.types.BerOctetString;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -370,7 +370,7 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
                 SleBindInvocationPdu obj = new SleBindInvocationPdu();
                 obj.decode(is, false);
                 decodeBindInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -380,7 +380,7 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
             SleBindReturnPdu obj = new SleBindReturnPdu();
             obj.decode(is, false);
             pOp = decodeBindReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -391,14 +391,14 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
             SleUnbindInvocationPdu obj = new SleUnbindInvocationPdu();
             obj.decode(is, false);
             pOperation = decodeUnbindInvokeOp(obj);
-            isInvoke.setReference(new Boolean(true));
+            isInvoke.setReference(Boolean.valueOf(true));
         }
         else if (tag.equals(SleUnbindReturnPdu.tag))
         {
             SleUnbindReturnPdu obj = new SleUnbindReturnPdu();
             obj.decode(is, false);
             pOperation = decodeUnbindReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
         }
         else if (tag.equals(RocfStartInvocationPdu.tag))
         {
@@ -413,7 +413,7 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
                 RocfStartInvocationPdu obj = new RocfStartInvocationPdu();
                 obj.decode(is, false);
                 decodeStartInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -423,7 +423,7 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
             RocfStartReturnPdu obj = new RocfStartReturnPdu();
             obj.decode(is, false);
             pOp = decodeStartReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -434,28 +434,28 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
             RocfStopInvocationPdu obj = new RocfStopInvocationPdu();
             obj.decode(is, false);
             pOperation = decodeStopInvokeOp(obj);
-            isInvoke.setReference(new Boolean(true));
+            isInvoke.setReference(Boolean.valueOf(true));
         }
         else if (tag.equals(RocfStopReturnPdu.tag))
         {
             RocfStopReturnPdu obj = new RocfStopReturnPdu();
             obj.decode(is, false);
             pOperation = decodeStopReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
         }
         else if (tag.equals(RocfScheduleStatusReportInvocationPdu.tag))
         {
             RocfScheduleStatusReportInvocationPdu obj = new RocfScheduleStatusReportInvocationPdu();
             obj.decode(is, false);
             pOperation = decodeScheduleSRInvokeOp(obj);
-            isInvoke.setReference(new Boolean(true));
+            isInvoke.setReference(Boolean.valueOf(true));
         }
         else if (tag.equals(RocfScheduleStatusReportReturnPdu.tag))
         {
             RocfScheduleStatusReportReturnPdu obj = new RocfScheduleStatusReportReturnPdu();
             obj.decode(is, false);
             pOperation = decodeScheduleSRReturnOp(obj);
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
         }
         else if (tag.equals(RocfGetParameterInvocationPdu.tag))
         {
@@ -470,7 +470,7 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
                 RocfGetParameterInvocationPdu obj = new RocfGetParameterInvocationPdu();
                 obj.decode(is, false);
                 decodeGetParameterInvokeOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -491,7 +491,7 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
             }
 
 
-            isInvoke.setReference(new Boolean(false));
+            isInvoke.setReference(Boolean.valueOf(false));
             if (pOp != null)
             {
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
@@ -510,7 +510,7 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
                 RocfTransferBufferPdu obj = new RocfTransferBufferPdu();
                 obj.decode(is, false);
                 decodeTransferBufferOp(obj, pOp);
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }
@@ -528,7 +528,7 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
                 obj.decode(is, false);
                 decodeStatusReportOp(obj, pOp);
 
-                isInvoke.setReference(new Boolean(true));
+                isInvoke.setReference(Boolean.valueOf(true));
                 pOperation = pOp.queryInterface(ISLE_Operation.class);
             }
         }

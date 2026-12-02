@@ -108,15 +108,15 @@ public class EE_GenStrUtil
 
             if (value.charAt(i + 1) <= '9')
             {
-                password[i / 2] += value.charAt(i + 1) - '0';
+                password[i / 2] = (byte) (password[i / 2] + (value.charAt(i + 1) - '0'));
             }
             else if (value.charAt(i + 1) <= 'F')
             {
-                password[i / 2] += value.charAt(i + 1) - 'A' + 10;
+                password[i / 2] = (byte) (password[i / 2] + (value.charAt(i + 1) - 'A' + 10));
             }
             else if (value.charAt(i + 1) <= 'f')
             {
-                password[i / 2] += value.charAt(i + 1) - 'a' + 10;
+                password[i / 2] = (byte) (password[i / 2] + (value.charAt(i + 1) - 'a' + 10));
             }
         }
         return password;

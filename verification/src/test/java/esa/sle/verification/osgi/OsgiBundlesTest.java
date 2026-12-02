@@ -94,10 +94,10 @@ class OsgiBundlesTest
                 assertEquals("5.1.8", bundle.getVersion().toString(), bundle.getSymbolicName());
             }
 
-            // generated ASN.1 types extend classes from the nested lib/jasn1.jar (Bundle-ClassPath)
+            // generated ASN.1 types extend classes from the nested lib/asn1bean.jar (Bundle-ClassPath)
             Bundle core = ours.get("esa.sle.java.api.core");
             Class<?> type = core.loadClass("ccsds.sle.transfer.service.common.types.IntPosShort");
-            assertEquals("com.beanit.jasn1.ber.types.BerInteger", type.getSuperclass().getName());
+            assertEquals("com.beanit.asn1bean.ber.types.BerInteger", type.getSuperclass().getName());
             assertEquals(type.getClassLoader(), type.getSuperclass().getClassLoader(),
                          "the ASN.1 runtime is private to the core bundle");
 

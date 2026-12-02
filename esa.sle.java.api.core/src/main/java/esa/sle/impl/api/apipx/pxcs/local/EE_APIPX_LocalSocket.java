@@ -95,7 +95,7 @@ class MyPipedOutputStream extends PipedOutputStream {
 	@Override
 	public void close()  throws IOException {
 		if(inputStream instanceof MyPipedInputStream) {
-			((MyPipedInputStream)this.inputStream).writerClosed(); // inform the other side as well
+			this.inputStream.writerClosed(); // inform the other side as well
 		}
 		super.close();
 	}

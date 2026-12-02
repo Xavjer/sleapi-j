@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_BLD_MTSReporter.java
  */
 

@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) IFSProblem.java
  */
 

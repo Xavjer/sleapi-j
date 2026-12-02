@@ -1,12 +1,13 @@
 package esa.sle.impl.api.apiut;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import ccsds.sle.api.isle.exception.SleApiException;
 import ccsds.sle.api.isle.it.SLE_GlobalRDN;
@@ -31,7 +32,7 @@ public class EE_SLE_SIITest
     private static int cltuId = 7;
 
 
-    @BeforeClass
+    @BeforeAll
     public static void beforeClass() throws SleApiException
     {
         EE_SLE_UtilityFactory.initialiseInstance(EE_SLE_LibraryInstance.LIBRARY_INSTANCE_KEY, new EE_SLE_TimeSource());
@@ -39,11 +40,11 @@ public class EE_SLE_SIITest
         theSii = theFactory.createSII(ISLE_SII.class);
     }
 
-    @Test(expected = SleApiException.class)
-    public void testSet_AsciiFormEmptyString() throws SleApiException
+    @Test
+    public void testSet_AsciiFormEmptyString()
     {
         String siiStr = "";
-        theSii.setAsciiForm(siiStr);
+        assertThrows(SleApiException.class, () -> theSii.setAsciiForm(siiStr));
     }
 
     @Test
