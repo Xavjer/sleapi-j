@@ -1,6 +1,6 @@
 # control-v4/fsp2
 # reference time 2019-01-01T00:00
-# provider exit: 0, user exit: blocked in initiateOpInvoke, killed
+# provider exit: 0, user exit: 0
 
 ## provider
 SLE API Test Harness, trace high
@@ -160,7 +160,7 @@ Max buffer size       : 60000
 Max Packet length     : 500
 Max Frame length      : 123
 Blocking Timeout      : 1000
-Blocking Usage        : null
+Blocking Usage        : permitted
 Dir. Inv. Enabled     : yes
 Segm. Hdr present     : yes
 Bit Lock Required     : no
@@ -455,6 +455,1782 @@ Role:
 i=Invocation  r=Return
 i
 Send Invoke Operation. Seq 2
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - START
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+First packet id        : 1234
+Start production time  :
+Stop production time  :
+Start diagnostic       : invalid
+
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+gp
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : invalid
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+Set-up operation object (y/n): y
+
+Select Parameter Name:
+al    get apidList
+btp   get blockingTimeoutPeriod
+bu    get blockingUsage
+blr   get bitLockRequired
+cgv   get clcwGlobalVcid
+cpc   get clcwPhysicalChannel
+ccfr  get copControlFramesRepetition
+dm    get deliveryMode
+die   get directiveInvocationEnabled
+edi   get expectedDirectiveId
+eei   get expectedEventInvocationId
+esi   get expectedSlduIdentification
+fsw   get fopSlidingWindow
+fs    get fopState
+ml    get mapList
+mmc   get mapMuxControl
+mms   get mapMuxScheme
+mfl   get maximumFrameLength
+mpl   get maximumPacketLength
+mrc   get minimumReportingCycle
+ptm   get permittedTransmissionMode
+rc    get reportingCycle
+rtp   get returnTimeoutPeriod
+rfar  get rfAvailableRequired
+sh    get segmentHeader
+scfr  get seqControlFramesRepetition
+teoe  get throwEventOperationEnabled
+tt    get timeoutType
+ti    get timerInitial
+tl    get transmissionLimit
+tfsn  get transmitterFrameSequenceNumber
+vmc   get vcMuxControl
+vms   get vcMuxScheme
+vc    get virtualChannel
+dio   get directiveInvocationOnline
+ok    set-up completed
+-1    (invalid parameter name)
+Selection: ml
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 3
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : map list
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+gp
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : invalid
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+Set-up operation object (y/n): y
+
+Select Parameter Name:
+al    get apidList
+btp   get blockingTimeoutPeriod
+bu    get blockingUsage
+blr   get bitLockRequired
+cgv   get clcwGlobalVcid
+cpc   get clcwPhysicalChannel
+ccfr  get copControlFramesRepetition
+dm    get deliveryMode
+die   get directiveInvocationEnabled
+edi   get expectedDirectiveId
+eei   get expectedEventInvocationId
+esi   get expectedSlduIdentification
+fsw   get fopSlidingWindow
+fs    get fopState
+ml    get mapList
+mmc   get mapMuxControl
+mms   get mapMuxScheme
+mfl   get maximumFrameLength
+mpl   get maximumPacketLength
+mrc   get minimumReportingCycle
+ptm   get permittedTransmissionMode
+rc    get reportingCycle
+rtp   get returnTimeoutPeriod
+rfar  get rfAvailableRequired
+sh    get segmentHeader
+scfr  get seqControlFramesRepetition
+teoe  get throwEventOperationEnabled
+tt    get timeoutType
+ti    get timerInitial
+tl    get transmissionLimit
+tfsn  get transmitterFrameSequenceNumber
+vmc   get vcMuxControl
+vms   get vcMuxScheme
+vc    get virtualChannel
+dio   get directiveInvocationOnline
+ok    set-up completed
+-1    (invalid parameter name)
+Selection: mmc
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 4
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : map multiplexing control
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+gp
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : invalid
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+Set-up operation object (y/n): y
+
+Select Parameter Name:
+al    get apidList
+btp   get blockingTimeoutPeriod
+bu    get blockingUsage
+blr   get bitLockRequired
+cgv   get clcwGlobalVcid
+cpc   get clcwPhysicalChannel
+ccfr  get copControlFramesRepetition
+dm    get deliveryMode
+die   get directiveInvocationEnabled
+edi   get expectedDirectiveId
+eei   get expectedEventInvocationId
+esi   get expectedSlduIdentification
+fsw   get fopSlidingWindow
+fs    get fopState
+ml    get mapList
+mmc   get mapMuxControl
+mms   get mapMuxScheme
+mfl   get maximumFrameLength
+mpl   get maximumPacketLength
+mrc   get minimumReportingCycle
+ptm   get permittedTransmissionMode
+rc    get reportingCycle
+rtp   get returnTimeoutPeriod
+rfar  get rfAvailableRequired
+sh    get segmentHeader
+scfr  get seqControlFramesRepetition
+teoe  get throwEventOperationEnabled
+tt    get timeoutType
+ti    get timerInitial
+tl    get transmissionLimit
+tfsn  get transmitterFrameSequenceNumber
+vmc   get vcMuxControl
+vms   get vcMuxScheme
+vc    get virtualChannel
+dio   get directiveInvocationOnline
+ok    set-up completed
+-1    (invalid parameter name)
+Selection: mms
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 5
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : map multiplexing scheme
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+gp
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : invalid
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+Set-up operation object (y/n): y
+
+Select Parameter Name:
+al    get apidList
+btp   get blockingTimeoutPeriod
+bu    get blockingUsage
+blr   get bitLockRequired
+cgv   get clcwGlobalVcid
+cpc   get clcwPhysicalChannel
+ccfr  get copControlFramesRepetition
+dm    get deliveryMode
+die   get directiveInvocationEnabled
+edi   get expectedDirectiveId
+eei   get expectedEventInvocationId
+esi   get expectedSlduIdentification
+fsw   get fopSlidingWindow
+fs    get fopState
+ml    get mapList
+mmc   get mapMuxControl
+mms   get mapMuxScheme
+mfl   get maximumFrameLength
+mpl   get maximumPacketLength
+mrc   get minimumReportingCycle
+ptm   get permittedTransmissionMode
+rc    get reportingCycle
+rtp   get returnTimeoutPeriod
+rfar  get rfAvailableRequired
+sh    get segmentHeader
+scfr  get seqControlFramesRepetition
+teoe  get throwEventOperationEnabled
+tt    get timeoutType
+ti    get timerInitial
+tl    get transmissionLimit
+tfsn  get transmitterFrameSequenceNumber
+vmc   get vcMuxControl
+vms   get vcMuxScheme
+vc    get virtualChannel
+dio   get directiveInvocationOnline
+ok    set-up completed
+-1    (invalid parameter name)
+Selection: mfl
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 6
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : maximum frame length
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+gp
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : invalid
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+Set-up operation object (y/n): y
+
+Select Parameter Name:
+al    get apidList
+btp   get blockingTimeoutPeriod
+bu    get blockingUsage
+blr   get bitLockRequired
+cgv   get clcwGlobalVcid
+cpc   get clcwPhysicalChannel
+ccfr  get copControlFramesRepetition
+dm    get deliveryMode
+die   get directiveInvocationEnabled
+edi   get expectedDirectiveId
+eei   get expectedEventInvocationId
+esi   get expectedSlduIdentification
+fsw   get fopSlidingWindow
+fs    get fopState
+ml    get mapList
+mmc   get mapMuxControl
+mms   get mapMuxScheme
+mfl   get maximumFrameLength
+mpl   get maximumPacketLength
+mrc   get minimumReportingCycle
+ptm   get permittedTransmissionMode
+rc    get reportingCycle
+rtp   get returnTimeoutPeriod
+rfar  get rfAvailableRequired
+sh    get segmentHeader
+scfr  get seqControlFramesRepetition
+teoe  get throwEventOperationEnabled
+tt    get timeoutType
+ti    get timerInitial
+tl    get transmissionLimit
+tfsn  get transmitterFrameSequenceNumber
+vmc   get vcMuxControl
+vms   get vcMuxScheme
+vc    get virtualChannel
+dio   get directiveInvocationOnline
+ok    set-up completed
+-1    (invalid parameter name)
+Selection: mpl
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 7
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : maximum packet length
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+gp
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : invalid
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+Set-up operation object (y/n): y
+
+Select Parameter Name:
+al    get apidList
+btp   get blockingTimeoutPeriod
+bu    get blockingUsage
+blr   get bitLockRequired
+cgv   get clcwGlobalVcid
+cpc   get clcwPhysicalChannel
+ccfr  get copControlFramesRepetition
+dm    get deliveryMode
+die   get directiveInvocationEnabled
+edi   get expectedDirectiveId
+eei   get expectedEventInvocationId
+esi   get expectedSlduIdentification
+fsw   get fopSlidingWindow
+fs    get fopState
+ml    get mapList
+mmc   get mapMuxControl
+mms   get mapMuxScheme
+mfl   get maximumFrameLength
+mpl   get maximumPacketLength
+mrc   get minimumReportingCycle
+ptm   get permittedTransmissionMode
+rc    get reportingCycle
+rtp   get returnTimeoutPeriod
+rfar  get rfAvailableRequired
+sh    get segmentHeader
+scfr  get seqControlFramesRepetition
+teoe  get throwEventOperationEnabled
+tt    get timeoutType
+ti    get timerInitial
+tl    get transmissionLimit
+tfsn  get transmitterFrameSequenceNumber
+vmc   get vcMuxControl
+vms   get vcMuxScheme
+vc    get virtualChannel
+dio   get directiveInvocationOnline
+ok    set-up completed
+-1    (invalid parameter name)
+Selection: ptm
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 8
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : permitted transmission mode
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+gp
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : invalid
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+Set-up operation object (y/n): y
+
+Select Parameter Name:
+al    get apidList
+btp   get blockingTimeoutPeriod
+bu    get blockingUsage
+blr   get bitLockRequired
+cgv   get clcwGlobalVcid
+cpc   get clcwPhysicalChannel
+ccfr  get copControlFramesRepetition
+dm    get deliveryMode
+die   get directiveInvocationEnabled
+edi   get expectedDirectiveId
+eei   get expectedEventInvocationId
+esi   get expectedSlduIdentification
+fsw   get fopSlidingWindow
+fs    get fopState
+ml    get mapList
+mmc   get mapMuxControl
+mms   get mapMuxScheme
+mfl   get maximumFrameLength
+mpl   get maximumPacketLength
+mrc   get minimumReportingCycle
+ptm   get permittedTransmissionMode
+rc    get reportingCycle
+rtp   get returnTimeoutPeriod
+rfar  get rfAvailableRequired
+sh    get segmentHeader
+scfr  get seqControlFramesRepetition
+teoe  get throwEventOperationEnabled
+tt    get timeoutType
+ti    get timerInitial
+tl    get transmissionLimit
+tfsn  get transmitterFrameSequenceNumber
+vmc   get vcMuxControl
+vms   get vcMuxScheme
+vc    get virtualChannel
+dio   get directiveInvocationOnline
+ok    set-up completed
+-1    (invalid parameter name)
+Selection: rc
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 9
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : reporting cycle
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+gp
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : invalid
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+Set-up operation object (y/n): y
+
+Select Parameter Name:
+al    get apidList
+btp   get blockingTimeoutPeriod
+bu    get blockingUsage
+blr   get bitLockRequired
+cgv   get clcwGlobalVcid
+cpc   get clcwPhysicalChannel
+ccfr  get copControlFramesRepetition
+dm    get deliveryMode
+die   get directiveInvocationEnabled
+edi   get expectedDirectiveId
+eei   get expectedEventInvocationId
+esi   get expectedSlduIdentification
+fsw   get fopSlidingWindow
+fs    get fopState
+ml    get mapList
+mmc   get mapMuxControl
+mms   get mapMuxScheme
+mfl   get maximumFrameLength
+mpl   get maximumPacketLength
+mrc   get minimumReportingCycle
+ptm   get permittedTransmissionMode
+rc    get reportingCycle
+rtp   get returnTimeoutPeriod
+rfar  get rfAvailableRequired
+sh    get segmentHeader
+scfr  get seqControlFramesRepetition
+teoe  get throwEventOperationEnabled
+tt    get timeoutType
+ti    get timerInitial
+tl    get transmissionLimit
+tfsn  get transmitterFrameSequenceNumber
+vmc   get vcMuxControl
+vms   get vcMuxScheme
+vc    get virtualChannel
+dio   get directiveInvocationOnline
+ok    set-up completed
+-1    (invalid parameter name)
+Selection: rtp
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 10
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : return timeout period
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+gp
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : invalid
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+Set-up operation object (y/n): y
+
+Select Parameter Name:
+al    get apidList
+btp   get blockingTimeoutPeriod
+bu    get blockingUsage
+blr   get bitLockRequired
+cgv   get clcwGlobalVcid
+cpc   get clcwPhysicalChannel
+ccfr  get copControlFramesRepetition
+dm    get deliveryMode
+die   get directiveInvocationEnabled
+edi   get expectedDirectiveId
+eei   get expectedEventInvocationId
+esi   get expectedSlduIdentification
+fsw   get fopSlidingWindow
+fs    get fopState
+ml    get mapList
+mmc   get mapMuxControl
+mms   get mapMuxScheme
+mfl   get maximumFrameLength
+mpl   get maximumPacketLength
+mrc   get minimumReportingCycle
+ptm   get permittedTransmissionMode
+rc    get reportingCycle
+rtp   get returnTimeoutPeriod
+rfar  get rfAvailableRequired
+sh    get segmentHeader
+scfr  get seqControlFramesRepetition
+teoe  get throwEventOperationEnabled
+tt    get timeoutType
+ti    get timerInitial
+tl    get transmissionLimit
+tfsn  get transmitterFrameSequenceNumber
+vmc   get vcMuxControl
+vms   get vcMuxScheme
+vc    get virtualChannel
+dio   get directiveInvocationOnline
+ok    set-up completed
+-1    (invalid parameter name)
+Selection: sh
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 11
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : segment header
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+gp
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : invalid
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+Set-up operation object (y/n): y
+
+Select Parameter Name:
+al    get apidList
+btp   get blockingTimeoutPeriod
+bu    get blockingUsage
+blr   get bitLockRequired
+cgv   get clcwGlobalVcid
+cpc   get clcwPhysicalChannel
+ccfr  get copControlFramesRepetition
+dm    get deliveryMode
+die   get directiveInvocationEnabled
+edi   get expectedDirectiveId
+eei   get expectedEventInvocationId
+esi   get expectedSlduIdentification
+fsw   get fopSlidingWindow
+fs    get fopState
+ml    get mapList
+mmc   get mapMuxControl
+mms   get mapMuxScheme
+mfl   get maximumFrameLength
+mpl   get maximumPacketLength
+mrc   get minimumReportingCycle
+ptm   get permittedTransmissionMode
+rc    get reportingCycle
+rtp   get returnTimeoutPeriod
+rfar  get rfAvailableRequired
+sh    get segmentHeader
+scfr  get seqControlFramesRepetition
+teoe  get throwEventOperationEnabled
+tt    get timeoutType
+ti    get timerInitial
+tl    get transmissionLimit
+tfsn  get transmitterFrameSequenceNumber
+vmc   get vcMuxControl
+vms   get vcMuxScheme
+vc    get virtualChannel
+dio   get directiveInvocationOnline
+ok    set-up completed
+-1    (invalid parameter name)
+Selection: tt
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 12
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - GET-PARAMETER
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Requested parameter    : timeout type
+Returned Paramter      : invalid
+Application ID list    :
+Bit lock required      : invalid YN field
+Blocking timeout       : 0
+Blocking usage         : invalid
+Dir. invocation enabled: invalid YN field
+Dir. invocation online : invalid YN field
+Delivery mode          : invalid
+Expected directive ID  : 0
+Expected event inv. ID : 0
+Expected SLDU ID       : 0
+FOP sliding window     : 0
+FOP state              : invalid
+MAP ID list            :
+MAP priority list (map/pri):
+MAP polling vector     :
+MAP mux scheme             : invalid
+Maximum frame length       : 0
+Maximum packet length      : 0
+Perm. transmission mode    : invalid
+Reporting cycle            : 0
+Return timeout period      : 0
+Rf available required      : invalid YN field
+Segment header present     : invalid YN field
+Timeout type               : invalid
+Timer initial              : 0
+Transmission limit         : 0
+Trans. frame sequ. no.     : 0
+FOP sliding window         : 0
+VC priority list (VC/pri)  :
+VC polling vector          :
+VC mux scheme              : invalid
+Virtual channel            : 0
+Parameter Diagnostic       : invalid
+CLCW Global VC             : Invalid
+CLCW Physical Channel      : Not configured
+COP ctrl frames rep        : 0
+Min report cycle           : 1
+Seq ctrl frame rep         : 0
+Throw event operation      : no
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+stop
+
+Operation              : FSP - STOP
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+
+Set-up operation object (y/n): n
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 13
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - STOP
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+unbind
+
+Operation              : FSP - UNBIND
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Unbind Reason          : invalid
+
+Set-up operation object (y/n): y
+
+ur     set-up unbind reason
+ok     set-up completed
+Selection: ur
+Unbind Reason:
+(0=end, 1=suspend, 2=versionNotSupp, 127=other, -1=invalid): 0
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 14
+######U-SI fsp=fsp2
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FSP - UNBIND
+Version                : 4
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Unbind Reason          : end
+
+######U-SI fsp=fsp2
+wait_event
+Max waiting time for event (sec):
+1
+Nb of Event to wait for :
+1
+######U-SI fsp=fsp2
+wait
+Waiting time (sec):
+1
+######U-SI fsp=fsp2
+up
+######U-SE>
+destroy_si
+Last RDN:
+fsp=fsp2
+######> Result:S_OK ######
+######U-SE>
+terminate
+######> Result:S_OK ######
+######U-SE>
+shutdown
+######> Result:S_OK ######
+
+API Test Harness
+
+######U-SE>
 
 ## provider stderr
 <log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
@@ -473,29 +2249,3 @@ Message received from component: application
 ## user stderr
 <log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_InitiatingChannel tcpConnectReq
 INFO: SLE API: Use connect timeout 2000 for port Harness_Port_1
-
-## user main thread at the timeout
-"main"
-   java.lang.Thread.State: WAITING (parking)
-	at jdk.internal.misc.Unsafe.park(java.base/Native Method)
-	- parking to wait for  <addr> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
-	at java.util.concurrent.locks.LockSupport.park(java.base/LockSupport.java)
-	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base/AbstractQueuedSynchronizer.java)
-	at java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base/ForkJoinPool.java)
-	at java.util.concurrent.ForkJoinPool.managedBlock(java.base/ForkJoinPool.java)
-	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base/AbstractQueuedSynchronizer.java)
-	at esa.sle.impl.ifs.gen.EE_CondVar.await(EE_CondVar.java:49)
-	at esa.sle.impl.ifs.gen.EE_APIOpSequencer.serialise(EE_APIOpSequencer.java:222)
-	at esa.sle.impl.api.apise.slese.EE_APISE_ServiceInstance.initiateOpInvoke(EE_APISE_ServiceInstance.java:820)
-	at esa.sle.impl.tst.systst.EE_SYSTST_FSPSIClient.handleOperCmd(EE_SYSTST_FSPSIClient.java:1695)
-	at esa.sle.impl.tst.systst.EE_SYSTST_FSPSIClient.startUIF(EE_SYSTST_FSPSIClient.java:1341)
-	at esa.sle.impl.tst.systst.EE_SYSTST_SITestTool.startUIF(EE_SYSTST_SITestTool.java:127)
-	at esa.sle.impl.tst.systst.EE_SYSTST_Test.start(EE_SYSTST_Test.java:513)
-	at esa.sle.impl.tst.systst.THApiexe.main(THApiexe.java:205)
-	at java.lang.invoke.LambdaForm$DMH/<addr>.invokeStatic(java.base/LambdaForm$DMH)
-	at java.lang.invoke.LambdaForm$MH/<addr>.invoke(java.base/LambdaForm$MH)
-	at java.lang.invoke.Invokers$Holder.invokeExact_MT(java.base/Invokers$Holder)
-	at jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(java.base/DirectMethodHandleAccessor.java)
-	at jdk.internal.reflect.DirectMethodHandleAccessor.invoke(java.base/DirectMethodHandleAccessor.java)
-	at java.lang.reflect.Method.invoke(java.base/Method.java)
-	at esa.sle.verification.harness.HarnessLauncher.main(HarnessLauncher.java:30)

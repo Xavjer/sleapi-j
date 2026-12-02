@@ -1,6 +1,6 @@
 # control-v51/cltu1
 # reference time 2019-01-01T00:00
-# provider exit: timeout after 6 min, user exit: blocked in initiateOpInvoke, killed
+# provider exit: timeout after 6 min, user exit: timeout after 6 min
 
 ## provider
 SLE API Test Harness, trace high
@@ -472,6 +472,248 @@ Role:
 i=Invocation  r=Return
 i
 Send Invoke Operation. Seq 2
+######U-SI cltu=cltu1
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FCLTU - START
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+First CLTU used        : true
+First CLTUID           : 1
+Start production time  :
+Stop production time  :
+Start diagnostic       : invalid
+
+
+######U-SI cltu=cltu1
+wait_event
+Max waiting time for event (sec):
+65
+Nb of Event to wait for :
+1
+######U-SI cltu=cltu1
+ssr
+
+Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Report Request Type    : invalid
+Reporting Cycle        : 0 seconds
+SSR Diagnostic         : invalid
+
+Set-up operation object (y/n): y
+
+rrt     set-up report request type
+rc      set-up reporting cycle
+ok      set-up completed
+Selection: rrt
+Report Req Type:
+(0=immediately, 1=periodic, 2=stop, -1=invalid): 0
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 3
+######U-SI cltu=cltu1
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+Report Request Type    : immediately
+Reporting Cycle        : 0 seconds
+SSR Diagnostic         : invalid
+
+######U-SI cltu=cltu1
+wait_event
+Max waiting time for event (sec):
+65
+Nb of Event to wait for :
+1
+######U-SI cltu=cltu1
+td
+
+Operation              : FCLTU - TRANSFER-DATA
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+CLTU ID                : 0
+Expected CLTU ID       : 0
+Earliest Radiation time:
+Latest Radiation time  :
+Delay time             : 0
+Radiation Notification : invalid Sldu status notification
+Data                  :
+Cltu Buffer Available : 0
+Transfer Diagnostic   : invalid
+
+Set-up operation object (y/n): y
+
+ert    set-up earliest radiation time (optional)
+lrt    set-up latest   radiation time (optional)
+dt     set-up delay time (optional)
+rn     set-up radiation notification
+id     set-up CLTU id for the CLTU to be transferred
+eid    set-up next expected CLTU id (for return-PDU)
+sp     set-up positive result
+sd     set-up diagnostic
+dl     set-up requ data length
+ok     set-up completed
+Selection: rn
+Radiation Notification:
+(0=produce notif., 1=do not produce notif., -1=invalid): 0
+Selection: id
+CLTU Id: 1
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 4
+######U-SI cltu=cltu1
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FCLTU - TRANSFER-DATA
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+CLTU ID                : 1
+Expected CLTU ID       : 0
+Earliest Radiation time:
+Latest Radiation time  :
+Delay time             : 0
+Radiation Notification : Sldu, produce notification
+Data                   : 31323334353637
+Cltu Buffer Available : 0
+Transfer Diagnostic   : invalid
+
+######U-SI cltu=cltu1
+wait_event
+Max waiting time for event (sec):
+65
+Nb of Event to wait for :
+1
+######U-SI cltu=cltu1
+wait_event
+Max waiting time for event (sec):
+65
+Nb of Event to wait for :
+1
+######U-SI cltu=cltu1
+td
+
+Operation              : FCLTU - TRANSFER-DATA
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+CLTU ID                : 0
+Expected CLTU ID       : 0
+Earliest Radiation time:
+Latest Radiation time  :
+Delay time             : 0
+Radiation Notification : invalid Sldu status notification
+Data                  :
+Cltu Buffer Available : 0
+Transfer Diagnostic   : invalid
+
+Set-up operation object (y/n): y
+
+ert    set-up earliest radiation time (optional)
+lrt    set-up latest   radiation time (optional)
+dt     set-up delay time (optional)
+rn     set-up radiation notification
+id     set-up CLTU id for the CLTU to be transferred
+eid    set-up next expected CLTU id (for return-PDU)
+sp     set-up positive result
+sd     set-up diagnostic
+dl     set-up requ data length
+ok     set-up completed
+Selection: rn
+Radiation Notification:
+(0=produce notif., 1=do not produce notif., -1=invalid): 0
+Selection: id
+CLTU Id: 2
+Selection: dt
+Delay Time (millisec): 400
+Selection: ert
+Earliest radiation time:
+2005-08-19T10:00:00
+2005-08-19T10:00:00
+Selection: lrt
+Latest radiation time:
+2005-08-31T10:00:00
+2005-08-31T10:00:00
+Selection: ok
+Role:
+i=Invocation  r=Return
+i
+Send Invoke Operation. Seq 5
+######U-SI cltu=cltu1
+Result: SLE_E_SEQUENCE ######
+
+Operation              : FCLTU - TRANSFER-DATA
+Version                : 5
+Confirmed Operation    : true
+Invoker Credentials    :
+Operation Result       : invalid
+Diagnostic Type        : no diagnostics
+Common Diagnostics     : invalid
+Invocation Identifier  : 0
+Performer Credentials  :
+CLTU ID                : 2
+Expected CLTU ID       : 0
+Earliest Radiation time: 2005-08-19T10:00:00.000000Z
+Latest Radiation time  : 2005-08-31T10:00:00.000000Z
+Delay time             : 400
+Radiation Notification : Sldu, produce notification
+Data                   : 31323334353637
+Cltu Buffer Available : 0
+Transfer Diagnostic   : invalid
+
+######U-SI cltu=cltu1
+wait_event
+Max waiting time for event (sec):
+65
+Nb of Event to wait for :
+1
+######U-SI cltu=cltu1
+wait_event
+Max waiting time for event (sec):
+66
+Nb of Event to wait for :
+1
 
 ## provider stderr
 <log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
@@ -520,18 +762,17 @@ INFO: SLE API: Use connect timeout 2000 for port Harness_Port_1
 
 ## user main thread at the timeout
 "main"
-   java.lang.Thread.State: WAITING (parking)
+   java.lang.Thread.State: TIMED_WAITING (parking)
 	at jdk.internal.misc.Unsafe.park(java.base/Native Method)
 	- parking to wait for  <addr> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
-	at java.util.concurrent.locks.LockSupport.park(java.base/LockSupport.java)
-	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base/AbstractQueuedSynchronizer.java)
-	at java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base/ForkJoinPool.java)
-	at java.util.concurrent.ForkJoinPool.managedBlock(java.base/ForkJoinPool.java)
-	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base/AbstractQueuedSynchronizer.java)
-	at esa.sle.impl.ifs.gen.EE_CondVar.await(EE_CondVar.java:49)
-	at esa.sle.impl.ifs.gen.EE_APIOpSequencer.serialise(EE_APIOpSequencer.java:222)
-	at esa.sle.impl.api.apise.slese.EE_APISE_ServiceInstance.initiateOpInvoke(EE_APISE_ServiceInstance.java:820)
-	at esa.sle.impl.tst.systst.EE_SYSTST_CLTUSIClient.startUIF(EE_SYSTST_CLTUSIClient.java:526)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base/LockSupport.java)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base/AbstractQueuedSynchronizer.java)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base/LinkedBlockingQueue.java)
+	at esa.sle.impl.eapi.dcw.EE_DCW_EventDispatcher.nextEvent(EE_DCW_EventDispatcher.java:162)
+	at esa.sle.impl.eapi.dcw.EE_DCW_DownCallWrapper.nextEvent(EE_DCW_DownCallWrapper.java:499)
+	at esa.sle.impl.tst.systst.EE_SYSTST_SIClient.processSLECommand(EE_SYSTST_SIClient.java:1069)
+	at esa.sle.impl.tst.systst.EE_SYSTST_CLTUSIClient.getNextCommand(EE_SYSTST_CLTUSIClient.java:1350)
+	at esa.sle.impl.tst.systst.EE_SYSTST_CLTUSIClient.startUIF(EE_SYSTST_CLTUSIClient.java:157)
 	at esa.sle.impl.tst.systst.EE_SYSTST_SITestTool.startUIF(EE_SYSTST_SITestTool.java:127)
 	at esa.sle.impl.tst.systst.EE_SYSTST_Test.start(EE_SYSTST_Test.java:513)
 	at esa.sle.impl.tst.systst.THApiexe.main(THApiexe.java:205)
