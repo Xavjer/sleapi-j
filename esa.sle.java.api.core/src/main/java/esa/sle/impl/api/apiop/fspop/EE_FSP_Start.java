@@ -243,7 +243,7 @@ public class EE_FSP_Start extends IEE_SLE_ConfirmedOperation implements IFSP_Sta
 
         if (this.startProductionTime != null && this.stopProductionTime != null)
         {
-            if (!(this.startProductionTime.compareTo(this.stopProductionTime) < 1))
+            if (this.startProductionTime.compareTo(this.stopProductionTime) > 0)
             {
                 throw new SleApiException(logAlarm(HRESULT.SLE_E_TIMERANGE, EE_LogMsg.EE_OP_LM_TimeRange.getCode()));
             }

@@ -49,7 +49,9 @@ public class EE_IntegralEncoder
         {
             throw new SleApiException(HRESULT.E_INVALIDARG, "the number of bytes to encode is not valid");
         }
-        else if (argnumbytes < ci_sizeLong && argval > Long.MAX_VALUE)
+        // F33: the check was 'argval > Long.MAX_VALUE', never true, so a value too large for the
+        // bytes was cut silently. Negative values keep their two's complement bytes as before.
+        else if (argnumbytes < ci_sizeLong && argval > 0 && (argval >>> (8 * argnumbytes)) != 0)
         {
             throw new SleApiException(HRESULT.E_INVALIDARG,
                                       "the long number cannot be encoded into the provided number of bytes");
