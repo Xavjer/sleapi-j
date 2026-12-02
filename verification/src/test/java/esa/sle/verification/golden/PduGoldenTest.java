@@ -53,4 +53,15 @@ class PduGoldenTest
                     GoldenFile.check("pdu/fsp-v" + version + "-blocking-usage.txt", conversation.transcript());
                 }));
     }
+
+    @TestFactory
+    Stream<DynamicTest> cltuPicosecondTimes()
+    {
+        return IntStream.rangeClosed(1, 5)
+                .mapToObj(version -> DynamicTest.dynamicTest("cltu v" + version, () -> {
+                    Conversation conversation = new Conversation(SLE_ApplicationIdentifier.sleAI_fwdCltu, version);
+                    CltuScript.picosecondTimes(conversation);
+                    GoldenFile.check("pdu/cltu-v" + version + "-picosecond-times.txt", conversation.transcript());
+                }));
+    }
 }

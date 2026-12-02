@@ -40,6 +40,16 @@ final class Conversation
 
     static final Outcome POSITIVE = ISLE_ConfirmedOperation::setPositiveResult;
 
+    /**
+     * Changes a PDU on its way to the other side, for content this library does not send itself
+     * but other implementations do.
+     */
+    @FunctionalInterface
+    interface Rewrite
+    {
+        byte[] apply(byte[] pdu) throws IOException;
+    }
+
     /** Building block of a script; may fail while creating or populating operations. */
     @FunctionalInterface
     interface Step
@@ -157,17 +167,26 @@ final class Conversation
     /** Provider turns the decoded invoke into a return, user decodes it. */
     void providerReturns(String label, ISLE_Operation decodedInvoke, Outcome outcome)
     {
+        providerReturns(label, decodedInvoke, outcome, null);
+    }
+
+    /**
+     * Like {@link #providerReturns(String, ISLE_Operation, Outcome)}, the PDU rewritten before the
+     * user decodes it. Returns the user's view of the return, or null.
+     */
+    ISLE_Operation providerReturns(String label, ISLE_Operation decodedInvoke, Outcome outcome, Rewrite rewrite)
+    {
         line("<< " + label + " (provider return)");
         if (decodedInvoke == null)
         {
             line("   skipped: invoke was not decoded");
-            return;
+            return null;
         }
         ISLE_ConfirmedOperation confirmed = decodedInvoke.queryInterface(ISLE_ConfirmedOperation.class);
         if (confirmed == null)
         {
             line("   skipped: not a confirmed operation");
-            return;
+            return null;
         }
         try
         {
@@ -176,13 +195,23 @@ final class Conversation
         catch (SleApiException | RuntimeException e)
         {
             line("   setting the result failed: " + describe(e));
-            return;
+            return null;
         }
         byte[] pdu = encode(this.providerTx, decodedInvoke, false);
-        if (pdu != null)
+        if (pdu != null && rewrite != null)
         {
-            decode(this.userTx, pdu, this.service, "user");
+            try
+            {
+                pdu = rewrite.apply(pdu);
+                line("   rewritten: " + Hex.of(pdu));
+            }
+            catch (IOException | RuntimeException e)
+            {
+                line("   rewrite failed: " + describe(e));
+                return null;
+            }
         }
+        return pdu == null ? null : decode(this.userTx, pdu, this.service, "user");
     }
 
     /** Invoke followed by a return, the common case for confirmed operations. */
