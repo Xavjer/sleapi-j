@@ -515,6 +515,16 @@ Max waiting time for event (sec):
 Nb of Event to wait for :
 1
 ######P-SI cltu=cltu1
+Receive PEER-ABORT Invoke Operation
+
+Operation              : FCLTU - PEER-ABORT
+Version                : 4
+Confirmed Operation    : false
+Invoker Credentials    :
+Abort Originator       : peer system
+Abort Diagnostic       : access denied
+
+######P-SI cltu=cltu1
 y
 *** unknown command
 ######P-SI cltu=cltu1
@@ -523,7 +533,7 @@ up
 destroy_si
 Last RDN:
 cltu=cltu1
-######> Result:SLE_E_STATE ######
+######> Result:S_OK ######
 ######P-SE>
 terminate
 ######> Result:S_OK ######
