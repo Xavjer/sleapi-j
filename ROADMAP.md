@@ -324,8 +324,9 @@ Built only on `ccsds.sle.api.*`; no implementation changes needed. Lives in its 
 - [x] **P4.7 Escape hatch** (S)
   `unwrap(Class<T>)` gives access to the underlying `ISLE_*`/`IRAF_*` interfaces for anything the facade does not cover.
 
-- [ ] **P4.8 Threading contract and back pressure** (M)
+- [x] **P4.8 Threading contract and back pressure** (M)
   Documented: which thread calls callbacks, what happens when a consumer is slow, how the transfer buffer maps to back pressure.
+  *Done as:* the README states it for both sides. User side: listeners and future completions run on the API's receiving thread in the order the provider sent; a slow listener is back pressure in complete online delivery and discarded data (`ReturnEvent.DataDiscarded`) in timely online delivery; listener exceptions are logged. Provider side: policies and listeners run on the receiving thread and the return goes out when the policy returns; `transferData` blocks while the user's buffer is full in complete online delivery (`ClientProviderReturnTest.completeOnlineLosesNothing`, 300 frames to a slow user); reporting calls are thread safe.
 
 *Phase acceptance:* README quick start under 30 lines for a RAF user and a CLTU user; the end-to-end scenarios from P0.5 also exist in a version written against the new API and pass.
 

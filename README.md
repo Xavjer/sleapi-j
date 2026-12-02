@@ -89,7 +89,10 @@ try (SleProvider station = SleProvider.start(stationConfig);
 ```
 
 `station.raf(...)`, `rcf`, `rocf` and `fsp` give the other services; `transferData` of a return
-provider blocks while the user's buffer is full in complete online delivery.
+provider blocks while the user's buffer is full in complete online delivery. Policies and listeners
+run on the API's receiving thread and the return goes out when the policy returns, so a policy
+decides quickly and leaves longer work to another thread; the reporting calls (`transferData`,
+`radiated`, `productionStatus` and so on) may come from any thread.
 
 ### Testing a client
 
