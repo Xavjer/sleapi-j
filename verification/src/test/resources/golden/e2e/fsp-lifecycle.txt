@@ -102,11 +102,11 @@ user received ASYNC-NOTIFY:
    Operation              : FSP - ASYNC-NOTIFY
    Version                : 1
    Confirmed Operation    : false
-   Notification type      : action list not completed
+   Notification type      : packet processing started
    Production status      : operational BD
    Directive executed ID  : 0
    Event thrown ID        : 0
-   Packet identification list: <not set>
+   Packet identification list: 1
    FOP alert              : invalid
    Packets processed      : true
    Packet last processed  : 1
@@ -1281,11 +1281,11 @@ user received ASYNC-NOTIFY:
    Operation              : FSP - ASYNC-NOTIFY
    Version                : 2
    Confirmed Operation    : false
-   Notification type      : action list not completed
+   Notification type      : packet processing started
    Production status      : operational BD
    Directive executed ID  : 0
    Event thrown ID        : 0
-   Packet identification list: <not set>
+   Packet identification list: 1
    FOP alert              : invalid
    Packets processed      : true
    Packet last processed  : 1
@@ -2460,11 +2460,11 @@ user received ASYNC-NOTIFY:
    Operation              : FSP - ASYNC-NOTIFY
    Version                : 4
    Confirmed Operation    : false
-   Notification type      : action list not completed
+   Notification type      : packet processing started
    Production status      : operational BD
    Directive executed ID  : 0
    Event thrown ID        : 0
-   Packet identification list: <not set>
+   Packet identification list: 1
    FOP alert              : invalid
    Packets processed      : true
    Packet last processed  : 1
@@ -3639,11 +3639,11 @@ user received ASYNC-NOTIFY:
    Operation              : FSP - ASYNC-NOTIFY
    Version                : 5
    Confirmed Operation    : false
-   Notification type      : action list not completed
+   Notification type      : packet processing started
    Production status      : operational BD
    Directive executed ID  : 0
    Event thrown ID        : 0
-   Packet identification list: <not set>
+   Packet identification list: 1
    FOP alert              : invalid
    Packets processed      : true
    Packet last processed  : 1
