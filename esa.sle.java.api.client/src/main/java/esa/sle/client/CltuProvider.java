@@ -117,6 +117,9 @@ public final class CltuProvider extends ProviderInstance
 
     private final Object account = new Object();
 
+    /** Reports about a CLTU wait until its TRANSFER-DATA return went out (F36). */
+    private final DecisionGate decisions = new DecisionGate(this.account);
+
     /** Guarded by {@link #account}: accepted CLTUs not yet started, in order. */
     private final Map<Long, Stored> stored = new LinkedHashMap<>();
 
@@ -216,6 +219,7 @@ public final class CltuProvider extends ProviderInstance
         long available;
         synchronized (this.account)
         {
+            this.decisions.awaitDecided(id, "CLTU");
             Stored s = this.stored.remove(id);
             if (s == null)
             {
@@ -261,6 +265,7 @@ public final class CltuProvider extends ProviderInstance
         long available;
         synchronized (this.account)
         {
+            this.decisions.awaitDecided(id, "CLTU");
             Stored s = this.stored.get(id);
             notify = s == null ? this.radiatingNotify : s.notification();
             boolean drop = false;
@@ -402,40 +407,61 @@ public final class CltuProvider extends ProviderInstance
             }
         }
         boolean notify = td.getRadiationNotification() == SLE_SlduStatusNotification.sleSN_produceNotification;
-        if (rejection.isEmpty())
+        boolean gated = rejection.isEmpty();
+        if (gated)
         {
-            ReceivedCltu cltu = new ReceivedCltu(td.getCltuId(), data, instant(td.getEarliestRadTime()),
-                                                 instant(td.getLatestRadTime()),
-                                                 Duration.ofNanos(td.getDelayTime() * 1_000L), notify);
-            rejection = decide(this.cltuPolicy, cltu, TransferRejection.UNABLE_TO_PROCESS);
+            synchronized (this.account)
+            {
+                this.decisions.begin(td.getCltuId());
+            }
         }
-        synchronized (this.account)
+        try
         {
             if (rejection.isEmpty())
             {
-                this.stored.put(td.getCltuId(), new Stored(data.length, notify));
-                this.bufferUsed += data.length;
-                this.expectedCltuId++;
-                td.setPositiveResult();
+                ReceivedCltu cltu = new ReceivedCltu(td.getCltuId(), data, instant(td.getEarliestRadTime()),
+                                                     instant(td.getLatestRadTime()),
+                                                     Duration.ofNanos(td.getDelayTime() * 1_000L), notify);
+                rejection = decide(this.cltuPolicy, cltu, TransferRejection.UNABLE_TO_PROCESS);
             }
-            else if (td.getResult() != SLE_Result.sleRES_negative)
+            synchronized (this.account)
             {
-                td.setTransferDataDiagnostic(switch (rejection.get())
+                if (rejection.isEmpty())
                 {
-                case UNABLE_TO_PROCESS -> CLTU_TransferDataDiagnostic.cltuXFD_unableToProcess;
-                case UNABLE_TO_STORE -> CLTU_TransferDataDiagnostic.cltuXFD_unableToStore;
-                case OUT_OF_SEQUENCE -> CLTU_TransferDataDiagnostic.cltuXFD_outOfSequence;
-                case INCONSISTENT_TIME_RANGE -> CLTU_TransferDataDiagnostic.cltuXFD_inconsistenceTimeRange;
-                case INVALID_TIME -> CLTU_TransferDataDiagnostic.cltuXFD_invalidTime;
-                case LATE_CLTU -> CLTU_TransferDataDiagnostic.cltuXFD_lateSldu;
-                case INVALID_DELAY_TIME -> CLTU_TransferDataDiagnostic.cltuXFD_invalidDelayTime;
-                case CLTU_ERROR -> CLTU_TransferDataDiagnostic.cltuXFD_cltuError;
-                });
+                    this.stored.put(td.getCltuId(), new Stored(data.length, notify));
+                    this.bufferUsed += data.length;
+                    this.expectedCltuId++;
+                    td.setPositiveResult();
+                }
+                else if (td.getResult() != SLE_Result.sleRES_negative)
+                {
+                    td.setTransferDataDiagnostic(switch (rejection.get())
+                    {
+                    case UNABLE_TO_PROCESS -> CLTU_TransferDataDiagnostic.cltuXFD_unableToProcess;
+                    case UNABLE_TO_STORE -> CLTU_TransferDataDiagnostic.cltuXFD_unableToStore;
+                    case OUT_OF_SEQUENCE -> CLTU_TransferDataDiagnostic.cltuXFD_outOfSequence;
+                    case INCONSISTENT_TIME_RANGE -> CLTU_TransferDataDiagnostic.cltuXFD_inconsistenceTimeRange;
+                    case INVALID_TIME -> CLTU_TransferDataDiagnostic.cltuXFD_invalidTime;
+                    case LATE_CLTU -> CLTU_TransferDataDiagnostic.cltuXFD_lateSldu;
+                    case INVALID_DELAY_TIME -> CLTU_TransferDataDiagnostic.cltuXFD_invalidDelayTime;
+                    case CLTU_ERROR -> CLTU_TransferDataDiagnostic.cltuXFD_cltuError;
+                    });
+                }
+                td.setExpectedCltuId(this.expectedCltuId);
+                td.setCltuBufferAvailable(available());
             }
-            td.setExpectedCltuId(this.expectedCltuId);
-            td.setCltuBufferAvailable(available());
+            respond(td);
         }
-        respond(td);
+        finally
+        {
+            if (gated)
+            {
+                synchronized (this.account)
+                {
+                    this.decisions.end();
+                }
+            }
+        }
     }
 
     private void throwEvent(ICLTU_ThrowEvent te)

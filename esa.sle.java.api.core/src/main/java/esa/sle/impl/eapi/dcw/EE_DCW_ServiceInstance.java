@@ -40,7 +40,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  * this classes methods.
  */
 
-public class EE_DCW_ServiceInstance implements ISLE_ServiceInform, Comparable<EE_DCW_ServiceInstance>
+public class EE_DCW_ServiceInstance implements ISLE_ServiceInform
 {
     private static final Logger LOG = System.getLogger(EE_DCW_ServiceInstance.class.getName());
 
@@ -103,118 +103,9 @@ public class EE_DCW_ServiceInstance implements ISLE_ServiceInform, Comparable<EE
         this.outerLock = new ReentrantLock();
     }
 
-    @Override
-    public int compareTo(EE_DCW_ServiceInstance o)
-    {
-        if (hashCode() < o.hashCode())
-        {
-            return -1;
-        }
-        else if (hashCode() > o.hashCode())
-        {
-            return 1;
-        }
-        return 0;
-    }
-    
-    @Override
-    public int hashCode()
-    {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((this.eventQ == null) ? 0 : this.eventQ.hashCode());
-        result = prime * result + (this.flushingState ? 1231 : 1237);
-        result = prime * result + this.maxPending;
-        result = prime * result + ((this.pDispatcher == null) ? 0 : this.pDispatcher.hashCode());
-        result = prime * result + ((this.pReporter == null) ? 0 : this.pReporter.hashCode());
-        result = prime * result + ((this.sequencer == null) ? 0 : this.sequencer.hashCode());
-        result = prime * result + ((this.source == null) ? 0 : this.source.hashCode());
-        return result;
-    }
-
-    @Override
-    public boolean equals(Object obj)
-    {
-        if (this == obj)
-        {
-            return true;
-        }
-        if (obj == null)
-        {
-            return false;
-        }
-        if (getClass() != obj.getClass())
-        {
-            return false;
-        }
-        EE_DCW_ServiceInstance other = (EE_DCW_ServiceInstance) obj;
-        if (this.eventQ == null)
-        {
-            if (other.eventQ != null)
-            {
-                return false;
-            }
-        }
-        else if (!this.eventQ.equals(other.eventQ))
-        {
-            return false;
-        }
-        if (this.flushingState != other.flushingState)
-        {
-            return false;
-        }
-        if (this.maxPending != other.maxPending)
-        {
-            return false;
-        }
-
-        if (this.pDispatcher == null)
-        {
-            if (other.pDispatcher != null)
-            {
-                return false;
-            }
-        }
-        else if (!this.pDispatcher.equals(other.pDispatcher))
-        {
-            return false;
-        }
-        if (this.pReporter == null)
-        {
-            if (other.pReporter != null)
-            {
-                return false;
-            }
-        }
-        else if (!this.pReporter.equals(other.pReporter))
-        {
-            return false;
-        }
-        if (this.sequencer == null)
-        {
-            if (other.sequencer != null)
-            {
-                return false;
-            }
-        }
-        else if (!this.sequencer.equals(other.sequencer))
-        {
-            return false;
-        }
-        if (this.source == null)
-        {
-            if (other.source != null)
-            {
-                return false;
-            }
-        }
-        else if (!this.source.equals(other.source))
-        {
-            return false;
-        }
-        return true;
-    }
-
+    // Identity, as for any object (F37): the generated equals, hashCode and compareTo depended on
+    // the flushing state and the source, which change while the instance sits in the map of the
+    // down call wrapper.
 
     final int DCW_PROTOABORT = 1001;
 

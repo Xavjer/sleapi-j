@@ -5,6 +5,7 @@
 package esa.sle.impl.api.apipx.pxcs;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.net.Socket;
 import java.net.SocketException;
 import java.util.concurrent.locks.ReentrantLock;
@@ -15,6 +16,7 @@ import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.icc.ISLE_TraceControl;
 import esa.sle.impl.ifs.gen.EE_GenStrUtil;
 import esa.sle.impl.ifs.gen.EE_Reference;
+import esa.sle.impl.ifs.gen.EE_Threads;
 
 /**
  * The class contains all non operating system specific attributes and methods
@@ -202,6 +204,28 @@ public class EE_APIPX_Link
         }
         this.recThread.cancel();
 
+    }
+
+    /**
+     * Tells whether the receiving thread of the link has ended or was never started: then nothing
+     * of the link runs any more.
+     */
+    public boolean receivingEnded()
+    {
+        ReceivingThread thread = this.recThread;
+        return thread == null || thread.ended();
+    }
+
+    /**
+     * Waits for the receiving thread of a disconnected link to end, at most for the given time.
+     */
+    public void awaitReceivingEnd(Duration timeout) throws InterruptedException
+    {
+        ReceivingThread thread = this.recThread;
+        if (thread != null)
+        {
+            thread.join(timeout);
+        }
     }
 
     /**
@@ -718,15 +742,35 @@ public class EE_APIPX_Link
     }
 
 
-    protected class ReceivingThread extends Thread
+    protected class ReceivingThread implements Runnable
     {
 
         protected volatile boolean cancelThread;
 
+        private final Thread thread = EE_Threads.newThread("SLE EE_APIPX_Link Thread (IPC read / socket write)", this);
+
          public ReceivingThread()
         {
-         	super("SLE EE_APIPX_Link Thread (IPC read / socket write)");
             this.cancelThread = false;
+        }
+
+        /** Starts the task on its thread. */
+        public void start()
+        {
+            this.thread.start();
+        }
+
+        boolean ended()
+        {
+            return !this.thread.isAlive();
+        }
+
+        void join(Duration timeout) throws InterruptedException
+        {
+            if (this.thread != Thread.currentThread())
+            {
+                this.thread.join(timeout);
+            }
         }
 
         @Override

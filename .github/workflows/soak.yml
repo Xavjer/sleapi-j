@@ -1,0 +1,42 @@
+# Nightly soak test (roadmap P3.2): RAF frames as fast as the user takes them and CLTUs as fast as
+# they are radiated, side by side for an hour, with the associations ended and bound again twelve
+# times. Fails when threads or the heap after a collection grow, or a session stops moving.
+name: soak
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: How long the sessions run
+        default: '60'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  soak:
+    name: Soak test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Gradle setup
+        uses: ./.github/actions/gradle
+        with:
+          module-cache: 'false'
+          gradle-cache: 'true'
+
+      - name: Soak test
+        run: ./gradlew :verification:soak -Psoak.minutes=${{ inputs.minutes || '60' }} --stacktrace
+
+      - name: Samples
+        if: always()
+        run: grep -h '^soak ' verification/build/test-results/soak/*.xml 2>/dev/null || true

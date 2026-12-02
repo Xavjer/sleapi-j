@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.TreeMap;
+import java.util.LinkedHashMap;
 import java.util.concurrent.locks.ReentrantLock;
 import java.lang.System.Logger.Level;
 import java.lang.System.Logger;
@@ -55,7 +55,9 @@ public class EE_DCW_DownCallWrapper implements IDCW_EventQueue, IDCW_SIFactory, 
 
     private static Map<String, EE_DCW_DownCallWrapper> pSingleMap = new HashMap<>();
 
-    TreeMap<EE_DCW_ServiceInstance, IUnknown> manages = new TreeMap<EE_DCW_ServiceInstance, IUnknown>();
+    // in the order of creation (F37): a TreeMap ordered by a hash code that changed with the state of
+    // its keys lost them, and the events of one service instance came without their instance
+    final Map<EE_DCW_ServiceInstance, IUnknown> manages = new LinkedHashMap<>();
 
     EE_DCW_EventDispatcher dispatcher = new EE_DCW_EventDispatcher();
 

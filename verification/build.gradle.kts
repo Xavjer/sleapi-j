@@ -78,7 +78,8 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.test {
-    useJUnitPlatform()
+    // the soak test runs for an hour, in its own task (P3.2)
+    useJUnitPlatform { excludeTags("soak") }
     // End-to-end tests bind fixed loopback ports; keep everything in one JVM, one test at a time.
     maxParallelForks = 1
     // Transcripts print times in the default time zone; the goldens were recorded in UTC (CI). The
@@ -123,6 +124,55 @@ tasks.test {
         events("started", "failed", "skipped", "standard_out", "standard_error")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
+}
+
+// What the end-to-end tests and the soak test need of the settings of 'test'.
+fun Test.sessionSettings(name: String) {
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    maxParallelForks = 1
+    systemProperty("user.timezone", "UTC")
+    environment("TZ", "UTC")
+    systemProperty("java.util.logging.config.file",
+                   layout.projectDirectory.file("src/test/resources/logging.properties").asFile.absolutePath)
+    systemProperty("golden.record", "false")
+    systemProperty("golden.dir", layout.projectDirectory.dir("src/test/resources/golden").asFile.absolutePath)
+    systemProperty("golden.actualDir", layout.buildDirectory.dir("golden-actual-$name").get().asFile.absolutePath)
+    testLogging {
+        events("started", "failed", "skipped", "standard_out", "standard_error")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+}
+
+// P3.2: the end-to-end tests once more with every thread of the API a virtual thread
+// (esa.sle.virtualThreads=true); the interop test runs its peer in another JVM and is left out.
+val e2eVirtualThreads = tasks.register<Test>("e2eVirtualThreads") {
+    description = "The end-to-end tests with the API on virtual threads"
+    group = "verification"
+    sessionSettings("virtual-threads")
+    useJUnitPlatform { excludeTags("soak") }
+    filter {
+        includeTestsMatching("esa.sle.verification.e2e.*")
+        excludeTestsMatching("esa.sle.verification.e2e.JsleInteropTest")
+    }
+    systemProperty("esa.sle.virtualThreads", "true")
+    shouldRunAfter(tasks.test)
+}
+tasks.check { dependsOn(e2eVirtualThreads) }
+
+// P3.2: RAF and CLTU side by side for -Psoak.minutes (default 60), checking threads and heap.
+// Not part of 'check'; the nightly workflow runs it.
+tasks.register<Test>("soak") {
+    description = "RAF and CLTU sessions for soak.minutes, without thread or memory growth"
+    group = "verification"
+    val minutes = providers.gradleProperty("soak.minutes").getOrElse("60")
+    sessionSettings("soak")
+    useJUnitPlatform { includeTags("soak") }
+    systemProperty("soak.minutes", minutes)
+    // the default of 10 min per test (junit-platform.properties) is far too short
+    systemProperty("junit.jupiter.execution.timeout.test.method.default", "${minutes.toLong() + 15}m")
+    maxHeapSize = "512m"
+    outputs.upToDateWhen { false }
 }
 
 // Coverage of the core by everything this build runs, including exec files that CI jobs collected

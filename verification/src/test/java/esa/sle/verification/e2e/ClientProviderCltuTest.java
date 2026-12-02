@@ -68,6 +68,79 @@ class ClientProviderCltuTest
         return data;
     }
 
+    /**
+     * F36: the policy hands the CLTU to the station at once, and the station reports radiation
+     * before the policy returned. The reports wait for the TRANSFER-DATA return instead of failing
+     * with "not stored", and reach the user after it.
+     */
+    @Test
+    void radiationReportedBeforeThePolicyReturned() throws Exception
+    {
+        int port = ConfigFiles.freePort();
+        SleConfig providerConfig = SleConfig.builder()
+                .local(ConfigFiles.PROVIDER_ID, Secret.hex(ConfigFiles.PROVIDER_PASSWORD))
+                .peer(ConfigFiles.USER_ID, Secret.hex(ConfigFiles.USER_PASSWORD), Authentication.ALL)
+                .responderPort(new ResponderPort(ConfigFiles.PORT_NAME, "*", port))
+                .build();
+        SleConfig userConfig = SleConfig.builder()
+                .local(ConfigFiles.USER_ID, Secret.hex(ConfigFiles.USER_PASSWORD))
+                .peer(ConfigFiles.PROVIDER_ID, Secret.hex(ConfigFiles.PROVIDER_PASSWORD), Authentication.ALL)
+                .responderPort(ConfigFiles.PORT_NAME, "127.0.0.1", port)
+                .build();
+        Instant t = Instant.parse("2026-12-02T15:00:00Z");
+        List<Throwable> stationFailures = new CopyOnWriteArrayList<>();
+        try (SleProvider providerSide = SleProvider.start(providerConfig);
+             SleUser userSide = SleUser.start(userConfig))
+        {
+            CltuProvider provider = providerSide.cltu(InstanceConfig.of(SII), CltuProviderSettings.defaults());
+            provider.onCltu(c -> {
+                Thread station = Thread.ofPlatform().start(() -> {
+                    try
+                    {
+                        provider.radiationStarted(c.id(), t);
+                        provider.radiated(c.id(), t.plusMillis(10));
+                    }
+                    catch (RuntimeException e)
+                    {
+                        stationFailures.add(e);
+                    }
+                });
+                try
+                {
+                    // the station is on it before the policy returns
+                    station.join(200);
+                }
+                catch (InterruptedException e)
+                {
+                    Thread.currentThread().interrupt();
+                }
+                return Optional.empty();
+            });
+            CltuUser user = userSide.cltu(SII);
+            List<CltuEvent> radiated = new CopyOnWriteArrayList<>();
+            user.onEvent(e -> {
+                if (e instanceof CltuEvent.Radiated)
+                {
+                    radiated.add(e);
+                }
+            });
+            done(user.bind());
+            done(user.start());
+            for (int i = 0; i < 3; i++)
+            {
+                assertEquals(i, done(user.transferData(cltu(i))).cltuId());
+            }
+            await(radiated, 3);
+            assertEquals(List.of(), stationFailures);
+            for (int i = 0; i < 3; i++)
+            {
+                assertEquals(new CltuEvent.Radiated(i, t, t.plusMillis(10)), radiated.get(i));
+            }
+            done(user.stop());
+            done(user.unbind());
+        }
+    }
+
     @Test
     void radiation() throws Exception
     {

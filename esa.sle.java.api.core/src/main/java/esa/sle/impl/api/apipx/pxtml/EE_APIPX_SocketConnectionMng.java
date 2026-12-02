@@ -9,8 +9,9 @@ import java.lang.System.Logger;
 import esa.sle.impl.api.apipx.pxdb.EE_APIPX_PortData;
 import esa.sle.impl.api.apipx.pxdb.EE_APIPX_ResponderPort;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
+import esa.sle.impl.ifs.gen.EE_Threads;
 
-public class EE_APIPX_SocketConnectionMng extends Thread
+public class EE_APIPX_SocketConnectionMng implements Runnable
 {
     private static final Logger LOG = System.getLogger(EE_APIPX_SocketConnectionMng.class.getName());
 
@@ -39,6 +40,12 @@ public class EE_APIPX_SocketConnectionMng extends Thread
         this.index = index;
         this.socket = new Socket();
         this.connectTimeout = connectTimeout;
+    }
+
+    /** Starts the connection attempt on a thread of its own. */
+    public void start()
+    {
+        EE_Threads.start("SLE EE_APIPX_SocketConnectionMng " + this.portID + "#" + this.index, this);
     }
 
     @Override

@@ -30,6 +30,7 @@ import ccsds.sle.api.isle.it.SLE_SIState;
 import ccsds.sle.api.isle.it.SLE_TraceLevel;
 import esa.sle.impl.api.apise.slese.types.EE_TI_SLESE_Event;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
+import esa.sle.impl.ifs.gen.EE_Threads;
 
 /**
  * This class provides the functionality that is specific to return service
@@ -1071,8 +1072,8 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
     	public RestartableTimer() {
     		this.lock = new ReentrantLock();
     		this.condition = lock.newCondition();
-    		this.timerThread = new Thread(this, "SLE EE_APISE_PRSI.RestartableTimer"); // still safe publication, thread does not use this until Thread#start
-    		this.timerThread.setDaemon(true); // a timer must not keep the JVM alive (F9)
+    		// still safe publication, thread does not use this until Thread#start; a timer must not keep the JVM alive (F9)
+    		this.timerThread = EE_Threads.newDaemonThread("SLE EE_APISE_PRSI.RestartableTimer", this);
     		this.timeout = DEFAULT_TIMEOUT;
     		this.unit = TimeUnit.MINUTES;
     		this.terminate = new AtomicBoolean(false);
