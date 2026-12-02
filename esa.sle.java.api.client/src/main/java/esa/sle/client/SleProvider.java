@@ -88,6 +88,12 @@ public final class SleProvider implements AutoCloseable
                                     Objects.requireNonNull(permissions, "permissions")));
     }
 
+    /** A CLTU service instance, ready for the user's BIND. */
+    public CltuProvider cltu(InstanceConfig instance, CltuProviderSettings settings)
+    {
+        return add(new CltuProvider(this, resolve(instance), Objects.requireNonNull(settings, "settings")));
+    }
+
     /** Releases every service instance (aborting its association if any) and stops the API. */
     @Override
     public void close()
