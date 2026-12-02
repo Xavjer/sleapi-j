@@ -2,7 +2,10 @@
 plugins {
     id("sle.osgi")
     id("sle.asn1")
+    id("sle.publish")
 }
+
+description = "CCSDS SLE API (CCSDS 914.0-M-2) and ESA's implementation of it: RAF, RCF, ROCF, CLTU and FSP, user and provider side"
 
 // The ASN.1 modules are resources, as in the 5.1.8 jar, and the input of the code generation.
 val asn1Dir = "src/main/resources/esa/sle/impl/ifs/asn1"

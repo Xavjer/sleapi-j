@@ -4,7 +4,10 @@
 plugins {
     id("sle.java-library")
     id("sle.strict-checks")
+    id("sle.publish")
 }
+
+description = "Test support for SLE applications: a provider in the test JVM and a JUnit extension around it"
 
 strictChecks {
     nullSafePackages = listOf("esa.sle.testing")

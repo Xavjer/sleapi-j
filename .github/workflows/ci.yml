@@ -99,6 +99,17 @@ jobs:
       - name: SBOM
         run: ./gradlew cyclonedxDirectBom --offline --stacktrace
 
+      # P7.1: what the release workflow publishes, into the local Maven repository: the POMs and
+      # the jars with sources and Javadoc
+      - name: Publication
+        run: |
+          ./gradlew publishToMavenLocal --offline --stacktrace
+          find ~/.m2/repository/esa/sle/java -type f -name '*.pom' -o -type f -name '*.jar' | sort
+          for pom in ~/.m2/repository/esa/sle/java/*/*/*.pom; do
+            echo "== $pom"; grep -E '<(artifactId|version|scope|name|description)>' "$pom"
+          done
+          ls -l */build/reports/cyclonedx-direct/
+
       - name: Upload SBOMs
         uses: actions/upload-artifact@v6
         with:

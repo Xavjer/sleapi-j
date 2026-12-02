@@ -14,6 +14,32 @@ The SLE API package supports the following SLE transfer services:
 - the Forward CLTU service specified in [CCSDS 912.1];
 - the Forward Space Packet service specified in [CCSDS 912.3];
 
+### Getting it
+
+Version 6.0.0 is published to GitHub Packages of this repository. GitHub Packages asks for a
+token even to read: a personal access token with `read:packages`, in `~/.gradle/gradle.properties`
+as `gpr.user` and `gpr.key`.
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven("https://maven.pkg.github.com/Xavjer/sleapi-j") {
+        credentials {
+            username = providers.gradleProperty("gpr.user").get()
+            password = providers.gradleProperty("gpr.key").get()
+        }
+    }
+}
+
+dependencies {
+    implementation("esa.sle.java:esa.sle.java.api.client:6.0.0")
+    testImplementation("esa.sle.java:esa.sle.java.api.testing:6.0.0")
+}
+```
+
+The jars, their sources and Javadoc are also attached to each
+[GitHub release](https://github.com/Xavjer/sleapi-j/releases).
+
 ### Quick start
 
 With `esa.sle.java.api.client` an application needs no configuration files, no `HRESULT`s and no
@@ -150,6 +176,14 @@ Requires a JDK 25: the library is compiled for it and Gradle itself runs on it
 The harness procedures take long and are not part of `build`; one control folder at a time:
 
     ./gradlew :verification:test --tests 'esa.sle.verification.harness.*' -Pharness.folders=control-v5
+
+### Releasing
+
+The version is in `gradle.properties`. A tag `v<version>` on `main` (from the GitHub release page,
+or `git tag -s v6.0.0 && git push origin v6.0.0`) starts the workflow `release`: it builds and
+tests, publishes the modules to GitHub Packages and attaches the jars, sources, Javadoc and SBOMs
+to the GitHub release, with `docs/releases/<version>.md` as its notes. A tag that does not match
+the version stops it.
 
 ### Logging
 

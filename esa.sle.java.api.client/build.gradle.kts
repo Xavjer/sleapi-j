@@ -4,7 +4,10 @@
 plugins {
     id("sle.osgi")
     id("sle.strict-checks")
+    id("sle.publish")
 }
+
+description = "Simplified API on top of the CCSDS SLE API: typed configuration, futures, records and policies for both sides of all five services"
 
 strictChecks {
     nullSafePackages = listOf("esa.sle.client")

@@ -92,6 +92,7 @@ tasks.test {
     systemProperty("golden.record", goldenRecord)
     systemProperty("golden.dir", layout.projectDirectory.dir("src/test/resources/golden").asFile.absolutePath)
     systemProperty("golden.actualDir", layout.buildDirectory.dir("golden-actual").get().asFile.absolutePath)
+    systemProperty("sle.version", project.version.toString())
     // Harness procedures are opt-in (CI runs one control folder per job): -Pharness.folders=control-v5
     val procedures = rootProject.layout.projectDirectory.dir("esa.sle.java.api.core.test.harness/procedures")
     inputs.dir(procedures).withPropertyName("harnessProcedures").withPathSensitivity(PathSensitivity.RELATIVE)

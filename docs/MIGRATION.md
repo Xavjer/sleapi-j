@@ -1,25 +1,27 @@
-# Moving from sleapi-j 5.1.x to this fork
+# Moving from sleapi-j 5.1.x to 6.0
 
-This fork starts from ESA's release 5.1.8 (commit `d683093`). It keeps the CCSDS API (`ccsds.sle.api.*`)
+Version 6.0.0 of this fork starts from ESA's release 5.1.8 (commit `d683093`). It keeps the CCSDS API (`ccsds.sle.api.*`)
 and the PDUs on the wire, and adds a simpler API on top. An application written against 5.1.8
 compiles and runs unchanged, apart from the points below. [ROADMAP.md](../ROADMAP.md) has the
 details of every step.
 
 ## Requirements
 
-| | 5.1.8 | This fork |
+| | 5.1.8 | 6.0.0 |
 |---|---|---|
 | Java | 8 bytecode, runs on 11 | Java 25, build and run time |
 | Build | Maven with Eclipse Tycho and a p2 target platform | Gradle wrapper (`./gradlew build`), nothing to install but a JDK 25 |
 | ASN.1 runtime | jASN1 1.11.2, compiler shipped too | ASN1bean 1.16.0 inside the core bundle, no compiler |
 | Tests | 28 JUnit 4 classes, harness by hand | JUnit 6; PDU goldens, end-to-end tests, interop with yamcs/jsle and the ESA harness procedures run on every pull request |
 
-Publishing to a Maven repository is still open (roadmap P7.1). Until then build the jars with
-`./gradlew assemble`; they are in `*/build/libs/`.
+The jars are published to GitHub Packages of this repository under the same group and artifact
+ids as before (`esa.sle.java:esa.sle.java.api.core:6.0.0` and so on); the README shows how to add
+the repository. Every GitHub release also carries the jars, their sources and Javadoc, and an SBOM
+per module.
 
 ## Modules and bundles
 
-| 5.1.8 | This fork | Note |
+| 5.1.8 | 6.0.0 | Note |
 |---|---|---|
 | `esa.sle.java.api.core` | `esa.sle.java.api.core` | Same packages; nests `lib/asn1bean.jar` instead of the jASN1 jars |
 | `esa.sle.java.api.core.test.harness` | `esa.sle.java.api.core.test.harness` | Procedures moved to `procedures/` in the module |
@@ -30,7 +32,9 @@ Publishing to a Maven repository is still open (roadmap P7.1). Until then build 
 | | `esa.sle.java.api.testing` | New: a provider in the test JVM, JUnit extension (not an OSGi bundle) |
 
 Bundle symbolic names follow the module names. An OSGi application that required the old bundles
-by name (`Require-Bundle`) has to name the new ones; packages and their versions are unchanged.
+by name (`Require-Bundle`) has to name the new ones. The packages are the same; bundles and
+exported packages have version 6.0.0, so an `Import-Package` range that ends below 6 (such as
+`[5.1,6)`) has to be widened. The CCSDS API in them did not change.
 The manifests come from bnd and require `osgi.ee` JavaSE 25.
 
 ## What changes for code on the CCSDS API

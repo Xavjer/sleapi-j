@@ -1,0 +1,74 @@
+# Release (roadmap P7.1): a tag v<version> on main publishes the modules to GitHub Packages and
+# attaches the jars, their sources and Javadoc and an SBOM per module to the GitHub release. The
+# notes are docs/releases/<version>.md. The harness procedures ran on the pull requests already.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Gradle setup
+        uses: ./.github/actions/gradle
+        with:
+          module-cache: 'false'
+          gradle-cache: 'true'
+
+      - name: Tag and version agree
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME, but gradle.properties says $version"
+            exit 1
+          fi
+          test -f "docs/releases/$version.md" || { echo "::error::docs/releases/$version.md is missing"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build and test
+        run: ./gradlew build cyclonedxDirectBom --stacktrace
+
+      - name: Publish to GitHub Packages
+        run: ./gradlew publish --stacktrace
+        env:
+          ORG_GRADLE_PROJECT_GitHubPackagesUsername: ${{ github.actor }}
+          ORG_GRADLE_PROJECT_GitHubPackagesPassword: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Collect the release files
+        run: |
+          mkdir -p "$RUNNER_TEMP/dist"
+          for module in esa.sle.java.api.core esa.sle.java.api.si.config esa.sle.java.api.osgi \
+                        esa.sle.java.api.client esa.sle.java.api.testing; do
+            cp "$module"/build/libs/"$module-$VERSION"*.jar "$RUNNER_TEMP/dist/"
+            for sbom in "$module"/build/reports/cyclonedx-direct/*; do
+              cp "$sbom" "$RUNNER_TEMP/dist/$module-$VERSION-sbom-$(basename "$sbom")"
+            done
+          done
+          ls -l "$RUNNER_TEMP/dist"
+
+      # a release made on the GitHub page (which also made the tag) gets the files; otherwise one is made
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --notes-file "docs/releases/$VERSION.md"
+            gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP"/dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" --title "sleapi-j $VERSION" \
+              --notes-file "docs/releases/$VERSION.md" "$RUNNER_TEMP"/dist/*
+          fi
