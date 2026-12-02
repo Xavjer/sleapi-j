@@ -251,9 +251,10 @@ Purpose: a normal library build, with zero behaviour change.
   *Accept:* golden PDU tests byte identical, interop green. This step alone justifies P0.4.
   *Done as:* ASN1bean 1.16.0 (compiler and runtime, Apache 2.0, Java 21) replaces jASN1 1.11.2. The generated classes keep their public API; ASN1bean rewrote the decoders (indefinite lengths) and made the cached `code` field private, which no hand written code used. The translators only needed the package rename `com.beanit.jasn1` to `com.beanit.asn1bean`; the core bundle nests `lib/asn1bean.jar`. Before CI, both compilers were built from their tagged sources and run on the 25 modules, and the golden PDU transcripts were played against both: identical. The verification tests now pin the time zone to UTC (the transcripts print times in the default zone, the goldens were recorded in UTC). The Tycho baseline and the jar comparison are gone from CI: the generated classes no longer come from the same compiler, so comparing jars says nothing any more.
 
-- [ ] **P2.4 Test stack** (M)
+- [x] **P2.4 Test stack** (M)
   JUnit 4 tests to JUnit 6 (Jupiter), AssertJ, Awaitility for asynchronous assertions; JUnit Vintage removed afterwards.
   *Accept:* same test count, all green.
+  *Done as:* the core's 28 test classes run on Jupiter (imports and lifecycle annotations; the one `@Test(expected = ...)` became `assertThrows`); JUnit 4, Hamcrest and the Vintage engine are gone from the build and from the checksums. `sle.java-library` adds Jupiter to every project's tests. AssertJ and Awaitility were not added: the converted tests compare plain values, and the asynchronous verification tests already wait on queues with time-outs, so neither library would be used yet. CI prints the test count per project (95 in the core, as before).
 
 - [ ] **P2.5 Dependency and plugin refresh** (S)
   Everything on current releases; update automation active.
@@ -448,3 +449,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | P2.1 | Java 25 toolchain, bytecode and Gradle daemon; all checks green |
 | 2026-12-02 | P2.2 | Deprecated APIs replaced, `-Xlint:all -Werror` (except `this-escape`); findings F14, F15 |
 | 2026-12-02 | P2.3 | ASN1bean 1.16.0 instead of jASN1 1.11.2; golden PDUs identical; Tycho baseline and jar comparison retired |
+| 2026-12-02 | P2.4 | Core unit tests on JUnit Jupiter; JUnit 4 and Vintage removed |

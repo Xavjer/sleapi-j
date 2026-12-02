@@ -36,8 +36,6 @@ val nested = configurations.create("nested") {
 dependencies {
     api(libs.asn1bean)
     nested(libs.asn1bean)
-    testImplementation(libs.junit4)
-    testRuntimeOnly(libs.junit.vintage)
 }
 
 tasks.jar {

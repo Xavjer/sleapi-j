@@ -2,7 +2,6 @@
 # library's own dependencies.
 [versions]
 asn1bean = "1.16.0"
-junit4 = "4.13.2"
 junit-bom = "6.1.3"
 osgi-core = "7.0.0"
 osgi-component = "1.4.0"
@@ -19,9 +18,7 @@ jacoco = "0.8.15"
 [libraries]
 asn1bean = { module = "com.beanit:asn1bean", version.ref = "asn1bean" }
 asn1bean-compiler = { module = "com.beanit:asn1bean-compiler", version.ref = "asn1bean" }
-junit4 = { module = "junit:junit", version.ref = "junit4" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit-bom" }
-junit-vintage = { module = "org.junit.vintage:junit-vintage-engine" }
 junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 osgi-core = { module = "org.osgi:osgi.core", version.ref = "osgi-core" }
 osgi-component = { module = "org.osgi:org.osgi.service.component", version.ref = "osgi-component" }

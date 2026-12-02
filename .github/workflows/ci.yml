@@ -85,6 +85,15 @@ jobs:
       - name: Build, unit tests and verification tests
         run: ./gradlew build --offline --stacktrace --warning-mode all
 
+      - name: Test counts
+        if: always()
+        run: |
+          for d in */build/test-results/test; do
+            [ -d "$d" ] || continue
+            cat "$d"/*.xml | grep -o '<testsuite [^>]*>' | sed -E 's/.* tests="([0-9]+)" skipped="([0-9]+)" failures="([0-9]+)" errors="([0-9]+)".*/\1 \2 \3 \4/' \
+              | awk -v p="${d%%/*}" '{ t += $1; s += $2; f += $3 + $4 } END { printf "%-40s %5d tests, %d skipped, %d failed\n", p, t, s, f }'
+          done | tee -a "$GITHUB_STEP_SUMMARY"
+
       # P1.4: CycloneDX SBOM of each module's runtime classpath
       - name: SBOM
         run: ./gradlew cyclonedxDirectBom --offline --stacktrace

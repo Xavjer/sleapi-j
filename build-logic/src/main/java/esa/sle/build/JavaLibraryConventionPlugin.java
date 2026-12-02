@@ -55,6 +55,7 @@ public final class JavaLibraryConventionPlugin implements Plugin<Project>
         VersionCatalog libs = project.getExtensions().getByType(VersionCatalogsExtension.class).named("libs");
         project.getDependencies().add("testImplementation",
                                       project.getDependencies().platform(libs.findLibrary("junit-bom").orElseThrow()));
+        project.getDependencies().add("testImplementation", libs.findLibrary("junit-jupiter").orElseThrow());
         project.getDependencies().add("testRuntimeOnly", libs.findLibrary("junit-launcher").orElseThrow());
         project.getTasks().withType(Test.class).configureEach(Test::useJUnitPlatform);
 

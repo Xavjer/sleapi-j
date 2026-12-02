@@ -1,11 +1,11 @@
 package esa.sle.impl.api.apipx.pxdb;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import esa.sle.impl.ifs.gen.EE_Database;
 
@@ -17,7 +17,7 @@ public class EE_APIPX_LoadableElementTest
     EE_Database db;
 
 
-    @Before
+    @BeforeEach
     public void setUp()
     {
         this.db = EE_Database.getInstance();

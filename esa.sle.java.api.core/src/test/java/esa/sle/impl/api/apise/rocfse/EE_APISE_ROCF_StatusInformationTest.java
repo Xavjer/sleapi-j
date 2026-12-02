@@ -1,9 +1,9 @@
 package esa.sle.impl.api.apise.rocfse;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.iapl.ISLE_Reporter;
@@ -26,7 +26,7 @@ public class EE_APISE_ROCF_StatusInformationTest
     IROCF_GetParameter irocfParm;
 
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception
     {
         this.version = 1;
