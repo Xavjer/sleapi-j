@@ -201,7 +201,15 @@ public class EE_APIPX_TCPCommMng
                 {
                 	if(!this.channel.isAboutToClose()) 
                 	{
-	                	LOG.log(Level.SEVERE, "Failure receiving TML message: " + error.getReference());
+                	    if (this.channel.isLocalPeerAbort())
+                	    {
+                	        // the peer closes the connection after our PEER-ABORT, as it should (F4, F9)
+                	        LOG.log(Level.FINE, "Connection closed by the peer after the local PEER-ABORT: " + error.getReference());
+                	    }
+                	    else
+                	    {
+	                	    LOG.log(Level.SEVERE, "Failure receiving TML message: " + error.getReference());
+                	    }
 	                	this.channel.tcpAbortInd(); // indicate that there is a disconnect SLEAPIJ-TBD
 	                    // throw new RuntimeException("Unexpect error message: " + error.getReference());
 	                	return false;
@@ -248,7 +256,9 @@ public class EE_APIPX_TCPCommMng
 
     private class SendingThread extends Thread
     {
-        private boolean isRunning;
+        // volatile (F9): set by stopThreads on another thread; without it the loop could miss the
+        // change and the thread, non-daemon, kept the JVM alive after the connection was closed
+        private volatile boolean isRunning;
 
 
         public SendingThread()

@@ -143,7 +143,6 @@ public class EE_SYSTST_RAFAssocClient extends EE_SYSTST_AssocClient
     }
 
     @Override
-    @SuppressWarnings("fallthrough")
     public EE_SYSTST_T_Component startUIF()
     {
         HRESULT rc = HRESULT.S_OK;
@@ -223,8 +222,8 @@ public class EE_SYSTST_RAFAssocClient extends EE_SYSTST_AssocClient
                 {
                     System.out.println("No association object yet available");
                 }
+                break;
             }
-            // Finding F15: no break above, so protocol_abort also sends the pending return (P3.0)
             case T_RAFCmd_send_rtn:
             {
                 if (this.lastConfirmedOp != null)
@@ -248,6 +247,7 @@ public class EE_SYSTST_RAFAssocClient extends EE_SYSTST_AssocClient
                 {
                     System.out.println("No confirmed operation available");
                 }
+                break;
             }
             default:
                 break;

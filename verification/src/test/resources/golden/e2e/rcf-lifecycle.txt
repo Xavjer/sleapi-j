@@ -246,7 +246,7 @@ user received invoke STATUS-REPORT:
    Operation              : RCF - STATUS-REPORT
    Version                : 1
    Confirmed Operation    : false
-   Number of frames       : 0
+   Number of frames       : 4
    Frame sync lock        : in lock
    Symbol sync lock       : in lock
    Carrier demod lock     : in lock
@@ -545,7 +545,7 @@ user received invoke STATUS-REPORT:
    Operation              : RCF - STATUS-REPORT
    Version                : 2
    Confirmed Operation    : false
-   Number of frames       : 0
+   Number of frames       : 4
    Frame sync lock        : in lock
    Symbol sync lock       : in lock
    Carrier demod lock     : in lock
@@ -844,7 +844,7 @@ user received invoke STATUS-REPORT:
    Operation              : RCF - STATUS-REPORT
    Version                : 3
    Confirmed Operation    : false
-   Number of frames       : 0
+   Number of frames       : 4
    Frame sync lock        : in lock
    Symbol sync lock       : in lock
    Carrier demod lock     : in lock
@@ -1143,7 +1143,7 @@ user received invoke STATUS-REPORT:
    Operation              : RCF - STATUS-REPORT
    Version                : 4
    Confirmed Operation    : false
-   Number of frames       : 0
+   Number of frames       : 4
    Frame sync lock        : in lock
    Symbol sync lock       : in lock
    Carrier demod lock     : in lock
@@ -1460,7 +1460,7 @@ user received invoke STATUS-REPORT:
    Operation              : RCF - STATUS-REPORT
    Version                : 5
    Confirmed Operation    : false
-   Number of frames       : 0
+   Number of frames       : 4
    Frame sync lock        : in lock
    Symbol sync lock       : in lock
    Carrier demod lock     : in lock

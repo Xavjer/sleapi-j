@@ -2,11 +2,18 @@ package esa.sle.verification.golden;
 
 import static esa.sle.verification.golden.CommonSteps.common;
 
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+
+import com.beanit.asn1bean.ber.ReverseByteArrayOutputStream;
+
 import ccsds.sle.api.isle.exception.SleApiException;
+import ccsds.sle.api.isle.iop.ISLE_Operation;
 import ccsds.sle.api.isle.it.SLE_Diagnostics;
 import ccsds.sle.api.isle.it.SLE_OpType;
 import ccsds.sle.api.isle.it.SLE_SlduStatusNotification;
 import ccsds.sle.api.isle.it.SLE_YesNo;
+import ccsds.sle.api.isle.iutl.ISLE_Time;
 import ccsds.sle.api.isrv.icltu.ICLTU_AsyncNotify;
 import ccsds.sle.api.isrv.icltu.ICLTU_GetParameter;
 import ccsds.sle.api.isrv.icltu.ICLTU_Start;
@@ -30,8 +37,13 @@ import ccsds.sle.api.isrv.icltu.types.CLTU_Status;
 import ccsds.sle.api.isrv.icltu.types.CLTU_ThrowEventDiagnostic;
 import ccsds.sle.api.isrv.icltu.types.CLTU_TransferDataDiagnostic;
 import ccsds.sle.api.isrv.icltu.types.CLTU_UplinkStatus;
+import ccsds.sle.transfer.service.common.types.ConditionalTime;
+import ccsds.sle.transfer.service.common.types.Time;
+import ccsds.sle.transfer.service.common.types.TimeCCSDSpico;
+import esa.sle.verification.support.CdsTime;
 import esa.sle.verification.support.Enums;
 import esa.sle.verification.support.Hex;
+import isp1.cltu.pdus.CltuStartReturnPdu;
 
 /** Forward CLTU (CCSDS 912.1). */
 final class CltuScript
@@ -50,6 +62,60 @@ final class CltuScript
         asyncNotify(c);
         statusReport(c);
         CommonSteps.closing(c);
+    }
+
+    /**
+     * START return with both radiation times in picosecond resolution, as other implementations
+     * send it (jsle in versions 3 and 4, finding F12). This library sends microseconds, so the
+     * return is rewritten on the wire. Versions 1 and 2 have no picoseconds; their user reduces
+     * the times to microseconds.
+     */
+    static void picosecondTimes(Conversation c)
+    {
+        CommonSteps.bind(c);
+        c.section("START return with picosecond times");
+        c.attempt("START picosecond times", () -> {
+            ISLE_Operation received = c.providerReturns("START picosecond times",
+                    c.userInvokes("START picosecond times", newStart(c)), op -> {
+                        ICLTU_Start start = op.queryInterface(ICLTU_Start.class);
+                        start.setStartProductionTime(Fixtures.time(c.providerUtil, Fixtures.T0));
+                        start.setStopProductionTime(Fixtures.time(c.providerUtil, Fixtures.T1));
+                        op.setPositiveResult();
+                    }, CltuScript::picosecondRadiationTimes);
+            if (received != null)
+            {
+                ICLTU_Start start = received.queryInterface(ICLTU_Start.class);
+                c.note("start radiation time " + picoseconds(start.getStartProductionTime()));
+                c.note("stop radiation time " + picoseconds(start.getStopProductionTime()));
+            }
+        });
+        CommonSteps.closing(c);
+    }
+
+    private static byte[] picosecondRadiationTimes(byte[] pdu) throws IOException
+    {
+        CltuStartReturnPdu ret = new CltuStartReturnPdu();
+        ret.decode(new ByteArrayInputStream(pdu));
+        ret.getResult().getPositiveResult().setStartRadiationTime(picoTime(CdsTime.pico(Fixtures.T0, 789)));
+        ConditionalTime stop = new ConditionalTime();
+        stop.setKnown(picoTime(CdsTime.pico(Fixtures.T1, 456)));
+        ret.getResult().getPositiveResult().setStopRadiationTime(stop);
+        ReverseByteArrayOutputStream out = new ReverseByteArrayOutputStream(256, true);
+        ret.encode(out);
+        return out.getArray();
+    }
+
+    private static String picoseconds(ISLE_Time time)
+    {
+        return time == null ? "<null>"
+                : "picoseconds used " + time.getPicosecondsResUsed() + ", CDS " + Hex.of(time.getCDSToPicosecondsRes());
+    }
+
+    private static Time picoTime(byte[] cds)
+    {
+        Time time = new Time();
+        time.setCcsdsPicoFormat(new TimeCCSDSpico(cds));
+        return time;
     }
 
     private static ICLTU_Start newStart(Conversation c) throws SleApiException
@@ -176,7 +242,7 @@ final class CltuScript
         }
     }
 
-    private static ICLTU_GetParameter newGetParameter(Conversation c, CLTU_ParameterName name) throws SleApiException
+    static ICLTU_GetParameter newGetParameter(Conversation c, CLTU_ParameterName name) throws SleApiException
     {
         ICLTU_GetParameter gp = c.userOp(ICLTU_GetParameter.class, SLE_OpType.sleOT_getParameter);
         gp.setRequestedParameter(name);
@@ -193,7 +259,7 @@ final class CltuScript
         return id;
     }
 
-    private static void answer(ICLTU_GetParameter gp, CLTU_ParameterName name)
+    static void answer(ICLTU_GetParameter gp, CLTU_ParameterName name)
     {
         switch (name)
         {

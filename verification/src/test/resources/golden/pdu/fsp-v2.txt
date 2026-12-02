@@ -2821,7 +2821,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -2875,7 +2875,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 5
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -2929,7 +2929,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -2983,7 +2983,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : permitted
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3037,7 +3037,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3074,7 +3074,59 @@
       Seq ctrl frame rep         : 0
       Throw event operation      : no
 << GET-PARAMETER APID list (provider return)
-   encode failed: NullPointerException
+   pdu: a717800002013ca010a00e0201023009020101020102020103
+   user decoded (invoke=false):
+      
+      Operation              : FSP - GET-PARAMETER
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 60
+      Performer Credentials  :
+      Requested parameter    : APID list
+      Returned Paramter      : APID list
+      Application ID list    : 1 2 3
+      Bit lock required      : invalid YN field
+      Blocking timeout       : 0
+      Blocking usage         : invalid
+      Dir. invocation enabled: invalid YN field
+      Dir. invocation online : invalid YN field
+      Delivery mode          : invalid
+      Expected directive ID  : 0
+      Expected event inv. ID : 0
+      Expected SLDU ID       : 0
+      FOP sliding window     : 0
+      FOP state              : invalid
+      MAP ID list            :
+      MAP priority list (map/pri):
+      MAP polling vector     :
+      MAP mux scheme             : invalid
+      Maximum frame length       : 0
+      Maximum packet length      : 0
+      Perm. transmission mode    : invalid
+      Reporting cycle            : 0
+      Return timeout period      : 0
+      Rf available required      : invalid YN field
+      Segment header present     : invalid YN field
+      Timeout type               : invalid
+      Timer initial              : 0
+      Transmission limit         : 0
+      Trans. frame sequ. no.     : 0
+      FOP sliding window         : 0
+      VC priority list (VC/pri)  :
+      VC polling vector          :
+      VC mux scheme              : invalid
+      Virtual channel            : 0
+      Parameter Diagnostic       : invalid
+      CLCW Global VC             : Invalid
+      CLCW Physical Channel      : Not configured
+      COP ctrl frames rep        : 0
+      Min report cycle           : 1
+      Seq ctrl frame rep         : 0
+      Throw event operation      : no
 >> GET-PARAMETER bit lock required (user invoke)
    pdu: a608800002013d020103
    provider decoded (invoke=true):
@@ -3093,7 +3145,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3130,7 +3182,7 @@
       Seq ctrl frame rep         : 0
       Throw event operation      : no
 << GET-PARAMETER bit lock required (provider return)
-   pdu: a70f800002013da008bb06020103020101
+   pdu: a70f800002013da008bb06020103020100
    user decoded (invoke=false):
       
       Operation              : FSP - GET-PARAMETER
@@ -3147,7 +3199,7 @@
       Application ID list    :
       Bit lock required      : yes
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3201,7 +3253,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3255,7 +3307,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : online
@@ -3309,7 +3361,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3346,7 +3398,7 @@
       Seq ctrl frame rep         : 0
       Throw event operation      : no
 << GET-PARAMETER directive invocation enabled (provider return)
-   pdu: a70f800002013fa008a406020107020101
+   pdu: a70f800002013fa008a406020107020100
    user decoded (invoke=false):
       
       Operation              : FSP - GET-PARAMETER
@@ -3363,7 +3415,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: yes
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3417,7 +3469,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3471,7 +3523,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3525,7 +3577,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3579,7 +3631,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3633,7 +3685,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3687,7 +3739,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3741,7 +3793,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3795,7 +3847,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3849,7 +3901,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3903,7 +3955,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3957,7 +4009,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4011,7 +4063,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4065,7 +4117,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4119,7 +4171,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4173,7 +4225,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4227,7 +4279,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4281,7 +4333,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4335,7 +4387,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4389,7 +4441,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4443,7 +4495,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4497,7 +4549,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4551,7 +4603,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4605,7 +4657,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4659,7 +4711,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4713,7 +4765,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4750,7 +4802,7 @@
       Seq ctrl frame rep         : 0
       Throw event operation      : no
 << GET-PARAMETER rf available required (provider return)
-   pdu: a70f800002014ca008bc0602011f020100
+   pdu: a70f800002014ca008bc0602011f020101
    user decoded (invoke=false):
       
       Operation              : FSP - GET-PARAMETER
@@ -4767,7 +4819,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4821,7 +4873,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4858,7 +4910,7 @@
       Seq ctrl frame rep         : 0
       Throw event operation      : no
 << GET-PARAMETER segment header (provider return)
-   pdu: a70f800002014da008b306020120020101
+   pdu: a70f800002014da008b306020120020100
    user decoded (invoke=false):
       
       Operation              : FSP - GET-PARAMETER
@@ -4875,7 +4927,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4929,7 +4981,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4983,7 +5035,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5037,7 +5089,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5091,7 +5143,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5145,7 +5197,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5199,7 +5251,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5253,7 +5305,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5307,7 +5359,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5361,7 +5413,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5415,7 +5467,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5469,7 +5521,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5523,7 +5575,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5577,7 +5629,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5631,7 +5683,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5685,7 +5737,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5739,7 +5791,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5793,7 +5845,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5830,7 +5882,7 @@
       Seq ctrl frame rep         : 0
       Throw event operation      : no
 << GET-PARAMETER directive invocation online (provider return)
-   pdu: a70f8000020156a008a50602016c020101
+   pdu: a70f8000020156a008a50602016c020100
    user decoded (invoke=false):
       
       Operation              : FSP - GET-PARAMETER
@@ -5847,7 +5899,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : yes
       Delivery mode          : invalid
@@ -5901,7 +5953,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5957,7 +6009,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6013,7 +6065,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6069,7 +6121,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6125,7 +6177,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6181,7 +6233,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6237,7 +6289,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6291,7 +6343,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6345,7 +6397,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6382,7 +6434,59 @@
       Seq ctrl frame rep         : 0
       Throw event operation      : no
 << GET-PARAMETER fspPN_vcMuxControl polling vector (provider return)
-   encode failed: NullPointerException
+   pdu: a714800002015ea00db80b020127a206020101020100
+   user decoded (invoke=false):
+      
+      Operation              : FSP - GET-PARAMETER
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 94
+      Performer Credentials  :
+      Requested parameter    : VC multiplexing control
+      Returned Paramter      : VC multiplexing control
+      Application ID list    :
+      Bit lock required      : invalid YN field
+      Blocking timeout       : 0
+      Blocking usage         : invalid
+      Dir. invocation enabled: invalid YN field
+      Dir. invocation online : invalid YN field
+      Delivery mode          : invalid
+      Expected directive ID  : 0
+      Expected event inv. ID : 0
+      Expected SLDU ID       : 0
+      FOP sliding window     : 0
+      FOP state              : invalid
+      MAP ID list            :
+      MAP priority list (map/pri):
+      MAP polling vector     :
+      MAP mux scheme             : invalid
+      Maximum frame length       : 0
+      Maximum packet length      : 0
+      Perm. transmission mode    : invalid
+      Reporting cycle            : 0
+      Return timeout period      : 0
+      Rf available required      : invalid YN field
+      Segment header present     : invalid YN field
+      Timeout type               : invalid
+      Timer initial              : 0
+      Transmission limit         : 0
+      Trans. frame sequ. no.     : 0
+      FOP sliding window         : 0
+      VC priority list (VC/pri)  :
+      VC polling vector          : 1 0
+      VC mux scheme              : invalid
+      Virtual channel            : 0
+      Parameter Diagnostic       : invalid
+      CLCW Global VC             : Invalid
+      CLCW Physical Channel      : Not configured
+      COP ctrl frames rep        : 0
+      Min report cycle           : 1
+      Seq ctrl frame rep         : 0
+      Throw event operation      : no
 >> GET-PARAMETER rejected unknown parameter (user invoke)
    pdu: a608800002015f020103
    provider decoded (invoke=true):
@@ -6401,7 +6505,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6455,7 +6559,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6509,7 +6613,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6563,7 +6667,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6617,7 +6721,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6671,7 +6775,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6710,18 +6814,18 @@
 
 == ASYNC-NOTIFY
 >> ASYNC-NOTIFY packet processing started (provider invoke)
-   pdu: ac2980008f0105a110020102800857fb024bc6b40000020100a10d020102800859690282b534007b020102
+   pdu: ac2e8000a006020101020102a110020102800857fb024bc6b40000020100a10d020102800859690282b534007b020102
    user decoded (invoke=true):
       
       Operation              : FSP - ASYNC-NOTIFY
       Version                : 2
       Confirmed Operation    : false
       Invoker Credentials    :
-      Notification type      : action list not completed
+      Notification type      : packet processing started
       Production status      : operational AD and BD
       Directive executed ID  : 0
-      Event thrown ID        : 5
-      Packet identification list: <not set>
+      Event thrown ID        : 0
+      Packet identification list: 1 2
       FOP alert              : invalid
       Packets processed      : true
       Packet last processed  : 2
@@ -6857,14 +6961,14 @@
       Packet last ok         : 2
       Production stop time   : 2020-09-01T11:42:00.500123Z
 >> ASYNC-NOTIFY no invoke directive capability on this VC (provider invoke)
-   pdu: ac2880009100a110020102800857fb024bc6b40000020100a10d020102800859690282b534007b020102
+   pdu: ac2880008700a110020102800857fb024bc6b40000020100a10d020102800859690282b534007b020102
    user decoded (invoke=true):
       
       Operation              : FSP - ASYNC-NOTIFY
       Version                : 2
       Confirmed Operation    : false
       Invoker Credentials    :
-      Notification type      : invoke directive capability on this VC
+      Notification type      : no invoke directive capability on this VC
       Production status      : operational AD and BD
       Directive executed ID  : 0
       Event thrown ID        : 0
@@ -7046,17 +7150,17 @@
       Packet last ok         : 2
       Production stop time   : 2020-09-01T11:42:00.500123Z
 >> ASYNC-NOTIFY event condition evaluated to false (provider invoke)
-   pdu: ac2880009100a110020102800857fb024bc6b40000020100a10d020102800859690282b534007b020102
+   pdu: ac298000900105a110020102800857fb024bc6b40000020100a10d020102800859690282b534007b020102
    user decoded (invoke=true):
       
       Operation              : FSP - ASYNC-NOTIFY
       Version                : 2
       Confirmed Operation    : false
       Invoker Credentials    :
-      Notification type      : invoke directive capability on this VC
+      Notification type      : event condition evaluated to false
       Production status      : operational AD and BD
       Directive executed ID  : 0
-      Event thrown ID        : 0
+      Event thrown ID        : 5
       Packet identification list: <not set>
       FOP alert              : invalid
       Packets processed      : true
@@ -7229,7 +7333,21 @@
       Reporting Cycle        : 20 seconds
       SSR Diagnostic         : invalid
 << SCHEDULE-STATUS-REPORT rejected not supported in this delivery mode (provider return)
-   encode failed: NullPointerException
+   pdu: a50a8000020165a103810100
+   user decoded (invoke=false):
+      
+      Operation              : FSP - SCHEDULE-STATUS-REPORT
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 101
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : not supported in this delivery mode
 >> SCHEDULE-STATUS-REPORT rejected already stopped (user invoke)
    pdu: a4088000020166810114
    provider decoded (invoke=true):
@@ -7247,7 +7365,21 @@
       Reporting Cycle        : 20 seconds
       SSR Diagnostic         : invalid
 << SCHEDULE-STATUS-REPORT rejected already stopped (provider return)
-   encode failed: NullPointerException
+   pdu: a50a8000020166a103810101
+   user decoded (invoke=false):
+      
+      Operation              : FSP - SCHEDULE-STATUS-REPORT
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 102
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : already stopped
 >> SCHEDULE-STATUS-REPORT rejected invalid reporting cycle (user invoke)
    pdu: a4088000020167810114
    provider decoded (invoke=true):
@@ -7265,7 +7397,21 @@
       Reporting Cycle        : 20 seconds
       SSR Diagnostic         : invalid
 << SCHEDULE-STATUS-REPORT rejected invalid reporting cycle (provider return)
-   encode failed: NullPointerException
+   pdu: a50a8000020167a103810102
+   user decoded (invoke=false):
+      
+      Operation              : FSP - SCHEDULE-STATUS-REPORT
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 103
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid reporting cycle
 >> SCHEDULE-STATUS-REPORT rejected duplicate invoke id (user invoke)
    pdu: a40780000201688000
    provider decoded (invoke=true):
@@ -7283,7 +7429,21 @@
       Reporting Cycle        : 0 seconds
       SSR Diagnostic         : invalid
 << SCHEDULE-STATUS-REPORT rejected duplicate invoke id (provider return)
-   encode failed: NullPointerException
+   pdu: a50a8000020168a103800164
+   user decoded (invoke=false):
+      
+      Operation              : FSP - SCHEDULE-STATUS-REPORT
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 104
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
 >> SCHEDULE-STATUS-REPORT rejected other reason (user invoke)
    pdu: a40780000201698000
    provider decoded (invoke=true):
@@ -7301,7 +7461,21 @@
       Reporting Cycle        : 0 seconds
       SSR Diagnostic         : invalid
 << SCHEDULE-STATUS-REPORT rejected other reason (provider return)
-   encode failed: NullPointerException
+   pdu: a50a8000020169a10380017f
+   user decoded (invoke=false):
+      
+      Operation              : FSP - SCHEDULE-STATUS-REPORT
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 105
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
 
 == STOP
 >> STOP (user invoke)
@@ -7344,9 +7518,18 @@
       Invocation Identifier  : 107
       Performer Credentials  :
 << STOP rejected duplicate invoke id (provider return)
-   pdu: a308800002016b810101
+   pdu: a308800002016b810164
    user decoded (invoke=false):
-   user decode failed: NullPointerException
+      
+      Operation              : FSP - STOP
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 107
+      Performer Credentials  :
 >> STOP rejected other reason (user invoke)
    pdu: a205800002016c
    provider decoded (invoke=true):
@@ -7361,9 +7544,18 @@
       Invocation Identifier  : 108
       Performer Credentials  :
 << STOP rejected other reason (provider return)
-   pdu: a308800002016c810101
+   pdu: a308800002016c81017f
    user decoded (invoke=false):
-   user decode failed: NullPointerException
+      
+      Operation              : FSP - STOP
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 108
+      Performer Credentials  :
 
 == UNBIND
 >> UNBIND end (user invoke)

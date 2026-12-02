@@ -387,7 +387,7 @@ user received invoke STATUS-REPORT:
    Version                : 1
    Confirmed Operation    : false
    Number of frames       : 0
-   Number of OCF delivered: 0
+   Number of OCF delivered: 4
    Frame sync lock        : in-lock
    Symbol sync lock       : in-lock
    Carrier demod lock     : in-lock
@@ -827,7 +827,7 @@ user received invoke STATUS-REPORT:
    Version                : 2
    Confirmed Operation    : false
    Number of frames       : 0
-   Number of OCF delivered: 0
+   Number of OCF delivered: 4
    Frame sync lock        : in-lock
    Symbol sync lock       : in-lock
    Carrier demod lock     : in-lock
@@ -1267,7 +1267,7 @@ user received invoke STATUS-REPORT:
    Version                : 4
    Confirmed Operation    : false
    Number of frames       : 0
-   Number of OCF delivered: 0
+   Number of OCF delivered: 4
    Frame sync lock        : in-lock
    Symbol sync lock       : in-lock
    Carrier demod lock     : in-lock
@@ -1728,7 +1728,7 @@ user received invoke STATUS-REPORT:
    Version                : 5
    Confirmed Operation    : false
    Number of frames       : 0
-   Number of OCF delivered: 0
+   Number of OCF delivered: 4
    Frame sync lock        : in-lock
    Symbol sync lock       : in-lock
    Carrier demod lock     : in-lock

@@ -1241,11 +1241,6 @@ API Test Harness
 
 ######U-SE>
 
-#### harness returned, but non-daemon threads keep the JVM alive:
-####   SLE EE_APIPX_TCPCommMng.ReceivingThread
-####   SLE EE_APIPX_TCPCommMng.SendingThread
-####   Timer-N
-
 ## provider stderr
 <log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
 INFO: Creating and binding the server socket to LOCAL-12980

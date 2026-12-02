@@ -1187,7 +1187,6 @@ public class EE_SYSTST_RAFSIClient extends EE_SYSTST_SIClient
         return arg.getReference();
     }
 
-    @SuppressWarnings("fallthrough")
     private HRESULT autoSendTD()
     {
         HRESULT rc = HRESULT.S_OK;
@@ -1303,8 +1302,8 @@ public class EE_SYSTST_RAFSIClient extends EE_SYSTST_SIClient
                     {
                         System.out.println("\nCould not retrieve Event!");
                     }
+                    break;
 
-                // Finding F15: no break above, so a handled event is followed by "Error!" (P3.0)
                 default:
                     System.out.println("  Error!");
                 }

@@ -1,5 +1,23 @@
 user invoke accepted
-user events within return timeout + 5 s: [invoke PEER-ABORT]
-user state: unbound
+user received GET-PARAMETER return:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 4
+   Confirmed Operation    : true
+   Operation Result       : negative
+   Diagnostic Type        : specific diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Requested parameter     : minimum reporting cycle
+   Returned parameter      : invalid
+   Delivery mode           : invalid
+   Requested frame quality : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : unknown parameter
+   Permitted frame quality :
+   Minimum reporting cycle : 0
+user state: bound
 provider events: []
 provider state: bound

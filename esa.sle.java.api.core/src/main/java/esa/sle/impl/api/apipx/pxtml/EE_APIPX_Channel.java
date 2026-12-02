@@ -917,6 +917,11 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
             }
             // write urgent data with diagnostic            
             this.connectedSock.sendUrgentData(diag);
+            // Nothing follows the urgent byte (F4). Half-closing makes it the last byte of the
+            // stream: a peer that reads urgent data inline, as this library does, recognises the
+            // abort at once instead of waiting for more data until the CPA timer closes the
+            // connection here.
+            this.connectedSock.shutdownOutput();
             if (LOG.isLoggable(Level.INFO))
             {
                 LOG.info("URGENT DATA SENT: " + diag);

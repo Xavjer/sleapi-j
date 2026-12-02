@@ -41,6 +41,7 @@ import ccsds.sle.api.isrv.irocf.types.ROCF_StartDiagnostic;
 import ccsds.sle.api.isrv.irocf.types.ROCF_UpdateMode;
 import esa.sle.impl.api.apise.slese.EE_APISE_PConfiguration;
 import esa.sle.impl.api.apise.slese.EE_APISE_PRSI;
+import esa.sle.impl.api.apise.slese.EE_APISE_ParameterVersions;
 import esa.sle.impl.api.apise.slese.types.EE_TI_SLESE_Event;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
 
@@ -782,6 +783,13 @@ public class EE_APISE_ROCF_PRSI extends EE_APISE_PRSI implements ISLE_SIOpFactor
 
         IROCF_GetParameter gp = (IROCF_GetParameter) poperation;
         ROCF_ParameterName pname = gp.getRequestedParameter();
+        // A parameter this version does not have cannot be returned (F3)
+        if (!EE_APISE_ParameterVersions.isDefined(pname, getVersion()))
+        {
+            gp.setGetParameterDiagnostic(ROCF_GetParameterDiagnostic.rocfGP_unknownParameter);
+            return initiatePxyOpRtn(gp, false);
+        }
+
         HRESULT rc = HRESULT.SLE_E_UNKNOWN;
 
         if (pname == ROCF_ParameterName.rocfPN_reportingCycle)

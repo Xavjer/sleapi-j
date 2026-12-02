@@ -1073,7 +1073,10 @@ public class EE_APIPX_Asn1RcfTranslator extends EE_APIPX_Asn1SleTranslator
         {
             if (pa.length <= C_MaxLengthPrivateAnnotation)
             {
-                annotatedFrame.setPrivateAnnotation(new RcfTransferDataInvocation.PrivateAnnotation(pa));
+                // F17: the bytes are the value of notNull, not the encoding of the CHOICE
+                RcfTransferDataInvocation.PrivateAnnotation paPA = new RcfTransferDataInvocation.PrivateAnnotation();
+                paPA.setNotNull(new BerOctetString(pa));
+                annotatedFrame.setPrivateAnnotation(paPA);
             }
         }
 

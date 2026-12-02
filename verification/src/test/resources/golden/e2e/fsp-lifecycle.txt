@@ -102,11 +102,11 @@ user received ASYNC-NOTIFY:
    Operation              : FSP - ASYNC-NOTIFY
    Version                : 1
    Confirmed Operation    : false
-   Notification type      : action list not completed
+   Notification type      : packet processing started
    Production status      : operational BD
    Directive executed ID  : 0
    Event thrown ID        : 0
-   Packet identification list: <not set>
+   Packet identification list: 1
    FOP alert              : invalid
    Packets processed      : true
    Packet last processed  : 1
@@ -145,7 +145,7 @@ user received GET-PARAMETER blocking timeout period:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 1000
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -194,7 +194,7 @@ user received GET-PARAMETER blocking usage:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : permitted
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -243,7 +243,7 @@ user received GET-PARAMETER delivery mode:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : online
@@ -292,7 +292,7 @@ user received GET-PARAMETER directive invocation enabled:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: yes
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -341,7 +341,7 @@ user received GET-PARAMETER expected SLDU identification:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -390,7 +390,7 @@ user received GET-PARAMETER FOP sliding window:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -439,7 +439,7 @@ user received GET-PARAMETER FOP state:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -488,7 +488,7 @@ user received GET-PARAMETER map list:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -537,7 +537,7 @@ user received GET-PARAMETER map multiplexing scheme:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -586,7 +586,7 @@ user received GET-PARAMETER maximum frame length:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -635,7 +635,7 @@ user received GET-PARAMETER maximum packet length:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -684,7 +684,7 @@ user received GET-PARAMETER permitted transmission mode:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -733,7 +733,7 @@ user received GET-PARAMETER reporting cycle:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -782,7 +782,7 @@ user received GET-PARAMETER return timeout period:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -831,7 +831,7 @@ user received GET-PARAMETER segment header:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -880,7 +880,7 @@ user received GET-PARAMETER timeout type:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -929,7 +929,7 @@ user received GET-PARAMETER T1 initial:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -978,7 +978,7 @@ user received GET-PARAMETER transmission limit:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1027,7 +1027,7 @@ user received GET-PARAMETER transmitter frame sequence number:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1076,7 +1076,7 @@ user received GET-PARAMETER VC multiplexing scheme:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1281,11 +1281,11 @@ user received ASYNC-NOTIFY:
    Operation              : FSP - ASYNC-NOTIFY
    Version                : 2
    Confirmed Operation    : false
-   Notification type      : action list not completed
+   Notification type      : packet processing started
    Production status      : operational BD
    Directive executed ID  : 0
    Event thrown ID        : 0
-   Packet identification list: <not set>
+   Packet identification list: 1
    FOP alert              : invalid
    Packets processed      : true
    Packet last processed  : 1
@@ -1324,7 +1324,7 @@ user received GET-PARAMETER blocking timeout period:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 1000
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1373,7 +1373,7 @@ user received GET-PARAMETER blocking usage:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : permitted
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1422,7 +1422,7 @@ user received GET-PARAMETER delivery mode:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : online
@@ -1471,7 +1471,7 @@ user received GET-PARAMETER directive invocation enabled:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: yes
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1520,7 +1520,7 @@ user received GET-PARAMETER expected SLDU identification:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1569,7 +1569,7 @@ user received GET-PARAMETER FOP sliding window:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1618,7 +1618,7 @@ user received GET-PARAMETER FOP state:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1667,7 +1667,7 @@ user received GET-PARAMETER map list:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1716,7 +1716,7 @@ user received GET-PARAMETER map multiplexing scheme:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1765,7 +1765,7 @@ user received GET-PARAMETER maximum frame length:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1814,7 +1814,7 @@ user received GET-PARAMETER maximum packet length:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1863,7 +1863,7 @@ user received GET-PARAMETER permitted transmission mode:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1912,7 +1912,7 @@ user received GET-PARAMETER reporting cycle:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -1961,7 +1961,7 @@ user received GET-PARAMETER return timeout period:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2010,7 +2010,7 @@ user received GET-PARAMETER segment header:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2059,7 +2059,7 @@ user received GET-PARAMETER timeout type:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2108,7 +2108,7 @@ user received GET-PARAMETER T1 initial:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2157,7 +2157,7 @@ user received GET-PARAMETER transmission limit:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2206,7 +2206,7 @@ user received GET-PARAMETER transmitter frame sequence number:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2255,7 +2255,7 @@ user received GET-PARAMETER VC multiplexing scheme:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2460,11 +2460,11 @@ user received ASYNC-NOTIFY:
    Operation              : FSP - ASYNC-NOTIFY
    Version                : 4
    Confirmed Operation    : false
-   Notification type      : action list not completed
+   Notification type      : packet processing started
    Production status      : operational BD
    Directive executed ID  : 0
    Event thrown ID        : 0
-   Packet identification list: <not set>
+   Packet identification list: 1
    FOP alert              : invalid
    Packets processed      : true
    Packet last processed  : 1
@@ -2503,7 +2503,7 @@ user received GET-PARAMETER blocking timeout period:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 1000
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2552,7 +2552,7 @@ user received GET-PARAMETER blocking usage:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : permitted
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2601,7 +2601,7 @@ user received GET-PARAMETER delivery mode:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : online
@@ -2650,7 +2650,7 @@ user received GET-PARAMETER directive invocation enabled:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: yes
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2699,7 +2699,7 @@ user received GET-PARAMETER expected SLDU identification:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2748,7 +2748,7 @@ user received GET-PARAMETER FOP sliding window:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2797,7 +2797,7 @@ user received GET-PARAMETER FOP state:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2846,7 +2846,7 @@ user received GET-PARAMETER map list:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2895,7 +2895,7 @@ user received GET-PARAMETER map multiplexing scheme:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2944,7 +2944,7 @@ user received GET-PARAMETER maximum frame length:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -2993,7 +2993,7 @@ user received GET-PARAMETER maximum packet length:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3042,7 +3042,7 @@ user received GET-PARAMETER permitted transmission mode:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3091,7 +3091,7 @@ user received GET-PARAMETER reporting cycle:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3140,7 +3140,7 @@ user received GET-PARAMETER return timeout period:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3189,7 +3189,7 @@ user received GET-PARAMETER segment header:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3238,7 +3238,7 @@ user received GET-PARAMETER timeout type:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3287,7 +3287,7 @@ user received GET-PARAMETER T1 initial:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3336,7 +3336,7 @@ user received GET-PARAMETER transmission limit:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3385,7 +3385,7 @@ user received GET-PARAMETER transmitter frame sequence number:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3434,7 +3434,7 @@ user received GET-PARAMETER VC multiplexing scheme:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3639,11 +3639,11 @@ user received ASYNC-NOTIFY:
    Operation              : FSP - ASYNC-NOTIFY
    Version                : 5
    Confirmed Operation    : false
-   Notification type      : action list not completed
+   Notification type      : packet processing started
    Production status      : operational BD
    Directive executed ID  : 0
    Event thrown ID        : 0
-   Packet identification list: <not set>
+   Packet identification list: 1
    FOP alert              : invalid
    Packets processed      : true
    Packet last processed  : 1
@@ -3682,7 +3682,7 @@ user received GET-PARAMETER blocking timeout period:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 1000
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3731,7 +3731,7 @@ user received GET-PARAMETER blocking usage:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : permitted
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3780,7 +3780,7 @@ user received GET-PARAMETER delivery mode:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : online
@@ -3829,7 +3829,7 @@ user received GET-PARAMETER directive invocation enabled:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: yes
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3878,7 +3878,7 @@ user received GET-PARAMETER expected SLDU identification:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3927,7 +3927,7 @@ user received GET-PARAMETER FOP sliding window:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -3976,7 +3976,7 @@ user received GET-PARAMETER FOP state:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4025,7 +4025,7 @@ user received GET-PARAMETER map list:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4074,7 +4074,7 @@ user received GET-PARAMETER map multiplexing scheme:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4123,7 +4123,7 @@ user received GET-PARAMETER maximum frame length:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4172,7 +4172,7 @@ user received GET-PARAMETER maximum packet length:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4221,7 +4221,7 @@ user received GET-PARAMETER permitted transmission mode:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4270,7 +4270,7 @@ user received GET-PARAMETER reporting cycle:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4319,7 +4319,7 @@ user received GET-PARAMETER return timeout period:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4368,7 +4368,7 @@ user received GET-PARAMETER segment header:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4417,7 +4417,7 @@ user received GET-PARAMETER timeout type:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4466,7 +4466,7 @@ user received GET-PARAMETER T1 initial:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4515,7 +4515,7 @@ user received GET-PARAMETER transmission limit:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4564,7 +4564,7 @@ user received GET-PARAMETER transmitter frame sequence number:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid
@@ -4613,7 +4613,7 @@ user received GET-PARAMETER VC multiplexing scheme:
    Application ID list    :
    Bit lock required      : invalid YN field
    Blocking timeout       : 0
-   Blocking usage         : null
+   Blocking usage         : invalid
    Dir. invocation enabled: invalid YN field
    Dir. invocation online : invalid YN field
    Delivery mode          : invalid

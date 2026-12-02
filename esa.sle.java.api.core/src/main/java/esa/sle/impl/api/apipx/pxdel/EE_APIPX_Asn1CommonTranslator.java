@@ -352,17 +352,10 @@ public class EE_APIPX_Asn1CommonTranslator
         }
         else if (eea_o.getKnown() != null)
         {
-            pTime = this.utilFactory.createTime(ISLE_Time.class);
-            if (pTime != null)
+            pTime = decodeTime(eea_o.getKnown());
+            if (pTime == null)
             {
-                if (eea_o.getKnown().getCcsdsFormat().value.length == C_LengthFormatCCSDS)
-                {
-                    pTime.setCDS(eea_o.getKnown().getCcsdsFormat().value);
-                }
-                else
-                {
-                    throw new SleApiException(HRESULT.E_FAIL, "The length is not ok!");
-                }
+                throw new SleApiException(HRESULT.E_FAIL, "The length is not ok!");
             }
         }
 
@@ -386,31 +379,7 @@ public class EE_APIPX_Asn1CommonTranslator
         // check for picoseconds resolution
         if (pTime.getPicosecondsResUsed())
         {
-            // check if the service version is capable to handle picoseconds
-            boolean canHandle = false;
-            switch (this.serviceType)
-            {
-            case sleAI_rtnAllFrames:
-            case sleAI_rtnChFrames:
-            case sleAI_fwdCltu:
-            {
-                canHandle = (this.sleVersionNumber >= 3) ? true : false;
-                break;
-            }
-            case sleAI_rtnChOcf:
-            case sleAI_fwdTcSpacePkt:
-            {
-                canHandle = (this.sleVersionNumber >= 2) ? true : false;
-                break;
-            }
-            default:
-            {
-                canHandle = false;
-                break;
-            }
-            }
-
-            if (!canHandle)
+            if (!picosecondsSupported())
             {
                 // No handle possible, encode with the old function
                 if (LOG.isLoggable(Level.INFO))
@@ -450,82 +419,64 @@ public class EE_APIPX_Asn1CommonTranslator
 
     /**
      * Fills the Time from the Asn1 object. Supports picosecond resolution.
-     * 
+     *
      * @param eea
      * @return
      * @throws SleApiException
      */
     protected ISLE_Time decodeEarthReceiveTime(Time eea) throws SleApiException
     {
-        ISLE_Time pTime = null;
+        return decodeTime(eea);
+    }
 
-        if (eea.getCcsdsPicoFormat() != null)
+    /**
+     * Picosecond resolution is part of the service since version 3 for RAF, RCF and CLTU and since
+     * version 2 for ROCF and FSP.
+     */
+    private boolean picosecondsSupported()
+    {
+        return switch (this.serviceType)
         {
-//            pTime = this.utilFactory.createTime(ISLE_Time.class);
-//            if (pTime != null)
-//            {
-                if (eea.getCcsdsPicoFormat().value.length == C_LengthFormatPicoCCSDS)
-                {
-                    try
-                    {
-//                        pTime.setCDSToPicosecondsRes(eea.ccsdsPicoFormat.value);
-                    	pTime = this.utilFactory.createTime(ISLE_Time.class, eea.getCcsdsPicoFormat().value);
-                    }
-                    catch (SleApiException e)
-                    {
-                        LOG.log(Level.FINE, "SleApiException ", e);
-                        LOG.info("[EE_APIPX_Asn1CommonTranslator::decodeEarthReceiveTime] Set_CDS_ToPicosecondsRes fails");
-                        pTime = null;
-                    }
+        case sleAI_rtnAllFrames, sleAI_rtnChFrames, sleAI_fwdCltu -> this.sleVersionNumber >= 3;
+        case sleAI_rtnChOcf, sleAI_fwdTcSpacePkt -> this.sleVersionNumber >= 2;
+        default -> false;
+        };
+    }
 
-                    // check if the service and the version handle picosecond
-                    // resolution
-                    boolean canHandle = false;
-                    switch (this.serviceType)
-                    {
-                    case sleAI_rtnAllFrames:
-                    case sleAI_rtnChFrames:
-                    case sleAI_fwdCltu:
-                    {
-                        canHandle = (this.sleVersionNumber >= 3) ? true : false;
-                        break;
-                    }
-                    case sleAI_rtnChOcf:
-                    case sleAI_fwdTcSpacePkt:
-                    {
-                        canHandle = (this.sleVersionNumber >= 2) ? true : false;
-                        break;
-                    }
-                    default:
-                    {
-                        canHandle = false;
-                        break;
-                    }
-                    }
-
-                    if (!canHandle)
-                    {
-                        // revert to microsecond resolution
-                        LOG.info("[EE_APIPX_Asn1CommonTranslator::decodeEarthReceiveTime] The picosecond precision isn't handle for this version ("
-                                 + this.sleVersionNumber + ") of the SI.");
-                        LOG.info("[EE_APIPX_Asn1CommonTranslator::decodeEarthReceiveTime] The pico second precision is handled since version 3 for RAF, RCF, and version 2 for ROCF.");
-                        byte[] utimeCds = pTime.getCDS();
-                        pTime.setCDS(utimeCds);
-                    }
-                }
-                else
-                {
-                    // the length is not ok
-                    pTime = null;
-                }
-//            }
-        }
-        else
+    /**
+     * Decodes a time in picosecond resolution. Where the service version does not support
+     * picoseconds the time is reduced to microseconds.
+     */
+    private ISLE_Time decodePicoTime(TimeCCSDSpico eea) throws SleApiException
+    {
+        if (eea.value == null || eea.value.length != C_LengthFormatPicoCCSDS)
         {
-            // decode with the old function
-            pTime = decodeTime(eea);
+            return null;
         }
 
+        ISLE_Time pTime;
+        try
+        {
+            pTime = this.utilFactory.createTime(ISLE_Time.class, eea.value);
+        }
+        catch (SleApiException e)
+        {
+            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.info("[EE_APIPX_Asn1CommonTranslator::decodeTime] Set_CDS_ToPicosecondsRes fails");
+            return null;
+        }
+
+        if (!picosecondsSupported())
+        {
+            // revert to microsecond resolution
+            if (LOG.isLoggable(Level.INFO))
+            {
+                LOG.info("[EE_APIPX_Asn1CommonTranslator::decodeTime] The picosecond precision isn't handle for this version ("
+                         + this.sleVersionNumber + ") of the SI.");
+                LOG.info("[EE_APIPX_Asn1CommonTranslator::decodeTime] The pico second precision is handled since version 3 for RAF, RCF, and version 2 for ROCF.");
+            }
+            pTime.setCDS(pTime.getCDS());
+        }
         return pTime;
     }
 
@@ -557,7 +508,8 @@ public class EE_APIPX_Asn1CommonTranslator
     }
 
     /**
-     * Fills the Time from the Asn1 object.
+     * Fills the Time from the Asn1 object. Both alternatives of the CHOICE are accepted: a peer may
+     * send any time in picosecond resolution where the service version supports it (finding F12).
      * 
      * @param eea
      * @return
@@ -565,6 +517,11 @@ public class EE_APIPX_Asn1CommonTranslator
      */
     protected ISLE_Time decodeTime(Time eea) throws SleApiException
     {
+        if (eea.getCcsdsPicoFormat() != null)
+        {
+            return decodePicoTime(eea.getCcsdsPicoFormat());
+        }
+
     	if(this.time == null)
     	{
     		this.time = this.utilFactory.createTime(ISLE_Time.class);

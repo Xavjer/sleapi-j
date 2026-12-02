@@ -157,7 +157,7 @@ Max buffer size       : 1000000
 Max Packet length     : 500
 Max Frame length      : 123
 Blocking Timeout      : 1000
-Blocking Usage        : null
+Blocking Usage        : permitted
 Dir. Inv. Enabled     : yes
 Segm. Hdr present     : yes
 Bit Lock Required     : no
@@ -868,11 +868,11 @@ Version                : 1
 Confirmed Operation    : false
 Invoker Credentials    :
 
-Notification type      : action list not completed
+Notification type      : packet processing started
 Production status      : operational AD and BD
 Directive executed ID  : 0
 Event thrown ID        : 0
-Packet identification list: <not set>
+Packet identification list: 1234
 FOP alert              : invalid
 Packets processed      : true
 Packet last processed  : 1234
@@ -1024,11 +1024,11 @@ Version                : 1
 Confirmed Operation    : false
 Invoker Credentials    :
 
-Notification type      : action list not completed
+Notification type      : packet processing started
 Production status      : operational AD and BD
 Directive executed ID  : 0
 Event thrown ID        : 0
-Packet identification list: <not set>
+Packet identification list: 1235
 FOP alert              : invalid
 Packets processed      : true
 Packet last processed  : 1235

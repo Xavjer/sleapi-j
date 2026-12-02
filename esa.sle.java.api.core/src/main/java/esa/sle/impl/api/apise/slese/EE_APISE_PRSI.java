@@ -529,6 +529,17 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
     }
 
     /**
+     * Whether the proxy sent the buffer at once (F5). The proxy reports a queued or suspended
+     * buffer as an exception and returns normally when it transmitted it, so initiatePxyOpInv
+     * gives S_OK where the C++ API returned SLE_S_TRANSMITTED; compared with that code only, the
+     * frame and OCF counters of the status reports were never updated.
+     */
+    private static boolean transmitted(HRESULT pxyRc)
+    {
+        return pxyRc == HRESULT.S_OK || pxyRc == HRESULT.SLE_S_TRANSMITTED;
+    }
+
+    /**
      * The function resets 'buffer queued', resumes data-transfer (if needed),
      * and informs the derived class that an update of the status-info can be
      * done (for a TRANSFER-BUFFER operation.
@@ -618,7 +629,7 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
             {
                 this.bufferQueued = true;
             }
-            else if (pxyRc == HRESULT.SLE_S_TRANSMITTED)
+            else if (transmitted(pxyRc))
             {
                 this.bufferQueued = false;
             }
@@ -900,7 +911,7 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
 
             // in case the buffer was transmitted immediately, PDUTransmitted()
             // does not get called, so update counters here
-            if (pxyRc == HRESULT.SLE_S_TRANSMITTED)
+            if (transmitted(pxyRc))
             {
                 updateStatusInfo(currentBuffer);
             }
@@ -1060,7 +1071,8 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
     	public RestartableTimer() {
     		this.lock = new ReentrantLock();
     		this.condition = lock.newCondition();
-    		this.timerThread = new Thread(this); // still safe publication, thread does not use this until Thread#start
+    		this.timerThread = new Thread(this, "SLE EE_APISE_PRSI.RestartableTimer"); // still safe publication, thread does not use this until Thread#start
+    		this.timerThread.setDaemon(true); // a timer must not keep the JVM alive (F9)
     		this.timeout = DEFAULT_TIMEOUT;
     		this.unit = TimeUnit.MINUTES;
     		this.terminate = new AtomicBoolean(false);

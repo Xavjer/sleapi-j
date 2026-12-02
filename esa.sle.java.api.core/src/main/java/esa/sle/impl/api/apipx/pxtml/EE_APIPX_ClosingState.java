@@ -50,6 +50,8 @@ public class EE_APIPX_ClosingState implements ITMLState
             this.channel.tcpAbortReq();
             this.channel.stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_HBR);
             // -> S0
+            // release socket, communication threads and timers (F9)
+            this.channel.cleanup();
             this.channel.setChannelState(new EE_APIPX_ClosedState(this.channel));
         }
     }
@@ -101,6 +103,8 @@ public class EE_APIPX_ClosingState implements ITMLState
             this.channel.tcpAbortReq();
             this.channel.stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_HBR);
             // -> S0
+            // release socket, communication threads and timers (F9)
+            this.channel.cleanup();
             this.channel.setChannelState(new EE_APIPX_ClosedState(this.channel));
         }
         else
@@ -126,6 +130,8 @@ public class EE_APIPX_ClosingState implements ITMLState
 
         this.channel.stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_HBR);
         // -> S0
+        // release socket, communication threads and timers (F9)
+        this.channel.cleanup();
         this.channel.setChannelState(new EE_APIPX_ClosedState(this.channel));
     }
 
@@ -145,6 +151,8 @@ public class EE_APIPX_ClosingState implements ITMLState
 
         this.channel.stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_HBR);
         // -> S0
+        // release socket, communication threads and timers (F9)
+        this.channel.cleanup();
         this.channel.setChannelState(new EE_APIPX_ClosedState(this.channel));
     }
 
@@ -165,6 +173,8 @@ public class EE_APIPX_ClosingState implements ITMLState
         // TCP.ABORTreq
         this.channel.tcpAbortReq();
         // -> S0
+        // release socket, communication threads and timers (F9)
+        this.channel.cleanup();
         this.channel.setChannelState(new EE_APIPX_ClosedState(this.channel));
     }
 
@@ -187,6 +197,8 @@ public class EE_APIPX_ClosingState implements ITMLState
         // TCP.ABORTreq
         this.channel.tcpAbortReq();
         // -> S0
+        // release socket, communication threads and timers (F9)
+        this.channel.cleanup();
         this.channel.setChannelState(new EE_APIPX_ClosedState(this.channel));
     }
 

@@ -103,6 +103,8 @@ public class EE_APIPX_PeerAbortingState implements ITMLState
 
         this.channel.stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_HBR);
         // -> S0
+        // release socket, communication threads and timers (F9)
+        this.channel.cleanup();
         this.channel.setChannelState(new EE_APIPX_ClosedState(this.channel));
     }
 
@@ -140,6 +142,8 @@ public class EE_APIPX_PeerAbortingState implements ITMLState
         this.channel.tcpAbortReq();
         this.channel.stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_HBR);
         // -> S0
+        // release socket, communication threads and timers (F9)
+        this.channel.cleanup();
         this.channel.setChannelState(new EE_APIPX_ClosedState(this.channel));
     }
 
@@ -162,6 +166,8 @@ public class EE_APIPX_PeerAbortingState implements ITMLState
 
         this.channel.stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_HBR);
         // -> S0
+        // release socket, communication threads and timers (F9)
+        this.channel.cleanup();
         this.channel.setChannelState(new EE_APIPX_ClosedState(this.channel));
     }
 
@@ -190,6 +196,8 @@ public class EE_APIPX_PeerAbortingState implements ITMLState
 
         this.channel.stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_HBR);
         // -> S0
+        // release socket, communication threads and timers (F9)
+        this.channel.cleanup();
         this.channel.setChannelState(new EE_APIPX_ClosedState(this.channel));
     }
 
@@ -220,6 +228,8 @@ public class EE_APIPX_PeerAbortingState implements ITMLState
         }
 
         // -> S0
+        // release socket, communication threads and timers (F9)
+        this.channel.cleanup();
         this.channel.setChannelState(new EE_APIPX_ClosedState(this.channel));
     }
 

@@ -36,6 +36,7 @@ import ccsds.sle.api.isrv.iraf.IRAF_Start;
 import ccsds.sle.api.isrv.iraf.IRAF_TransferData;
 import ccsds.sle.api.isrv.iraf.types.RAF_DeliveryMode;
 import ccsds.sle.api.isrv.iraf.types.RAF_FrameQuality;
+import ccsds.sle.api.isrv.iraf.types.RAF_GetParameterDiagnostic;
 import ccsds.sle.api.isrv.iraf.types.RAF_LockStatus;
 import ccsds.sle.api.isrv.iraf.types.RAF_ParFrameQuality;
 import ccsds.sle.api.isrv.iraf.types.RAF_ParameterName;
@@ -79,7 +80,8 @@ class RafEndToEndTest
         GoldenFile.check("e2e/raf-lifecycle.txt", t.toString());
     }
 
-    private static SleNode.ServiceInstance providerInstance(SleNode provider, int version) throws SleApiException
+    /** Also used by ImmediateReturnTest. */
+    static SleNode.ServiceInstance providerInstance(SleNode provider, int version) throws SleApiException
     {
         SleNode.ServiceInstance si = provider.create(RAF, version, provider.siiFor(RAF, version));
         IRAF_SIAdmin raf = si.admin.queryInterface(IRAF_SIAdmin.class);
@@ -217,8 +219,9 @@ class RafEndToEndTest
                || (name != RAF_ParameterName.rafPN_minReportingCycle && name != RAF_ParameterName.rafPN_permittedFrameQuality);
     }
 
+    /** Finding F3: the provider answers 'unknown parameter' instead of failing to encode the return. */
     @Test
-    void getParameterUnknownInVersion4GetsNoAnswer() throws Exception
+    void getParameterUnknownInVersion4IsRejected() throws Exception
     {
         int port = ConfigFiles.freePort();
         Transcript t = new Transcript();
@@ -245,8 +248,11 @@ class RafEndToEndTest
             {
                 t.line("user invoke rejected: " + e.getHResult());
             }
-            t.line("user events within return timeout + 5 s: "
-                   + user.events.drain(Duration.ofSeconds(10)).stream().map(EventSink::describe).toList());
+            ISLE_ConfirmedOperation rejected = user.events.expectReturn(SLE_OpType.sleOT_getParameter);
+            t.op("user received GET-PARAMETER return", rejected);
+            assertEquals(SLE_Result.sleRES_negative, rejected.getResult());
+            assertEquals(RAF_GetParameterDiagnostic.rafGP_unknownParameter,
+                         rejected.queryInterface(IRAF_GetParameter.class).getGetParameterDiagnostic());
             t.line("user state: " + user.state());
             t.line("provider events: "
                    + provider.events.drain(Duration.ofSeconds(1)).stream().map(EventSink::describe).toList());

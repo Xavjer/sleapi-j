@@ -855,6 +855,13 @@ public class EE_FSP_GetParameter extends IEE_SLE_ConfirmedOperation implements I
             throw new SleApiException(baseres);
         }
 
+        // A rejection carries no parameter: nothing more to check (F3). The user aborted the
+        // association on every negative GET-PARAMETER return.
+        if (getResult() == SLE_Result.sleRES_negative)
+        {
+            return;
+        }
+
         if (this.returnedParameter != this.requestedParameter)
         {
             throw new SleApiException(logAlarm(HRESULT.SLE_E_INCONSISTENT,

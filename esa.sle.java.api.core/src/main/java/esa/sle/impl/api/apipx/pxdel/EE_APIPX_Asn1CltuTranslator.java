@@ -2177,7 +2177,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         {
             ccsds.sle.transfer.service.cltu.structures.CltuGetParameterV1To3.ParBitLockRequired parBitLockRequired = new ccsds.sle.transfer.service.cltu.structures.CltuGetParameterV1To3.ParBitLockRequired();
             parBitLockRequired.setParameterName(new ParameterName(CLTU_ParameterName.cltuPN_bitLockRequired.getCode()));
-            parBitLockRequired.setParameterValue(new BerInteger(pGetParameterOperation.getBitLockRequired().getCode()));
+            parBitLockRequired.setParameterValue(EE_APIPX_Asn1YesNo.encode(pGetParameterOperation.getBitLockRequired()));
             eea_o.setParBitLockRequired (parBitLockRequired);
             break;
         }
@@ -2270,7 +2270,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         {
             ccsds.sle.transfer.service.cltu.structures.CltuGetParameterV1To3.ParRfAvailableRequired parAvReq = new ccsds.sle.transfer.service.cltu.structures.CltuGetParameterV1To3.ParRfAvailableRequired();
             parAvReq.setParameterName(new ParameterName(CLTU_ParameterName.cltuPN_rfAvailableRequired.getCode()));
-            parAvReq.setParameterValue(new BerInteger(pGetParameterOperation.getRfAvailableRequired().getCode()));
+            parAvReq.setParameterValue(EE_APIPX_Asn1YesNo.encode(pGetParameterOperation.getRfAvailableRequired()));
             eea_o.setParRfAvailableRequired(parAvReq);
             break;
         }
@@ -2469,7 +2469,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         {
             ParBitLockRequired parBitLockRequired = new ParBitLockRequired();
             parBitLockRequired.setParameterName(new ParameterName(CLTU_ParameterName.cltuPN_bitLockRequired.getCode()));
-            parBitLockRequired.setParameterValue(new BerInteger(pGetParameterOperation.getBitLockRequired().getCode()));
+            parBitLockRequired.setParameterValue(EE_APIPX_Asn1YesNo.encode(pGetParameterOperation.getBitLockRequired()));
             eea_o.setParBitLockRequired(parBitLockRequired);
             break;
         }
@@ -2562,7 +2562,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         {
             ParRfAvailableRequired parAvReq = new ParRfAvailableRequired();
             parAvReq.setParameterName(new ParameterName(CLTU_ParameterName.cltuPN_rfAvailableRequired.getCode()));
-            parAvReq.setParameterValue(new BerInteger(pGetParameterOperation.getRfAvailableRequired().getCode()));
+            parAvReq.setParameterValue(EE_APIPX_Asn1YesNo.encode(pGetParameterOperation.getRfAvailableRequired()));
             eea_o.setParRfAvailableRequired(parAvReq);
             break;
         }
@@ -2675,7 +2675,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         {
             CltuGetParameterV4.ParBitLockRequired parBitLockRequired = new CltuGetParameterV4.ParBitLockRequired();
             parBitLockRequired.setParameterName(new ParameterName(CLTU_ParameterName.cltuPN_bitLockRequired.getCode()));
-            parBitLockRequired.setParameterValue(new BerInteger(pGetParameterOperation.getBitLockRequired().getCode()));
+            parBitLockRequired.setParameterValue(EE_APIPX_Asn1YesNo.encode(pGetParameterOperation.getBitLockRequired()));
             eea_o.setParBitLockRequired(parBitLockRequired);
             break;
         }
@@ -2768,7 +2768,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         {
         	CltuGetParameterV4.ParRfAvailableRequired parAvReq = new CltuGetParameterV4.ParRfAvailableRequired();
             parAvReq.setParameterName(new ParameterName(CLTU_ParameterName.cltuPN_rfAvailableRequired.getCode()));
-            parAvReq.setParameterValue(new BerInteger(pGetParameterOperation.getRfAvailableRequired().getCode()));
+            parAvReq.setParameterValue(EE_APIPX_Asn1YesNo.encode(pGetParameterOperation.getRfAvailableRequired()));
             eea_o.setParRfAvailableRequired(parAvReq);
             break;
         }
@@ -2853,8 +2853,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
     {
         if (eea_o.getParBitLockRequired() != null)
         {
-            pGetParameterOperation.setBitLockRequired(SLE_YesNo
-                    .getYesNoByCode(eea_o.getParBitLockRequired().getParameterValue().value.intValue()));
+            pGetParameterOperation.setBitLockRequired(EE_APIPX_Asn1YesNo.decode(eea_o.getParBitLockRequired().getParameterValue().value.intValue()));
         }
         else if (eea_o.getParDeliveryMode() != null)
         {
@@ -2909,8 +2908,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (eea_o.getParRfAvailableRequired() != null)
         {
-            pGetParameterOperation.setRfAvailableRequired(SLE_YesNo
-                    .getYesNoByCode(eea_o.getParRfAvailableRequired().getParameterValue().value.intValue()));
+            pGetParameterOperation.setRfAvailableRequired(EE_APIPX_Asn1YesNo.decode(eea_o.getParRfAvailableRequired().getParameterValue().value.intValue()));
         }
         else if (eea_o.getParSubcarrierToBitRateRatio() != null)
         {
@@ -2988,8 +2986,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         //if (eea_o.parBitLockRequired != null)
     	if (eea_o.getParBitLockRequired()!= null)
         {
-            pGetParameterOperation.setBitLockRequired(SLE_YesNo
-                    .getYesNoByCode( eea_o.getParBitLockRequired().getParameterValue().value.intValue()));
+            pGetParameterOperation.setBitLockRequired(EE_APIPX_Asn1YesNo.decode( eea_o.getParBitLockRequired().getParameterValue().value.intValue()));
         }
         else if (eea_o.getParDeliveryMode() != null)
         {
@@ -3044,8 +3041,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (eea_o.getParRfAvailableRequired() != null)
         {
-            pGetParameterOperation.setRfAvailableRequired(SLE_YesNo
-                    .getYesNoByCode( eea_o.getParRfAvailableRequired().getParameterValue().value.intValue()));
+            pGetParameterOperation.setRfAvailableRequired(EE_APIPX_Asn1YesNo.decode( eea_o.getParRfAvailableRequired().getParameterValue().value.intValue()));
         }
         else if (eea_o.getParSubcarrierToBitRateRatio() != null)
         {
@@ -3123,8 +3119,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
     {
     	if (eea_o.getParBitLockRequired()!= null)
         {
-            pGetParameterOperation.setBitLockRequired(SLE_YesNo
-                    .getYesNoByCode( eea_o.getParBitLockRequired().getParameterValue().value.intValue()));
+            pGetParameterOperation.setBitLockRequired(EE_APIPX_Asn1YesNo.decode( eea_o.getParBitLockRequired().getParameterValue().value.intValue()));
         }
         else if (eea_o.getParDeliveryMode() != null)
         {
@@ -3179,8 +3174,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (eea_o.getParRfAvailableRequired() != null)
         {
-            pGetParameterOperation.setRfAvailableRequired(SLE_YesNo
-                    .getYesNoByCode( eea_o.getParRfAvailableRequired().getParameterValue().value.intValue()));
+            pGetParameterOperation.setRfAvailableRequired(EE_APIPX_Asn1YesNo.decode( eea_o.getParRfAvailableRequired().getParameterValue().value.intValue()));
         }
         else if (eea_o.getParSubcarrierToBitRateRatio() != null)
         {
