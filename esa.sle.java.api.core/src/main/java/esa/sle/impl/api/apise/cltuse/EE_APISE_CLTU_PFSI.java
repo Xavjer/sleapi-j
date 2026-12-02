@@ -467,7 +467,11 @@ public class EE_APISE_CLTU_PFSI extends EE_APISE_PFSI implements ICLTU_SIAdmin, 
         }
 
         this.obj.unlock();
-        throw new SleApiException(rc);
+        // F26: thrown also for S_OK before, so every successful call looked like a failure
+        if (rc != HRESULT.S_OK)
+        {
+            throw new SleApiException(rc);
+        }
     }
 
     /**
