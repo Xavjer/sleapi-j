@@ -304,6 +304,8 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
                 EE_Reference<Integer> lineNumber = new EE_Reference<Integer>();
 
                 res = this.database.readValues(diag, lineNumber);
+                // everything is read; closed here, also when the code below throws (P3.3)
+                this.database.close();
 
                 if (res == HRESULT.S_OK)
                 {
@@ -365,8 +367,6 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
 
                     res = HRESULT.SLE_E_CONFIG;
                 }
-
-                this.database.close();
             }
             else
             {

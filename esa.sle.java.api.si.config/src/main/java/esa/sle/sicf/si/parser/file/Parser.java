@@ -5,6 +5,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.lang.System.Logger.Level;
 import java.lang.System.Logger;
 
@@ -34,10 +35,12 @@ public class Parser
     public void parseFile()
     {
 
-        try
+        // try-with-resources (P3.3): a missing file ended in a NullPointerException from the
+        // finally block that closed the reader
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(this.inputFile),
+                                                                              StandardCharsets.UTF_8)))
         {
-            InputStreamReader isr = new InputStreamReader(new FileInputStream(this.inputFile), "UTF8");
-            this.br = new BufferedReader(isr);
+            this.br = reader;
             String line;
             while ((line = this.br.readLine()) != null)
             {
@@ -58,14 +61,7 @@ public class Parser
         }
         finally
         {
-            try
-            {
-                this.br.close();
-            }
-            catch (IOException e)
-            {
-                LOG.log(Level.DEBUG, "IOException ", e);
-            }
+            this.br = null;
         }
     }
 

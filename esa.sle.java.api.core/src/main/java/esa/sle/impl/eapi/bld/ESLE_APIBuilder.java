@@ -402,7 +402,11 @@ public class ESLE_APIBuilder
             EE_Reference<String> diag = new EE_Reference<String>();
             EE_Reference<Integer> lineNumber = new EE_Reference<Integer>();
 
-            if ((res = database.readValues(diag, lineNumber)) == HRESULT.S_OK)
+            res = database.readValues(diag, lineNumber);
+            // everything is read: the local communication server works with the values only.
+            // Before, the file stayed open when it was started or the values were bad (P3.3).
+            database.close();
+            if (res == HRESULT.S_OK)
             {
                 SLE_AppRole role = database.getProxySettings().getRole();
                 if (role == SLE_AppRole.sleAR_provider)
@@ -438,14 +442,6 @@ public class ESLE_APIBuilder
                             }
                         }
                     }
-                    else
-                    {
-                        database.close();
-                    }
-                }
-                else
-                {
-                    database.close();
                 }
             }
         }

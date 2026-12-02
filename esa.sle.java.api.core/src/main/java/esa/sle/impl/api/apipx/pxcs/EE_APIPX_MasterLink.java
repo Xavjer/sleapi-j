@@ -112,7 +112,9 @@ public class EE_APIPX_MasterLink
         EE_Reference<String> diagnostic = new EE_Reference<String>();
         diagnostic.setReference("");
         EE_Reference<Integer> lineNumber = new EE_Reference<Integer>();
-        if (eeAPIPXDatabase.readValues(diagnostic, lineNumber) != HRESULT.S_OK)
+        HRESULT readResult = eeAPIPXDatabase.readValues(diagnostic, lineNumber);
+        eeAPIPXDatabase.close(); // also when the values are bad (P3.3)
+        if (readResult != HRESULT.S_OK)
         {
             if (verbose)
             {
@@ -121,8 +123,6 @@ public class EE_APIPX_MasterLink
             eeAPIPXDatabase = null;
             return HRESULT.E_FAIL;
         }
-
-        eeAPIPXDatabase.close();
 
         // fill ipcAddress
         EE_APIPX_IPCConfig pIpcConfig = eeAPIPXDatabase.getIPCConfigData();
@@ -244,13 +244,12 @@ public class EE_APIPX_MasterLink
         EE_Reference<String> diagnostic = new EE_Reference<String>();
         diagnostic.setReference("");
         EE_Reference<Integer> lineNumber = new EE_Reference<Integer>();
-        if (updatedDB.readValues(diagnostic, lineNumber) != HRESULT.S_OK)
+        HRESULT readResult = updatedDB.readValues(diagnostic, lineNumber);
+        updatedDB.close(); // also when the values are bad (P3.3)
+        if (readResult != HRESULT.S_OK)
         {
             return HRESULT.SLE_E_CONFIG;
         }
-
-        // close the file
-        updatedDB.close();
 
         // database loaded - try to update the Binder
         EE_APIPX_Binder pBinder = EE_APIPX_Binder.getInstance(instanceKey);

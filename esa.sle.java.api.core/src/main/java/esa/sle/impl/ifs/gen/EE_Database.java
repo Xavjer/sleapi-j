@@ -20,7 +20,7 @@ import ccsds.sle.api.isle.exception.SleApiException;
  * Provides text file handling and tokenising services and integer conversion.
  * Assumes syntax conformant with that described in AIN9904.
  */
-public class EE_Database
+public class EE_Database implements AutoCloseable
 {
     static private Logger LOG = System.getLogger(EE_Database.class.getName());
 
@@ -129,10 +129,8 @@ public class EE_Database
      */
     public HRESULT open(String filename)
     {
-        if (this.file != null)
-        {
-            this.file = null;
-        }
+        // a file still open from an earlier call is closed, not dropped (P3.3)
+        close();
         try
         {
 
@@ -158,18 +156,31 @@ public class EE_Database
     }
 
     /**
-     * Closes the database, and releases all internal references held.
+     * Closes the database file, if one is open. Can be called any number of times; the values
+     * read stay available.
      */
+    @Override
     public void close()
     {
         try
         {
-            this.file.close();
-            this.reader.close();
+            if (this.reader != null)
+            {
+                this.reader.close(); // closes the file stream as well
+            }
+            else if (this.file != null)
+            {
+                this.file.close();
+            }
         }
         catch (IOException e)
         {
             LOG.log(Level.DEBUG, "IOException ", e);
+        }
+        finally
+        {
+            this.reader = null;
+            this.file = null;
         }
     }
 

@@ -276,8 +276,9 @@ Purpose: a normal library build, with zero behaviour change.
   The 9 `Thread` subclasses become `Runnable` tasks on named thread factories (`Thread.ofPlatform().name(...)`), `java.util.Timer` becomes a `ScheduledExecutorService`, clean interrupt and shutdown handling. Option for virtual threads where a thread mostly blocks on sockets.
   *Accept:* end-to-end and harness green; new soak test (one hour RAF at high frame rate, one hour CLTU) without thread or memory leak, run nightly.
 
-- [ ] **P3.3 Resource handling** (S)
+- [x] **P3.3 Resource handling** (S)
   Sockets, streams and selectors in try-with-resources; `AutoCloseable` where an object owns a resource.
+  *Done as:* the configuration files. `EE_Database` is `AutoCloseable`; `close()` can be called any number of times and `open()` closes a file still open. Every reader closes the file right after reading the values, on every path: before, the builders left the proxy file open when they started the local communication server or the values were bad, the proxy when its set-up threw, the communication server and the default logger programs on bad values. Two crashes found on the way: a missing service element configuration file ended in a NullPointerException from `close()` instead of `SLE_E_NOFILE`, and a missing service instance file in one from the parser's `finally` (now try-with-resources). Tests: `EE_DatabaseTest`, `ParserTest` (si.config). The sockets already close on their error paths; their lifetime belongs to the channel and thread rework of P3.2.
 
 - [ ] **P3.4 Remove global state** (L, highest risk in this phase)
   Replace the 19 static registries and 7 `getInstance(String)` singletons with one context object per API instance, passed down explicitly. `ESLE_APIBuilder` keeps working as a thin adapter.
@@ -475,3 +476,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | P3.0 (F5) | Status reports count the frames and OCFs delivered |
 | 2026-12-02 | P3.1 | `System.Logger` instead of `java.util.logging`; default reporter `ESLE_LoggingReporter` |
 | 2026-12-02 | P3.5 | `SecureRandom` for ISP1 credentials; passwords no longer logged |
+| 2026-12-02 | P3.3 | Configuration files closed on every path; two crashes on missing files fixed |
