@@ -69,7 +69,7 @@ provider received TRANSFER-DATA:
    Delay time             : 0
    MAP ID                 : 1
    Transmission mode      : expedited
-   Blocking               : yes
+   Blocking               : no
    Processing started Not.: Sldu, produce notification
    Radiation Notification : Sldu, produce notification
    Acknowledged Not.      : Sldu, do not produce notification
@@ -1248,7 +1248,7 @@ provider received TRANSFER-DATA:
    Delay time             : 0
    MAP ID                 : 1
    Transmission mode      : expedited
-   Blocking               : yes
+   Blocking               : no
    Processing started Not.: Sldu, produce notification
    Radiation Notification : Sldu, produce notification
    Acknowledged Not.      : Sldu, do not produce notification
@@ -2427,7 +2427,7 @@ provider received TRANSFER-DATA:
    Delay time             : 0
    MAP ID                 : 1
    Transmission mode      : expedited
-   Blocking               : yes
+   Blocking               : no
    Processing started Not.: Sldu, produce notification
    Radiation Notification : Sldu, produce notification
    Acknowledged Not.      : Sldu, do not produce notification
@@ -3606,7 +3606,7 @@ provider received TRANSFER-DATA:
    Delay time             : 0
    MAP ID                 : 1
    Transmission mode      : expedited
-   Blocking               : yes
+   Blocking               : no
    Processing started Not.: Sldu, produce notification
    Radiation Notification : Sldu, produce notification
    Acknowledged Not.      : Sldu, do not produce notification
