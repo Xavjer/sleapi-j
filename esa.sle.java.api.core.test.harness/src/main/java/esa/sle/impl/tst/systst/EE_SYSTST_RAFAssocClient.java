@@ -93,7 +93,7 @@ public class EE_SYSTST_RAFAssocClient extends EE_SYSTST_AssocClient
 
         for (int i = 0; i < T_RAFCmdAssocClient.T_RAFCmd_Max.getCode(); i++)
         {
-            System.out.println("   " + helpCommand[i]);
+            System.out.println("   " + String.join(" ", helpCommand[i]));
         }
         System.out.println();
     }

@@ -5,6 +5,8 @@ import java.time.Instant;
 import java.util.Arrays;
 import java.util.Objects;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * A CLTU to radiate, with its radiation conditions. The client numbers the CLTUs itself.
  *
@@ -14,7 +16,8 @@ import java.util.Objects;
  * @param notifyRadiation whether the provider reports the radiation of this CLTU with
  *            {@link CltuEvent.Radiated}
  */
-public record Cltu(byte[] data, Instant earliestRadiation, Instant latestRadiation, Duration delay,
+@SuppressWarnings("ArrayRecordComponent") // copied in and out, compared by content
+public record Cltu(byte[] data, @Nullable Instant earliestRadiation, @Nullable Instant latestRadiation, Duration delay,
         boolean notifyRadiation)
 {
     public Cltu
@@ -37,7 +40,7 @@ public record Cltu(byte[] data, Instant earliestRadiation, Instant latestRadiati
         return new Cltu(data, null, null, Duration.ZERO, true);
     }
 
-    public Cltu radiateBetween(Instant earliest, Instant latest)
+    public Cltu radiateBetween(@Nullable Instant earliest, @Nullable Instant latest)
     {
         return new Cltu(this.data, earliest, latest, this.delay, this.notifyRadiation);
     }

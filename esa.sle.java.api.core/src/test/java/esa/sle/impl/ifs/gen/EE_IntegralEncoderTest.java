@@ -180,4 +180,18 @@ public class EE_IntegralEncoderTest
 
         assertEquals(bigI.longValue(), res2);
     }
+
+    /** F33: a value too large for its bytes was cut without a word. */
+    @Test
+    public void aValueTooLargeForItsBytesIsRefused() throws SleApiException
+    {
+        byte[] two = new byte[2];
+        EE_IntegralEncoder.encodeUnsignedMSBFirst(two, 0, 2, 65535);
+        org.junit.jupiter.api.Assertions.assertArrayEquals(new byte[] { (byte) 0xFF, (byte) 0xFF }, two);
+        org.junit.jupiter.api.Assertions.assertThrows(SleApiException.class,
+                                                      () -> EE_IntegralEncoder.encodeUnsignedMSBFirst(two, 0, 2, 65536));
+        // negative values keep their two's complement bytes, as before
+        EE_IntegralEncoder.encodeUnsignedMSBFirst(two, 0, 2, -2);
+        org.junit.jupiter.api.Assertions.assertArrayEquals(new byte[] { (byte) 0xFF, (byte) 0xFE }, two);
+    }
 }

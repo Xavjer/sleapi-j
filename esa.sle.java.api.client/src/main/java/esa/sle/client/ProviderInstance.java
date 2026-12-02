@@ -28,6 +28,8 @@ import ccsds.sle.api.isle.it.SLE_PeerAbortDiagnostic;
 import ccsds.sle.api.isle.iutl.ISLE_SII;
 import ccsds.sle.api.isle.iutl.ISLE_UtilFactory;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * A service instance of the provider side: what every service has. The API checks a BIND
  * (identity, service instance, version, authentication) before the application sees it; the
@@ -140,7 +142,7 @@ public abstract sealed class ProviderInstance implements AutoCloseable permits R
 
         @SuppressWarnings("unchecked")
         @Override
-        public <T extends IUnknown> T queryInterface(Class<T> iid)
+        public <T extends IUnknown> @Nullable T queryInterface(Class<T> iid)
         {
             return iid == ISLE_ServiceInform.class || iid == IUnknown.class ? (T) this : null;
         }
@@ -282,7 +284,7 @@ public abstract sealed class ProviderInstance implements AutoCloseable permits R
                 }
                 SLE_OpType type = op.getOperationType();
                 if (type == SLE_OpType.sleOT_unbind
-                    || type == SLE_OpType.sleOT_bind && op.getResult() != ccsds.sle.api.isle.it.SLE_Result.sleRES_positive)
+                    || (type == SLE_OpType.sleOT_bind && op.getResult() != ccsds.sle.api.isle.it.SLE_Result.sleRES_positive))
                 {
                     // the API starts counting again for the next association
                     this.nextSequenceCount = 1;

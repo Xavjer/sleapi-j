@@ -134,8 +134,8 @@ public final class RocfProvider extends ReturnProvider<ControlWord, RocfStart>
     RocfStart startRequest(ISLE_Operation op)
     {
         IROCF_Start start = op.queryInterface(IROCF_Start.class);
-        return new RocfStart(start.getStartTime() == null ? null : CdsTimes.toInstant(start.getStartTime()),
-                             start.getStopTime() == null ? null : CdsTimes.toInstant(start.getStopTime()),
+        return new RocfStart(CdsTimes.toInstantOrNull(start.getStartTime()),
+                             CdsTimes.toInstantOrNull(start.getStopTime()),
                              RocfUser.gvcid(start.getGvcid()),
                              RocfUser.controlWords(start.getControlWordType()).orElseThrow(),
                              start.getTcVcidUsed() ? OptionalInt.of(Math.toIntExact(start.getTcVcid()))

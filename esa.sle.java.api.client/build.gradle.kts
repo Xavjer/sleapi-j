@@ -3,6 +3,11 @@
 // the ESLE_APIBuilder only.
 plugins {
     id("sle.osgi")
+    id("sle.strict-checks")
+}
+
+strictChecks {
+    nullSafePackages = listOf("esa.sle.client")
 }
 
 dependencies {
@@ -11,6 +16,8 @@ dependencies {
 
 osgiBundle {
     exports = listOf("esa.sle.client")
+    // JSpecify annotations are for compilers and IDEs; the bundle runs without them
+    imports = listOf("org.jspecify.annotations;resolution:=optional")
     requiredBundles = listOf(
         "esa.sle.java.api.core;bundle-version=\"5.1.1\"",
     )

@@ -8,6 +8,8 @@ import java.util.Objects;
 import java.util.OptionalInt;
 import java.util.Set;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * A space packet to transfer with FSP, with how and when. The client numbers the packets itself.
  *
@@ -18,8 +20,9 @@ import java.util.Set;
  * @param delay minimum gap after the previous packet (microsecond resolution)
  * @param notifications which stages the provider reports with {@link FspEvent}s
  */
+@SuppressWarnings("ArrayRecordComponent") // copied in and out, compared by content
 public record FspPacket(byte[] data, TransmissionMode mode, OptionalInt mapId, boolean blocking,
-        Instant earliestProduction, Instant latestProduction, Duration delay, Set<Notification> notifications)
+        @Nullable Instant earliestProduction, @Nullable Instant latestProduction, Duration delay, Set<Notification> notifications)
 {
     public enum TransmissionMode
     {

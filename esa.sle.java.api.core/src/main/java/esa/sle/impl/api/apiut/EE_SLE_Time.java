@@ -297,8 +297,9 @@ public class EE_SLE_Time implements ISLE_Time
             }
             else if (picoDigits.length() < 9)
             {
-                // Fill with zeroes at the end
-                String.format("%-" + picoDigits.length() + "s", picoDigits).replace(' ', '0');
+                // Fill with zeroes at the end. F30: the padded string was formatted and dropped,
+                // so the sub-millisecond digits of "00.123456" were taken as 456 ps, not 456 us.
+                picoDigits = (picoDigits + "000000000").substring(0, 9);
             }
             // Save them in the picosecond variable
             this.picoseconds = Long.parseLong(picoDigits);
@@ -662,7 +663,7 @@ public class EE_SLE_Time implements ISLE_Time
     @Override
     public int compareTo(ISLE_Time t2)
     {
-        return compareTo(this, t2);
+        return compare(this, t2);
     }
 
     /**
@@ -670,7 +671,7 @@ public class EE_SLE_Time implements ISLE_Time
      * @param t2
      * @return
      */
-    private int compareTo(EE_SLE_Time t1, ISLE_Time t2)
+    private int compare(EE_SLE_Time t1, ISLE_Time t2)
     {
         if (t1.equals(t2))
         {

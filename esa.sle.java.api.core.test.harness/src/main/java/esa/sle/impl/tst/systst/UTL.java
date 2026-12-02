@@ -120,14 +120,11 @@ public class UTL
 	        while (nElemsParsed < tokens.length)
 	        {
 	            boolean passed = true;
-	            try
-	            {
-	                pToken.charAt(pToken.indexOf(","));
-	            }
-	            catch (IndexOutOfBoundsException e)
+	            // no comma: the same message as when this was found by provoking an exception
+	            if (pToken.indexOf(',') < 0)
 	            {
 	            	System.err.println("IndexOutOfBoundsException ");
-	                LOG.log(Level.FINE, "IndexOutOfBoundsException ", e);
+	                LOG.log(Level.FINE, "no ',' in " + pToken);
 	                passed = false;
 	            }
 	            if (passed)

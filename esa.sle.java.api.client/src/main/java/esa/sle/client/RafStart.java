@@ -3,11 +3,13 @@ package esa.sle.client;
 import java.time.Instant;
 import java.util.Objects;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Arguments of a RAF START: the frame quality wanted and, for offline delivery (online optional),
  * the period of earth receive times; {@code null} leaves an end open.
  */
-public record RafStart(Instant startTime, Instant stopTime, RequestedQuality quality)
+public record RafStart(@Nullable Instant startTime, @Nullable Instant stopTime, RequestedQuality quality)
 {
     public enum RequestedQuality
     {
@@ -33,7 +35,7 @@ public record RafStart(Instant startTime, Instant stopTime, RequestedQuality qua
         return new RafStart(null, null, RequestedQuality.GOOD_FRAMES_ONLY);
     }
 
-    public RafStart between(Instant start, Instant stop)
+    public RafStart between(@Nullable Instant start, @Nullable Instant stop)
     {
         return new RafStart(start, stop, this.quality);
     }

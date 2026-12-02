@@ -40,6 +40,8 @@ import ccsds.sle.api.isrv.icltu.types.CLTU_ThrowEventDiagnostic;
 import ccsds.sle.api.isrv.icltu.types.CLTU_TransferDataDiagnostic;
 import ccsds.sle.api.isrv.icltu.types.CLTU_UplinkStatus;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Forward CLTU, provider side (CCSDS 912.1). The provider checks the sequence of the CLTU
  * identifications and keeps account of its buffer; the application decides on each CLTU
@@ -69,7 +71,8 @@ public final class CltuProvider extends ProviderInstance
     }
 
     /** A CLTU as the user sent it, after the sequence and buffer checks. */
-    public record ReceivedCltu(long id, byte[] data, Instant earliestRadiation, Instant latestRadiation,
+    @SuppressWarnings("ArrayRecordComponent") // copied in and out, compared by content
+    public record ReceivedCltu(long id, byte[] data, @Nullable Instant earliestRadiation, @Nullable Instant latestRadiation,
             Duration delay, boolean notifyRadiation)
     {
         public ReceivedCltu
@@ -501,9 +504,9 @@ public final class CltuProvider extends ProviderInstance
         }
     }
 
-    private static Instant instant(ISLE_Time time)
+    private static @Nullable Instant instant(@Nullable ISLE_Time time)
     {
-        return time == null ? null : CdsTimes.toInstant(time);
+        return CdsTimes.toInstantOrNull(time);
     }
 
     private static <R, D> Optional<D> decide(Function<? super R, Optional<D>> policy, R request, D onFailure)
