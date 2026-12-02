@@ -84,6 +84,9 @@ tasks.test {
     // Transcripts print times in the default time zone; the goldens were recorded in UTC (CI). The
     // harness processes inherit TZ.
     systemProperty("user.timezone", "UTC")
+    // warnings and errors only, shown with the test they belong to (testLogging below)
+    systemProperty("java.util.logging.config.file",
+                   layout.projectDirectory.file("src/test/resources/logging.properties").asFile.absolutePath)
     environment("TZ", "UTC")
     systemProperty("golden.record", goldenRecord)
     systemProperty("golden.dir", layout.projectDirectory.dir("src/test/resources/golden").asFile.absolutePath)
@@ -115,8 +118,9 @@ tasks.test {
         })
     }
     testLogging {
-        // 'started' shows which test a hanging run is in
-        events("started", "failed", "skipped")
+        // 'started' shows which test a hanging run is in; standard output carries the thread dump
+        // JUnit writes when a test times out
+        events("started", "failed", "skipped", "standard_out", "standard_error")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }

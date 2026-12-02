@@ -266,7 +266,7 @@ class ClientProviderReturnTest
                     : Optional.of(StartRejection.INVALID_START_TIME));
 
             RafUser old = userSide.raf(InstanceConfig.builder(SII).version(4).build());
-            CompletionException e = assertThrows(CompletionException.class, () -> old.bind().join());
+            CompletionException e = assertThrows(CompletionException.class, () -> old.bind().orTimeout(10, TimeUnit.SECONDS).join());
             assertEquals("version not supported", assertInstanceOf(SleException.class, e.getCause()).diagnostic());
             old.close();
 
@@ -274,7 +274,7 @@ class ClientProviderReturnTest
             done(user.bind());
             Instant now = Instant.now();
             CompletionException s = assertThrows(CompletionException.class,
-                    () -> user.start(RafStart.allFrames().between(now.minusSeconds(60), now)).join());
+                    () -> user.start(RafStart.allFrames().between(now.minusSeconds(60), now)).orTimeout(10, TimeUnit.SECONDS).join());
             assertTrue(assertInstanceOf(SleException.class, s.getCause()).diagnostic().contains("start time"),
                        s.getCause().getMessage());
             done(user.start(RafStart.allFrames()));
@@ -307,7 +307,7 @@ class ClientProviderReturnTest
                          done(user.getParameter(esa.sle.client.RcfParameter.PERMITTED_GVCIDS)));
             // a channel that is not permitted: the API rejects it before the policy
             CompletionException e = assertThrows(CompletionException.class,
-                    () -> user.start(RcfStart.of(Gvcid.virtualChannel(100, 0, 7))).join());
+                    () -> user.start(RcfStart.of(Gvcid.virtualChannel(100, 0, 7))).orTimeout(10, TimeUnit.SECONDS).join());
             assertEquals("invalid GvcId", assertInstanceOf(SleException.class, e.getCause()).diagnostic());
             assertEquals(InstanceState.BOUND, user.state());
             done(user.start(RcfStart.of(vc1)));
@@ -345,7 +345,7 @@ class ClientProviderReturnTest
             user.onEvent(events::add);
             done(user.bind());
             CompletionException e = assertThrows(CompletionException.class,
-                    () -> user.start(RocfStart.clcws(vc1, 1).changeBased()).join());
+                    () -> user.start(RocfStart.clcws(vc1, 1).changeBased()).orTimeout(10, TimeUnit.SECONDS).join());
             assertEquals("invalid update mode", assertInstanceOf(SleException.class, e.getCause()).diagnostic());
             done(user.start(RocfStart.clcws(vc1, 1)));
             assertEquals(OptionalInt.of(1), started.get().tcVirtualChannel());

@@ -107,7 +107,7 @@ class ClientProviderCltuTest
             CompletableFuture<CltuReceipt> third = user.transferData(cltu(2));
             assertEquals(new CltuReceipt(0, 60), done(first));
             assertEquals(new CltuReceipt(1, 20), done(second));
-            CompletionException full = assertThrows(CompletionException.class, third::join);
+            CompletionException full = assertThrows(CompletionException.class, () -> third.orTimeout(10, TimeUnit.SECONDS).join());
             assertEquals("unable to store", assertInstanceOf(SleException.class, full.getCause()).diagnostic());
             await(received, 2);
             assertArrayEquals(cltu(1), received.get(1).data());
@@ -137,7 +137,7 @@ class ClientProviderCltuTest
 
             assertEquals(Long.valueOf(0), done(user.throwEvent(5, new byte[] { 9 })));
             CompletionException noEvent = assertThrows(CompletionException.class,
-                    () -> user.throwEvent(6, new byte[] { 1 }).join());
+                    () -> user.throwEvent(6, new byte[] { 1 }).orTimeout(10, TimeUnit.SECONDS).join());
             assertEquals("no such Event", assertInstanceOf(SleException.class, noEvent.getCause()).diagnostic());
             provider.eventCompleted(0, EventResult.COMPLETED);
             await(events, 6);
