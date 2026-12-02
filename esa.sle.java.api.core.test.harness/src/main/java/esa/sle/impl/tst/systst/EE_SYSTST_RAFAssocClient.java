@@ -247,6 +247,7 @@ public class EE_SYSTST_RAFAssocClient extends EE_SYSTST_AssocClient
                 {
                     System.out.println("No confirmed operation available");
                 }
+                break;
             }
             default:
                 break;
