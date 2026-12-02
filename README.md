@@ -96,8 +96,8 @@ decides quickly and leaves longer work to another thread; the reporting calls (`
 
 ### Testing a client
 
-`esa.sle.java.api.testing` runs a provider in the test JVM on a free port of 127.0.0.1, with
-generated identifiers and passwords and the matching user configuration, so an application can
+`esa.sle.java.api.testing` runs a provider in the test JVM on a free port, with generated
+identifiers and passwords and the matching user configuration (127.0.0.1), so an application can
 test its SLE client without a ground station. With JUnit:
 
 ```java

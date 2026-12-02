@@ -186,6 +186,31 @@ class ClientProviderReturnTest
         }
     }
 
+    /** A port with two addresses, the first without a station behind it: the user gets through. */
+    @Test
+    void redundantAddresses() throws Exception
+    {
+        int port = ConfigFiles.freePort();
+        int nobody = ConfigFiles.freePort();
+        SleConfig user = SleConfig.builder()
+                .local(ConfigFiles.USER_ID, Secret.hex(ConfigFiles.USER_PASSWORD))
+                .peer(ConfigFiles.PROVIDER_ID, Secret.hex(ConfigFiles.PROVIDER_PASSWORD), Authentication.ALL)
+                .responderPort(new ResponderPort(ConfigFiles.PORT_NAME,
+                                                 List.of(new ResponderPort.Address("127.0.0.1", nobody),
+                                                         new ResponderPort.Address("127.0.0.1", port)),
+                                                 ResponderPort.DEFAULT_HEARTBEAT, ResponderPort.DEFAULT_DEAD_FACTOR))
+                .build();
+        try (SleProvider providerSide = SleProvider.start(providerConfig(port));
+             SleUser userSide = SleUser.start(user);
+             RafProvider provider = providerSide.raf(InstanceConfig.of(SII), ReturnProviderSettings.timelyOnline()))
+        {
+            RafUser raf = userSide.raf(SII);
+            done(raf.bind());
+            assertEquals(InstanceState.BOUND, provider.state());
+            done(raf.unbind());
+        }
+    }
+
     @Test
     void completeOnlineLosesNothing() throws Exception
     {

@@ -13,8 +13,9 @@ import esa.sle.client.SleProvider;
 import esa.sle.client.SleUser;
 
 /**
- * An SLE provider in this JVM on a free port of the loopback interface, and the configuration a
- * user needs to reach it. Tests create the service instances they need on {@link #provider()}
+ * An SLE provider in this JVM on a free port, and the configuration a user needs to reach it on
+ * 127.0.0.1. (The API listens on every interface; the generated passwords and authentication of
+ * every operation keep strangers out.) Tests create the service instances they need on {@link #provider()}
  * and run their client against them with {@link #userConfig()}, or with {@link #user()}, which
  * this environment starts on first use and closes with it.
  *
@@ -77,7 +78,7 @@ public final class SleTestEnvironment implements AutoCloseable
         SleConfig providerConfig = SleConfig.builder()
                 .local(PROVIDER_ID, providerPassword)
                 .peer(USER_ID, userPassword, Authentication.ALL)
-                .responderPort(new ResponderPort(PORT_NAME, "127.0.0.1", port))
+                .responderPort(new ResponderPort(PORT_NAME, "*", port))
                 .build();
         SleConfig userConfig = SleConfig.builder()
                 .local(USER_ID, userPassword)
@@ -121,7 +122,7 @@ public final class SleTestEnvironment implements AutoCloseable
         }
     }
 
-    /** The TCP port of the provider on 127.0.0.1. */
+    /** The TCP port of the provider. */
     public int port()
     {
         return this.port;

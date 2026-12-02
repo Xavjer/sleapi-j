@@ -1,5 +1,7 @@
 package esa.sle.client;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -58,10 +60,12 @@ public record SleConfig(String localId, Secret localPassword, List<Peer> peers, 
      * sle.responder-port.GS1_TM.port       = 5100
      * sle.responder-port.GS1_TM.heartbeat  = 60
      * sle.responder-port.GS1_TM.dead-factor = 3
+     * sle.responder-port.GS2_TM.addresses  = gs2a.example.org:5100, gs2b.example.org:5100
      * </pre>
      *
-     * Passwords are hexadecimal; authentication is NONE, BIND or ALL; the heartbeat (seconds, 0
-     * for none) and the dead factor are optional. Keys with other prefixes are ignored, unknown
+     * Passwords are hexadecimal; authentication is NONE, BIND or ALL; a port has host and port or
+     * a list of addresses to try in order; the heartbeat (seconds, 0 for none) and the dead factor
+     * are optional. Keys with other prefixes are ignored, unknown
      * keys under the prefix are an error.
      */
     public static SleConfig fromProperties(Map<String, String> properties)
@@ -122,15 +126,43 @@ public record SleConfig(String localId, Secret localPassword, List<Peer> peers, 
         });
         ports.forEach((name, p) -> {
             String where = prefix + "responder-port." + name;
-            only(where, p, "host", "port", "heartbeat", "dead-factor");
-            b.responderPort(new ResponderPort(name, required(where, p, "host"),
-                                              Integer.parseInt(required(where, p, "port")),
+            only(where, p, "host", "port", "addresses", "heartbeat", "dead-factor");
+            List<ResponderPort.Address> addresses;
+            if (p.containsKey("addresses"))
+            {
+                if (p.containsKey("host") || p.containsKey("port"))
+                {
+                    throw new IllegalArgumentException(where + ": either addresses or host and port");
+                }
+                addresses = java.util.Arrays.stream(p.get("addresses").split(",")).map(String::strip)
+                        .filter(a -> !a.isEmpty()).map(ResponderPort.Address::parse).toList();
+            }
+            else
+            {
+                addresses = List.of(new ResponderPort.Address(required(where, p, "host"),
+                                                              Integer.parseInt(required(where, p, "port"))));
+            }
+            b.responderPort(new ResponderPort(name, addresses,
                                               p.containsKey("heartbeat") ? Duration.ofSeconds(Long.parseLong(p.get("heartbeat")))
                                                       : ResponderPort.DEFAULT_HEARTBEAT,
                                               p.containsKey("dead-factor") ? Integer.parseInt(p.get("dead-factor"))
                                                       : ResponderPort.DEFAULT_DEAD_FACTOR));
         });
         return b.build();
+    }
+
+    /**
+     * From a proxy configuration file of the API, as applications of the ESA API have them: the
+     * local identity, the peers ({@code REMOTE_PEERS}) and the ports, foreign ones for an
+     * initiator and local ones for a responder ({@code PROXY_ROLE}). The API's tuning values in
+     * the file (queue sizes, heartbeat limits, the communication server address) are not taken;
+     * the client sets its own.
+     *
+     * @throws IllegalArgumentException if the file is malformed or a value out of range
+     */
+    public static SleConfig fromProxyFile(Path file) throws IOException
+    {
+        return ProxyFileReader.read(file);
     }
 
     private static String required(String where, Map<String, String> values, String name)

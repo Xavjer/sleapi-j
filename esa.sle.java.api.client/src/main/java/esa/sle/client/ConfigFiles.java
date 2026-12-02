@@ -120,7 +120,10 @@ final class ConfigFiles implements AutoCloseable
         {
             b.append("  PORT_NAME = ").append(token(port.name())).append('\n');
             b.append("  IP_ADDRESS = {\n");
-            b.append("    ").append(token(port.host())).append(':').append(port.port()).append('\n');
+            for (ResponderPort.Address address : port.addresses())
+            {
+                b.append("    ").append(token(address.host())).append(':').append(address.port()).append('\n');
+            }
             b.append("  }\n");
             b.append("  TCP_XMIT_BUFFER_SIZE = 65536\n");
             b.append("  TCP_RECV_BUFFER_SIZE = 65536\n");
@@ -175,7 +178,10 @@ final class ConfigFiles implements AutoCloseable
             b.append("  PORT_DEAD_FACTOR = ").append(port.deadFactor()).append('\n');
             b.append("  PORT_HEARTBEAT_TIMER = ").append(port.heartbeat().toSeconds()).append('\n');
             b.append("  IP_ADDRESS = {\n");
-            b.append("    ").append(token(port.host())).append(':').append(port.port()).append('\n');
+            for (ResponderPort.Address address : port.addresses())
+            {
+                b.append("    ").append(token(address.host())).append(':').append(address.port()).append('\n');
+            }
             b.append("  }\n");
         }
         b.append("}\n");
