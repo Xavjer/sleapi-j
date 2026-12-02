@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Reads the identities, peers and ports of a proxy configuration file of the API (the
  * {@code PROXY_ROLE}, {@code LOCAL_ID} ... {@code REMOTE_PEERS} format of the reference manual).
@@ -17,7 +19,7 @@ import java.util.Locale;
 final class ProxyFileReader
 {
     /** {@code KEY = value}, {@code KEY = { ... }} or, inside a list, a bare value. */
-    private record Entry(String key, String value, List<Entry> block)
+    private record Entry(@Nullable String key, @Nullable String value, @Nullable List<Entry> block)
     {
     }
 
@@ -46,8 +48,9 @@ final class ProxyFileReader
     private void tokenize(String line)
     {
         StringBuilder word = new StringBuilder();
-        for (char c : line.toCharArray())
+        for (int i = 0; i < line.length(); i++)
         {
+            char c = line.charAt(i);
             if (Character.isWhitespace(c) || c == '=' || c == '{' || c == '}')
             {
                 if (!word.isEmpty())
@@ -142,34 +145,34 @@ final class ProxyFileReader
         }
         catch (IllegalArgumentException e)
         {
-            throw error(e.getMessage());
+            throw error(String.valueOf(e.getMessage()));
         }
     }
 
     private void peers(List<Entry> entries, SleConfig.Builder b)
     {
-        String id = null;
-        String password = null;
-        String mode = null;
+        @Nullable String id = null;
+        @Nullable String password = null;
+        @Nullable String mode = null;
         for (Entry e : entries)
         {
             switch (e.key() == null ? "" : e.key())
             {
             case "ID" -> {
                 peer(id, password, mode, b);
-                id = e.value();
+                id = text(e);
                 password = null;
                 mode = null;
             }
-            case "PASSWORD" -> password = e.value();
-            case "AUTHENTICATION_MODE" -> mode = e.value();
+            case "PASSWORD" -> password = text(e);
+            case "AUTHENTICATION_MODE" -> mode = text(e);
             default -> throw error("unexpected in REMOTE_PEERS: " + e);
             }
         }
         peer(id, password, mode, b);
     }
 
-    private void peer(String id, String password, String mode, SleConfig.Builder b)
+    private void peer(@Nullable String id, @Nullable String password, @Nullable String mode, SleConfig.Builder b)
     {
         if (id == null)
         {
@@ -184,7 +187,7 @@ final class ProxyFileReader
 
     private void ports(List<Entry> entries, SleConfig.Builder b)
     {
-        String name = null;
+        @Nullable String name = null;
         List<ResponderPort.Address> addresses = new ArrayList<>();
         Duration heartbeat = ResponderPort.DEFAULT_HEARTBEAT;
         int deadFactor = ResponderPort.DEFAULT_DEAD_FACTOR;
@@ -194,23 +197,24 @@ final class ProxyFileReader
             {
             case "PORT_NAME" -> {
                 port(name, addresses, heartbeat, deadFactor, b);
-                name = e.value();
+                name = text(e);
                 addresses = new ArrayList<>();
                 heartbeat = ResponderPort.DEFAULT_HEARTBEAT;
                 deadFactor = ResponderPort.DEFAULT_DEAD_FACTOR;
             }
-            case "PORT_HEARTBEAT_TIMER" -> heartbeat = Duration.ofSeconds(Long.parseLong(e.value()));
-            case "PORT_DEAD_FACTOR" -> deadFactor = Integer.parseInt(e.value());
+            case "PORT_HEARTBEAT_TIMER" -> heartbeat = Duration.ofSeconds(Long.parseLong(text(e)));
+            case "PORT_DEAD_FACTOR" -> deadFactor = Integer.parseInt(text(e));
             case "IP_ADDRESS" -> {
-                if (e.block() == null)
+                List<Entry> list = e.block();
+                if (list == null)
                 {
-                    addresses.add(ResponderPort.Address.parse(e.value()));
+                    addresses.add(ResponderPort.Address.parse(text(e)));
                 }
                 else
                 {
-                    for (Entry a : e.block())
+                    for (Entry a : list)
                     {
-                        addresses.add(ResponderPort.Address.parse(a.value()));
+                        addresses.add(ResponderPort.Address.parse(text(a)));
                     }
                 }
             }
@@ -223,7 +227,7 @@ final class ProxyFileReader
         port(name, addresses, heartbeat, deadFactor, b);
     }
 
-    private static void port(String name, List<ResponderPort.Address> addresses, Duration heartbeat, int deadFactor,
+    private static void port(@Nullable String name, List<ResponderPort.Address> addresses, Duration heartbeat, int deadFactor,
             SleConfig.Builder b)
     {
         if (name != null)
@@ -232,7 +236,7 @@ final class ProxyFileReader
         }
     }
 
-    private static String value(List<Entry> entries, String key)
+    private static @Nullable String value(List<Entry> entries, String key)
     {
         return entries.stream().filter(e -> key.equals(e.key()) && e.value() != null).map(Entry::value).findFirst()
                 .orElse(null);
@@ -242,6 +246,16 @@ final class ProxyFileReader
     {
         return entries.stream().filter(e -> key.equals(e.key()) && e.block() != null).map(Entry::block).findFirst()
                 .orElse(List.of());
+    }
+
+    private String text(Entry e)
+    {
+        String v = e.value();
+        if (v == null)
+        {
+            throw error((e.key() == null ? "a value" : e.key()) + " needs a value, not a list");
+        }
+        return v;
     }
 
     private IllegalArgumentException error(String message)

@@ -63,6 +63,8 @@ public sealed interface CltuEvent
     }
 
     /**
+     * The answer to SCHEDULE-STATUS-REPORT.
+     *
      * @param lastProcessed the CLTU processed last, empty if none yet
      * @param lastProcessedStatus its status
      * @param lastRadiated the CLTU radiated last, empty if none yet

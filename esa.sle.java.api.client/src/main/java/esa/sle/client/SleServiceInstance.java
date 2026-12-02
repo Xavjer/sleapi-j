@@ -33,6 +33,8 @@ import ccsds.sle.api.isle.it.SLE_UnbindReason;
 import ccsds.sle.api.isle.iutl.ISLE_SII;
 import ccsds.sle.api.isle.iutl.ISLE_UtilFactory;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * A service instance of the user side: the operations and events every service has. Operations
  * return futures that complete with the provider's positive return and fail with
@@ -168,7 +170,7 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
 
         @SuppressWarnings("unchecked")
         @Override
-        public <T extends IUnknown> T queryInterface(Class<T> iid)
+        public <T extends IUnknown> @Nullable T queryInterface(Class<T> iid)
         {
             return iid == ISLE_ServiceInform.class || iid == IUnknown.class ? (T) this : null;
         }
@@ -401,7 +403,7 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
     {
         // the API starts counting again after any UNBIND return and after a rejected BIND
         if (ret.getOperationType() == SLE_OpType.sleOT_unbind
-            || ret.getOperationType() == SLE_OpType.sleOT_bind && ret.getResult() != SLE_Result.sleRES_positive)
+            || (ret.getOperationType() == SLE_OpType.sleOT_bind && ret.getResult() != SLE_Result.sleRES_positive))
         {
             restartCounting();
         }
@@ -435,9 +437,10 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
     private void associationEnded(String how, String detail)
     {
         restartCounting();
-        for (Pending<?> entry : this.pending)
+        List<Pending<?>> ended = List.copyOf(this.pending);
+        this.pending.removeAll(ended);
+        for (Pending<?> entry : ended)
         {
-            this.pending.remove(entry);
             entry.future().completeExceptionally(new SleException(entry.invoked().getOperationType().toString(),
                                                                   how + " (" + detail + ")"));
         }

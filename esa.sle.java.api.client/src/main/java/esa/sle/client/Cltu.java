@@ -16,6 +16,7 @@ import org.jspecify.annotations.Nullable;
  * @param notifyRadiation whether the provider reports the radiation of this CLTU with
  *            {@link CltuEvent.Radiated}
  */
+@SuppressWarnings("ArrayRecordComponent") // copied in and out, compared by content
 public record Cltu(byte[] data, @Nullable Instant earliestRadiation, @Nullable Instant latestRadiation, Duration delay,
         boolean notifyRadiation)
 {

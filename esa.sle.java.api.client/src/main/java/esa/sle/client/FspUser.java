@@ -208,17 +208,17 @@ public final class FspUser extends SleServiceInstance
         }
         synchronized (this.numbering)
         {
-            if (ret.queryInterface(IFSP_TransferData.class) instanceof IFSP_TransferData td)
+            switch (ret.getOperationType())
             {
-                this.nextPacketId = td.getExpectedPacketId();
+            case sleOT_transferData -> this.nextPacketId = ret.queryInterface(IFSP_TransferData.class)
+                    .getExpectedPacketId();
+            case sleOT_invokeDirective -> this.nextDirectiveId = ret.queryInterface(IFSP_InvokeDirective.class)
+                    .getExpectedDirectiveId();
+            case sleOT_throwEvent -> this.nextEventInvocationId = ret.queryInterface(IFSP_ThrowEvent.class)
+                    .getExpectedEventInvocationId();
+            default -> {
+                // nothing numbered
             }
-            else if (ret.queryInterface(IFSP_InvokeDirective.class) instanceof IFSP_InvokeDirective id)
-            {
-                this.nextDirectiveId = id.getExpectedDirectiveId();
-            }
-            else if (ret.queryInterface(IFSP_ThrowEvent.class) instanceof IFSP_ThrowEvent te)
-            {
-                this.nextEventInvocationId = te.getExpectedEventInvocationId();
             }
         }
     }
@@ -241,20 +241,22 @@ public final class FspUser extends SleServiceInstance
     {
         if (ret.getDiagnosticType() == SLE_DiagnosticType.sleDT_specificDiagnostics)
         {
-            switch (ret.getOperationType())
+            @Nullable String specific = switch (ret.getOperationType())
             {
-            case sleOT_start:
-                return String.valueOf(ret.queryInterface(IFSP_Start.class).getStartDiagnostic());
-            case sleOT_transferData:
-                return String.valueOf(ret.queryInterface(IFSP_TransferData.class).getTransferDataDiagnostic());
-            case sleOT_invokeDirective:
-                return String.valueOf(ret.queryInterface(IFSP_InvokeDirective.class).getInvokeDirectiveDiagnostic());
-            case sleOT_throwEvent:
-                return String.valueOf(ret.queryInterface(IFSP_ThrowEvent.class).getThrowEventDiagnostic());
-            case sleOT_getParameter:
-                return String.valueOf(ret.queryInterface(IFSP_GetParameter.class).getGetParameterDiagnostic());
-            default:
-                break;
+            case sleOT_start -> String.valueOf(ret.queryInterface(IFSP_Start.class).getStartDiagnostic());
+            case sleOT_transferData -> String.valueOf(ret.queryInterface(IFSP_TransferData.class)
+                    .getTransferDataDiagnostic());
+            case sleOT_invokeDirective -> String.valueOf(ret.queryInterface(IFSP_InvokeDirective.class)
+                    .getInvokeDirectiveDiagnostic());
+            case sleOT_throwEvent -> String.valueOf(ret.queryInterface(IFSP_ThrowEvent.class)
+                    .getThrowEventDiagnostic());
+            case sleOT_getParameter -> String.valueOf(ret.queryInterface(IFSP_GetParameter.class)
+                    .getGetParameterDiagnostic());
+            default -> null;
+            };
+            if (specific != null)
+            {
+                return specific;
             }
         }
         return super.diagnostic(ret);

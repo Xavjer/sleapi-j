@@ -55,7 +55,7 @@ public final class RcfUser extends ReturnUser<Frame>
         IRCF_TransferData td = op.queryInterface(IRCF_TransferData.class);
         boolean global = td.getAntennaIdFormat() == RCF_AntennaIdFormat.rcfAF_global;
         return new Frame(CdsTimes.toInstant(td.getEarthReceiveTime()),
-                         antenna(global, global ? td.getAntennaIdGFString() : null, td.getAntennaIdLF()),
+                         global ? td.getAntennaIdGFString() : localAntenna(td.getAntennaIdLF()),
                          td.getDataLinkContinuity(), Frame.Quality.GOOD, td.getData(), td.getPrivateAnnotation());
     }
 

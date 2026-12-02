@@ -109,6 +109,8 @@ public sealed interface FspEvent
     }
 
     /**
+     * The answer to SCHEDULE-STATUS-REPORT.
+     *
      * @param lastProcessed the packet processed last, empty if none yet
      * @param lastCompleted the packet completed (radiated or acknowledged) last, empty if none yet
      */

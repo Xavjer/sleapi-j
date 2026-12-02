@@ -71,6 +71,7 @@ public final class CltuProvider extends ProviderInstance
     }
 
     /** A CLTU as the user sent it, after the sequence and buffer checks. */
+    @SuppressWarnings("ArrayRecordComponent") // copied in and out, compared by content
     public record ReceivedCltu(long id, byte[] data, @Nullable Instant earliestRadiation, @Nullable Instant latestRadiation,
             Duration delay, boolean notifyRadiation)
     {

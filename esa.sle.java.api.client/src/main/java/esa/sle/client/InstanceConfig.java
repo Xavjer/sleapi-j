@@ -92,17 +92,17 @@ public record InstanceConfig(String sii, @Nullable String peer, @Nullable String
     {
         private final String sii;
 
-        private String peer;
+        private @Nullable String peer;
 
-        private String responderPort;
+        private @Nullable String responderPort;
 
         private int version = 5;
 
         private Duration returnTimeout = Duration.ofSeconds(30);
 
-        private Instant provisionStart;
+        private @Nullable Instant provisionStart;
 
-        private Instant provisionStop;
+        private @Nullable Instant provisionStop;
 
         private Builder(String sii)
         {

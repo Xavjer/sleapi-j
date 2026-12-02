@@ -191,18 +191,20 @@ public final class CltuUser extends SleServiceInstance
         {
             try
             {
-                switch (ret.getOperationType())
+                @Nullable String specific = switch (ret.getOperationType())
                 {
-                case sleOT_start:
-                    return String.valueOf(ret.queryInterface(ICLTU_Start.class).getStartDiagnostic());
-                case sleOT_transferData:
-                    return String.valueOf(ret.queryInterface(ICLTU_TransferData.class).getTransferDataDiagnostic());
-                case sleOT_throwEvent:
-                    return String.valueOf(ret.queryInterface(ICLTU_ThrowEvent.class).getThrowEventDiagnostic());
-                case sleOT_getParameter:
-                    return String.valueOf(ret.queryInterface(ICLTU_GetParameter.class).getGetParameterDiagnostic());
-                default:
-                    break;
+                case sleOT_start -> String.valueOf(ret.queryInterface(ICLTU_Start.class).getStartDiagnostic());
+                case sleOT_transferData -> String.valueOf(ret.queryInterface(ICLTU_TransferData.class)
+                        .getTransferDataDiagnostic());
+                case sleOT_throwEvent -> String.valueOf(ret.queryInterface(ICLTU_ThrowEvent.class)
+                        .getThrowEventDiagnostic());
+                case sleOT_getParameter -> String.valueOf(ret.queryInterface(ICLTU_GetParameter.class)
+                        .getGetParameterDiagnostic());
+                default -> null;
+                };
+                if (specific != null)
+                {
+                    return specific;
                 }
             }
             catch (SleApiException e)

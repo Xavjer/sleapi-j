@@ -6,6 +6,7 @@ package esa.sle.client;
  * @param invocationId the event invocation identification, in sequence from 0
  * @param eventId what the user wants to happen, agreed with the provider
  */
+@SuppressWarnings("ArrayRecordComponent") // copied in and out, compared by content
 public record ThrownEvent(long invocationId, int eventId, byte[] qualifier)
 {
     public ThrownEvent

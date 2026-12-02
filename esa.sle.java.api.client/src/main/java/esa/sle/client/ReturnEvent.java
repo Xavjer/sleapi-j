@@ -37,6 +37,8 @@ public sealed interface ReturnEvent
     }
 
     /**
+     * The answer to SCHEDULE-STATUS-REPORT.
+     *
      * @param frames frames delivered (RAF, RCF) or processed (ROCF)
      * @param errorFreeFrames RAF only: error free frames delivered
      * @param controlWords ROCF only: control words delivered

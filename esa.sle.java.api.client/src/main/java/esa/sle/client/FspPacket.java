@@ -20,6 +20,7 @@ import org.jspecify.annotations.Nullable;
  * @param delay minimum gap after the previous packet (microsecond resolution)
  * @param notifications which stages the provider reports with {@link FspEvent}s
  */
+@SuppressWarnings("ArrayRecordComponent") // copied in and out, compared by content
 public record FspPacket(byte[] data, TransmissionMode mode, OptionalInt mapId, boolean blocking,
         @Nullable Instant earliestProduction, @Nullable Instant latestProduction, Duration delay, Set<Notification> notifications)
 {

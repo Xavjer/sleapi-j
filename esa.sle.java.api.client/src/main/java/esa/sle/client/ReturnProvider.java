@@ -262,8 +262,19 @@ public abstract sealed class ReturnProvider<D, S> extends ProviderInstance permi
     /** The codes of the START diagnostics are the same in the three services, as far as they go. */
     static int startDiagnosticCode(StartRejection r, int highest)
     {
-        int code = r.ordinal();
-        return code <= highest ? code : StartRejection.UNABLE_TO_COMPLY.ordinal();
+        int code = switch (r)
+        {
+        case OUT_OF_SERVICE -> 0;
+        case UNABLE_TO_COMPLY -> 1;
+        case INVALID_START_TIME -> 2;
+        case INVALID_STOP_TIME -> 3;
+        case MISSING_TIME_VALUE -> 4;
+        case INVALID_GVCID -> 5;
+        case INVALID_CONTROL_WORD_TYPE -> 6;
+        case INVALID_TC_VCID -> 7;
+        case INVALID_UPDATE_MODE -> 8;
+        };
+        return code <= highest ? code : 1;
     }
 
     private long generation()
