@@ -17,7 +17,7 @@ import aQute.bnd.gradle.BundleTaskExtension;
  */
 public final class OsgiBundlePlugin implements Plugin<Project>
 {
-    /** Packages of this repository; bundles that require ours get them through Require-Bundle. */
+    /** Packages of this repository; bundles get them through Require-Bundle or contain them. */
     static final List<String> OWN_PACKAGES = List.of("esa.sle.*", "ccsds.sle.*", "isp1.*");
 
     @Override
@@ -39,14 +39,16 @@ public final class OsgiBundlePlugin implements Plugin<Project>
                 lines.add("-exportcontents: " + bundle.getExports()
                         .get()
                         .stream()
-                        .map(p -> p + ";version=" + version)
+                        .map(p -> p.startsWith("!") ? p : p + ";version=" + version)
                         .collect(Collectors.joining(",")));
             }
+            // as in 5.1.8: own packages are wired through Require-Bundle, never imported (not even the
+            // bundle's own exports, which bnd would otherwise make substitutable)
             List<String> notImported = new ArrayList<>(bundle.getNotImported().get());
+            notImported.addAll(OWN_PACKAGES);
             if (!bundle.getRequiredBundles().get().isEmpty())
             {
                 lines.add("Require-Bundle: " + String.join(",", bundle.getRequiredBundles().get()));
-                notImported.addAll(OWN_PACKAGES);
             }
             List<String> imports = new ArrayList<>();
             notImported.forEach(p -> imports.add("!" + p));
@@ -56,6 +58,9 @@ public final class OsgiBundlePlugin implements Plugin<Project>
             // reproducible jars: no time stamps, no tool headers
             lines.add("-noextraheaders: true");
             lines.add("-reproducible: true");
+            lines.add("-removeheaders: Private-Package");
+            // frameworks before OSGi R7 (5.1.8 named Equinox 3.10) do not resolve imports of java.*
+            lines.add("-noimportjava: true");
             return String.join("\n", lines);
         });
 

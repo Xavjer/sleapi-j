@@ -61,7 +61,8 @@ tasks.jar {
 
 osgiBundle {
     name = "SLEJAVA"
-    exports = listOf("ccsds.*", "esa.sle.impl.*", "isp1.*")
+    // esa.sle.impl.ifs.asn1 holds only the ASN.1 modules (resources); 5.1.8 does not export it
+    exports = listOf("!esa.sle.impl.ifs.asn1", "ccsds.*", "esa.sle.impl.*", "isp1.*")
     notImported = listOf("com.beanit.*")
     instructions = listOf("Bundle-ClassPath: .,lib/jasn1.jar")
 }
