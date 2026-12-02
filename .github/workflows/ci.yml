@@ -1,4 +1,4 @@
-# Trial branch for P2.2: OpenRewrite dry run, the patch is printed as @@PATCH lines (base64 of gzip).
+# Trial branch for P2.2: every javac lint warning of the shipped projects (not for merging).
 name: ci
 
 on:
@@ -15,24 +15,16 @@ permissions:
   contents: read
 
 jobs:
-  rewrite:
-    name: OpenRewrite UpgradeToJava25 (dry run)
+  lint:
+    name: javac -Xlint:all
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/gradle
         with:
           module-cache: 'false'
-      - name: Dry run
+      - name: Compile
         run: >
-          ./gradlew rewriteDryRun --init-script .github/rewrite/rewrite.init.gradle.kts
-          --dependency-verification=off --no-configuration-cache --stacktrace
-      - name: Print patch
-        if: always()
-        run: |
-          find . -name 'rewrite.patch' -path '*/reports/*' | head
-          p=$(find . -name 'rewrite.patch' -path '*/reports/*' | head -1)
-          [ -n "$p" ] || exit 0
-          wc -l "$p"; grep -c '^diff --git' "$p" || true
-          gzip -c "$p" | base64 -w 3000 | awk '{ print "@@PATCH " NR " " $0 }'
+          ./gradlew compileJava compileTestJava --no-build-cache --rerun-tasks --stacktrace
+          -x :verification:compileJava -x :verification:compileTestJava -x :verification:compileJslePeerJava

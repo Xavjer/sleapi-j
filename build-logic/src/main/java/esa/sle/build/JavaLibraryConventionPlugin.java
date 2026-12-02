@@ -42,6 +42,7 @@ public final class JavaLibraryConventionPlugin implements Plugin<Project>
         project.getTasks().withType(JavaCompile.class).configureEach(compile -> {
             compile.getOptions().getRelease().set(JAVA);
             compile.getOptions().setEncoding("UTF-8");
+            compile.getOptions().getCompilerArgs().addAll(List.of("-Xlint:all", "-Xmaxwarns", "100000"));
         });
 
         project.getTasks().withType(AbstractArchiveTask.class).configureEach(archive -> {
