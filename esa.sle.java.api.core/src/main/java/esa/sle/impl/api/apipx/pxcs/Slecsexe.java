@@ -1,8 +1,8 @@
 package esa.sle.impl.api.apipx.pxcs;
 
 import java.util.concurrent.Semaphore;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import esa.sle.impl.api.apiut.EE_SLE_LibraryInstance;
@@ -11,7 +11,7 @@ public class Slecsexe
 {
     private static boolean verbose = false;
 
-    private static final Logger LOG = Logger.getLogger(Slecsexe.class.getName());
+    private static final Logger LOG = System.getLogger(Slecsexe.class.getName());
 
     private static HRESULT comServer(String configFilePath)
     {
@@ -47,7 +47,7 @@ public class Slecsexe
         }
         catch (InterruptedException e)
         {
-            LOG.log(Level.FINE, "InterruptedException ", e);
+            LOG.log(Level.DEBUG, "InterruptedException ", e);
         }
 
         return res;

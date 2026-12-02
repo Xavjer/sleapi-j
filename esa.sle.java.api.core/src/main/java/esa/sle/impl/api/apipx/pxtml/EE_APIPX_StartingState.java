@@ -1,8 +1,8 @@
 package esa.sle.impl.api.apipx.pxtml;
 
 import java.util.Arrays;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.it.SLE_TraceLevel;
 import esa.sle.impl.api.apipx.pxdb.EE_APIPX_TMLData;
@@ -14,7 +14,7 @@ import esa.sle.impl.ifs.time.EE_Duration;
 
 public class EE_APIPX_StartingState implements ITMLState
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_StartingState.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_StartingState.class.getName());
 
     private static byte[] CIProtocolID = { 'I', 'S', 'P', '1' };
 
@@ -38,9 +38,9 @@ public class EE_APIPX_StartingState implements ITMLState
     @Override
     public void tcpConnectCnf()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpConnectCnf invoked");
+            LOG.log(Level.TRACE, "tcpConnectCnf invoked");
         }
 
         if (this.channel instanceof EE_APIPX_InitiatingChannel)
@@ -69,9 +69,9 @@ public class EE_APIPX_StartingState implements ITMLState
     {
         if (this.channel instanceof EE_APIPX_InitiatingChannel)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("tcpDataInd invoked - Initiating Channel");
+                LOG.log(Level.TRACE, "tcpDataInd invoked - Initiating Channel");
             }
 
             // TCP.ABORTreq
@@ -83,16 +83,16 @@ public class EE_APIPX_StartingState implements ITMLState
         }
         else if (this.channel instanceof EE_APIPX_RespondingChannel)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("tcpDataInd invoked - Responding Channel");
+                LOG.log(Level.TRACE, "tcpDataInd invoked - Responding Channel");
             }
 
             if (msg instanceof EE_APIPX_CtxMessage)
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("tcpDataInd invoked - Responding Channel Context Message Received");
+                    LOG.log(Level.TRACE, "tcpDataInd invoked - Responding Channel Context Message Received");
                 }
 
                 // A context message has been received
@@ -150,7 +150,7 @@ public class EE_APIPX_StartingState implements ITMLState
                 	if((((EE_APIPX_CtxMessage) msg).getDeadFactor() >= mindf && ((EE_APIPX_CtxMessage) msg)
                             .getDeadFactor() <= maxdf) == false)
                 	{
-                		LOG.severe("Dead factor out of range. Min: " + mindf + " received: " + 
+                		LOG.log(Level.ERROR, "Dead factor out of range. Min: " + mindf + " received: " + 
                 				((EE_APIPX_CtxMessage) msg).getDeadFactor() + 
                 				" max: " + maxdf);
                 	}
@@ -158,7 +158,7 @@ public class EE_APIPX_StartingState implements ITMLState
                 	// SLEAPIJ-15
                 	if(((((EE_APIPX_CtxMessage) msg).getHbtDuration() >= minhbt && ((EE_APIPX_CtxMessage) msg)
                             .getHbtDuration() <= maxhbt)) == false) {
-                		LOG.severe("Heartbeat duration out of range. Min: " + minhbt + " received: " +
+                		LOG.log(Level.ERROR, "Heartbeat duration out of range. Min: " + minhbt + " received: " +
                 				((EE_APIPX_CtxMessage) msg).getHbtDuration() + 
                 				" max: " + maxhbt);
                 	}
@@ -173,9 +173,9 @@ public class EE_APIPX_StartingState implements ITMLState
             }
             else
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("tcpDataInd invoked - Responding Channel NO Context Message Received!");
+                    LOG.log(Level.TRACE, "tcpDataInd invoked - Responding Channel NO Context Message Received!");
                 }
 
                 this.channel.stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_TMS);
@@ -196,9 +196,9 @@ public class EE_APIPX_StartingState implements ITMLState
     @Override
     public void tcpDisconnectInd()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpDisconnectInd invoked");
+            LOG.log(Level.TRACE, "tcpDisconnectInd invoked");
         }
 
         if (this.channel instanceof EE_APIPX_RespondingChannel)
@@ -231,9 +231,9 @@ public class EE_APIPX_StartingState implements ITMLState
     @Override
     public void tcpUrgentDataInd()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpUrgentDataInd invoked");
+            LOG.log(Level.TRACE, "tcpUrgentDataInd invoked");
         }
 
         if (this.channel instanceof EE_APIPX_RespondingChannel)
@@ -254,9 +254,9 @@ public class EE_APIPX_StartingState implements ITMLState
     @Override
     public void hlResetReq()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("hlResetReq invoked");
+            LOG.log(Level.TRACE, "hlResetReq invoked");
         }
 
         if (this.channel instanceof EE_APIPX_InitiatingChannel)
@@ -275,9 +275,9 @@ public class EE_APIPX_StartingState implements ITMLState
     @Override
     public void tcpAbortInd()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpAbortInd invoked");
+            LOG.log(Level.TRACE, "tcpAbortInd invoked");
         }
 
         if (this.channel instanceof EE_APIPX_InitiatingChannel)
@@ -297,9 +297,9 @@ public class EE_APIPX_StartingState implements ITMLState
     @Override
     public void tcpTimeOut()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpTimeOut invoked");
+            LOG.log(Level.TRACE, "tcpTimeOut invoked");
         }
 
         if (this.channel instanceof EE_APIPX_InitiatingChannel)
@@ -321,9 +321,9 @@ public class EE_APIPX_StartingState implements ITMLState
     @Override
     public void tcpError(int code, boolean traceAlso, String[] param)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpError invoked");
+            LOG.log(Level.TRACE, "tcpError invoked");
         }
         this.channel.logError(code, traceAlso, param);
         if (this.channel instanceof EE_APIPX_InitiatingChannel)
@@ -344,9 +344,9 @@ public class EE_APIPX_StartingState implements ITMLState
     @Override
     public void tmsTimeout()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tmsTimeout invoked");
+            LOG.log(Level.TRACE, "tmsTimeout invoked");
         }
 
         if (this.channel instanceof EE_APIPX_RespondingChannel)

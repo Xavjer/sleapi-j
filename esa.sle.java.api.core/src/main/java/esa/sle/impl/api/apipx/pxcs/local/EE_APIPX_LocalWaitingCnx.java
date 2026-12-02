@@ -8,15 +8,15 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import esa.sle.impl.api.apipx.pxcs.EE_APIPX_Link;
 
 public class EE_APIPX_LocalWaitingCnx
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_LocalWaitingCnx.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_LocalWaitingCnx.class.getName());
 
     private final String ipcAddress;
 
@@ -88,7 +88,7 @@ public class EE_APIPX_LocalWaitingCnx
         }
         catch (IOException e)
         {
-            LOG.log(Level.SEVERE, "Cannot create and bind the server socket: " + e.getMessage(), e);
+            LOG.log(Level.ERROR, "Cannot create and bind the server socket: " + e.getMessage(), e);
             return HRESULT.E_FAIL;
         }
 
@@ -107,7 +107,7 @@ public class EE_APIPX_LocalWaitingCnx
         {
             if (this.connAccTh.isRunning)
             {
-                LOG.log(Level.SEVERE, "Cannot accept connection: " + e.getMessage(), e);
+                LOG.log(Level.ERROR, "Cannot accept connection: " + e.getMessage(), e);
             }
             return HRESULT.E_FAIL;
         }

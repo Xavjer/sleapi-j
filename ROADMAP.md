@@ -268,8 +268,9 @@ Purpose: a normal library build, with zero behaviour change.
   *Progress:* F10 fixed first, because it made CI fail at random once the verification tests ran in every build.
   *Done as:* one commit per finding (F1 to F18, the last three found on the way), merged together in one pull request so CI ran the harness once for the whole set. Each commit has its test; every golden change was reviewed line by line, with a script that accepts only the lines a finding explains. Interop with jsle stays green; it now gets further than before and shows one more jsle defect (J5).
 
-- [ ] **P3.1 Logging** (M)
+- [x] **P3.1 Logging** (M)
   `java.util.logging` to `System.Logger` (no dependency, works with SLF4J/Logback through the JDK bridge). Remove `System.out/err` from core. Default `ISLE_Reporter` that writes to `System.Logger`, so applications no longer have to implement one.
+  *Done as:* 79 classes of core, si.config and osgi moved by a script (`Level` FINEST and FINER to TRACE, FINE to DEBUG, SEVERE to ERROR; INFO and WARNING unchanged). With the default `java.util.logging` backend the output stays the same: TRACE arrives there as FINER, DEBUG as FINE, and the bridge finds the calling class and method, so the harness transcripts, which contain the INFO and SEVERE lines, are unchanged (checked on `control-v2/raf5`). The two `java.util.logging` formatters stay: they configure the backend (osgi) and the harness console. `ESLE_LoggingReporter` is used when the application passes no reporter (`ESLE_APIBuilder`, `ESLE_Builder`). `System.out/err` remain only in the two command line programs (`Slecsexe`, `Sledflexe`) and their stub reporter and trace, where the console is the interface; no code path of an application writes to it.
 
 - [ ] **P3.2 Threads and timers** (L)
   The 9 `Thread` subclasses become `Runnable` tasks on named thread factories (`Thread.ofPlatform().name(...)`), `java.util.Timer` becomes a `ScheduledExecutorService`, clean interrupt and shutdown handling. Option for virtual threads where a thread mostly blocks on sockets.
@@ -471,3 +472,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | P3.0 (F9) | Channels released after abort and release, daemon timers: the JVM exits |
 | 2026-12-02 | P3.0 (F8, F18) | Left-over sequence counts rejected instead of blocking; FSP capability change carries its FOP alert |
 | 2026-12-02 | P3.0 (F5) | Status reports count the frames and OCFs delivered |
+| 2026-12-02 | P3.1 | `System.Logger` instead of `java.util.logging`; default reporter `ESLE_LoggingReporter` |

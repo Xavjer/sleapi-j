@@ -9,8 +9,8 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.it.SLE_AppRole;
@@ -36,7 +36,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
 public class EE_APIPX_Database extends EE_Database
 {
 
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_Database.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_Database.class.getName());
 
     private EE_APIPX_LocalApplData eeLocalApplData;
 
@@ -177,9 +177,9 @@ public class EE_APIPX_Database extends EE_Database
             else if (getVal == EEGEN_TokenTypes.eeGEN_TTeolist)
             {
                 errFound = true;
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("unexpectedly encountered an end of list token.");
+                    LOG.log(Level.TRACE, "unexpectedly encountered an end of list token.");
                 }
                 setCurrentError("unexpectedly encountered an end of list token.");
                 break;
@@ -271,9 +271,9 @@ public class EE_APIPX_Database extends EE_Database
         }
         else
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("errFound " + errFound);
+                LOG.log(Level.TRACE, "errFound " + errFound);
             }
             oss += getCurrentError();
             diagnostic.setReference(oss);

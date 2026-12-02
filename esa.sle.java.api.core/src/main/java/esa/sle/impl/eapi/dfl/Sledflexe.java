@@ -1,7 +1,7 @@
 package esa.sle.impl.eapi.dfl;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -22,7 +22,7 @@ public class Sledflexe
 {
     static EE_CondVar eecondVar = new EE_CondVar();
 
-    private static final Logger LOG = Logger.getLogger(Sledflexe.class.getName());
+    private static final Logger LOG = System.getLogger(Sledflexe.class.getName());
 
 
     public static void main(String[] args)
@@ -223,7 +223,7 @@ public class Sledflexe
         }
         catch (InterruptedException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         eecondVar.unlock();
 

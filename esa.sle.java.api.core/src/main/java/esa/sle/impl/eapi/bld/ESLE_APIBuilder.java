@@ -232,6 +232,8 @@ public class ESLE_APIBuilder
      * EE_APIPX_ProxyCreator::EE_createProxy ISLE_ProxyAdmin::Configure
      * ISLE_SEAdmin::QueryInterface ISLE_SEAdmin::Configure
      * ISLE_SEAdmin::AddProxy
+     * <p>
+     * {@code preporter} may be null: the API then reports to {@link ESLE_LoggingReporter}.
      */
     public HRESULT initialise(final String SEconfigFilePath,
                               final String proxyConfigFilePath,
@@ -246,7 +248,8 @@ public class ESLE_APIBuilder
             return HRESULT.SLE_E_STATE;
         }
         this.pxConfigFilePath = proxyConfigFilePath;
-        this.pReporter = preporter;
+        // without a reporter of the application, messages go to System.Logger (P3.1)
+        this.pReporter = preporter != null ? preporter : new ESLE_LoggingReporter();
         this.pTimeSource = ptimeSource;
 
         // setting the pUtilFactory

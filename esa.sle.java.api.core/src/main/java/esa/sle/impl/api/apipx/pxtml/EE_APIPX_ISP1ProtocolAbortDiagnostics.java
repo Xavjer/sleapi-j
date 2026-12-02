@@ -1,7 +1,7 @@
 package esa.sle.impl.api.apipx.pxtml;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.SleApiException;
 import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_ISP1ProtocolAbortOriginator;
@@ -9,7 +9,7 @@ import esa.sle.impl.ifs.gen.EE_IntegralEncoder;
 
 public class EE_APIPX_ISP1ProtocolAbortDiagnostics
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_ISP1ProtocolAbortDiagnostics.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_ISP1ProtocolAbortDiagnostics.class.getName());
 
     private static final int length = 9;
 
@@ -70,7 +70,7 @@ public class EE_APIPX_ISP1ProtocolAbortDiagnostics
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
 
         }
         return diag;

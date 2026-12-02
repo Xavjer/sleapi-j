@@ -5,8 +5,8 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.SleApiException;
 import ccsds.sle.api.isle.iutl.ISLE_Time;
@@ -16,7 +16,7 @@ import esa.sle.sicf.si.descriptors.SIDescriptor;
 public class Parser
 {
 
-    private static final Logger LOG = Logger.getLogger(Parser.class.getName());
+    private static final Logger LOG = System.getLogger(Parser.class.getName());
 
     private final ServiceInstanceContainer siContainer;
 
@@ -46,15 +46,15 @@ public class Parser
         }
         catch (FileNotFoundException e)
         {
-            LOG.log(Level.FINE, "FileNotFoundException ", e);
+            LOG.log(Level.DEBUG, "FileNotFoundException ", e);
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
         }
         finally
         {
@@ -64,7 +64,7 @@ public class Parser
             }
             catch (IOException e)
             {
-                LOG.log(Level.FINE, "IOException ", e);
+                LOG.log(Level.DEBUG, "IOException ", e);
             }
         }
     }
@@ -98,7 +98,7 @@ public class Parser
             }
             catch (SleApiException e)
             {
-                LOG.log(Level.FINE, "SleApiException ", e);
+                LOG.log(Level.DEBUG, "SleApiException ", e);
             }
             this.siContainer.setCreationDate(creationDate);
         }

@@ -6,8 +6,8 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -33,7 +33,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
 
 public class EE_DCW_DownCallWrapper implements IDCW_EventQueue, IDCW_SIFactory, IDCW_Admin, ISLE_TraceControl
 {
-    private static final Logger LOG = Logger.getLogger(EE_DCW_DownCallWrapper.class.getName());
+    private static final Logger LOG = System.getLogger(EE_DCW_DownCallWrapper.class.getName());
 
     private ISLE_Reporter pReporter;
 
@@ -348,7 +348,7 @@ public class EE_DCW_DownCallWrapper implements IDCW_EventQueue, IDCW_SIFactory, 
                 }
                 catch (SleApiException e)
                 {
-                    LOG.log(Level.FINE, "SleApiException ", e);
+                    LOG.log(Level.DEBUG, "SleApiException ", e);
                     res = e.getHResult();
                 }
                 if (pAdmin != null)
@@ -438,7 +438,7 @@ public class EE_DCW_DownCallWrapper implements IDCW_EventQueue, IDCW_SIFactory, 
                         }
                         catch (SleApiException e)
                         {
-                            LOG.log(Level.FINE, "SleApiException ", e);
+                            LOG.log(Level.DEBUG, "SleApiException ", e);
                             res2 = e.getHResult();
                         }
                         if (res2 != HRESULT.S_OK)

@@ -1,7 +1,7 @@
 package esa.sle.osgi.impl;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.iapl.ISLE_Reporter;
 import ccsds.sle.api.isle.iscm.IUnknown;
@@ -12,7 +12,7 @@ import ccsds.sle.api.isle.iutl.ISLE_SII;
 
 public class ReporterPxy implements ISLE_Reporter, IUnknown
 {
-    static private Logger LOG = Logger.getLogger(ReporterPxy.class.getName());
+    static private Logger LOG = System.getLogger(ReporterPxy.class.getName());
 
     private ISLE_Reporter reporter;
 
@@ -56,9 +56,9 @@ public class ReporterPxy implements ISLE_Reporter, IUnknown
         }
         else
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("The reporter has not been set from the application");
+                LOG.log(Level.TRACE, "The reporter has not been set from the application");
             }
         }
     }
@@ -72,9 +72,9 @@ public class ReporterPxy implements ISLE_Reporter, IUnknown
         }
         else
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("The reporter has not been set from the application");
+                LOG.log(Level.TRACE, "The reporter has not been set from the application");
             }
         }
     }

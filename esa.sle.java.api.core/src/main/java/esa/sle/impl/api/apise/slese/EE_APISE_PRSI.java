@@ -8,8 +8,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -64,7 +64,7 @@ import esa.sle.impl.ifs.gen.EE_LogMsg;
  */
 public abstract class EE_APISE_PRSI extends EE_APISE_PSI
 {
-    private static final Logger LOG = Logger.getLogger(EE_APISE_PRSI.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APISE_PRSI.class.getName());
 
     /**
      * The information whether or not the data transfer is suspended.
@@ -139,9 +139,9 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
     protected void doProcessTimeout(Object timer, int invocationId)
     {
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("doProcessTimeout get in");
+            LOG.log(Level.TRACE, "doProcessTimeout get in");
         }
 
         if (!this.latencyTimer.equals(timer))
@@ -156,9 +156,9 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
             // the timer is re-started in the state-processing function
         }
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("doProcessTimeout get out");
+            LOG.log(Level.TRACE, "doProcessTimeout get out");
         }
     }
 
@@ -254,9 +254,9 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
         rc = HRESULT.S_OK;
 
         SLE_SIState state = getSIState();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Current state: " + state + "  originator: " + originator + "  event: " + event
+            LOG.log(Level.TRACE, "Current state: " + state + "  originator: " + originator + "  event: " + event
                        + "  poperation: " + poperation);
         }
         ISLE_ConfirmedOperation cop = null;
@@ -477,9 +477,9 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
      */
     private HRESULT processLatencyTimer()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("processLatencyTimer get in");
+            LOG.log(Level.TRACE, "processLatencyTimer get in");
         }
 
         if (this.bufferQueued)
@@ -499,9 +499,9 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
                                                // processPduTransmitted() is
                                                // called
 
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("processLatencyTimer out");
+                    LOG.log(Level.TRACE, "processLatencyTimer out");
                 }
 
                 return HRESULT.S_OK;
@@ -521,9 +521,9 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
         {
             this.bufferQueued = false;
         }
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("processLatencyTimer get out");
+            LOG.log(Level.TRACE, "processLatencyTimer get out");
         }
         return HRESULT.S_OK;
     }
@@ -713,27 +713,27 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
         if ((theDeliveryMode == SLE_DeliveryMode.sleDM_rtnTimelyOnline || theDeliveryMode == SLE_DeliveryMode.sleDM_rtnCompleteOnline)
             && this.transferBuffer.empty())
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("startLatencyTimer, the buffer is null");
+                LOG.log(Level.TRACE, "startLatencyTimer, the buffer is null");
             }
             startLatencyTimer();
         }
 
         this.transferBuffer.append(poperation);
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("this.transferBuffer.size(): " + this.transferBuffer.getSize());
+            LOG.log(Level.TRACE, "this.transferBuffer.size(): " + this.transferBuffer.getSize());
         }
 
         if (this.transferBuffer.full())
         {
             if (this.bufferQueued)
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("bufferQueued: " + this.bufferQueued);
+                    LOG.log(Level.TRACE, "bufferQueued: " + this.bufferQueued);
                 }
 
                 if (theDeliveryMode == SLE_DeliveryMode.sleDM_rtnTimelyOnline)
@@ -770,9 +770,9 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
             }
             else
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("bufferQueued: " + this.bufferQueued);
+                    LOG.log(Level.TRACE, "bufferQueued: " + this.bufferQueued);
                 }
                 if (theDeliveryMode == SLE_DeliveryMode.sleDM_rtnTimelyOnline
                     || theDeliveryMode == SLE_DeliveryMode.sleDM_rtnCompleteOnline)
@@ -825,7 +825,7 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
 
         EE_APISE_RSConfiguration rsc = (EE_APISE_RSConfiguration) getConfiguration();
@@ -841,7 +841,7 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
 
         // clear the 'buffer due' flag, as this (at least conceptually) belongs
@@ -862,9 +862,9 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
         // buffer can be sent to the proxy, to prevent from
         // problems within a MT environment:
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("transmitBuffer in");
+            LOG.log(Level.TRACE, "transmitBuffer in");
         }
 
         ISLE_TransferBuffer currentBuffer = this.transferBuffer;
@@ -886,9 +886,9 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
             this.notifyBuffer = currentBuffer;
         }
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("currentBuffer size " + currentBuffer.getSize());
+            LOG.log(Level.TRACE, "currentBuffer size " + currentBuffer.getSize());
         }
         HRESULT pxyRc = initiatePxyOpInv(currentBuffer, true); // reportTransmission
 
@@ -937,9 +937,9 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
             }
         }
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("transmitBuffer out");
+            LOG.log(Level.TRACE, "transmitBuffer out");
         }
 
         return pxyRc;
@@ -985,7 +985,7 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
  
         final boolean started = this.latencyTimer.start(latencyLimit, TimeUnit.SECONDS, this, 0);
         if(started == false) {
-        	LOG.log(Level.SEVERE, "RCF: Failed to start latency timer");
+        	LOG.log(Level.ERROR, "RCF: Failed to start latency timer");
         }
     }
 

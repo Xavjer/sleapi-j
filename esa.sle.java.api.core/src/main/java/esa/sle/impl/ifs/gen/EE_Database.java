@@ -10,8 +10,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -22,7 +22,7 @@ import ccsds.sle.api.isle.exception.SleApiException;
  */
 public class EE_Database
 {
-    static private Logger LOG = Logger.getLogger(EE_Database.class.getName());
+    static private Logger LOG = System.getLogger(EE_Database.class.getName());
 
     /**
      * This is set when the file is opened.
@@ -149,7 +149,7 @@ public class EE_Database
         }
         catch (UnsupportedEncodingException e)
         {
-            LOG.log(Level.FINE, "UnsupportedEncodingException ", e);
+            LOG.log(Level.DEBUG, "UnsupportedEncodingException ", e);
             return HRESULT.SLE_E_NOFILE;
         }
 
@@ -169,7 +169,7 @@ public class EE_Database
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
         }
     }
 
@@ -297,9 +297,9 @@ public class EE_Database
                             if (!parseName(nextLine, lname, curPos.getReference(), curPos))
                             {
                                 this.currentError = "name token not alphanumeric or *,or :, or _,or .";
-                                if (LOG.isLoggable(Level.FINEST))
+                                if (LOG.isLoggable(Level.TRACE))
                                 {
-                                    LOG.finest(this.currentError);
+                                    LOG.log(Level.TRACE, this.currentError);
                                 }
                                 return EEGEN_TokenTypes.eeGEN_TTinvalidFileFormat;
                             }
@@ -361,7 +361,7 @@ public class EE_Database
             catch (IOException e)
             {
                 thrownException = true;
-                LOG.log(Level.FINE, "IOException ", e);
+                LOG.log(Level.DEBUG, "IOException ", e);
             }
             finally
             {
@@ -435,7 +435,7 @@ public class EE_Database
         }
         catch (IndexOutOfBoundsException e)
         {
-            LOG.log(Level.FINE, "IndexOutOfBoundsException ", e);
+            LOG.log(Level.DEBUG, "IndexOutOfBoundsException ", e);
             indexOutOfBounds = true;
         }
         StringBuilder desRef = new StringBuilder();
@@ -480,7 +480,7 @@ public class EE_Database
         }
         catch (IndexOutOfBoundsException e)
         {
-            LOG.log(Level.FINE, "IndexOutOfBoundsException ", e);
+            LOG.log(Level.DEBUG, "IndexOutOfBoundsException ", e);
             indexOutOfBounds = true;
         }
         StringBuilder desRef = to.getReference();

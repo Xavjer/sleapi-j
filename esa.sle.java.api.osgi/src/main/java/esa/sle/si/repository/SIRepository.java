@@ -10,8 +10,8 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import org.osgi.service.component.ComponentContext;
 
@@ -22,7 +22,7 @@ import esa.sle.sicf.si.descriptors.SIDescriptor;
 public class SIRepository implements ISLE_SIRepository
 {
 
-    private static final Logger LOG = Logger.getLogger(SIRepository.class.getName());
+    private static final Logger LOG = System.getLogger(SIRepository.class.getName());
 
     private final CopyOnWriteArrayList<ISLE_SIRepositoryInform> subscribed = new CopyOnWriteArrayList<>(); // List
 
@@ -37,7 +37,7 @@ public class SIRepository implements ISLE_SIRepository
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(" si repository activate called");
+            LOG.log(Level.INFO, " si repository activate called");
         }
 
         this.folderPath = context.getProperties().get("folderPath").toString();
@@ -56,7 +56,7 @@ public class SIRepository implements ISLE_SIRepository
         
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(" Repository full path: " + dir);
+            LOG.log(Level.INFO, " Repository full path: " + dir);
         }
         
         try
@@ -66,7 +66,7 @@ public class SIRepository implements ISLE_SIRepository
         }
         catch (IOException e)
         {
-            LOG.log(Level.SEVERE, "IOException for directory " + dir + ": ", e);
+            LOG.log(Level.ERROR, "IOException for directory " + dir + ": ", e);
             throw e;
         }
     }
@@ -75,7 +75,7 @@ public class SIRepository implements ISLE_SIRepository
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(" si repository deactivate called");
+            LOG.log(Level.INFO, " si repository deactivate called");
         }
         this.executor.shutdown();
     }
@@ -85,7 +85,7 @@ public class SIRepository implements ISLE_SIRepository
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " subscribe request received ");
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " subscribe request received ");
         }
         synchronized (this)
         {
@@ -99,7 +99,7 @@ public class SIRepository implements ISLE_SIRepository
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " unsubscribe request received");
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " unsubscribe request received");
         }
         synchronized (this)
         {
@@ -111,7 +111,7 @@ public class SIRepository implements ISLE_SIRepository
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " notifySiUpdated ");
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " notifySiUpdated ");
         }
 
         for (ISLE_SIRepositoryInform inform : this.subscribed)

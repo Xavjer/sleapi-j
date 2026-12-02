@@ -4,8 +4,8 @@
 
 package esa.sle.impl.api.apipx.pxspl;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -52,7 +52,7 @@ import esa.sle.impl.ifs.gen.EE_MessageRepository;
  */
 public class EE_APIPX_InitiatingAssoc extends EE_APIPX_Association
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_InitiatingAssoc.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_InitiatingAssoc.class.getName());
 
     /**
      * The responder identifier. This attribute is set when a bind invoke is
@@ -124,9 +124,9 @@ public class EE_APIPX_InitiatingAssoc extends EE_APIPX_Association
     @Override
     public HRESULT rcvBindInvoke(ISLE_Operation poperation)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("BIND received: " + poperation);
+            LOG.log(Level.TRACE, "BIND received: " + poperation);
         }
 
         doAbort(SLE_PeerAbortDiagnostic.slePAD_protocolError, SLE_AbortOriginator.sleAO_proxy, true);
@@ -149,9 +149,9 @@ public class EE_APIPX_InitiatingAssoc extends EE_APIPX_Association
     @Override
     public HRESULT rcvBindReturn(ISLE_Operation poperation)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("BIND-RETURN received: " + poperation);
+            LOG.log(Level.TRACE, "BIND-RETURN received: " + poperation);
         }
 
         if (getState() == SLE_AssocState.sleAST_unbound)
@@ -216,15 +216,15 @@ public class EE_APIPX_InitiatingAssoc extends EE_APIPX_Association
                         this.objMutex.unlock();
                         try
                         {
-                            if (LOG.isLoggable(Level.FINE))
+                            if (LOG.isLoggable(Level.DEBUG))
                             {
-                                LOG.fine("seqCount : " + oldSeq + "   " + poperation.getOperationType());
+                                LOG.log(Level.DEBUG, "seqCount : " + oldSeq + "   " + poperation.getOperationType());
                             }
                             getSrvProxyInform().informOpReturn(pBind, oldSeq);
                         }
                         catch (SleApiException e)
                         {
-                            LOG.log(Level.FINE, "SleApiException ", e);
+                            LOG.log(Level.DEBUG, "SleApiException ", e);
                             return e.getHResult();
                         }
                         finally
@@ -343,9 +343,9 @@ public class EE_APIPX_InitiatingAssoc extends EE_APIPX_Association
                 }
                 catch (SleApiException e)
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("received hresult code: " + e.getHResult());
+                        LOG.log(Level.TRACE, "received hresult code: " + e.getHResult());
                     }
 
                     return e.getHResult();
@@ -434,9 +434,9 @@ public class EE_APIPX_InitiatingAssoc extends EE_APIPX_Association
             }
         }
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("TH" + Thread.currentThread().threadId() + " is calling initAssoc()");
+            LOG.log(Level.TRACE, "TH" + Thread.currentThread().threadId() + " is calling initAssoc()");
         }
         initAssoc();
         HRESULT res = HRESULT.S_OK;
@@ -496,7 +496,7 @@ public class EE_APIPX_InitiatingAssoc extends EE_APIPX_Association
                             }
                             catch (SleApiException e)
                             {
-                                LOG.log(Level.FINE, "SleApiException ", e);
+                                LOG.log(Level.DEBUG, "SleApiException ", e);
                             }
                         }
                     }

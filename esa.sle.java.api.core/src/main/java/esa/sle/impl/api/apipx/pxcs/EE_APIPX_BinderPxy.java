@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.iapl.ISLE_Reporter;
@@ -41,7 +41,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  */
 public class EE_APIPX_BinderPxy extends EE_APIPX_LinkAdapter implements IEE_Binder
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_BinderPxy.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_BinderPxy.class.getName());
 
     /**
      * RegId return by the registerPort through the IPC link.
@@ -145,24 +145,24 @@ public class EE_APIPX_BinderPxy extends EE_APIPX_LinkAdapter implements IEE_Bind
         EE_Reference<EE_APIPX_Link> pLink = new EE_Reference<EE_APIPX_Link>();
 
         // connect the ipc link
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("before mutex lock and start");
+            LOG.log(Level.TRACE, "before mutex lock and start");
         }
         this.mutex.lock();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("after mutex lock and before start");
+            LOG.log(Level.TRACE, "after mutex lock and before start");
         }
         res = start(pLink, siid);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("before mutex unlock and after start");
+            LOG.log(Level.TRACE, "before mutex unlock and after start");
         }
         this.mutex.unlock();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("after mutex unlock and after start");
+            LOG.log(Level.TRACE, "after mutex unlock and after start");
         }
         if (res != HRESULT.S_OK)
         {
@@ -298,20 +298,20 @@ public class EE_APIPX_BinderPxy extends EE_APIPX_LinkAdapter implements IEE_Bind
         this.result = HRESULT.E_FAIL;
         this.regID = 0;
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("initial result :" + this.result);
+            LOG.log(Level.TRACE, "initial result :" + this.result);
         }
         if (pLink != null)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("before from sendMessage A:" + regId);
+                LOG.log(Level.TRACE, "before from sendMessage A:" + regId);
             }
             sendMessage(data, pLink, 3);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("after from sendMessage A:" + regId);
+                LOG.log(Level.TRACE, "after from sendMessage A:" + regId);
             }
         }
 
@@ -328,14 +328,14 @@ public class EE_APIPX_BinderPxy extends EE_APIPX_LinkAdapter implements IEE_Bind
 
         if (pLink != null)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("before from sendMessage B:" + regId);
+                LOG.log(Level.TRACE, "before from sendMessage B:" + regId);
             }
             sendMessage(data, pLink, 3);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("after from sendMessage B:" + regId);
+                LOG.log(Level.TRACE, "after from sendMessage B:" + regId);
             }
         }
 
@@ -365,9 +365,9 @@ public class EE_APIPX_BinderPxy extends EE_APIPX_LinkAdapter implements IEE_Bind
             pLink.disconnect();
         }
         this.mutex.unlock();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("final result : " + this.result);
+            LOG.log(Level.TRACE, "final result : " + this.result);
         }
 
         return this.result;
@@ -383,9 +383,9 @@ public class EE_APIPX_BinderPxy extends EE_APIPX_LinkAdapter implements IEE_Bind
         if (dataType == PXCS_MessId.mid_Rsp_RegisterPort.getCode())
         {
             PXCS_Response_Mess mess = new PXCS_Response_Mess(data);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(mess.toString());
+                LOG.log(Level.TRACE, mess.toString());
             }
             // give the result
             this.result = mess.getResult();
@@ -397,23 +397,23 @@ public class EE_APIPX_BinderPxy extends EE_APIPX_LinkAdapter implements IEE_Bind
         else if (dataType == PXCS_MessId.mid_Rsp_DeregisterPort.getCode())
         {
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("this.result A :" + this.result);
+                LOG.log(Level.TRACE, "this.result A :" + this.result);
             }
 
             PXCS_Response_Mess mess = new PXCS_Response_Mess(data);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(mess.toString());
+                LOG.log(Level.TRACE, mess.toString());
             }
             // give the result
             this.result = mess.getResult();
             this.regID = mess.getRegId();
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("this.result B:" + this.result);
+                LOG.log(Level.TRACE, "this.result B:" + this.result);
             }
 
             // signal response received
@@ -421,9 +421,9 @@ public class EE_APIPX_BinderPxy extends EE_APIPX_LinkAdapter implements IEE_Bind
         }
         else if (dataType == PXCS_MessId.mid_BindPdu.getCode())
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("BIND received");
+                LOG.log(Level.TRACE, "BIND received");
             }
             rcvBind(data, pLink);
             // don't delete the bind pdu. It will be transmitted to the channel
@@ -602,9 +602,9 @@ public class EE_APIPX_BinderPxy extends EE_APIPX_LinkAdapter implements IEE_Bind
             // insert the link in the list
             PXCS_Link pxcsLink = new PXCS_Link(pLink.getReference(), null, 0, siid);
             this.eeAPIPXLinkList.add(pxcsLink);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("the receiving thread started succesfully.");
+                LOG.log(Level.TRACE, "the receiving thread started succesfully.");
             }
 
             return HRESULT.S_OK;

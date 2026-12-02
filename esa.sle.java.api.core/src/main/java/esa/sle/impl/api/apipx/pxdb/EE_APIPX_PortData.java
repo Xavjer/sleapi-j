@@ -6,8 +6,8 @@ package esa.sle.impl.api.apipx.pxdb;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -20,7 +20,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  */
 public class EE_APIPX_PortData extends EE_APIPX_LoadableElement
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_PortData.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_PortData.class.getName());
 
     /**
      * This will be either blank, or a valid entry resolveable using appropriate
@@ -114,7 +114,7 @@ public class EE_APIPX_PortData extends EE_APIPX_LoadableElement
             }
             catch (UnknownHostException e)
             {
-                LOG.log(Level.FINE, "UnknownHostException ", e);
+                LOG.log(Level.DEBUG, "UnknownHostException ", e);
 
             }
             if (retVal == null)
@@ -250,7 +250,7 @@ public class EE_APIPX_PortData extends EE_APIPX_LoadableElement
                 }
                 catch (UnknownHostException e)
                 {
-                    LOG.log(Level.FINE, "UnknownHostException ", e);
+                    LOG.log(Level.DEBUG, "UnknownHostException ", e);
                     db.setCurrentError("could not parse " + part1 + " as a dotted decimal IP Address.");
                     catchError = true;
                     return false;
@@ -273,7 +273,7 @@ public class EE_APIPX_PortData extends EE_APIPX_LoadableElement
                 }
                 catch (UnknownHostException e)
                 {
-                    LOG.log(Level.FINE, "UnknownHostException ", e);
+                    LOG.log(Level.DEBUG, "UnknownHostException ", e);
                     db.setCurrentError("could not parse " + part1 + " as a dotted decimal IP Address.");
                     catchError = true;
                     return false;

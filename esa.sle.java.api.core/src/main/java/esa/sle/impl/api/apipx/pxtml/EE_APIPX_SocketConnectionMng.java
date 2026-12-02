@@ -3,8 +3,8 @@ package esa.sle.impl.api.apipx.pxtml;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.Socket;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import esa.sle.impl.api.apipx.pxdb.EE_APIPX_PortData;
 import esa.sle.impl.api.apipx.pxdb.EE_APIPX_ResponderPort;
@@ -12,7 +12,7 @@ import esa.sle.impl.ifs.gen.EE_LogMsg;
 
 public class EE_APIPX_SocketConnectionMng extends Thread
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_SocketConnectionMng.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_SocketConnectionMng.class.getName());
 
     private final EE_APIPX_InitiatingChannel channel;
 
@@ -49,9 +49,9 @@ public class EE_APIPX_SocketConnectionMng extends Thread
         try
         {
             // connect the socket
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Connecting to socket address:" + portData.getTcpIPAddress().toString() + " port: "
+                LOG.log(Level.TRACE, "Connecting to socket address:" + portData.getTcpIPAddress().toString() + " port: "
                            + portData.getTcpPortNumber());
 
             }
@@ -64,9 +64,9 @@ public class EE_APIPX_SocketConnectionMng extends Thread
             try
             {
                 // close the socket
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("Closing socket " + portData.getTcpIPAddress().toString() + ":"
+                    LOG.log(Level.TRACE, "Closing socket " + portData.getTcpIPAddress().toString() + ":"
                                + portData.getTcpPortNumber());
                 }
 
@@ -83,9 +83,9 @@ public class EE_APIPX_SocketConnectionMng extends Thread
         }
 
         // notify the channel
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Connected to socket address:" + portData.getTcpIPAddress().toString() + " port: "
+            LOG.log(Level.TRACE, "Connected to socket address:" + portData.getTcpIPAddress().toString() + " port: "
                        + portData.getTcpPortNumber());
         }
 

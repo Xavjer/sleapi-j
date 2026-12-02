@@ -8,8 +8,8 @@ import java.io.IOException;
 import java.net.Socket;
 import java.net.SocketException;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.icc.ISLE_TraceControl;
@@ -22,7 +22,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  */
 public class EE_APIPX_Link
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_Link.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_Link.class.getName());
 
     /**
      * Indicates if the link object is in the application process or in the
@@ -180,9 +180,9 @@ public class EE_APIPX_Link
      */
     protected void terminateThread()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Stopping the receiving thread on link " + this + ": " + this.recThread.isCanceled());
+            LOG.log(Level.TRACE, "Stopping the receiving thread on link " + this + ": " + this.recThread.isCanceled());
         }
         this.recThread.cancel();
 
@@ -247,15 +247,15 @@ public class EE_APIPX_Link
         {
             if (readHeader)
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("About to read the PXCS header on link " + this);
+                    LOG.log(Level.TRACE, "About to read the PXCS header on link " + this);
                 }
                 // read the header
                 res = readHeader(dataToBeRead, messId, lastPdu);
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("PXCS header read on link " + this + " with result " + res);
+                    LOG.log(Level.TRACE, "PXCS header read on link " + this + " with result " + res);
                 }
                 if (res != HRESULT.S_OK)
                 {
@@ -265,9 +265,9 @@ public class EE_APIPX_Link
             }
             else
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("About to read the PXCS data on link " + this);
+                    LOG.log(Level.TRACE, "About to read the PXCS data on link " + this);
                 }
                 // read data
                 byte[] data = readData(dataToBeRead.getReference());
@@ -275,14 +275,14 @@ public class EE_APIPX_Link
                 {
                     ipcClosed();
                 }
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("About to process the PXCS data on link " + this + ", data.length=" + data.length);
+                    LOG.log(Level.TRACE, "About to process the PXCS data on link " + this + ", data.length=" + data.length);
                 }
                 rcvData(data, messId.getReference().intValue(), lastPdu.getReference());
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("PXCS data read on link " + this + ", messageId=" + messId.getReference() + ", lastPdu="
+                    LOG.log(Level.TRACE, "PXCS data read on link " + this + ", messageId=" + messId.getReference() + ", lastPdu="
                                + lastPdu.getReference());
                 }
                 readHeader = true;
@@ -446,15 +446,15 @@ public class EE_APIPX_Link
     {
         try
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Creating the client socket on link " + this);
+                LOG.log(Level.TRACE, "Creating the client socket on link " + this);
             }
             this.socket = new Socket("localhost", Integer.parseInt(ipcAddress));
         }
         catch (NumberFormatException | IOException e1)
         {
-            LOG.log(Level.FINE, "NumberFormatException or IOException:", e1);
+            LOG.log(Level.DEBUG, "NumberFormatException or IOException:", e1);
             return HRESULT.E_FAIL;
         }
 
@@ -464,17 +464,17 @@ public class EE_APIPX_Link
             try
             {
                 this.socket.setTcpNoDelay(false);
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("***** NAGLE ALGORITHM DISABLED");
+                    LOG.log(Level.TRACE, "***** NAGLE ALGORITHM DISABLED");
                 }
             }
             catch (SocketException e)
             {
-                LOG.log(Level.SEVERE, "Cannot disable Nagle algorithm: " + e.getMessage(), e);
-                if (LOG.isLoggable(Level.FINEST))
+                LOG.log(Level.ERROR, "Cannot disable Nagle algorithm: " + e.getMessage(), e);
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("***** Cannot disable Nagle algorithm");
+                    LOG.log(Level.TRACE, "***** Cannot disable Nagle algorithm");
                 }
                 return HRESULT.E_FAIL;
             }
@@ -490,17 +490,17 @@ public class EE_APIPX_Link
     {
         if (this.disconnectionRequested)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Disconnect has been already invoked on link " + this + ". Ignoring...");
+                LOG.log(Level.TRACE, "Disconnect has been already invoked on link " + this + ". Ignoring...");
             }
             return;
         }
 
         this.disconnectionRequested = true;
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Disconnect has been invoked on link " + this);
+            LOG.log(Level.TRACE, "Disconnect has been invoked on link " + this);
         }
 
         // stop the receiving thread
@@ -513,7 +513,7 @@ public class EE_APIPX_Link
         }
         catch (IOException e)
         {
-            LOG.log(Level.SEVERE, "Cannot close socket on link " + this + ":" + e.getMessage(), e);
+            LOG.log(Level.ERROR, "Cannot close socket on link " + this + ":" + e.getMessage(), e);
         }
 
         if (this.inComServer)
@@ -576,7 +576,7 @@ public class EE_APIPX_Link
         }
         catch (IOException e)
         {
-            LOG.log(Level.SEVERE, "Cannot send data on the client socket on link " + this + ":" + e.getMessage(), e);
+            LOG.log(Level.ERROR, "Cannot send data on the client socket on link " + this + ":" + e.getMessage(), e);
             return HRESULT.E_FAIL;
         }
         finally
@@ -607,9 +607,9 @@ public class EE_APIPX_Link
         // the socket can be closed by other thread!
         if (isClosed())
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("The socket on link " + this + " has been closed by another thread");
+                LOG.log(Level.TRACE, "The socket on link " + this + " has been closed by another thread");
             }
             return HRESULT.E_FAIL;
         }
@@ -640,9 +640,9 @@ public class EE_APIPX_Link
         int length = data.length;
         try
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("About to read " + toBeRead + " data on the link " + this);
+                LOG.log(Level.TRACE, "About to read " + toBeRead + " data on the link " + this);
             }           
             while(dataRead < length) {
     			int currentlyRead = this.socket.getInputStream().read(data, dataRead, length - dataRead);
@@ -651,15 +651,15 @@ public class EE_APIPX_Link
     			}
     			dataRead += currentlyRead;
     		}
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Read " + dataRead + " data on the link " + this);
+                LOG.log(Level.TRACE, "Read " + dataRead + " data on the link " + this);
             }
             if (dataRead < 0)
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("The end of the stream has been reached on link " + this);
+                    LOG.log(Level.TRACE, "The end of the stream has been reached on link " + this);
                 }
                 return null;
             }
@@ -668,7 +668,7 @@ public class EE_APIPX_Link
         {
             if (!this.recThread.cancelThread)
             {
-                LOG.log(Level.SEVERE, "Link disconnection detected on link " + this + ":" + e.getMessage(), e);
+                LOG.log(Level.ERROR, "Link disconnection detected on link " + this + ":" + e.getMessage(), e);
             }
             return null;
         }

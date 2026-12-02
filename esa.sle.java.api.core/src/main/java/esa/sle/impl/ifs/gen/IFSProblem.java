@@ -4,8 +4,8 @@
 
 package esa.sle.impl.ifs.gen;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 /**
  * @NameInfrastructure problem@EndName
@@ -21,7 +21,7 @@ public class IFSProblem
      */
     // private static int shared;
 
-    private final Logger logger = Logger.getLogger(IFSProblem.class.getName());
+    private final Logger logger = System.getLogger(IFSProblem.class.getName());
 
 
     @SuppressWarnings("unused")

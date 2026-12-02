@@ -5,8 +5,8 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -20,7 +20,7 @@ import esa.sle.impl.ifs.gen.EE_IntegralEncoder;
 public class EE_Time implements Comparable<EE_Time>
 {
 
-    private static final Logger LOG = Logger.getLogger(EE_Time.class.getName());
+    private static final Logger LOG = System.getLogger(EE_Time.class.getName());
 
     /**
      * This is the number of seconds per day
@@ -287,7 +287,7 @@ public class EE_Time implements Comparable<EE_Time>
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         return null;
     }
@@ -960,7 +960,7 @@ public class EE_Time implements Comparable<EE_Time>
         }
         catch (ParseException e)
         {
-            LOG.log(Level.FINE, "ParseException ", e);
+            LOG.log(Level.DEBUG, "ParseException ", e);
         }
 
         long secs = tmtmp.getTime() / 1000;

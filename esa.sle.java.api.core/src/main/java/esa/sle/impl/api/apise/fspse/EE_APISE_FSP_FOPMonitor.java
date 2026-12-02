@@ -1,8 +1,8 @@
 package esa.sle.impl.api.apise.fspse;
 
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.iscm.IUnknown;
@@ -22,7 +22,7 @@ import esa.sle.impl.ifs.gen.EE_LogMsg;
  */
 public class EE_APISE_FSP_FOPMonitor implements IFSP_FOPMonitor
 {
-    private static final Logger LOG = Logger.getLogger(EE_APISE_FSP_FOPMonitor.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APISE_FSP_FOPMonitor.class.getName());
 
     /**
      * The FOP sliding window.
@@ -314,9 +314,9 @@ public class EE_APISE_FSP_FOPMonitor implements IFSP_FOPMonitor
 
         FSP_ParameterName pname = prm.getRequestedParameter();
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(" pname: " + pname);
+            LOG.log(Level.TRACE, " pname: " + pname);
         }
 
         switch (pname)

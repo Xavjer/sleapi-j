@@ -11,14 +11,14 @@ import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 
 public class EE_APIPX_WaitingCnx
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_WaitingCnx.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_WaitingCnx.class.getName());
 
     private final String ipcAddress;
 
@@ -80,7 +80,7 @@ public class EE_APIPX_WaitingCnx
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
         }
     }
 
@@ -92,7 +92,7 @@ public class EE_APIPX_WaitingCnx
         }
         catch (IOException e)
         {
-            LOG.log(Level.SEVERE, "Cannot create and bind the server socket: " + e.getMessage(), e);
+            LOG.log(Level.ERROR, "Cannot create and bind the server socket: " + e.getMessage(), e);
             return HRESULT.E_FAIL;
         }
 
@@ -111,7 +111,7 @@ public class EE_APIPX_WaitingCnx
         {
             if (this.connAccTh.isRunning)
             {
-                LOG.log(Level.SEVERE, "Cannot accept connection: " + e.getMessage(), e);
+                LOG.log(Level.ERROR, "Cannot accept connection: " + e.getMessage(), e);
             }
             return HRESULT.E_FAIL;
         }
@@ -122,16 +122,16 @@ public class EE_APIPX_WaitingCnx
             try
             {
                 socket.setTcpNoDelay(false);
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("***** NAGLE ALGORITHM DISABLED");
+                    LOG.log(Level.TRACE, "***** NAGLE ALGORITHM DISABLED");
                 }
             }
             catch (SocketException e)
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.log(Level.FINEST, "***** Cannot disable Nagle algorithm", e);
+                    LOG.log(Level.TRACE, "***** Cannot disable Nagle algorithm", e);
                 }
                 return HRESULT.E_FAIL;
             }

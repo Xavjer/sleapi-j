@@ -1,7 +1,7 @@
 package esa.sle.impl.api.apipx.pxtml;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.it.SLE_TraceLevel;
 import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_ISP1ProtocolAbortOriginator;
@@ -12,7 +12,7 @@ import esa.sle.impl.ifs.gen.EE_LogMsg;
 
 public class EE_APIPX_DataTransferState implements ITMLState
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_DataTransferState.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_DataTransferState.class.getName());
 
     EE_APIPX_Channel channel;
 
@@ -43,9 +43,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void tcpDataInd(EE_APIPX_TMLMessage msg)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpDataInd invoked");
+            LOG.log(Level.TRACE, "tcpDataInd invoked");
         }
 
         if (msg instanceof EE_APIPX_PDUMessage)
@@ -97,9 +97,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void hlDisconnectReq()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("hlDisconnectReq invoked");
+            LOG.log(Level.TRACE, "hlDisconnectReq invoked");
         }
 
         if (this.channel instanceof EE_APIPX_InitiatingChannel)
@@ -123,9 +123,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void tcpDisconnectInd()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpDisconnectInd invoked");
+            LOG.log(Level.TRACE, "tcpDisconnectInd invoked");
         }
 
         // TCP.DISCONNECTreq
@@ -140,9 +140,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void delSLEPDUReq(EE_APIPX_TMLMessage pduMsg, boolean last)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("delSLEPDUReq invoked");
+            LOG.log(Level.TRACE, "delSLEPDUReq invoked");
         }
         if (last)
         {
@@ -156,9 +156,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void hlPeerAbortReq(int diagnostic)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("hlPeerAbortReq invoked");
+            LOG.log(Level.TRACE, "hlPeerAbortReq invoked");
         }
 
         // PEER-ABORT
@@ -172,9 +172,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void tcpUrgentDataInd()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpUrgentDataInd invoked");
+            LOG.log(Level.TRACE, "tcpUrgentDataInd invoked");
         }
 
         this.channel.setLocalPeerAbort(false);
@@ -185,9 +185,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void hlResetReq()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("hlResetReq invoked");
+            LOG.log(Level.TRACE, "hlResetReq invoked");
         }
 
         // TCP.ABORTreq
@@ -200,9 +200,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void tcpAbortInd()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpAbortInd invoked");
+            LOG.log(Level.TRACE, "tcpAbortInd invoked");
         }
 
         // HL.PROTOCOL-ABORTind
@@ -218,9 +218,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void tcpTimeOut()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpTimeOut invoked");
+            LOG.log(Level.TRACE, "tcpTimeOut invoked");
         }
 
         // TCP.ABORTreq
@@ -238,9 +238,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void tcpError(int code, boolean traceAlso, String[] param)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpError invoked");
+            LOG.log(Level.TRACE, "tcpError invoked");
         }
         this.channel.logError(code, traceAlso, param);
         // HL.PROTOCOL-ABORTind
@@ -253,9 +253,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void tmsTimeout()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tmsTimeout invoked");
+            LOG.log(Level.TRACE, "tmsTimeout invoked");
         }
 
         if (this.channel instanceof EE_APIPX_RespondingChannel)
@@ -282,9 +282,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void hbrTimeout()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("hbrTimeout invoked");
+            LOG.log(Level.TRACE, "hbrTimeout invoked");
         }
 
         // TCP.ABORTreq
@@ -303,9 +303,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void hbtTimeout()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("hbtTimeout invoked");
+            LOG.log(Level.TRACE, "hbtTimeout invoked");
         }
 
         this.channel.sendHbMsg();
@@ -321,9 +321,9 @@ public class EE_APIPX_DataTransferState implements ITMLState
     @Override
     public void manageBadFormMsg()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("manageBadFormMsg invoked");
+            LOG.log(Level.TRACE, "manageBadFormMsg invoked");
         }
 
         // HL.PROTOCOL-ABORTind

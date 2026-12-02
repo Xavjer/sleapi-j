@@ -5,8 +5,8 @@ import java.util.Hashtable;
 import java.util.Map;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import org.osgi.framework.ServiceException;
 import org.osgi.framework.ServiceRegistration;
@@ -21,7 +21,7 @@ import esa.sle.sicf.si.descriptors.SIDescriptor;
 
 public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIRepositoryInform
 {
-    private static final Logger LOG = Logger.getLogger(EE_SLE_ServiceLoader.class.getName());
+    private static final Logger LOG = System.getLogger(EE_SLE_ServiceLoader.class.getName());
 
     private ISLE_LibraryInstance library;
 
@@ -46,7 +46,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Service EE_SLE_ServiceLoader activate method called");
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service EE_SLE_ServiceLoader activate method called");
         }
 
         this.name = context.getProperties().get(NAME_PROPERTY).toString();
@@ -54,7 +54,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
 
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Service EE_SLE_ServiceLoader initialised: " + this.name);
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service EE_SLE_ServiceLoader initialised: " + this.name);
         }
 
         this.ready = true;
@@ -80,8 +80,8 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
         }
         else
         {
-            if (LOG.isLoggable(Level.FINEST)){
-            	LOG.finest("repo is null");
+            if (LOG.isLoggable(Level.TRACE)){
+            	LOG.log(Level.TRACE, "repo is null");
             }
         }
     }
@@ -90,7 +90,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Service EE_SLE_ServiceLoader deactivate method called");
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service EE_SLE_ServiceLoader deactivate method called");
         }
 
         this.ready = false;
@@ -101,7 +101,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Service EE_SLE_ServiceLoader deactivate method called");
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service EE_SLE_ServiceLoader deactivate method called");
         }
 
         if (!this.ready)
@@ -155,7 +155,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
         {
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info(Thread.currentThread().threadId() + " Service ISLE_LibraryInstance set: " + instance);
+                LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service ISLE_LibraryInstance set: " + instance);
             }
 
             this.library = instance;
@@ -173,7 +173,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
         {
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info(Thread.currentThread().threadId() + " Service ISLE_LibraryInstance unset");
+                LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service ISLE_LibraryInstance unset");
             }
             if(this.library == instance)
             {
@@ -193,7 +193,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
         {
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info(Thread.currentThread().threadId() + " Service ISLE_SIRepository set: " + siRepository);
+                LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service ISLE_SIRepository set: " + siRepository);
             }
 
             this.siRepository = siRepository;
@@ -212,7 +212,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
 
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info(Thread.currentThread().threadId() + " Service ISLE_SIRepository unset");
+                LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service ISLE_SIRepository unset");
             }
 
             if(this.siRepository == siRepository)
@@ -232,7 +232,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " SI " + serviceInstanceDescr.getServiceInstanceId()
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " SI " + serviceInstanceDescr.getServiceInstanceId()
                      + " added in the repository");
         }
 
@@ -249,7 +249,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " SI " + serviceInstanceId + " removed from the repository");
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " SI " + serviceInstanceId + " removed from the repository");
         }
 
         // remove it from the map of available loaded service instances
@@ -263,7 +263,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " SI " + serviceInstanceDescr.getServiceInstanceId() + " updated");
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " SI " + serviceInstanceDescr.getServiceInstanceId() + " updated");
         }
 
         String siIdentifier = serviceInstanceDescr.getServiceInstanceId().getAsciiForm();
@@ -277,7 +277,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Deregistering LSI with name " + si);
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Deregistering LSI with name " + si);
         }
 
         ServiceRegistration<ISLE_LoadedServiceInstance> registration = this.registeredServiceInstances.remove(si);
@@ -291,7 +291,7 @@ public class EE_SLE_ServiceLoader implements ISLE_ServiceLoader, ISLE_SIReposito
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Publishing LSI with name " + lsi.getServiceInstanceIdentifier());
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Publishing LSI with name " + lsi.getServiceInstanceIdentifier());
         }
 
         Hashtable<String, Object> props = new Hashtable<>();

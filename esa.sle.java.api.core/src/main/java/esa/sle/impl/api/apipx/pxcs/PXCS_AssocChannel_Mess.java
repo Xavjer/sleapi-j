@@ -5,15 +5,15 @@ import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import esa.sle.impl.api.apipx.pxtml.EE_APIPX_ISP1ProtocolAbortDiagnostics;
 import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_ISP1ProtocolAbortOriginator;
 
 public class PXCS_AssocChannel_Mess extends PXCS_Message
 {
-    static private Logger LOG = Logger.getLogger(PXCS_AssocChannel_Mess.class.getName());
+    static private Logger LOG = System.getLogger(PXCS_AssocChannel_Mess.class.getName());
 
     private int diagnostic;
 
@@ -95,7 +95,7 @@ public class PXCS_AssocChannel_Mess extends PXCS_Message
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
             return null;
         }
 
@@ -125,9 +125,9 @@ public class PXCS_AssocChannel_Mess extends PXCS_Message
         }
         catch (IOException e)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("No available paOriginator");
+                LOG.log(Level.TRACE, "No available paOriginator");
             }
             return;
         }

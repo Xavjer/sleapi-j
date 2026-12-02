@@ -5,8 +5,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.it.SLE_Alarm;
 import ccsds.sle.api.isle.it.SLE_Component;
@@ -15,7 +15,7 @@ import ccsds.sle.api.isle.it.SLE_TraceLevel;
 
 public class PXCS_TraceReporter_Mess extends PXCS_Message
 {
-    private static final Logger LOG = Logger.getLogger(PXCS_TraceReporter_Mess.class.getName());
+    private static final Logger LOG = System.getLogger(PXCS_TraceReporter_Mess.class.getName());
 
     private long messId;
 
@@ -167,7 +167,7 @@ public class PXCS_TraceReporter_Mess extends PXCS_Message
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
             return null;
         }
 
@@ -205,7 +205,7 @@ public class PXCS_TraceReporter_Mess extends PXCS_Message
         }
         catch (IOException e1)
         {
-            LOG.log(Level.FINE, "IOException ", e1);
+            LOG.log(Level.DEBUG, "IOException ", e1);
             return;
         }
     }

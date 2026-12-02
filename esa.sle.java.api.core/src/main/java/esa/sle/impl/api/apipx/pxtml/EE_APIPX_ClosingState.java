@@ -1,14 +1,14 @@
 package esa.sle.impl.api.apipx.pxtml;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_TMLTimer;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
 
 public class EE_APIPX_ClosingState implements ITMLState
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_ClosingState.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_ClosingState.class.getName());
 
     EE_APIPX_Channel channel;
 
@@ -39,9 +39,9 @@ public class EE_APIPX_ClosingState implements ITMLState
     @Override
     public void tcpDataInd(EE_APIPX_TMLMessage msg)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpDataInd invoked");
+            LOG.log(Level.TRACE, "tcpDataInd invoked");
         }
 
         if (!this.channel.isLocalPeerAbort())
@@ -65,9 +65,9 @@ public class EE_APIPX_ClosingState implements ITMLState
     @Override
     public void tcpDisconnectInd()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpDisconnectInd invoked");
+            LOG.log(Level.TRACE, "tcpDisconnectInd invoked");
         }
 
         // TCP.DISCONNECTreq
@@ -92,9 +92,9 @@ public class EE_APIPX_ClosingState implements ITMLState
     @Override
     public void tcpUrgentDataInd()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpUrgentDataInd invoked");
+            LOG.log(Level.TRACE, "tcpUrgentDataInd invoked");
         }
 
         if (!this.channel.isLocalPeerAbort())
@@ -123,9 +123,9 @@ public class EE_APIPX_ClosingState implements ITMLState
     @Override
     public void tcpAbortInd()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpAbortInd invoked");
+            LOG.log(Level.TRACE, "tcpAbortInd invoked");
         }
 
         this.channel.stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_HBR);
@@ -144,9 +144,9 @@ public class EE_APIPX_ClosingState implements ITMLState
     @Override
     public void tcpError(int code, boolean traceAlso, String[] param)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpError invoked");
+            LOG.log(Level.TRACE, "tcpError invoked");
         }
 
         this.channel.stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_HBR);
@@ -165,9 +165,9 @@ public class EE_APIPX_ClosingState implements ITMLState
     @Override
     public void hbrTimeout()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("hbrTimeout invoked");
+            LOG.log(Level.TRACE, "hbrTimeout invoked");
         }
 
         // TCP.ABORTreq
@@ -187,9 +187,9 @@ public class EE_APIPX_ClosingState implements ITMLState
     @Override
     public void cpaTimeout()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("cpaTimeout invoked");
+            LOG.log(Level.TRACE, "cpaTimeout invoked");
         }
 
         this.channel.logError(EE_LogMsg.TMLCLOSETIMEOUT.getCode());

@@ -9,8 +9,8 @@ import isp1.credentials.ISP1Credentials;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 //import com.beanit.asn1bean.ber.BerByteArrayOutputStream;
 import com.beanit.asn1bean.ber.ReverseByteArrayOutputStream;
@@ -38,7 +38,7 @@ import ccsds.sle.transfer.service.common.types.TimeCCSDSpico;
  */
 public class EE_APIPX_Asn1CommonTranslator
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_Asn1CommonTranslator.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_Asn1CommonTranslator.class.getName());
 
     protected ISLE_OperationFactory operationFactory;
 
@@ -228,7 +228,7 @@ public class EE_APIPX_Asn1CommonTranslator
             }
             catch (IOException e)
             {
-                LOG.log(Level.FINE, "IOException ", e);
+                LOG.log(Level.DEBUG, "IOException ", e);
                 throw new SleApiException(HRESULT.E_FAIL, "An I/O Exception has been catched");
             }
         }
@@ -272,7 +272,7 @@ public class EE_APIPX_Asn1CommonTranslator
                     }
                     catch (IOException e)
                     {
-                        LOG.log(Level.FINE, "IOException ", e);
+                        LOG.log(Level.DEBUG, "IOException ", e);
                         return null;
                     }
 
@@ -384,9 +384,9 @@ public class EE_APIPX_Asn1CommonTranslator
                 // No handle possible, encode with the old function
                 if (LOG.isLoggable(Level.INFO))
                 {
-                    LOG.info("[EE_APIPX_Asn1CommonTranslator::encodeEarthReceiveTime] The picosecond precision isn't handle for this version ("
+                    LOG.log(Level.INFO, "[EE_APIPX_Asn1CommonTranslator::encodeEarthReceiveTime] The picosecond precision isn't handle for this version ("
                              + this.sleVersionNumber + ") of the SI.");
-                    LOG.info("[EE_APIPX_Asn1CommonTranslator::encodeEarthReceiveTime] The pico second precision is handled since version 3 for RAF, RCF, and version 2 for ROCF.");
+                    LOG.log(Level.INFO, "[EE_APIPX_Asn1CommonTranslator::encodeEarthReceiveTime] The pico second precision is handled since version 3 for RAF, RCF, and version 2 for ROCF.");
                 }
 
                 eea_o = encodeTime(pTime);
@@ -461,8 +461,8 @@ public class EE_APIPX_Asn1CommonTranslator
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
-            LOG.info("[EE_APIPX_Asn1CommonTranslator::decodeTime] Set_CDS_ToPicosecondsRes fails");
+            LOG.log(Level.DEBUG, "SleApiException ", e);
+            LOG.log(Level.INFO, "[EE_APIPX_Asn1CommonTranslator::decodeTime] Set_CDS_ToPicosecondsRes fails");
             return null;
         }
 
@@ -471,9 +471,9 @@ public class EE_APIPX_Asn1CommonTranslator
             // revert to microsecond resolution
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info("[EE_APIPX_Asn1CommonTranslator::decodeTime] The picosecond precision isn't handle for this version ("
+                LOG.log(Level.INFO, "[EE_APIPX_Asn1CommonTranslator::decodeTime] The picosecond precision isn't handle for this version ("
                          + this.sleVersionNumber + ") of the SI.");
-                LOG.info("[EE_APIPX_Asn1CommonTranslator::decodeTime] The pico second precision is handled since version 3 for RAF, RCF, and version 2 for ROCF.");
+                LOG.log(Level.INFO, "[EE_APIPX_Asn1CommonTranslator::decodeTime] The pico second precision is handled since version 3 for RAF, RCF, and version 2 for ROCF.");
             }
             pTime.setCDS(pTime.getCDS());
         }
@@ -543,7 +543,7 @@ public class EE_APIPX_Asn1CommonTranslator
                     }
                     catch (SleApiException e)
                     {
-                        LOG.log(Level.FINE, "SleApiException ", e);
+                        LOG.log(Level.DEBUG, "SleApiException ", e);
                         pTime = null;
                     }
                 }

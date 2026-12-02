@@ -12,8 +12,8 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.iapl.ISLE_Reporter;
@@ -51,7 +51,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  */
 public class EE_APIPX_Listener implements ISLE_TraceControl
 {
-    static private Logger LOG = Logger.getLogger(EE_APIPX_Listener.class.getName());
+    static private Logger LOG = System.getLogger(EE_APIPX_Listener.class.getName());
 
     /**
      * The unique instance of this class
@@ -144,9 +144,9 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
 
         this.objMutex.lock();
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Start the listening thread on port " + port);
+            LOG.log(Level.TRACE, "Start the listening thread on port " + port);
         }
 
         if (this.trace != null && this.level.getCode() >= SLE_TraceLevel.sleTL_low.getCode())
@@ -167,7 +167,7 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
             String msg = "Failure while opening the server socket";
             this.reporter.logRecord(SLE_Component.sleCP_proxy,
                                     null,
@@ -196,7 +196,7 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
             }
             catch (IOException e)
             {
-                LOG.log(Level.FINE, "IOException ", e);
+                LOG.log(Level.DEBUG, "IOException ", e);
                 msg = EE_MessageRepository.getMessage(EE_LogMsg.TMLTR_IOEVENT.getCode(), port);
                 this.reporter.logRecord(SLE_Component.sleCP_proxy,
                                         null,
@@ -220,7 +220,7 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
             }
             catch (IOException e)
             {
-                LOG.log(Level.FINE, "IOException ", e);
+                LOG.log(Level.DEBUG, "IOException ", e);
                 String msg = EE_MessageRepository.getMessage(EE_LogMsg.TMLTR_IOEVENT.getCode(), port);
                 this.reporter.logRecord(SLE_Component.sleCP_proxy,
                                         null,
@@ -256,7 +256,7 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
             String msg = EE_MessageRepository.getMessage(EE_LogMsg.TMLLISTENFAIL.getCode(), port);
             this.reporter.logRecord(SLE_Component.sleCP_proxy,
                                     null,
@@ -269,7 +269,7 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
             }
             catch (IOException ioe)
             {
-                LOG.log(Level.FINE, "IOException ", e);
+                LOG.log(Level.DEBUG, "IOException ", e);
                 msg = EE_MessageRepository.getMessage(EE_LogMsg.TMLTR_IOEVENT.getCode(), port);
                 this.reporter.logRecord(SLE_Component.sleCP_proxy,
                                         null,
@@ -314,9 +314,9 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
         
         if (serverSocket == null)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("No listening on port " + port);
+                LOG.log(Level.TRACE, "No listening on port " + port);
             }
 
             this.objMutex.unlock(); // SLEAPIJ-58
@@ -328,9 +328,9 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
             // the socket must be closed
             try
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("Stop the listening thread on port " + port + " and close the server socket");
+                    LOG.log(Level.TRACE, "Stop the listening thread on port " + port + " and close the server socket");
                 }
 
                 this.portThMap.get(port).terminateThread();
@@ -349,7 +349,7 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
             }
             catch (IOException e)
             {
-                LOG.log(Level.FINE, "IOException ", e);
+                LOG.log(Level.DEBUG, "IOException ", e);
                 String msg = "Failure while closing the server socket";
                 this.reporter.logRecord(SLE_Component.sleCP_proxy,
                                         null,
@@ -542,7 +542,7 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
                         return;
                     }
 
-                    LOG.log(Level.FINE, "IOException ", e);
+                    LOG.log(Level.DEBUG, "IOException ", e);
                     String msg = "Failure while waiting on the socket for a connection";
                     getReporter().logRecord(SLE_Component.sleCP_proxy,
                                             null,

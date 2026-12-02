@@ -1,7 +1,7 @@
 package esa.sle.impl.ifs.gen;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 /**
  * Contains string utility functions used by the API.
@@ -11,7 +11,7 @@ public class EE_GenStrUtil
 
     final static String errorText = "*ERROR*";
 
-    private static final Logger LOG = Logger.getLogger(EE_GenStrUtil.class.getName());
+    private static final Logger LOG = System.getLogger(EE_GenStrUtil.class.getName());
 
 
     /**
@@ -124,7 +124,7 @@ public class EE_GenStrUtil
 
     public static void print(String string, byte[] b)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
 
             String str = "";
@@ -139,7 +139,7 @@ public class EE_GenStrUtil
                     str += Integer.toHexString(element & 0xFF);
                 }
             }
-            LOG.finest(string + " " + str);
+            LOG.log(Level.TRACE, string + " " + str);
         }
     }
 

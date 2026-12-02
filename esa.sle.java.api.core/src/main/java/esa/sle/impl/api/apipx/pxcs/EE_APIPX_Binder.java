@@ -10,8 +10,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -48,7 +48,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
 public class EE_APIPX_Binder implements IEE_Binder, ISLE_TraceControl
 {
 
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_Binder.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_Binder.class.getName());
 
     /**
      * The unique instance of this class
@@ -186,7 +186,7 @@ public class EE_APIPX_Binder implements IEE_Binder, ISLE_TraceControl
                 }
                 catch (SleApiException e)
                 {
-                    LOG.log(Level.FINE, "SleApiException ", e);
+                    LOG.log(Level.DEBUG, "SleApiException ", e);
                 }
             }
             // start the trace of default logger on the PDU translator
@@ -199,7 +199,7 @@ public class EE_APIPX_Binder implements IEE_Binder, ISLE_TraceControl
                 }
                 catch (SleApiException e)
                 {
-                    LOG.log(Level.FINE, "SleApiException ", e);
+                    LOG.log(Level.DEBUG, "SleApiException ", e);
                 }
             }
             if (this.traceLevel.getCode() >= SLE_TraceLevel.sleTL_medium.getCode())

@@ -4,8 +4,8 @@ import java.util.concurrent.BlockingDeque;
 import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -42,7 +42,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
 
 public class EE_DCW_ServiceInstance implements ISLE_ServiceInform, Comparable<EE_DCW_ServiceInstance>
 {
-    private static final Logger LOG = Logger.getLogger(EE_DCW_ServiceInstance.class.getName());
+    private static final Logger LOG = System.getLogger(EE_DCW_ServiceInstance.class.getName());
 
     /**
      * contains the maximum events allowed to be enqueued before failure occurs.
@@ -641,7 +641,7 @@ public class EE_DCW_ServiceInstance implements ISLE_ServiceInform, Comparable<EE
             }
             catch (InterruptedException e)
             {
-                LOG.log(Level.FINE, "InterruptedException ", e);
+                LOG.log(Level.DEBUG, "InterruptedException ", e);
             }
             this.objMutex.lock();
             this.eventQ.add(new EE_DCW_Event(DCW_Event_Type.dcwEVT_resumeDataTransfer, null));
@@ -679,7 +679,7 @@ public class EE_DCW_ServiceInstance implements ISLE_ServiceInform, Comparable<EE
             }
             catch (InterruptedException e)
             {
-                LOG.log(Level.FINE, "InterruptedException ", e);
+                LOG.log(Level.DEBUG, "InterruptedException ", e);
             }
             this.objMutex.lock();
             this.eventQ.add(new EE_DCW_Event(DCW_Event_Type.dcwEVT_provisionPeriodEnds, null));

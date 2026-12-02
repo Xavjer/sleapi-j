@@ -33,8 +33,8 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import com.beanit.asn1bean.ber.BerTag;
 import com.beanit.asn1bean.ber.ReverseByteArrayOutputStream ;
@@ -210,7 +210,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
 public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
 {
 
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_Asn1FspTranslator.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_Asn1FspTranslator.class.getName());
 
 
     /**
@@ -387,9 +387,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case sleOT_transferData:
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("sleOT_transferData encoding start");
+                LOG.log(Level.TRACE, "sleOT_transferData encoding start");
             }
             IFSP_TransferData pOp = null;
             pOp = pFspOperation.queryInterface(IFSP_TransferData.class);
@@ -398,32 +398,32 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
 
                 if (isInvoke)
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("FspTransferDataInvocationPdu start");
+                        LOG.log(Level.TRACE, "FspTransferDataInvocationPdu start");
                     }
                     FspTransferDataInvocationPdu obj = new FspTransferDataInvocationPdu();
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("FspTransferDataInvocationPdu stop");
+                        LOG.log(Level.TRACE, "FspTransferDataInvocationPdu stop");
                     }
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("encodeTransferDataInvokeOp start");
+                        LOG.log(Level.TRACE, "encodeTransferDataInvokeOp start");
                     }
                     encodeTransferDataInvokeOp(pOp, obj);
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("encodeTransferDataInvokeOp stop");
+                        LOG.log(Level.TRACE, "encodeTransferDataInvokeOp stop");
                     }
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("encode start");
+                        LOG.log(Level.TRACE, "encode start");
                     }
                     obj.encode(berBAOStream, true);
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("encode stop");
+                        LOG.log(Level.TRACE, "encode stop");
                     }
                 }
                 else
@@ -433,9 +433,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                     obj.encode(berBAOStream, true);
                 }
             }
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("sleOT_transferData encoding end");
+                LOG.log(Level.TRACE, "sleOT_transferData encoding end");
             }
 
             break;
@@ -609,9 +609,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (identifier.equals(FspStartReturnPdu.tag))
         {
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("FspStartReturnPdu: " + FspStartReturnPdu.tag);
+                LOG.log(Level.TRACE, "FspStartReturnPdu: " + FspStartReturnPdu.tag);
             }
             IFSP_Start pOp = null;
             FspStartReturnPdu obj = new FspStartReturnPdu();
@@ -619,9 +619,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             pOp = decodeStartReturnOp(obj);
             isInvoke.setReference(Boolean.valueOf(false));
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("FspStartReturnPdu pOp: " + pOp);
+                LOG.log(Level.TRACE, "FspStartReturnPdu pOp: " + pOp);
             }
 
             if (pOp != null)
@@ -707,9 +707,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (identifier.equals(FspStatusReportInvocationPdu.tag))
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("FspStatusReportInvocationPdu: " + FspStatusReportInvocationPdu.tag);
+                LOG.log(Level.TRACE, "FspStatusReportInvocationPdu: " + FspStatusReportInvocationPdu.tag);
             }
             IFSP_StatusReport pOp = null;
             SLE_OpType opType = SLE_OpType.sleOT_statusReport;
@@ -717,9 +717,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                                                         opType,
                                                         this.serviceType,
                                                         this.sleVersionNumber);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("FspStatusReportInvocationPdu: pOp" + pOp);
+                LOG.log(Level.TRACE, "FspStatusReportInvocationPdu: pOp" + pOp);
             }
             if (pOp != null)
             {
@@ -732,9 +732,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (identifier.equals(FspAsyncNotifyInvocationPdu.tag))
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("FspAsyncNotifyInvocationPdu: " + FspAsyncNotifyInvocationPdu.tag);
+                LOG.log(Level.TRACE, "FspAsyncNotifyInvocationPdu: " + FspAsyncNotifyInvocationPdu.tag);
             }
             IFSP_AsyncNotify pOp = null;
             SLE_OpType opType = SLE_OpType.sleOT_asyncNotify;
@@ -743,9 +743,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                                                         this.serviceType,
                                                         this.sleVersionNumber);
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("FspAsyncNotifyInvocationPdu pOp: " + pOp);
+                LOG.log(Level.TRACE, "FspAsyncNotifyInvocationPdu pOp: " + pOp);
             }
 
             if (pOp != null)
@@ -815,9 +815,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (identifier.equals(FspTransferDataReturnPdu.tag))
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("FspTransferDataReturnPdu: " + FspTransferDataReturnPdu.tag);
+                LOG.log(Level.TRACE, "FspTransferDataReturnPdu: " + FspTransferDataReturnPdu.tag);
             }
 
             IFSP_TransferData pOp = null;
@@ -825,9 +825,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             obj.decode(is, false);
             pOp = decodeTransferDataReturnOp(obj);
             isInvoke.setReference(Boolean.valueOf(false));
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("pOp: " + pOp);
+                LOG.log(Level.TRACE, "pOp: " + pOp);
             }
 
             if (pOp != null)
@@ -837,9 +837,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (identifier.equals(FspInvokeDirectiveInvocationPdu.tag))
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("FspInvokeDirectiveInvocationPdu: " + FspInvokeDirectiveInvocationPdu.tag);
+                LOG.log(Level.TRACE, "FspInvokeDirectiveInvocationPdu: " + FspInvokeDirectiveInvocationPdu.tag);
             }
             IFSP_InvokeDirective pOp = null;
             SLE_OpType optype = SLE_OpType.sleOT_invokeDirective;
@@ -1052,9 +1052,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
 
                     // the production start time
                     ISLE_Time pTime = null;
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("eeaFspO.getResult().getPositiveResult().getStartProductionTime() "
+                        LOG.log(Level.TRACE, "eeaFspO.getResult().getPositiveResult().getStartProductionTime() "
                                    + eeaFspO.getResult().getPositiveResult().getStartProductionTime());
                     }
                     pTime = decodeTime(eeaFspO.getResult().getPositiveResult().getStartProductionTime());
@@ -1069,9 +1069,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
 
                     // the production stop time
                     pTime = null;
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("eeaFspO.getResult().getPositiveResult().getStopProductionTime() "
+                        LOG.log(Level.TRACE, "eeaFspO.getResult().getPositiveResult().getStopProductionTime() "
                                    + eeaFspO.getResult().getPositiveResult().getStopProductionTime());
                     }
 
@@ -1128,9 +1128,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         // the parameter
         eeaFspO.setFspParameterName(new FspParameterName(pGetParameterOperation.getRequestedParameter().getCode()));
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(" eeaFspO.getFspParameterName(): " + eeaFspO.getFspParameterName());
+            LOG.log(Level.TRACE, " eeaFspO.getFspParameterName(): " + eeaFspO.getFspParameterName());
         }
     }
 
@@ -1478,9 +1478,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         // the earliest production time
         ISLE_Time pTime = null;
         pTime = pTransferDataOperation.getEarliestProdTime();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("pTime: 1: " + pTime);
+            LOG.log(Level.TRACE, "pTime: 1: " + pTime);
         }
 
         ConditionalTime cTime = encodeConditionalTime(pTime);
@@ -1494,9 +1494,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         	ProductionTime pt = new ProductionTime();
         	pt.setSpecified(cTime.getKnown());
             eeaFspO.setEarliestProductionTime(pt);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("eeaFspO.getEarliestProductionTime().getSpecified(): " + eeaFspO.getEarliestProductionTime().getSpecified());
+                LOG.log(Level.TRACE, "eeaFspO.getEarliestProductionTime().getSpecified(): " + eeaFspO.getEarliestProductionTime().getSpecified());
             }
 
         }
@@ -1511,9 +1511,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         pTime = null;
         pTime = pTransferDataOperation.getLatestProdTime();
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("pTime: 2: " + pTime);
+            LOG.log(Level.TRACE, "pTime: 2: " + pTime);
         }
 
         cTime = encodeConditionalTime(pTime);
@@ -1528,9 +1528,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         	ProductionTime pt = new ProductionTime();
         	pt.setSpecified(cTime.getKnown());
             eeaFspO.setLatestProductionTime(pt);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("eeaFspO.getLatestProductionTime().getSpecified(): " + eeaFspO.getLatestProductionTime().getSpecified());
+                LOG.log(Level.TRACE, "eeaFspO.getLatestProductionTime().getSpecified(): " + eeaFspO.getLatestProductionTime().getSpecified());
             }
 
         }
@@ -2768,9 +2768,9 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             // the production stop time
             ISLE_Time pTime = null;
             pTime = decodeTime(eeaFspO.getFspPacketLastOk().getPacketOk().getProcessingStopTime());
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("pTIme should be not null: " + pTime);
+                LOG.log(Level.TRACE, "pTIme should be not null: " + pTime);
             }
             if (pTime != null)
             {

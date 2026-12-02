@@ -1,7 +1,7 @@
 package esa.sle.impl.api.apipx.pxtml;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.it.SLE_PeerAbortDiagnostic;
 import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_ISP1ProtocolAbortOriginator;
@@ -10,7 +10,7 @@ import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_TMLTimer;
 
 public class EE_APIPX_PeerAbortingState implements ITMLState
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_PeerAbortingState.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_PeerAbortingState.class.getName());
 
     EE_APIPX_Channel channel;
 
@@ -41,9 +41,9 @@ public class EE_APIPX_PeerAbortingState implements ITMLState
     @Override
     public void tcpDataInd(EE_APIPX_TMLMessage msg)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpDataInd invoked");
+            LOG.log(Level.TRACE, "tcpDataInd invoked");
         }
 
         // discard data
@@ -84,9 +84,9 @@ public class EE_APIPX_PeerAbortingState implements ITMLState
     @Override
     public void tcpDisconnectInd()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpDisconnectInd invoked");
+            LOG.log(Level.TRACE, "tcpDisconnectInd invoked");
         }
 
         // TCP.DISCONNECTreq
@@ -117,9 +117,9 @@ public class EE_APIPX_PeerAbortingState implements ITMLState
     @Override
     public void hlPeerAbortReq(int diagnostic)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("hlPeerAbortReq invoked");
+            LOG.log(Level.TRACE, "hlPeerAbortReq invoked");
         }
         this.channel.setLocalPeerAbort(true);
     }
@@ -133,9 +133,9 @@ public class EE_APIPX_PeerAbortingState implements ITMLState
     @Override
     public void hlResetReq()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("hlResetReq invoked");
+            LOG.log(Level.TRACE, "hlResetReq invoked");
         }
 
         // TCP.ABORTreq
@@ -150,9 +150,9 @@ public class EE_APIPX_PeerAbortingState implements ITMLState
     @Override
     public void tcpAbortInd()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpAbortInd invoked");
+            LOG.log(Level.TRACE, "tcpAbortInd invoked");
         }
 
         if (!this.channel.isLocalPeerAbort())
@@ -180,9 +180,9 @@ public class EE_APIPX_PeerAbortingState implements ITMLState
     @Override
     public void tcpError(int code, boolean traceAlso, String[] param)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpError invoked");
+            LOG.log(Level.TRACE, "tcpError invoked");
         }
         this.channel.logError(code, traceAlso, param);
         if (!this.channel.isLocalPeerAbort())
@@ -210,9 +210,9 @@ public class EE_APIPX_PeerAbortingState implements ITMLState
     @Override
     public void hbrTimeout()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("hbrTimeout invoked");
+            LOG.log(Level.TRACE, "hbrTimeout invoked");
         }
 
         // TCP.ABORTreq

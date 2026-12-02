@@ -1,8 +1,8 @@
 package esa.sle.impl.api.apise.cltuse;
 
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -78,7 +78,7 @@ import esa.sle.impl.ifs.gen.EE_LogMsg;
  */
 public class EE_APISE_CLTU_PFSI extends EE_APISE_PFSI implements ICLTU_SIAdmin, ICLTU_SIUpdate, ISLE_SIOpFactory
 {
-    private static final Logger LOG = Logger.getLogger(EE_APISE_CLTU_PFSI.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APISE_CLTU_PFSI.class.getName());
 
     private final EE_APISE_CLTU_LastProcessed lastProcessed = new EE_APISE_CLTU_LastProcessed();
 
@@ -1003,7 +1003,7 @@ public class EE_APISE_CLTU_PFSI extends EE_APISE_PFSI implements ICLTU_SIAdmin, 
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
             return e.getHResult();
         }
 
@@ -1158,7 +1158,7 @@ public class EE_APISE_CLTU_PFSI extends EE_APISE_PFSI implements ICLTU_SIAdmin, 
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         return HRESULT.SLE_E_ROLE;
     }
@@ -1458,7 +1458,7 @@ public class EE_APISE_CLTU_PFSI extends EE_APISE_PFSI implements ICLTU_SIAdmin, 
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         an.setNotificationType(type);
         
@@ -1495,7 +1495,7 @@ public class EE_APISE_CLTU_PFSI extends EE_APISE_PFSI implements ICLTU_SIAdmin, 
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         an.setNotificationType(type);
         an.setEventThrownId(eventInvId);

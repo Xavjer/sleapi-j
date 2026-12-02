@@ -1,13 +1,13 @@
 package esa.sle.impl.api.apipx.pxtml;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_TMLTimer;
 
 public class EE_APIPX_ClosedState implements ITMLState
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_ClosedState.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_ClosedState.class.getName());
 
     EE_APIPX_Channel channel;
 
@@ -20,9 +20,9 @@ public class EE_APIPX_ClosedState implements ITMLState
     @Override
     public void hlConnectReq(String respPortId)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("hlConnectReq invoked");
+            LOG.log(Level.TRACE, "hlConnectReq invoked");
         }
 
         if (this.channel instanceof EE_APIPX_InitiatingChannel)
@@ -47,9 +47,9 @@ public class EE_APIPX_ClosedState implements ITMLState
     @Override
     public void tcpConnectInd()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("tcpConnectInd invoked");
+            LOG.log(Level.TRACE, "tcpConnectInd invoked");
         }
 
         if (this.channel instanceof EE_APIPX_RespondingChannel)

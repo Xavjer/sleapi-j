@@ -15,8 +15,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -27,7 +27,7 @@ import esa.sle.sicf.si.parser.file.ServiceInstanceContainer;
 public class WatchDirectory implements Runnable
 {
 
-    private static final Logger LOG = Logger.getLogger(WatchDirectory.class.getName());
+    private static final Logger LOG = System.getLogger(WatchDirectory.class.getName());
 
     private final Map<WatchKey, Path> keys;
 
@@ -66,14 +66,14 @@ public class WatchDirectory implements Runnable
             Path prev = this.keys.get(key);
             if (prev == null)
             {
-                LOG.log(Level.FINE, "register: ", dir);
+                LOG.log(Level.DEBUG, "register: ", dir);
             }
             else
             {
                 if (!dir.equals(prev))
                 {
                     Path[] param = { prev, dir };
-                    LOG.log(Level.FINE, "update: ", param);
+                    LOG.log(Level.DEBUG, "update: ", param);
                 }
             }
         }
@@ -94,7 +94,7 @@ public class WatchDirectory implements Runnable
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
         }
     }
 
@@ -106,13 +106,13 @@ public class WatchDirectory implements Runnable
             WatchKey key;
             try
             {
-                LOG.info("before blocking take take ");
+                LOG.log(Level.INFO, "before blocking take take ");
                 key = this.watcher.take();
-                LOG.info("after blocking take take ");
+                LOG.log(Level.INFO, "after blocking take take ");
             }
             catch (InterruptedException x)
             {
-                LOG.log(Level.FINE, "InterruptedException detected", x);
+                LOG.log(Level.DEBUG, "InterruptedException detected", x);
                 return;
             }
 
@@ -154,7 +154,7 @@ public class WatchDirectory implements Runnable
             {
                 if (LOG.isLoggable(Level.INFO))
                 {
-                    LOG.info("ENTRY_CREATE file: " + file);
+                    LOG.log(Level.INFO, "ENTRY_CREATE file: " + file);
                 }
                 processCreationOfFile(child, true);
             }
@@ -162,7 +162,7 @@ public class WatchDirectory implements Runnable
             {
                 if (LOG.isLoggable(Level.INFO))
                 {
-                    LOG.info("ENTRY_DELETE file: " + file);
+                    LOG.log(Level.INFO, "ENTRY_DELETE file: " + file);
                 }
                 processDeletionOfFile(child);
             }
@@ -170,7 +170,7 @@ public class WatchDirectory implements Runnable
             {
                 if (LOG.isLoggable(Level.INFO))
                 {
-                    LOG.info("ENTRY_MODIFY file: " + file);
+                    LOG.log(Level.INFO, "ENTRY_MODIFY file: " + file);
                 }
                 processModificationOfFile(child);
             }
@@ -209,7 +209,7 @@ public class WatchDirectory implements Runnable
         {
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info("on modification the key - file name doesn't exist");
+                LOG.log(Level.INFO, "on modification the key - file name doesn't exist");
             }
         }
     }

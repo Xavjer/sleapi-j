@@ -6,8 +6,8 @@ package esa.sle.impl.eapi.bld;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -68,7 +68,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  */
 public class ESLE_Builder
 {
-    static private Logger LOG = Logger.getLogger(ESLE_Builder.class.getName());
+    static private Logger LOG = System.getLogger(ESLE_Builder.class.getName());
 
     /**
      * The pointer to the Utility Factory.
@@ -177,6 +177,8 @@ public class ESLE_Builder
      * configuration file not founded. SLE_E_CONFIG error or inconsistency in
      * configuration data. SLE_E_STATE already initialised. E_FAIL failure due
      * to unspecified error.
+     * <p>
+     * {@code preporter} may be null: the API then reports to {@link ESLE_LoggingReporter}.
      */
     public HRESULT initialise(String SEconfigFilePath,
                               String proxyConfigFilePath,
@@ -190,7 +192,8 @@ public class ESLE_Builder
             return HRESULT.SLE_E_STATE;
         }
         this.pxConfigFilePath = proxyConfigFilePath;
-        this.pReporter = preporter;
+        // without a reporter of the application, messages go to System.Logger (P3.1)
+        this.pReporter = preporter != null ? preporter : new ESLE_LoggingReporter();
         this.pTimeSource = ptimeSource;
         // create the utilFactory;
         EE_SLE_UtilityFactory.initialiseInstance(this.instanceId, ptimeSource);
@@ -279,9 +282,9 @@ public class ESLE_Builder
         if (res != HRESULT.S_OK)
         {
             logRecord(preporter, SLE_LogMessageType.sleLM_alarm, 1017, "Cannot configure the Down Call Wrapper");
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Cannot configure the Down Call Wrapper");
+                LOG.log(Level.TRACE, "Cannot configure the Down Call Wrapper");
             }
             return res;
         }
@@ -299,9 +302,9 @@ public class ESLE_Builder
         if (res != HRESULT.S_OK)
         {
             logRecord(preporter, SLE_LogMessageType.sleLM_alarm, 1017, "Cannot configure the Service Element");
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Cannot configure the Service Element " + res);
+                LOG.log(Level.TRACE, "Cannot configure the Service Element " + res);
             }
             return res;
         }
@@ -324,9 +327,9 @@ public class ESLE_Builder
         if (res != HRESULT.S_OK)
         {
             logRecord(preporter, SLE_LogMessageType.sleLM_alarm, 1017, "Cannot configure the Proxy");
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Cannot configure the Proxy");
+                LOG.log(Level.TRACE, "Cannot configure the Proxy");
             }
             return res;
         }
@@ -342,9 +345,9 @@ public class ESLE_Builder
         if (res != HRESULT.S_OK)
         {
             logRecord(preporter, SLE_LogMessageType.sleLM_alarm, 1017, "Cannot link the Proxy and the Service Element");
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Cannot link the Proxy and the Service Element");
+                LOG.log(Level.TRACE, "Cannot link the Proxy and the Service Element");
             }
             return res;
         }

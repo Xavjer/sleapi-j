@@ -4,8 +4,8 @@
 
 package esa.sle.impl.api.apipx.pxcs;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -28,7 +28,7 @@ import esa.sle.impl.api.apiut.EE_SLE_UtilityFactory;
  */
 public class IEE_APIPX_LoggerAdapter extends EE_APIPX_LinkAdapter
 {
-    private static final Logger LOG = Logger.getLogger(IEE_APIPX_LoggerAdapter.class.getName());
+    private static final Logger LOG = System.getLogger(IEE_APIPX_LoggerAdapter.class.getName());
 
     /**
      * Pointer to the trace interface.
@@ -193,17 +193,17 @@ public class IEE_APIPX_LoggerAdapter extends EE_APIPX_LinkAdapter
         PXCS_TraceReporter_Mess mess = new PXCS_TraceReporter_Mess();
         mess.setLevel(level);
         byte[] messByteArray = mess.toByteArray();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(mess.toString());
+            LOG.log(Level.TRACE, mess.toString());
         }
 
         PXCS_Header_Mess header = new PXCS_Header_Mess(false,
                                                        PXCS_MessId.mid_StartTrace.getCode(),
                                                        messByteArray.length);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(header.toString());
+            LOG.log(Level.TRACE, header.toString());
         }
 
         byte[] data = new byte[PXCS_Header_Mess.hMsgLength + messByteArray.length];
@@ -239,15 +239,15 @@ public class IEE_APIPX_LoggerAdapter extends EE_APIPX_LinkAdapter
 
         PXCS_TraceReporter_Mess mess = new PXCS_TraceReporter_Mess();
         byte[] messByteArray = mess.toByteArray();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(mess.toString());
+            LOG.log(Level.TRACE, mess.toString());
         }
 
         PXCS_Header_Mess header = new PXCS_Header_Mess(false, PXCS_MessId.mid_StopTrace.getCode(), messByteArray.length);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(header.toString());
+            LOG.log(Level.TRACE, header.toString());
         }
 
         byte[] data = new byte[PXCS_Header_Mess.hMsgLength + messByteArray.length];
@@ -272,9 +272,9 @@ public class IEE_APIPX_LoggerAdapter extends EE_APIPX_LinkAdapter
         if (dataType == PXCS_MessId.mid_Rsp_StartTrace.getCode() || dataType == PXCS_MessId.mid_Rsp_StopTrace.getCode())
         {
             PXCS_Response_Mess mess = new PXCS_Response_Mess(data);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(mess.toString());
+                LOG.log(Level.TRACE, mess.toString());
             }
             // give the result
             this.result = mess.getResult();
@@ -296,9 +296,9 @@ public class IEE_APIPX_LoggerAdapter extends EE_APIPX_LinkAdapter
             }
 
             PXCS_TraceReporter_Mess mess = new PXCS_TraceReporter_Mess(data);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(mess.toString());
+                LOG.log(Level.TRACE, mess.toString());
             }
             String text = "";
             String sii = "";
@@ -322,7 +322,7 @@ public class IEE_APIPX_LoggerAdapter extends EE_APIPX_LinkAdapter
                     }
                     catch (SleApiException e)
                     {
-                        LOG.log(Level.FINE, "SleApiException ", e);
+                        LOG.log(Level.DEBUG, "SleApiException ", e);
                     }
 
                     if (psii != null)
@@ -333,7 +333,7 @@ public class IEE_APIPX_LoggerAdapter extends EE_APIPX_LinkAdapter
                         }
                         catch (SleApiException e)
                         {
-                            LOG.log(Level.FINE, "SleApiException ", e);
+                            LOG.log(Level.DEBUG, "SleApiException ", e);
                         }
                     }
                 }

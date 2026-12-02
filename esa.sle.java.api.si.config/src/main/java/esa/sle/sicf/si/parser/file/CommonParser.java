@@ -4,8 +4,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.SleApiException;
 import ccsds.sle.api.isle.iutl.ISLE_SII;
@@ -17,7 +17,7 @@ import esa.sle.sicf.si.descriptors.SIDescriptor;
 public abstract class CommonParser
 {
 
-    private static final Logger LOG = Logger.getLogger(CommonParser.class.getName());
+    private static final Logger LOG = System.getLogger(CommonParser.class.getName());
 
     public final String END_GROUP = "end_group";
     
@@ -91,7 +91,7 @@ public abstract class CommonParser
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         this.stopTime = true;
         if (this.stopTime && this.startTime)
@@ -116,7 +116,7 @@ public abstract class CommonParser
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         this.startTime = true;
         if (this.stopTime && this.startTime)
@@ -140,7 +140,7 @@ public abstract class CommonParser
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         return false;
     }
@@ -159,7 +159,7 @@ public abstract class CommonParser
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
         }
         return result;
     }
