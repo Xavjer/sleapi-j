@@ -50,7 +50,7 @@ public final class OsgiBundlePlugin implements Plugin<Project>
             {
                 lines.add("Require-Bundle: " + String.join(",", bundle.getRequiredBundles().get()));
             }
-            List<String> imports = new ArrayList<>();
+            List<String> imports = new ArrayList<>(bundle.getImports().get());
             notImported.forEach(p -> imports.add("!" + p));
             imports.add("*");
             lines.add("Import-Package: " + String.join(",", imports));

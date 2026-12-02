@@ -18,6 +18,13 @@ public abstract class OsgiBundleExtension
     /** {@code Require-Bundle} entries, as in 5.1.8; their packages are not imported a second time. */
     public abstract ListProperty<String> getRequiredBundles();
 
+    /**
+     * Import clauses that override what bnd derives, placed before the computed rest. Used for OSGi
+     * APIs: bnd would take the version of the API jar compiled against, which is newer than the
+     * frameworks 5.1.8 runs on.
+     */
+    public abstract ListProperty<String> getImports();
+
     /** Packages not to import, in addition to those of the required bundles (for example nested jars). */
     public abstract ListProperty<String> getNotImported();
 
