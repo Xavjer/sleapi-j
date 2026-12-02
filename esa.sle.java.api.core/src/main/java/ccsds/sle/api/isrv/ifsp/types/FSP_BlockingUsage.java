@@ -5,9 +5,9 @@ public enum FSP_BlockingUsage
 
     fspAU_permitted(0, "permitted"), fspAU_notPermitted(1, "not permitted"), fspAU_invalid(-1, "invalid");
 
-    private int code;
+    private final int code;
 
-    private String msg;
+    private final String msg;
 
 
     /**
@@ -19,6 +19,7 @@ public enum FSP_BlockingUsage
     private FSP_BlockingUsage(int code, String msg)
     {
         this.code = code;
+        this.msg = msg;
     }
 
     /**

@@ -2821,7 +2821,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -2875,7 +2875,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 5
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -2929,7 +2929,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -2983,7 +2983,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : permitted
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3037,7 +3037,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3093,7 +3093,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3147,7 +3147,7 @@
       Application ID list    :
       Bit lock required      : yes
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3201,7 +3201,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3255,7 +3255,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : online
@@ -3309,7 +3309,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3363,7 +3363,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: yes
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3417,7 +3417,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3471,7 +3471,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3525,7 +3525,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3579,7 +3579,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3633,7 +3633,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3687,7 +3687,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3741,7 +3741,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3795,7 +3795,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3849,7 +3849,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3903,7 +3903,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -3957,7 +3957,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4011,7 +4011,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4065,7 +4065,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4119,7 +4119,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4173,7 +4173,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4227,7 +4227,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4281,7 +4281,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4335,7 +4335,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4389,7 +4389,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4443,7 +4443,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4497,7 +4497,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4551,7 +4551,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4605,7 +4605,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4659,7 +4659,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4713,7 +4713,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4767,7 +4767,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4821,7 +4821,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4875,7 +4875,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4929,7 +4929,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -4983,7 +4983,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5037,7 +5037,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5091,7 +5091,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5145,7 +5145,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5199,7 +5199,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5253,7 +5253,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5307,7 +5307,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5361,7 +5361,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5415,7 +5415,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5469,7 +5469,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5523,7 +5523,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5577,7 +5577,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5631,7 +5631,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5685,7 +5685,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5739,7 +5739,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5793,7 +5793,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5847,7 +5847,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : yes
       Delivery mode          : invalid
@@ -5901,7 +5901,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -5957,7 +5957,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6013,7 +6013,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6069,7 +6069,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6125,7 +6125,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6181,7 +6181,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6237,7 +6237,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6291,7 +6291,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6345,7 +6345,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6401,7 +6401,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6455,7 +6455,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6509,7 +6509,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6563,7 +6563,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6617,7 +6617,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
@@ -6671,7 +6671,7 @@
       Application ID list    :
       Bit lock required      : invalid YN field
       Blocking timeout       : 0
-      Blocking usage         : null
+      Blocking usage         : invalid
       Dir. invocation enabled: invalid YN field
       Dir. invocation online : invalid YN field
       Delivery mode          : invalid
