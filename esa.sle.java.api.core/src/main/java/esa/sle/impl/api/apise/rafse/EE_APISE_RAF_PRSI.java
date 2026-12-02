@@ -2,8 +2,8 @@ package esa.sle.impl.api.apise.rafse;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -80,7 +80,7 @@ public class EE_APISE_RAF_PRSI extends EE_APISE_PRSI implements IRAF_SIAdmin, IR
 
 {
 
-    private static final Logger LOG = Logger.getLogger(EE_APISE_RAF_PRSI.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APISE_RAF_PRSI.class.getName());
 
     private final EE_APISE_RAF_Configuration config = new EE_APISE_RAF_Configuration();
 
@@ -940,7 +940,7 @@ public class EE_APISE_RAF_PRSI extends EE_APISE_PRSI implements IRAF_SIAdmin, IR
                 }
                 catch (SleApiException e)
                 {
-                    LOG.log(Level.FINE, "SleApiException ", e);
+                    LOG.log(Level.DEBUG, "SleApiException ", e);
                 }
                 currentTime.update();
 
@@ -1147,7 +1147,7 @@ public class EE_APISE_RAF_PRSI extends EE_APISE_PRSI implements IRAF_SIAdmin, IR
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         sn.setDataDiscarded();
         buffer.prepend(sn, true);

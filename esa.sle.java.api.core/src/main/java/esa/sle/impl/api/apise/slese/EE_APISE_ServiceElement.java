@@ -8,8 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -69,7 +69,7 @@ import esa.sle.impl.ifs.gen.EE_MessageRepository;
 public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl, ISLE_Concurrent, ISLE_SIFactory,
                                     ISLE_Locator
 {
-    static private Logger LOG = Logger.getLogger(EE_APISE_ServiceElement.class.getName());
+    static private Logger LOG = System.getLogger(EE_APISE_ServiceElement.class.getName());
 
     /**
      * The role of the SLE Application, the Service Element supports.
@@ -263,18 +263,18 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
         if (this.isConfigured)
         {
             logRecord(SLE_LogMessageType.sleLM_alarm, EE_LogMsg.EE_SE_LM_ConfigError.getCode(), "already configured");
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("already configured");
+                LOG.log(Level.TRACE, "already configured");
             }
             throw new SleApiException(HRESULT.E_FAIL, "already configured");
         }
 
         if (configFilePath == null || popFactory == null || putilFactory == null || preporter == null)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("something is null");
+                LOG.log(Level.TRACE, "something is null");
             }
             throw new SleApiException(HRESULT.E_INVALIDARG);
 
@@ -562,14 +562,14 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
             throw new SleApiException(HRESULT.SLE_E_UNKNOWN);
         }
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("before locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
+            LOG.log(Level.TRACE, "before locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
         }
         this.objMutex.lock();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("after locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
+            LOG.log(Level.TRACE, "after locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
         }
 
         for (Iterator<EE_APISE_ServiceInstance> it = this.srvInstanceList.iterator(); it.hasNext();)
@@ -591,30 +591,30 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
                     si.prepareRelease();
                     it.remove();
 
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("before unlocking " + Thread.currentThread().threadId() + " objMutex="
+                        LOG.log(Level.TRACE, "before unlocking " + Thread.currentThread().threadId() + " objMutex="
                                    + this.objMutex.getHoldCount());
                     }
                     this.objMutex.unlock();
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("after unlocking " + Thread.currentThread().threadId() + " objMutex="
+                        LOG.log(Level.TRACE, "after unlocking " + Thread.currentThread().threadId() + " objMutex="
                                    + this.objMutex.getHoldCount());
                     }
                     return;
                 }
             }
         }
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("before unlocking " + Thread.currentThread().threadId() + " objMutex="
+            LOG.log(Level.TRACE, "before unlocking " + Thread.currentThread().threadId() + " objMutex="
                        + this.objMutex.getHoldCount());
         }
         this.objMutex.unlock();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("after unlocking " + Thread.currentThread().threadId() + " objMutex="
+            LOG.log(Level.TRACE, "after unlocking " + Thread.currentThread().threadId() + " objMutex="
                        + this.objMutex.getHoldCount());
         }
         throw new SleApiException(HRESULT.SLE_E_UNKNOWN);
@@ -633,14 +633,14 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
     {
         // note that if the SI is found in the SI-list, it must
         // have been configured before it can be used
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("before locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
+            LOG.log(Level.TRACE, "before locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
         }
         this.objMutex.lock();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("after locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
+            LOG.log(Level.TRACE, "after locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
         }
 
         // verifyInvocationArguments() not done for a BIND op
@@ -660,15 +660,15 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
                     }
                     catch (SleApiException e)
                     {
-                        if (LOG.isLoggable(Level.FINEST))
+                        if (LOG.isLoggable(Level.TRACE))
                         {
-                            LOG.finest("before unlocking " + Thread.currentThread().threadId() + " objMutex="
+                            LOG.log(Level.TRACE, "before unlocking " + Thread.currentThread().threadId() + " objMutex="
                                        + this.objMutex.getHoldCount());
                         }
                         this.objMutex.unlock();
-                        if (LOG.isLoggable(Level.FINEST))
+                        if (LOG.isLoggable(Level.TRACE))
                         {
-                            LOG.finest("after unlocking " + Thread.currentThread().threadId() + " objMutex="
+                            LOG.log(Level.TRACE, "after unlocking " + Thread.currentThread().threadId() + " objMutex="
                                        + this.objMutex.getHoldCount());
                         }
                         throw new SleApiException(e.getHResult());
@@ -677,30 +677,30 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
                     ISLE_SrvProxyInform ppServiceInstance = si.queryInterface(ISLE_SrvProxyInform.class);
                     if (ppServiceInstance == null)
                     {
-                        if (LOG.isLoggable(Level.FINEST))
+                        if (LOG.isLoggable(Level.TRACE))
                         {
-                            LOG.finest("before unlocking " + Thread.currentThread().threadId() + " objMutex="
+                            LOG.log(Level.TRACE, "before unlocking " + Thread.currentThread().threadId() + " objMutex="
                                        + this.objMutex.getHoldCount());
                         }
                         this.objMutex.unlock();
-                        if (LOG.isLoggable(Level.FINEST))
+                        if (LOG.isLoggable(Level.TRACE))
                         {
-                            LOG.finest("after unlocking " + Thread.currentThread().threadId() + " objMutex="
+                            LOG.log(Level.TRACE, "after unlocking " + Thread.currentThread().threadId() + " objMutex="
                                        + this.objMutex.getHoldCount());
                         }
                         throw new SleApiException(HRESULT.E_FAIL);
                     }
                     else
                     {
-                        if (LOG.isLoggable(Level.FINEST))
+                        if (LOG.isLoggable(Level.TRACE))
                         {
-                            LOG.finest("before unlocking " + Thread.currentThread().threadId() + " objMutex="
+                            LOG.log(Level.TRACE, "before unlocking " + Thread.currentThread().threadId() + " objMutex="
                                        + this.objMutex.getHoldCount());
                         }
                         this.objMutex.unlock();
-                        if (LOG.isLoggable(Level.FINEST))
+                        if (LOG.isLoggable(Level.TRACE))
                         {
-                            LOG.finest("after unlocking " + Thread.currentThread().threadId() + " objMutex="
+                            LOG.log(Level.TRACE, "after unlocking " + Thread.currentThread().threadId() + " objMutex="
                                        + this.objMutex.getHoldCount());
                         }
                         return ppServiceInstance;
@@ -710,15 +710,15 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
         } // end iteration
 
         pbindop.setBindDiagnostic(SLE_BindDiagnostic.sleBD_noSuchServiceInstance);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("before unlocking " + Thread.currentThread().threadId() + " objMutex="
+            LOG.log(Level.TRACE, "before unlocking " + Thread.currentThread().threadId() + " objMutex="
                        + this.objMutex.getHoldCount());
         }
         this.objMutex.unlock();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("after unlocking " + Thread.currentThread().threadId() + " objMutex="
+            LOG.log(Level.TRACE, "after unlocking " + Thread.currentThread().threadId() + " objMutex="
                        + this.objMutex.getHoldCount());
         }
         throw new SleApiException(HRESULT.SLE_E_UNKNOWN);
@@ -850,14 +850,14 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
             throw new SleApiException(HRESULT.SLE_E_STATE);
         }
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("before locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
+            LOG.log(Level.TRACE, "before locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
         }
         this.objMutex.lock();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("after locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
+            LOG.log(Level.TRACE, "after locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
         }
 
         this.trace = trace;
@@ -887,15 +887,15 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
             } // end iteration over all proxies
         }
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("before unlocking " + Thread.currentThread().threadId() + " objMutex="
+            LOG.log(Level.TRACE, "before unlocking " + Thread.currentThread().threadId() + " objMutex="
                        + this.objMutex.getHoldCount());
         }
         this.objMutex.unlock();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("after unlocking " + Thread.currentThread().threadId() + " objMutex="
+            LOG.log(Level.TRACE, "after unlocking " + Thread.currentThread().threadId() + " objMutex="
                        + this.objMutex.getHoldCount());
         }
     }
@@ -908,14 +908,14 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
             throw new SleApiException(HRESULT.SLE_E_STATE); // already stopped
         }
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("before locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
+            LOG.log(Level.TRACE, "before locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
         }
         this.objMutex.lock();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("after locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
+            LOG.log(Level.TRACE, "after locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
         }
 
         for (EE_APISE_ServiceInstance si : this.srvInstanceList)
@@ -948,15 +948,15 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
         this.traceLevel = SLE_TraceLevel.sleTL_low;
         this.trace = null;
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("before unlocking " + Thread.currentThread().threadId() + " objMutex="
+            LOG.log(Level.TRACE, "before unlocking " + Thread.currentThread().threadId() + " objMutex="
                        + this.objMutex.getHoldCount());
         }
         this.objMutex.unlock();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("after unlocking " + Thread.currentThread().threadId() + " objMutex="
+            LOG.log(Level.TRACE, "after unlocking " + Thread.currentThread().threadId() + " objMutex="
                        + this.objMutex.getHoldCount());
         }
     }

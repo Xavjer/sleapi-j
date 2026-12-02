@@ -1,7 +1,7 @@
 package esa.sle.impl.api.apise.fspse;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -79,7 +79,7 @@ import esa.sle.impl.ifs.gen.EE_LogMsg;
  */
 public class EE_APISE_FSP_PFSI extends EE_APISE_PFSI implements IFSP_SIUpdate, ISLE_SIOpFactory
 {
-    private static final Logger LOG = Logger.getLogger(EE_APISE_FSP_PFSI.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APISE_FSP_PFSI.class.getName());
 
     /**
      * The last notification sent to the user.
@@ -594,9 +594,9 @@ public class EE_APISE_FSP_PFSI extends EE_APISE_PFSI implements IFSP_SIUpdate, I
 
         FSP_ParameterName pname = gp.getRequestedParameter();
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(" pname: " + pname);
+            LOG.log(Level.TRACE, " pname: " + pname);
         }
 
         // A parameter this version does not have cannot be returned (F3)
@@ -1184,7 +1184,7 @@ public class EE_APISE_FSP_PFSI extends EE_APISE_PFSI implements IFSP_SIUpdate, I
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
             rc = e.getHResult();
         }
         if (an != null && rc == HRESULT.S_OK)

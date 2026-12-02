@@ -232,6 +232,8 @@ public class ESLE_APIBuilder
      * EE_APIPX_ProxyCreator::EE_createProxy ISLE_ProxyAdmin::Configure
      * ISLE_SEAdmin::QueryInterface ISLE_SEAdmin::Configure
      * ISLE_SEAdmin::AddProxy
+     * <p>
+     * {@code preporter} may be null: the API then reports to {@link ESLE_LoggingReporter}.
      */
     public HRESULT initialise(final String SEconfigFilePath,
                               final String proxyConfigFilePath,
@@ -246,7 +248,8 @@ public class ESLE_APIBuilder
             return HRESULT.SLE_E_STATE;
         }
         this.pxConfigFilePath = proxyConfigFilePath;
-        this.pReporter = preporter;
+        // without a reporter of the application, messages go to System.Logger (P3.1)
+        this.pReporter = preporter != null ? preporter : new ESLE_LoggingReporter();
         this.pTimeSource = ptimeSource;
 
         // setting the pUtilFactory
@@ -399,7 +402,11 @@ public class ESLE_APIBuilder
             EE_Reference<String> diag = new EE_Reference<String>();
             EE_Reference<Integer> lineNumber = new EE_Reference<Integer>();
 
-            if ((res = database.readValues(diag, lineNumber)) == HRESULT.S_OK)
+            res = database.readValues(diag, lineNumber);
+            // everything is read: the local communication server works with the values only.
+            // Before, the file stayed open when it was started or the values were bad (P3.3).
+            database.close();
+            if (res == HRESULT.S_OK)
             {
                 SLE_AppRole role = database.getProxySettings().getRole();
                 if (role == SLE_AppRole.sleAR_provider)
@@ -435,14 +442,6 @@ public class ESLE_APIBuilder
                             }
                         }
                     }
-                    else
-                    {
-                        database.close();
-                    }
-                }
-                else
-                {
-                    database.close();
                 }
             }
         }

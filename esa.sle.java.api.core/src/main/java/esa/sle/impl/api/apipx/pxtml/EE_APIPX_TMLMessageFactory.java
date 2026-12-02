@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.SleApiException;
 import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_TMLErrors;
@@ -13,7 +13,7 @@ import esa.sle.impl.ifs.gen.EE_GenStrUtil;
 import esa.sle.impl.ifs.gen.EE_Reference;
 
 public class EE_APIPX_TMLMessageFactory {
-	private static final Logger LOG = Logger
+	private static final Logger LOG = System
 			.getLogger(EE_APIPX_TMLMessageFactory.class.getName());
 
 	public Map<Integer, ITMLMessageFactory> factories = new TreeMap<Integer, ITMLMessageFactory>();
@@ -26,7 +26,7 @@ public class EE_APIPX_TMLMessageFactory {
 		this.factories.put(0x03, new EE_APIPX_HBMessageFactory());
 		this.factories.put(0x01, new EE_APIPX_PDUMessageFactory());
 		this.factories.put(0x02, new EE_APIPX_CtxMessageFactory());
-		this.logFine = LOG.isLoggable(Level.FINE);
+		this.logFine = LOG.isLoggable(Level.DEBUG);
 	}
 
 	public EE_APIPX_TMLMessage decodeFrom(InputStream is,
@@ -46,26 +46,26 @@ public class EE_APIPX_TMLMessageFactory {
 			// }
 			final int length = this.buf.length;
 			if(this.logFine == true) {
-				LOG.log(Level.FINE, "Thread: " + Thread.currentThread().threadId()
+				LOG.log(Level.DEBUG, "Thread: " + Thread.currentThread().threadId()
 						+ " initial length " + length);
 			}
 			while (dataRead < length) {
 				if(this.logFine == true) {
-					LOG.log(Level.FINE, "Thread: " + Thread.currentThread().threadId()
+					LOG.log(Level.DEBUG, "Thread: " + Thread.currentThread().threadId()
 							+ " begin of while dataRead " + dataRead);
 				}
 				
 				int left = (length - dataRead);
 				
 				if(this.logFine == true) {
-					LOG.log(Level.FINE, "Thread: " + Thread.currentThread().threadId()
+					LOG.log(Level.DEBUG, "Thread: " + Thread.currentThread().threadId()
 							+ " left " + left);
 				}
 				
 				int currentlyRead = is.read(this.buf, dataRead, left);
 				
 				if(this.logFine == true) {
-					LOG.log(Level.FINE, "Thread: " + Thread.currentThread().threadId()
+					LOG.log(Level.DEBUG, "Thread: " + Thread.currentThread().threadId()
 							+ " currentlyRead " + currentlyRead);
 				}
 				
@@ -81,7 +81,7 @@ public class EE_APIPX_TMLMessageFactory {
 				dataRead += currentlyRead;
 				
 				if(this.logFine == true) {
-					LOG.log(Level.FINE, "Thread: " + Thread.currentThread().threadId()
+					LOG.log(Level.DEBUG, "Thread: " + Thread.currentThread().threadId()
 							+ " end of while dataRead " + dataRead);
 				}
 			}
@@ -95,14 +95,14 @@ public class EE_APIPX_TMLMessageFactory {
 			throw e;
 		}
 
-		if (LOG.isLoggable(Level.FINEST))
+		if (LOG.isLoggable(Level.TRACE))
         {
 			EE_GenStrUtil.print("Read from socket: ", this.buf);
         }
 		
 		if (dataRead == 8) {
 			if (this.logFine) {
-				LOG.finest("8 bytes read from socket");
+				LOG.log(Level.TRACE, "8 bytes read from socket");
 			}
 
 			ITMLMessageFactory selectedFactory = this.factories
@@ -112,8 +112,8 @@ public class EE_APIPX_TMLMessageFactory {
 			} else {
 				// the 8 bytes read from the input stream do not represent a
 				// valid TML message
-				if (LOG.isLoggable(Level.FINEST)) {
-					LOG.finest("the 8 bytes read from the input stream do not represent a valid TML message. Factory selector: " + (int) this.buf[0]);
+				if (LOG.isLoggable(Level.TRACE)) {
+					LOG.log(Level.TRACE, "the 8 bytes read from the input stream do not represent a valid TML message. Factory selector: " + (int) this.buf[0]);
 				}
 				error.setReference(EE_APIPX_TMLErrors.eeAPIPXtml_badTMLMsg);
 				return null;
@@ -121,15 +121,15 @@ public class EE_APIPX_TMLMessageFactory {
 		} else {
 			if (dataRead == 1) {
 				if (LOG.isLoggable(Level.INFO)) {
-					LOG.info("1 byte read from the socket - assume a PEER ABORT received with diagnostic "
+					LOG.log(Level.INFO, "1 byte read from the socket - assume a PEER ABORT received with diagnostic "
 							+ this.buf[0]);
 				}
 				// assume buf[0] peer abort diagnostic
 				return new EE_APIPX_UrgentByteMessage(this.buf[0]);
 
 			} else {
-				if (LOG.isLoggable(Level.FINEST)) {
-					LOG.finest(">1 and < 8 byte read from the socket - assume a PEER ABORT received with diagnostic "
+				if (LOG.isLoggable(Level.TRACE)) {
+					LOG.log(Level.TRACE, ">1 and < 8 byte read from the socket - assume a PEER ABORT received with diagnostic "
 							+ this.buf[dataRead - 1]);
 				}
 				// assume buf[read - 1] peer abort diagnostic

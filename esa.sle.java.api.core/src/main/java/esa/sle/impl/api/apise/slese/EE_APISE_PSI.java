@@ -4,8 +4,8 @@
 
 package esa.sle.impl.api.apise.slese;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -59,7 +59,7 @@ import esa.sle.impl.ifs.time.EE_ElapsedTimer;
  */
 public abstract class EE_APISE_PSI extends EE_APISE_ServiceInstance
 {
-    private static final Logger LOG = Logger.getLogger(EE_APISE_PSI.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APISE_PSI.class.getName());
 
     /**
      * The timeout value for the status-report timer (reporting cycle).
@@ -106,9 +106,9 @@ public abstract class EE_APISE_PSI extends EE_APISE_ServiceInstance
     @Override
     protected void doProcessTimeout(Object timer, int invocationId)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("in doProcessTimeout");
+            LOG.log(Level.TRACE, "in doProcessTimeout");
         }
 
         if (!this.reportTimer.equals(timer))
@@ -122,9 +122,9 @@ public abstract class EE_APISE_PSI extends EE_APISE_ServiceInstance
             // the timer is re-started in the state-processing function
         }
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("out doProcessTimeout");
+            LOG.log(Level.TRACE, "out doProcessTimeout");
         }
     }
 
@@ -213,9 +213,9 @@ public abstract class EE_APISE_PSI extends EE_APISE_ServiceInstance
         traceStateEvent(originator, event, poperation);
 
         SLE_SIState state = getSIState();
-        if (LOG.isLoggable(Level.FINE))
+        if (LOG.isLoggable(Level.DEBUG))
         {
-            LOG.fine("Current state: " + state + " originator: " + originator + "  event: " + event + " " + poperation);
+            LOG.log(Level.DEBUG, "Current state: " + state + " originator: " + originator + "  event: " + event + " " + poperation);
         }
         ISLE_ConfirmedOperation cop = null;
         if (poperation != null && poperation.isConfirmed())
@@ -478,8 +478,10 @@ public abstract class EE_APISE_PSI extends EE_APISE_ServiceInstance
                 else
                 {
                     stateTransition(SLE_SIState.sleSIS_unbound);
-                    rc = informAplOpInv(poperation);
+                    // clean before the application hears of it: a new BIND may follow at once (F22)
+                    long seqCount = nextAplSeqCount();
                     cleanup();
+                    rc = informAplOpInv(poperation, seqCount);
                     return HRESULT.S_OK;
                 }
             } // end PeerAbortInv
@@ -530,9 +532,9 @@ public abstract class EE_APISE_PSI extends EE_APISE_ServiceInstance
                         }
                         catch (SleApiException e)
                         {
-                            if (LOG.isLoggable(Level.FINE))
+                            if (LOG.isLoggable(Level.DEBUG))
                             {
-                                LOG.fine("restart throes a " + e.getHResult());
+                                LOG.log(Level.DEBUG, "restart throes a " + e.getHResult());
                             }
                         }
                     }
@@ -560,8 +562,9 @@ public abstract class EE_APISE_PSI extends EE_APISE_ServiceInstance
                 {
                     stateTransition(SLE_SIState.sleSIS_unbound);
                     rc = initiatePxyOpInv(poperation, false);
-                    rc = informAplOpInv(poperation);
+                    long seqCount = nextAplSeqCount();
                     cleanup();
+                    rc = informAplOpInv(poperation, seqCount);
                 }
                 return HRESULT.S_OK; // for other states ignore, as N/A
 
@@ -638,7 +641,7 @@ public abstract class EE_APISE_PSI extends EE_APISE_ServiceInstance
             }
             catch (SleApiException e)
             {
-                LOG.log(Level.FINE, "SleApiException ", e);
+                LOG.log(Level.DEBUG, "SleApiException ", e);
             }
         }
         return HRESULT.S_OK;

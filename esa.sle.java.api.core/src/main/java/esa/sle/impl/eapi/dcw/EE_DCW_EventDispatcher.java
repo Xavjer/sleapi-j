@@ -3,8 +3,8 @@ package esa.sle.impl.eapi.dcw;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.iop.ISLE_Operation;
@@ -28,7 +28,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
 
 public class EE_DCW_EventDispatcher
 {
-    private static final Logger LOG = Logger.getLogger(EE_DCW_EventDispatcher.class.getName());
+    private static final Logger LOG = System.getLogger(EE_DCW_EventDispatcher.class.getName());
 
     private boolean suspended;
 
@@ -163,7 +163,7 @@ public class EE_DCW_EventDispatcher
         }
         catch (InterruptedException e)
         {
-            LOG.log(Level.FINE, "InterruptedException ", e);
+            LOG.log(Level.DEBUG, "InterruptedException ", e);
         }
 
         if (pSI != null)
@@ -225,7 +225,7 @@ public class EE_DCW_EventDispatcher
             }
             catch (InterruptedException e)
             {
-                LOG.log(Level.FINE, "InterruptedException ", e);
+                LOG.log(Level.DEBUG, "InterruptedException ", e);
             }
 
             EE_DCW_Event ptmp = ppdcwsi.getReference().getEvent();

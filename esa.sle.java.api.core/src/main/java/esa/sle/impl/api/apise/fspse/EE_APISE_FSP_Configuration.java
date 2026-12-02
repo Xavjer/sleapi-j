@@ -1,8 +1,8 @@
 package esa.sle.impl.api.apise.fspse;
 
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.iscm.IUnknown;
@@ -29,7 +29,7 @@ import esa.sle.impl.ifs.gen.EE_LogMsg;
 public class EE_APISE_FSP_Configuration extends EE_APISE_PConfiguration implements IFSP_SIAdmin
 {
 
-    private static final Logger LOG = Logger.getLogger(EE_APISE_FSP_Configuration.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APISE_FSP_Configuration.class.getName());
 
     /**
      * The mission maximum TC transfer frame length in octets.
@@ -669,9 +669,9 @@ public class EE_APISE_FSP_Configuration extends EE_APISE_PConfiguration implemen
 
         FSP_ParameterName pname = prm.getRequestedParameter();
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(" pname: " + pname);
+            LOG.log(Level.TRACE, " pname: " + pname);
         }
 
         switch (pname)

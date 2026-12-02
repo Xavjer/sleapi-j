@@ -7,8 +7,8 @@ package esa.sle.impl.ifs.gen;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.iop.ISLE_Operation;
@@ -91,7 +91,7 @@ import ccsds.sle.api.isle.it.SLE_OpType;
  */
 public class EE_APIOpSequencer
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIOpSequencer.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIOpSequencer.class.getName());
 
     private static int windowSize = 5;
 
@@ -196,7 +196,7 @@ public class EE_APIOpSequencer
                 }
                 catch (InterruptedException e)
                 {
-                    LOG.log(Level.FINE, "InterruptedException ", e);
+                    LOG.log(Level.DEBUG, "InterruptedException ", e);
                 }
                 this.thrCompletedCv.unlock();
 
@@ -211,9 +211,9 @@ public class EE_APIOpSequencer
         {
             if (seqCount != this.opList.getFirst().getSeqCount())
             {
-                if (LOG.isLoggable(Level.FINE))
+                if (LOG.isLoggable(Level.DEBUG))
                 {
-                    LOG.fine("Sequence count " + seqCount + " of " + pop.getOperationType()
+                    LOG.log(Level.DEBUG, "Sequence count " + seqCount + " of " + pop.getOperationType()
                              + " rejected: the association ended, counting restarts at "
                              + this.opList.getFirst().getSeqCount());
                 }
@@ -247,7 +247,7 @@ public class EE_APIOpSequencer
                 }
                 catch (InterruptedException e)
                 {
-                    LOG.log(Level.FINE, "SleApiException ", e);
+                    LOG.log(Level.DEBUG, "SleApiException ", e);
                 }
                 finally
                 {
@@ -409,7 +409,7 @@ public class EE_APIOpSequencer
             }
             catch (InterruptedException e)
             {
-                LOG.log(Level.FINE, "InterruptedException ", e);
+                LOG.log(Level.DEBUG, "InterruptedException ", e);
             }
             this.thrCompletedCv.unlock();
             this.objMutex.lock();

@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -84,7 +84,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  */
 public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISLE_TraceControl, IEE_ChannelInform
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_Association.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_Association.class.getName());
 
     /**
      * the pointer to the ISLE_SrvProxyInform interface.
@@ -282,7 +282,7 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
             this.traceLevel = level;
             this.trace = trace;
         } 
-        LOG.fine("APIPX_Association, trace started (" + this.traceStarted + ") at level " + this.traceLevel 
+        LOG.log(Level.DEBUG, "APIPX_Association, trace started (" + this.traceStarted + ") at level " + this.traceLevel 
         		+ " role: "  + this.role + " instance ID: " + this.instanceId);
         if(this.traceStarted == false)
         {
@@ -332,7 +332,7 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
         {
             this.pduTranslator.stopTrace();
         }
-        LOG.fine("APIPX_Association, trace stopped (" + this.traceStarted + ")");
+        LOG.log(Level.DEBUG, "APIPX_Association, trace stopped (" + this.traceStarted + ")");
         if (res == HRESULT.S_OK)
         {
             this.traceStarted = false;
@@ -374,9 +374,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
     @Override
     public void discardBuffer() throws SleApiException
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Discard buffer request received");
+            LOG.log(Level.TRACE, "Discard buffer request received");
         }
         this.objMutex.lock();
         if (this.state != SLE_AssocState.sleAST_bound)
@@ -446,15 +446,15 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
             EE_Reference<Boolean> isInvoke = new EE_Reference<Boolean>();
             isInvoke.setReference(false);
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("poperation before netwPreProcessing: " + poperation.getReference());
+                LOG.log(Level.TRACE, "poperation before netwPreProcessing: " + poperation.getReference());
             }
             HRESULT result = netwPreProcessing(data, poperation, isInvoke);
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("poperation after netwPreProcessing: " + poperation.getReference());
+                LOG.log(Level.TRACE, "poperation after netwPreProcessing: " + poperation.getReference());
             }
             if (result == HRESULT.S_OK)
             {
@@ -484,9 +484,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
     @Override
     public void rcvConnect()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Connect request received");
+            LOG.log(Level.TRACE, "Connect request received");
         }
         this.objMutex.lock();
 
@@ -590,18 +590,18 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
             byte[] encodedPdu = null;
             try
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("theOp.getpOperation() " + theOp.getpOperation());
+                    LOG.log(Level.TRACE, "theOp.getpOperation() " + theOp.getpOperation());
                 }
                 encodedPdu = this.pduTranslator.encode(theOp.getpOperation(), theOp.isInvoke());
                 dumpPdu(false, encodedPdu);
                 this.suspendXmit = true;
 
                 this.objMutex.unlock();
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("encodedPdu.length " + encodedPdu.length);
+                    LOG.log(Level.TRACE, "encodedPdu.length " + encodedPdu.length);
                 }
                 this.channelInitiate.sendSLEPDU(encodedPdu, theOp.isLastPdu());
                 
@@ -613,7 +613,7 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
                     }
                     catch (SleApiException e)
                     {
-                        LOG.log(Level.FINE, "SleApiException ", e);
+                        LOG.log(Level.DEBUG, "SleApiException ", e);
                     }
                     finally
                     {
@@ -741,9 +741,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
     @Override
     public void rcvPeerAbort(int diagnostic, boolean originatorIsLocal)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("PEER-ABORT received, diagnostic " + diagnostic + ", originator local " + originatorIsLocal);
+            LOG.log(Level.TRACE, "PEER-ABORT received, diagnostic " + diagnostic + ", originator local " + originatorIsLocal);
         }
         if (this.state == SLE_AssocState.sleAST_unbound)
         {
@@ -781,9 +781,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
     @Override
     public void rcvProtocolAbort(EE_APIPX_ISP1ProtocolAbortDiagnostics diagnostic)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Protocol abort received, diagnostic " + diagnostic);
+            LOG.log(Level.TRACE, "Protocol abort received, diagnostic " + diagnostic);
         }
         if (this.state != SLE_AssocState.sleAST_unbound
             || (this.state == SLE_AssocState.sleAST_unbound && !this.unboundStateIsDisconnected))
@@ -798,7 +798,7 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
                 }
                 catch (SleApiException e)
                 {
-                    LOG.log(Level.FINE, "SleApiException ", e);
+                    LOG.log(Level.DEBUG, "SleApiException ", e);
                 }
                 finally
                 {
@@ -832,9 +832,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
      */
     protected HRESULT rcvSrvPduInvoke(ISLE_Operation poperation)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Server PDU invoke called, operation " + poperation.getOperationType());
+            LOG.log(Level.TRACE, "Server PDU invoke called, operation " + poperation.getOperationType());
         }
         if (this.state == SLE_AssocState.sleAST_unbound)
         {
@@ -884,9 +884,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
      */
     protected HRESULT rcvSrvPduReturn(ISLE_Operation poperation)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Server PDU return called, operation " + poperation.getOperationType());
+            LOG.log(Level.TRACE, "Server PDU return called, operation " + poperation.getOperationType());
         }
         if (this.state == SLE_AssocState.sleAST_unbound)
         {
@@ -900,9 +900,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
                 if (pConfOp != null)
                 {
                     long seqc = this.sequenceCounter++;
-                    if (LOG.isLoggable(Level.FINE))
+                    if (LOG.isLoggable(Level.DEBUG))
                     {
-                        LOG.fine("seqCount : " + seqc + "   " + poperation.getOperationType());
+                        LOG.log(Level.DEBUG, "seqCount : " + seqc + "   " + poperation.getOperationType());
                     }
                     this.objMutex.unlock();
                     this.innerLock.unlock(); // SLEAPIJ-TBD
@@ -912,7 +912,7 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
                     }
                     catch (SleApiException e)
                     {
-                        LOG.log(Level.FINE, "SleApiException ", e);
+                        LOG.log(Level.DEBUG, "SleApiException ", e);
                         return e.getHResult();
                     }
                     finally
@@ -965,7 +965,7 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
                 }
                 catch (SleApiException e)
                 {
-                    LOG.log(Level.FINE, "SleApiException ", e);
+                    LOG.log(Level.DEBUG, "SleApiException ", e);
                     res = e.getHResult();
                     return res;
                 }
@@ -995,9 +995,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
             long seqc = this.sequenceCounter++;
 
             //
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("th" + Thread.currentThread().threadId() + " is calling initAssoc()");
+                LOG.log(Level.TRACE, "th" + Thread.currentThread().threadId() + " is calling initAssoc()");
             }
             initAssoc();
 
@@ -1015,7 +1015,7 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
             catch (SleApiException e)
             {
 
-                LOG.log(Level.FINE, "SleApiException ", e);
+                LOG.log(Level.DEBUG, "SleApiException ", e);
                 res = e.getHResult();
                 return res;
             }
@@ -1029,9 +1029,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
             res = HRESULT.S_OK;
         }
 
-        // if (LOG.isLoggable(Level.FINEST))
+        // if (LOG.isLoggable(Level.TRACE))
         // {
-        // LOG.finest(">>>>>>>>>>>>>>>>>>>>>>>>>>>> TH" +
+        // LOG.log(Level.TRACE, ">>>>>>>>>>>>>>>>>>>>>>>>>>>> TH" +
         // Thread.currentThread().getId() + " is calling initAssoc()");
         // }
         // initAssoc();
@@ -1074,7 +1074,7 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
             return HRESULT.E_FAIL;
         }
 
@@ -1164,18 +1164,18 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
 
         if (this.authenticationMode == SLE_AuthenticationMode.sleAM_none)
         {
-            if (LOG.isLoggable(Level.FINE))
+            if (LOG.isLoggable(Level.DEBUG))
             {
-                LOG.fine("Authentication NONE");
+                LOG.log(Level.DEBUG, "Authentication NONE");
             }
             return true;
         }
 
         if (this.iSecAttr == null || this.database == null)
         {
-            if (LOG.isLoggable(Level.FINE))
+            if (LOG.isLoggable(Level.DEBUG))
             {
-                LOG.fine("Authentication fails, secAttr or db null");
+                LOG.log(Level.DEBUG, "Authentication fails, secAttr or db null");
             }
             return false;
         }
@@ -1187,16 +1187,16 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
 
         if (this.authenticationMode == SLE_AuthenticationMode.sleAM_bindOnly)
         {
-            if (LOG.isLoggable(Level.FINE))
+            if (LOG.isLoggable(Level.DEBUG))
             {
-                LOG.fine("Authenticate BIND ONLY");
+                LOG.log(Level.DEBUG, "Authenticate BIND ONLY");
             }
 
             if (poperation.getOperationType() == SLE_OpType.sleOT_bind)
             {
-                if (LOG.isLoggable(Level.FINE))
+                if (LOG.isLoggable(Level.DEBUG))
                 {
-                    LOG.fine("Authenticate BIND operation");
+                    LOG.log(Level.DEBUG, "Authenticate BIND operation");
                 }
 
                 res = authenticateOperation(poperation, isInvoke, delay);
@@ -1208,9 +1208,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
         }
         else
         {
-            if (LOG.isLoggable(Level.FINE))
+            if (LOG.isLoggable(Level.DEBUG))
             {
-                LOG.fine("Authenticate NOT BIND ONLY");
+                LOG.log(Level.DEBUG, "Authenticate NOT BIND ONLY");
             }
 
             res = authenticateOperation(poperation, isInvoke, delay);
@@ -1337,7 +1337,7 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
             }
             catch (SleApiException e)
             {
-                LOG.log(Level.FINE, "SleApiException ", e);
+                LOG.log(Level.DEBUG, "SleApiException ", e);
             }
             finally
             {
@@ -1405,15 +1405,15 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
     public void initiateOpInvoke(ISLE_Operation poperation, boolean reportTransmission, long seqCount) throws SleApiException
     {
         HRESULT res = HRESULT.S_OK;
-        if (LOG.isLoggable(Level.FINE))
+        if (LOG.isLoggable(Level.DEBUG))
         {
-            LOG.fine("Before locking obj mutex");
+            LOG.log(Level.DEBUG, "Before locking obj mutex");
         }
         this.innerLock.lock();
         this.objMutex.lock();
-        if (LOG.isLoggable(Level.FINE))
+        if (LOG.isLoggable(Level.DEBUG))
         {
-            LOG.fine("After locking obj mutex");
+            LOG.log(Level.DEBUG, "After locking obj mutex");
         }
 
         res = clientPreProcessing(poperation, seqCount);
@@ -1421,9 +1421,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
         if (res == HRESULT.S_OK)
         {
             res = doStateProcessing(false, poperation, true, reportTransmission);
-            if (LOG.isLoggable(Level.FINE))
+            if (LOG.isLoggable(Level.DEBUG))
             {
-                LOG.fine("poperation on to be invoked " + poperation + "  res = " + res);
+                LOG.log(Level.DEBUG, "poperation on to be invoked " + poperation + "  res = " + res);
             }
 
             if (res == HRESULT.SLE_S_TRANSMITTED && poperation.getOperationType() != SLE_OpType.sleOT_transferBuffer) // SLEAPIJ-26 do not resume for TD - backpressure!
@@ -1431,15 +1431,15 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
                 resumeXmit();
             }
 
-            if (LOG.isLoggable(Level.FINE))
+            if (LOG.isLoggable(Level.DEBUG))
             {
-                LOG.fine("Before unlocking obj mutex");
+                LOG.log(Level.DEBUG, "Before unlocking obj mutex");
             }
             this.objMutex.unlock();
             this.innerLock.unlock();
-            if (LOG.isLoggable(Level.FINE))
+            if (LOG.isLoggable(Level.DEBUG))
             {
-                LOG.fine("After unlocking obj mutex");
+                LOG.log(Level.DEBUG, "After unlocking obj mutex");
             }
 
             // sequencer continues delivering the next operation
@@ -1447,15 +1447,15 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
         }
         else
         {
-            if (LOG.isLoggable(Level.FINE))
+            if (LOG.isLoggable(Level.DEBUG))
             {
-                LOG.fine("Before unlocking obj mutex");
+                LOG.log(Level.DEBUG, "Before unlocking obj mutex");
             }
             this.objMutex.unlock();
             this.innerLock.unlock();
-            if (LOG.isLoggable(Level.FINE))
+            if (LOG.isLoggable(Level.DEBUG))
             {
-                LOG.fine("After unlocking obj mutex");
+                LOG.log(Level.DEBUG, "After unlocking obj mutex");
             }
         }
         
@@ -2079,7 +2079,7 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
             }
             catch (SleApiException e)
             {
-                LOG.log(Level.FINE, "SleApiException ", e);
+                LOG.log(Level.DEBUG, "SleApiException ", e);
                 return;
             }
 
@@ -2228,9 +2228,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
         ISLE_Credentials pOpCredentials = null;
         boolean res = false;
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Authenticate Operation: Invoke=" + isInvoke + ", operation type="
+            LOG.log(Level.TRACE, "Authenticate Operation: Invoke=" + isInvoke + ", operation type="
                        + poperation.getOperationType() + " delay=" + delay);
         }
 
@@ -2266,9 +2266,9 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
                 pOpCredentials = poperation.getInvokerCredentials();
                 if (pOpCredentials == null)
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("Operation Credentials NULL");
+                        LOG.log(Level.TRACE, "Operation Credentials NULL");
                     }
                     return false;
                 }

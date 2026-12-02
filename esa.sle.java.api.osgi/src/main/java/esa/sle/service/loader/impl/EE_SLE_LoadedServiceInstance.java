@@ -1,7 +1,7 @@
 package esa.sle.service.loader.impl;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.SleApiException;
 import ccsds.sle.api.isle.iapl.ISLE_Reporter;
@@ -43,7 +43,7 @@ import esa.sle.sicf.si.descriptors.SIDescriptor;
 
 public class EE_SLE_LoadedServiceInstance implements ISLE_LoadedServiceInstance
 {
-    private static final Logger LOG = Logger.getLogger(EE_SLE_LoadedServiceInstance.class.getName());
+    private static final Logger LOG = System.getLogger(EE_SLE_LoadedServiceInstance.class.getName());
 
 	private static final long MAX_CLTU_BUFFER_SIZE = 4294967295L; //SLEAPIJ-102 sets the value to 2^32-1
 
@@ -95,7 +95,7 @@ public class EE_SLE_LoadedServiceInstance implements ISLE_LoadedServiceInstance
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Registering a ISLE_ServiceInform to service instance "
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Registering a ISLE_ServiceInform to service instance "
                      + this.siDescriptor.getServiceInstanceId().getAsciiForm() + " with version " + version);
         }
 
@@ -110,16 +110,16 @@ public class EE_SLE_LoadedServiceInstance implements ISLE_LoadedServiceInstance
 
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info(Thread.currentThread().threadId() + " Service Instance " + getServiceInstanceIdentifier()
+                LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service Instance " + getServiceInstanceIdentifier()
                          + " created");
             }
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
-            if (LOG.isLoggable(Level.SEVERE))
+            LOG.log(Level.DEBUG, "SleApiException ", e);
+            if (LOG.isLoggable(Level.ERROR))
             {
-                LOG.log(Level.SEVERE, Thread.currentThread().threadId() + " Error while creating/configuring the Service Instance "
+                LOG.log(Level.ERROR, Thread.currentThread().threadId() + " Error while creating/configuring the Service Instance "
                          + getServiceInstanceIdentifier() + ", " + e.getHResult() + " / " + e.getMessage(), e);
             }
 
@@ -129,7 +129,7 @@ public class EE_SLE_LoadedServiceInstance implements ISLE_LoadedServiceInstance
 			}
             catch (SleApiException ed)
             {
-				LOG.log(Level.SEVERE, "Failed to destroy SI failing config completed", ed);			
+				LOG.log(Level.ERROR, "Failed to destroy SI failing config completed", ed);			
 			}
             
             this.serviceInstance = null;
@@ -144,7 +144,7 @@ public class EE_SLE_LoadedServiceInstance implements ISLE_LoadedServiceInstance
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Deregistering a ISLE_ServiceInform");
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Deregistering a ISLE_ServiceInform");
         }
 
         try
@@ -158,16 +158,16 @@ public class EE_SLE_LoadedServiceInstance implements ISLE_LoadedServiceInstance
 
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info(Thread.currentThread().threadId() + " Service Instance " + getServiceInstanceIdentifier()
+                LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service Instance " + getServiceInstanceIdentifier()
                          + " destroyed");
             }
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.SEVERE, "SleApiException ", e);
-            if (LOG.isLoggable(Level.SEVERE))
+            LOG.log(Level.ERROR, "SleApiException ", e);
+            if (LOG.isLoggable(Level.ERROR))
             {
-                LOG.severe(Thread.currentThread().threadId() + " Error while destroying Service Instance"
+                LOG.log(Level.ERROR, Thread.currentThread().threadId() + " Error while destroying Service Instance"
                          + getServiceInstanceIdentifier() + ", " + e.getHResult());
             }
             
@@ -180,7 +180,7 @@ public class EE_SLE_LoadedServiceInstance implements ISLE_LoadedServiceInstance
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info("Updating the descriptor");
+            LOG.log(Level.INFO, "Updating the descriptor");
         }
 
         if (this.isBounded)
@@ -205,14 +205,14 @@ public class EE_SLE_LoadedServiceInstance implements ISLE_LoadedServiceInstance
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Creating the Service Instance");
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Creating the Service Instance");
         }
 
         this.applRole = this.serviceLoader.getLibraryInstance().getApplRole();
 
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Application Role " + this.applRole);
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Application Role " + this.applRole);
         }
 
         // set the application identifier
@@ -220,7 +220,7 @@ public class EE_SLE_LoadedServiceInstance implements ISLE_LoadedServiceInstance
 
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Getting the SI Factory "
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Getting the SI Factory "
                      + this.serviceLoader.getLibraryInstance().getSIFactory());
         }
 
@@ -229,14 +229,14 @@ public class EE_SLE_LoadedServiceInstance implements ISLE_LoadedServiceInstance
                 .createServiceInstance(ISLE_SIAdmin.class, aid, this.version, this.applRole, this.inform);
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Service instance created " + this.serviceInstance);
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service instance created " + this.serviceInstance);
         }
 
         this.serviceInstance.setServiceInstanceId(this.siDescriptor.getServiceInstanceId());
 
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Service instance ID set " + this.serviceInstance);
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service instance ID set " + this.serviceInstance);
         }
 
         // configure the new Service Instance
@@ -247,7 +247,7 @@ public class EE_SLE_LoadedServiceInstance implements ISLE_LoadedServiceInstance
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info("Configuring the Service Instance " + this);
+            LOG.log(Level.INFO, "Configuring the Service Instance " + this);
         }
 
         // set peer id
@@ -400,14 +400,14 @@ public class EE_SLE_LoadedServiceInstance implements ISLE_LoadedServiceInstance
 
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info("Configuration of the Service Instance " + this + " about to be completed");
+            LOG.log(Level.INFO, "Configuration of the Service Instance " + this + " about to be completed");
         }
 
         this.serviceInstance.configCompleted();
 
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info("Configuration of the Service Instance " + this + " completed");
+            LOG.log(Level.INFO, "Configuration of the Service Instance " + this + " completed");
         }
     }
 }

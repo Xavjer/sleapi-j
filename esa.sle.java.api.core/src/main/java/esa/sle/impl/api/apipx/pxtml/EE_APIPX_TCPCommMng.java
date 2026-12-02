@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.SleApiException;
 import ccsds.sle.api.isle.it.SLE_TraceLevel;
@@ -16,7 +16,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
 public class EE_APIPX_TCPCommMng
 {
 
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_TCPCommMng.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_TCPCommMng.class.getName());
 
     /**
      * Sending queue capacity
@@ -60,9 +60,9 @@ public class EE_APIPX_TCPCommMng
     {
         if (this.sendingThr.isRunning == true)
         {
-            if (LOG.isLoggable(Level.FINER))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.log(Level.FINER, "Sending Thread terminating on TCP Comm Mng " + this);
+                LOG.log(Level.TRACE, "Sending Thread terminating on TCP Comm Mng " + this);
             }
             try
             {
@@ -70,15 +70,15 @@ public class EE_APIPX_TCPCommMng
             }
             catch(Exception e)
             {
-            	LOG.log(Level.SEVERE, "EE_APIPX_TCPCommMng exception terminating send thread", e);
+            	LOG.log(Level.ERROR, "EE_APIPX_TCPCommMng exception terminating send thread", e);
             }
         }
 
         if (this.receivingThr.isRunning == true)
         {
-            if (LOG.isLoggable(Level.FINER))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.log(Level.FINER, "Receiving Thread terminating on TCP Comm Mng " + this);
+                LOG.log(Level.TRACE, "Receiving Thread terminating on TCP Comm Mng " + this);
             }
             try
             {
@@ -86,7 +86,7 @@ public class EE_APIPX_TCPCommMng
             }
             catch(Exception e) 
             {
-            	LOG.log(Level.SEVERE, "EE_APIPX_TCPCommMng exception terminating receive thread", e);
+            	LOG.log(Level.ERROR, "EE_APIPX_TCPCommMng exception terminating receive thread", e);
             }
         }
     }
@@ -102,7 +102,7 @@ public class EE_APIPX_TCPCommMng
         try {
 			msgToSend = this.sendingQueue.poll(100, TimeUnit.MILLISECONDS); // without timeout performance is damaged - SLEAPIJ-14
 		} catch (InterruptedException e) {
-			LOG.log(Level.SEVERE, "Exception polling queue", e);
+			LOG.log(Level.ERROR, "Exception polling queue", e);
 		}
 
         sendTMLMessage(msgToSend);
@@ -122,9 +122,9 @@ public class EE_APIPX_TCPCommMng
             // send the TMLMessage to the socket
             try
             {
-                if (LOG.isLoggable(Level.FINE))
+                if (LOG.isLoggable(Level.DEBUG))
                 {
-                    LOG.log(Level.FINE, "Writing TML message " + msgToSend.getClass().getSimpleName() + " to channel " + this.channel);
+                    LOG.log(Level.DEBUG, "Writing TML message " + msgToSend.getClass().getSimpleName() + " to channel " + this.channel);
                 }
                 msgToSend.writeTo(this.channel.connectedSock.getOutputStream());
             }
@@ -133,7 +133,7 @@ public class EE_APIPX_TCPCommMng
                 SendingThread st = this.sendingThr;
                 if (st != null && st.isRunning)
                 {
-                    LOG.log(Level.FINE, "SleApiException | IOException e ", e);
+                    LOG.log(Level.DEBUG, "SleApiException | IOException e ", e);
                     String msg = "Failure while sending TML Message";
                     // this.channel.logError(EE_LogMsg.TMLSENDFAIL.getCode(),
                     // true, msg);
@@ -157,9 +157,9 @@ public class EE_APIPX_TCPCommMng
             error.setReference(EE_APIPX_TMLErrors.eeAPIPXtml_empty);
             try
             {
-                if (LOG.isLoggable(Level.FINE))
+                if (LOG.isLoggable(Level.DEBUG))
                 {
-                    LOG.log(Level.FINE, " Waiting for TML message on channel " + this.channel);
+                    LOG.log(Level.DEBUG, " Waiting for TML message on channel " + this.channel);
                 }
                 tmlMsg = this.channel.getTmlMsgFactory().decodeFrom(this.channel.getConnectedSock().getInputStream(), error);                               
             }
@@ -169,7 +169,7 @@ public class EE_APIPX_TCPCommMng
                 if (!this.channel.isAboutToClose() && st != null && st.isRunning)
                 {
                 	// do not print the stack trace, that happens for lost TCP connections and is not an application error
-                	LOG.log(Level.SEVERE, "Failure reading from the socket input stream: " + e); 
+                	LOG.log(Level.ERROR, "Failure reading from the socket input stream: " + e); 
                     String msg = "Failure reading from the socket input stream";
                     // this.channel.logError(EE_LogMsg.TMLTR_IOEVENT.getCode(),
                     // true, msg);
@@ -182,7 +182,7 @@ public class EE_APIPX_TCPCommMng
                 ReceivingThread st = this.receivingThr;
                 if (!this.channel.isAboutToClose() && st != null && st.isRunning)
                 {
-                    LOG.log(Level.SEVERE, "Failure reading from the socket input stream", e);
+                    LOG.log(Level.ERROR, "Failure reading from the socket input stream", e);
                     String msg = "Failure while decoding the TML Message from the socket output stream";
                     this.channel.logError(EE_LogMsg.TMLTR_PDUREAD.getCode(), true, msg);
                     return false;
@@ -204,11 +204,11 @@ public class EE_APIPX_TCPCommMng
                 	    if (this.channel.isLocalPeerAbort())
                 	    {
                 	        // the peer closes the connection after our PEER-ABORT, as it should (F4, F9)
-                	        LOG.log(Level.FINE, "Connection closed by the peer after the local PEER-ABORT: " + error.getReference());
+                	        LOG.log(Level.DEBUG, "Connection closed by the peer after the local PEER-ABORT: " + error.getReference());
                 	    }
                 	    else
                 	    {
-	                	    LOG.log(Level.SEVERE, "Failure receiving TML message: " + error.getReference());
+	                	    LOG.log(Level.ERROR, "Failure receiving TML message: " + error.getReference());
                 	    }
 	                	this.channel.tcpAbortInd(); // indicate that there is a disconnect SLEAPIJ-TBD
 	                    // throw new RuntimeException("Unexpect error message: " + error.getReference());
@@ -216,7 +216,7 @@ public class EE_APIPX_TCPCommMng
                 	}
                 	else
                 	{
-                		LOG.log(Level.FINEST, "Expected failure when receiving TML message when channel is closing: error " + error.getReference());
+                		LOG.log(Level.TRACE, "Expected failure when receiving TML message when channel is closing: error " + error.getReference());
 	                    // throw new RuntimeException("Unexpect error message: " + error.getReference());
 	                	return false;	
                 	}
@@ -235,16 +235,16 @@ public class EE_APIPX_TCPCommMng
                 // discard normal data (out coming)
                 this.sendingQueue.clear();
 
-                LOG.log(Level.FINE, "Received EE_APIPX_UrgentByteMessage: forwarding it to channel " + this.channel);
+                LOG.log(Level.DEBUG, "Received EE_APIPX_UrgentByteMessage: forwarding it to channel " + this.channel);
                 tmlMsg.processOn(this.channel);
 
                 return false;
             }
             else
             {
-            	if(LOG.isLoggable(Level.FINE))
+            	if(LOG.isLoggable(Level.DEBUG))
             	{
-            		LOG.log(Level.FINE, "Received TML Message " + tmlMsg.getClass().getSimpleName() + ": forwarding it to channel " + this.channel);
+            		LOG.log(Level.DEBUG, "Received TML Message " + tmlMsg.getClass().getSimpleName() + ": forwarding it to channel " + this.channel);
             	}
                 tmlMsg.processOn(this.channel);
             }

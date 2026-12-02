@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.it.SLE_AppRole;
@@ -33,7 +33,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  */
 public class EE_APISE_Database extends EE_Database
 {
-    private static final Logger LOG = Logger.getLogger(EE_APISE_Database.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APISE_Database.class.getName());
 
     /**
      * The pointer to the database object (static).
@@ -294,9 +294,9 @@ public class EE_APISE_Database extends EE_Database
             case eeGEN_TTinvalidState:
             {
                 setErrorText("Invalid State: database not open", false);
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("Invalid State: database not open");
+                    LOG.log(Level.TRACE, "Invalid State: database not open");
                 }
                 return HRESULT.E_FAIL;
             }
@@ -321,18 +321,18 @@ public class EE_APISE_Database extends EE_Database
             case eeGEN_TTeolist:
             {
                 setErrorText("End of list does not match begin of list");
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("End of list does not match begin of list");
+                    LOG.log(Level.TRACE, "End of list does not match begin of list");
                 }
                 return HRESULT.E_FAIL;
             }
             case eeGEN_TTsingle:
             {
                 setErrorText("Unexpexted or unknown identifier: " + value.getReference());
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("Unexpexted or unknown identifier: ");
+                    LOG.log(Level.TRACE, "Unexpexted or unknown identifier: ");
                 }
                 return HRESULT.E_FAIL;
             }
@@ -345,16 +345,16 @@ public class EE_APISE_Database extends EE_Database
                 // this is actually a syntax error, take the error message of
                 // the base class
                 String aText = getCurrentError();
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest(aText);
+                    LOG.log(Level.TRACE, aText);
                 }
                 if (aText.isEmpty())
                 {
                     setErrorText("Syntax error");
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("Syntax error");
+                        LOG.log(Level.TRACE, "Syntax error");
                     }
                 }
                 else
@@ -370,9 +370,9 @@ public class EE_APISE_Database extends EE_Database
             }
             default:
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("Parsin error");
+                    LOG.log(Level.TRACE, "Parsin error");
                 }
                 setErrorText("Parsin error");
                 return HRESULT.E_FAIL;
@@ -409,9 +409,9 @@ public class EE_APISE_Database extends EE_Database
             if (this.roleIsSet)
             {
                 setErrorText("Duplicate application role");
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("Duplicate application role");
+                    LOG.log(Level.TRACE, "Duplicate application role");
                 }
                 return HRESULT.E_FAIL;
             }
@@ -430,9 +430,9 @@ public class EE_APISE_Database extends EE_Database
             else
             {
                 setErrorText("Invalid role, must be 'user' or 'provider'");
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("Invalid role, must be 'user' or 'provider'");
+                    LOG.log(Level.TRACE, "Invalid role, must be 'user' or 'provider'");
                 }
                 return HRESULT.E_FAIL;
             }

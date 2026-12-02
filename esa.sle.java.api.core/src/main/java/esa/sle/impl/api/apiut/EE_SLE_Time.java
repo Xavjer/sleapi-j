@@ -4,8 +4,8 @@
 
 package esa.sle.impl.api.apiut;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -27,7 +27,7 @@ import esa.sle.impl.ifs.time.EE_Time;
 
 public class EE_SLE_Time implements ISLE_Time
 {
-    private static final Logger LOG = Logger.getLogger(EE_SLE_Time.class.getName());
+    private static final Logger LOG = System.getLogger(EE_SLE_Time.class.getName());
 
     private final ISLE_TimeSource source;
 
@@ -171,7 +171,7 @@ public class EE_SLE_Time implements ISLE_Time
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         return time;
     }
@@ -331,7 +331,7 @@ public class EE_SLE_Time implements ISLE_Time
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
 
         return ret;
@@ -430,7 +430,7 @@ public class EE_SLE_Time implements ISLE_Time
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
 
         int len = tmp1.length();
@@ -540,7 +540,7 @@ public class EE_SLE_Time implements ISLE_Time
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
     }
 
@@ -609,7 +609,7 @@ public class EE_SLE_Time implements ISLE_Time
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         return time;
     }
@@ -727,7 +727,7 @@ public class EE_SLE_Time implements ISLE_Time
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
 
         return 0;
@@ -757,7 +757,7 @@ public class EE_SLE_Time implements ISLE_Time
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
 
         sec = (this.ee_time.subtractTime(tmpTime)).getSeconds();
@@ -775,7 +775,7 @@ public class EE_SLE_Time implements ISLE_Time
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
 
         // Calculate the picoseconds difference

@@ -7,8 +7,8 @@ package esa.sle.impl.api.apipx.pxcs;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -42,11 +42,12 @@ import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_TMLErrors;
  */
 public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_ChannelInitiate, ISLE_TraceControl
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_ChannelPxy.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_ChannelPxy.class.getName());
 
     private IEE_ChannelInform ieeChannelInform;
 
-    private EE_APIPX_Link eeAPIPXLink;
+    /** Cleared by the thread that closes the link; read once where it is checked and used (F21). */
+    private volatile EE_APIPX_Link eeAPIPXLink;
 
     private final WritingThread writingTh;
 
@@ -98,9 +99,9 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
         else if (dataType == PXCS_MessId.mid_PeerAbort.getCode())
         {
             PXCS_AssocChannel_Mess mess = new PXCS_AssocChannel_Mess(data);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(mess.toString());
+                LOG.log(Level.TRACE, mess.toString());
             }
             this.ieeChannelInform.rcvPeerAbort(mess.getDiagnostic(), mess.isOriginatorIsLocal());
             this.ieeChannelInform = null;
@@ -108,9 +109,9 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
         else if (dataType == PXCS_MessId.mid_ProtocolAbort.getCode())
         {
             PXCS_AssocChannel_Mess mess = new PXCS_AssocChannel_Mess(data);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(mess.toString());
+                LOG.log(Level.TRACE, mess.toString());
             }
             EE_APIPX_ISP1ProtocolAbortDiagnostics paDiag = mess.getPaOriginator();
             this.ieeChannelInform.rcvProtocolAbort(paDiag);
@@ -205,17 +206,17 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
     {
         PXCS_AssocChannel_Mess mess = new PXCS_AssocChannel_Mess();
         byte[] messByteArray = mess.toByteArray();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(mess.toString());
+            LOG.log(Level.TRACE, mess.toString());
         }
 
         PXCS_Header_Mess header = new PXCS_Header_Mess(false,
                                                        PXCS_MessId.mid_Disconnect.getCode(),
                                                        messByteArray.length);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(header.toString());
+            LOG.log(Level.TRACE, header.toString());
         }
 
         byte[] data = new byte[PXCS_Header_Mess.hMsgLength + messByteArray.length];
@@ -239,15 +240,15 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
     {
         PXCS_AssocChannel_Mess mess = new PXCS_AssocChannel_Mess();
         byte[] messByteArray = mess.toByteArray();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(mess.toString());
+            LOG.log(Level.TRACE, mess.toString());
         }
 
         PXCS_Header_Mess header = new PXCS_Header_Mess(false, PXCS_MessId.mid_Connect.getCode(), messByteArray.length);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(header.toString());
+            LOG.log(Level.TRACE, header.toString());
         }
 
         byte[] data = new byte[PXCS_Header_Mess.hMsgLength + messByteArray.length];
@@ -274,15 +275,15 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
 
         PXCS_AssocChannel_Mess mess = new PXCS_AssocChannel_Mess();
         byte[] messByteArray = mess.toByteArray();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(mess.toString());
+            LOG.log(Level.TRACE, mess.toString());
         }
 
         PXCS_Header_Mess header = new PXCS_Header_Mess(false, PXCS_MessId.mid_Reset.getCode(), messByteArray.length);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(header.toString());
+            LOG.log(Level.TRACE, header.toString());
         }
 
         byte[] data = new byte[PXCS_Header_Mess.hMsgLength + messByteArray.length];
@@ -307,15 +308,15 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
         PXCS_AssocChannel_Mess mess = new PXCS_AssocChannel_Mess();
         mess.setDiagnostic(diagnostic);
         byte[] mesByteArray = mess.toByteArray();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(mess.toString());
+            LOG.log(Level.TRACE, mess.toString());
         }
 
         PXCS_Header_Mess header = new PXCS_Header_Mess(false, PXCS_MessId.mid_PeerAbort.getCode(), mesByteArray.length);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(header.toString());
+            LOG.log(Level.TRACE, header.toString());
         }
 
         byte[] data = new byte[PXCS_Header_Mess.hMsgLength + mesByteArray.length];
@@ -340,17 +341,17 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
     {
         PXCS_AssocChannel_Mess mess = new PXCS_AssocChannel_Mess();
         byte[] mesByteArray = mess.toByteArray();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(mess.toString());
+            LOG.log(Level.TRACE, mess.toString());
         }
 
         PXCS_Header_Mess header = new PXCS_Header_Mess(false,
                                                        PXCS_MessId.mid_SuspendReceive.getCode(),
                                                        mesByteArray.length);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(header.toString());
+            LOG.log(Level.TRACE, header.toString());
         }
 
         byte[] data = new byte[PXCS_Header_Mess.hMsgLength + mesByteArray.length];
@@ -374,17 +375,17 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
     {
         PXCS_AssocChannel_Mess mess = new PXCS_AssocChannel_Mess();
         byte[] mesByteArray = mess.toByteArray();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(mess.toString());
+            LOG.log(Level.TRACE, mess.toString());
         }
 
         PXCS_Header_Mess header = new PXCS_Header_Mess(false,
                                                        PXCS_MessId.mid_ResumeReceive.getCode(),
                                                        mesByteArray.length);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(header.toString());
+            LOG.log(Level.TRACE, header.toString());
         }
 
         byte[] data = new byte[PXCS_Header_Mess.hMsgLength + mesByteArray.length];
@@ -421,12 +422,13 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
     @Override
     public void startTrace(ISLE_Trace trace, SLE_TraceLevel level, boolean forward) throws SleApiException
     {
-        if (this.eeAPIPXLink == null)
+        EE_APIPX_Link link = this.eeAPIPXLink;
+        if (link == null)
         {
             throw new SleApiException(HRESULT.E_FAIL);
         }
 
-        IEE_APIPX_LoggerAdapter pLoggerAdapter = this.eeAPIPXLink.getLoggerAdapter();
+        IEE_APIPX_LoggerAdapter pLoggerAdapter = link.getLoggerAdapter();
         if (pLoggerAdapter == null)
         {
             throw new SleApiException(HRESULT.E_FAIL);
@@ -441,12 +443,13 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
     @Override
     public void stopTrace() throws SleApiException
     {
-        if (this.eeAPIPXLink == null)
+        EE_APIPX_Link link = this.eeAPIPXLink;
+        if (link == null)
         {
             throw new SleApiException(HRESULT.E_FAIL);
         }
 
-        IEE_APIPX_LoggerAdapter pLoggerAdapter = this.eeAPIPXLink.getLoggerAdapter();
+        IEE_APIPX_LoggerAdapter pLoggerAdapter = link.getLoggerAdapter();
         if (pLoggerAdapter == null)
         {
             throw new SleApiException(HRESULT.E_FAIL);
@@ -474,11 +477,8 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
         	// SLEAPIJ-26 wait for the transmission and resume the channel inform instance 
             waitForWriteAndResumeXmit(this.eeAPIPXLink, this.ieeChannelInform);
             
-            if (this.eeAPIPXLink == null)
-            {
-                break;
-            }
-            if (this.eeAPIPXLink.isClosed())
+            EE_APIPX_Link link = this.eeAPIPXLink;
+            if (link == null || link.isClosed())
             {
                 break;
             }
@@ -517,7 +517,7 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
 
     private class WritingThread extends Thread
     {
-        private boolean isRunning = true;
+        private volatile boolean isRunning = true; // stopped from another thread (P3.2)
 
         public WritingThread()
         {

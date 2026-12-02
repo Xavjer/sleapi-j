@@ -11,8 +11,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -30,7 +30,7 @@ import ccsds.sle.api.isle.iutl.ISLE_SII;
  */
 public class EE_SLE_SII implements ISLE_SII
 {
-    static private Logger LOG = Logger.getLogger(EE_SLE_SII.class.getName());
+    static private Logger LOG = System.getLogger(EE_SLE_SII.class.getName());
 
     /**
      * The array defining the mapping between OID and naming attribute
@@ -346,9 +346,9 @@ public class EE_SLE_SII implements ISLE_SII
         LinkedHashMap<Integer, String> tempList = new LinkedHashMap<Integer, String>();
         for (String member : nameList)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(member);
+                LOG.log(Level.TRACE, member);
             }
             int p = member.indexOf(valSep);
             if (p == -1)
@@ -600,9 +600,9 @@ public class EE_SLE_SII implements ISLE_SII
         {
             return isii;
         }
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Are they equal " + equals(isii));
+            LOG.log(Level.TRACE, "Are they equal " + equals(isii));
         }
 
         return null;

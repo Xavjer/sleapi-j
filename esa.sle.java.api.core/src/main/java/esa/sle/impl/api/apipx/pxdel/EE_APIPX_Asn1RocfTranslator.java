@@ -2230,7 +2230,8 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
                 for (PXDEL_Gvcid li : delGvcidList)
                 {
                     delGvcid = li;
-                    if (delGvcid.getScid() == pGvcid.getScid() && delGvcid.getVersion() == pGvcid.getVersion())
+                    if (!delGvcid.isMasterChannel() && delGvcid.getScid() == pGvcid.getScid()
+                        && delGvcid.getVersion() == pGvcid.getVersion())
                     {
                         exist = true;
                         break;
@@ -2323,7 +2324,8 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
                 for (PXDEL_Gvcid li : delGvcidList)
                 {
                     delGvcid = li;
-                    if (delGvcid.getScid() == pGvcid.getScid() && delGvcid.getVersion() == pGvcid.getVersion())
+                    if (!delGvcid.isMasterChannel() && delGvcid.getScid() == pGvcid.getScid()
+                        && delGvcid.getVersion() == pGvcid.getVersion())
                     {
                         exist = true;
                         break;

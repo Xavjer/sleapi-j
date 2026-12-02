@@ -10,8 +10,8 @@ import isp1.sle.bind.pdus.SleBindReturnPdu;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import com.beanit.asn1bean.ber.types.BerObjectIdentifier;
 import com.beanit.asn1bean.ber.types.string.BerVisibleString;
@@ -47,7 +47,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  */
 public class EE_APIPX_Asn1BindTranslator extends EE_APIPX_Asn1CommonTranslator
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_Asn1BindTranslator.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_Asn1BindTranslator.class.getName());
 
     protected EE_APIPX_PDUTranslator pduTranslator;
 
@@ -99,7 +99,7 @@ public class EE_APIPX_Asn1BindTranslator extends EE_APIPX_Asn1CommonTranslator
         catch (SleApiException e)
         {
 
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
             if (e.getHResult() == HRESULT.SLE_E_INCONSISTENT)
             {
                 // service type not supported

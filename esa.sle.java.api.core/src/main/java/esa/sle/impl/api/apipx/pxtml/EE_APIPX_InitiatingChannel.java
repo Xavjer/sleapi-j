@@ -9,8 +9,8 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.it.SLE_TraceLevel;
@@ -30,7 +30,7 @@ public class EE_APIPX_InitiatingChannel extends EE_APIPX_Channel
 {
     private static final int DEFAULT_CONENCT_TIMEOUT_MSEC = 2000;
 
-	private static final Logger LOG = Logger.getLogger(EE_APIPX_InitiatingChannel.class.getName());
+	private static final Logger LOG = System.getLogger(EE_APIPX_InitiatingChannel.class.getName());
 
     private static int tcpConnectionTimeout = 8;
 
@@ -109,12 +109,12 @@ public class EE_APIPX_InitiatingChannel extends EE_APIPX_Channel
         }
         catch(Exception e)
         {
-        	LOG.severe("Failed to read STARTUP_TIME from proxy configuration");
+        	LOG.log(Level.ERROR, "Failed to read STARTUP_TIME from proxy configuration");
         }
         if(connectTimeout < 0 || connectTimeout > DEFAULT_CONENCT_TIMEOUT_MSEC * 10)
         {        	
         	connectTimeout = DEFAULT_CONENCT_TIMEOUT_MSEC;
-        	LOG.info("SLE API: Use connect timeout " + connectTimeout + " for port " + respPortId);
+        	LOG.log(Level.INFO, "SLE API: Use connect timeout " + connectTimeout + " for port " + respPortId);
         }
         
         if (retval != HRESULT.S_OK)
@@ -176,7 +176,7 @@ public class EE_APIPX_InitiatingChannel extends EE_APIPX_Channel
             }
             catch (InterruptedException e)
             {
-                LOG.log(Level.FINE, "InterruptedException ", e);
+                LOG.log(Level.DEBUG, "InterruptedException ", e);
                 // no connections
                 logError(EE_LogMsg.TMLCONNECTFAIL.getCode(), true, this.portID, "Main thread was interrupted");
                 return;
@@ -221,9 +221,9 @@ public class EE_APIPX_InitiatingChannel extends EE_APIPX_Channel
      */
     private void cancelOutstanding(EE_APIPX_SocketConnectionMng scMng)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("--------- SENDING TCP-ABORT TO THE SOCKET IN THE SET");
+            LOG.log(Level.TRACE, "--------- SENDING TCP-ABORT TO THE SOCKET IN THE SET");
         }
 
         if (this.connecting != null)
@@ -238,9 +238,9 @@ public class EE_APIPX_InitiatingChannel extends EE_APIPX_Channel
                     // send the TCP abort
                     try
                     {
-                        if (LOG.isLoggable(Level.FINEST))
+                        if (LOG.isLoggable(Level.TRACE))
                         {
-                            LOG.finest("Closing socket " + scmOutstanding.getPortData().getTcpIPAddress() + ", "
+                            LOG.log(Level.TRACE, "Closing socket " + scmOutstanding.getPortData().getTcpIPAddress() + ", "
                                        + scmOutstanding.getPortData().getTcpPortNumber());
                         }
 
@@ -248,7 +248,7 @@ public class EE_APIPX_InitiatingChannel extends EE_APIPX_Channel
                     }
                     catch (IOException e)
                     {
-                        LOG.log(Level.FINE, "IOException ", e);
+                        LOG.log(Level.DEBUG, "IOException ", e);
                         String msg = "Failure while closing the socket";
                         // logError(EE_LogMsg.TMLTR_IOEVENT.getCode(), true,
                         // msg);
@@ -263,9 +263,9 @@ public class EE_APIPX_InitiatingChannel extends EE_APIPX_Channel
     {
         this.objMutex.lock();
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("--------- SENDING CONTEXT MESSAGE");
+            LOG.log(Level.TRACE, "--------- SENDING CONTEXT MESSAGE");
         }
 
         // create the context message and set the hb and the dead factor

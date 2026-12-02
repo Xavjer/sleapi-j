@@ -5,8 +5,9 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.nio.charset.StandardCharsets;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.SleApiException;
 import ccsds.sle.api.isle.iutl.ISLE_Time;
@@ -16,7 +17,7 @@ import esa.sle.sicf.si.descriptors.SIDescriptor;
 public class Parser
 {
 
-    private static final Logger LOG = Logger.getLogger(Parser.class.getName());
+    private static final Logger LOG = System.getLogger(Parser.class.getName());
 
     private final ServiceInstanceContainer siContainer;
 
@@ -34,10 +35,12 @@ public class Parser
     public void parseFile()
     {
 
-        try
+        // try-with-resources (P3.3): a missing file ended in a NullPointerException from the
+        // finally block that closed the reader
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(this.inputFile),
+                                                                              StandardCharsets.UTF_8)))
         {
-            InputStreamReader isr = new InputStreamReader(new FileInputStream(this.inputFile), "UTF8");
-            this.br = new BufferedReader(isr);
+            this.br = reader;
             String line;
             while ((line = this.br.readLine()) != null)
             {
@@ -46,26 +49,19 @@ public class Parser
         }
         catch (FileNotFoundException e)
         {
-            LOG.log(Level.FINE, "FileNotFoundException ", e);
+            LOG.log(Level.DEBUG, "FileNotFoundException ", e);
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
         }
         finally
         {
-            try
-            {
-                this.br.close();
-            }
-            catch (IOException e)
-            {
-                LOG.log(Level.FINE, "IOException ", e);
-            }
+            this.br = null;
         }
     }
 
@@ -98,7 +94,7 @@ public class Parser
             }
             catch (SleApiException e)
             {
-                LOG.log(Level.FINE, "SleApiException ", e);
+                LOG.log(Level.DEBUG, "SleApiException ", e);
             }
             this.siContainer.setCreationDate(creationDate);
         }

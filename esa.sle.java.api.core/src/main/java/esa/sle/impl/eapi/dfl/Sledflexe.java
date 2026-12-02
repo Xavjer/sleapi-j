@@ -1,7 +1,7 @@
 package esa.sle.impl.eapi.dfl;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -22,7 +22,7 @@ public class Sledflexe
 {
     static EE_CondVar eecondVar = new EE_CondVar();
 
-    private static final Logger LOG = Logger.getLogger(Sledflexe.class.getName());
+    private static final Logger LOG = System.getLogger(Sledflexe.class.getName());
 
 
     public static void main(String[] args)
@@ -125,7 +125,9 @@ public class Sledflexe
         EE_Reference<String> diagnostic = new EE_Reference<String>();
         diagnostic.setReference("");
         EE_Reference<Integer> line_number = new EE_Reference<Integer>();
-        if (pDatabase.readValues(diagnostic, line_number) != HRESULT.S_OK)
+        HRESULT readResult = pDatabase.readValues(diagnostic, line_number);
+        pDatabase.close(); // everything is read (P3.3)
+        if (readResult != HRESULT.S_OK)
         {
             System.err.println("SLE Default Logger : Cannot read the Configuration File: ");
             System.err.println("Line " + line_number + ", Diag " + diagnostic);
@@ -223,7 +225,7 @@ public class Sledflexe
         }
         catch (InterruptedException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
         }
         eecondVar.unlock();
 

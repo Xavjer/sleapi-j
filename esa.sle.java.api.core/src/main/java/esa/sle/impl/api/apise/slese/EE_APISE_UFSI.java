@@ -5,8 +5,8 @@
 package esa.sle.impl.api.apise.slese;
 
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.iapl.ISLE_ServiceInform;
@@ -34,7 +34,7 @@ import esa.sle.impl.api.apise.slese.types.EE_TI_SLESE_Event;
  */
 public abstract class EE_APISE_UFSI extends EE_APISE_USI
 {
-    private static final Logger LOG = Logger.getLogger(EE_APISE_UFSI.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APISE_UFSI.class.getName());
 
     /**
      * Holds the information whether or not the data transfer is suspended.
@@ -110,9 +110,9 @@ public abstract class EE_APISE_UFSI extends EE_APISE_USI
         rc = HRESULT.S_OK;
 
         SLE_SIState state = getSIState();
-        if (LOG.isLoggable(Level.FINE))
+        if (LOG.isLoggable(Level.DEBUG))
         {
-            LOG.fine("Current state: " + state);
+            LOG.log(Level.DEBUG, "Current state: " + state);
         }
         ISLE_ConfirmedOperation cop = null;
         if (poperation != null && poperation.isConfirmed())

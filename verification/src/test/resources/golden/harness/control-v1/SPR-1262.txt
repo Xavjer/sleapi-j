@@ -316,7 +316,7 @@ Latest Production time :
 Delay time             : 0
 MAP ID                 : 1
 Transmission mode      : expedited
-Blocking               : no
+Blocking               : yes
 Processing started Not.: Sldu, produce notification
 Radiation Notification : Sldu, produce notification
 Acknowledged Not.      : Sldu, do not produce notification
@@ -404,7 +404,7 @@ Latest Production time :
 Delay time             : 0
 MAP ID                 : 1
 Transmission mode      : sequence controlled
-Blocking               : no
+Blocking               : yes
 Processing started Not.: Sldu, produce notification
 Radiation Notification : Sldu, produce notification
 Acknowledged Not.      : Sldu, produce notification

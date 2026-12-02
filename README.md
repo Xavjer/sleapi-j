@@ -34,3 +34,13 @@ Requires a JDK 25: the library is compiled for it and Gradle itself runs on it
 The harness procedures take long and are not part of `build`; one control folder at a time:
 
     ./gradlew :verification:test --tests 'esa.sle.verification.harness.*' -Pharness.folders=control-v5
+
+### Logging
+
+The library logs through `System.Logger`, so its messages go wherever the application's logging
+goes: `java.util.logging` by default, SLF4J or Log4j through their `System.LoggerFinder`. Loggers
+are named after the classes (`esa.sle.impl...`); the detailed traces are at `DEBUG` and `TRACE`.
+
+An application that passes no `ISLE_Reporter` to `ESLE_APIBuilder.initialise` gets
+`ESLE_LoggingReporter`: the API's log records and alarm notifications go to the logger
+`esa.sle.api`, alarms at `WARNING`, information at `INFO`.

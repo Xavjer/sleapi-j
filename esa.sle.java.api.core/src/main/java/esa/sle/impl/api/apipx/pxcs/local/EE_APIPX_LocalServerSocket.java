@@ -6,12 +6,13 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.LinkedBlockingQueue;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 public class EE_APIPX_LocalServerSocket
 {
 
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_LocalServerSocket.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_LocalServerSocket.class.getName());
 
     private static final ConcurrentHashMap<String, EE_APIPX_LocalServerSocket> serverSockets = new ConcurrentHashMap<String, EE_APIPX_LocalServerSocket>();
 
@@ -61,12 +62,12 @@ public class EE_APIPX_LocalServerSocket
             }
         }
 
-        LOG.finer("Created local server socket bound to local address " + this.ipcAddress);
+        LOG.log(Level.TRACE, "Created local server socket bound to local address " + this.ipcAddress);
     }
 
     public void close() throws IOException
     {
-        LOG.fine("Closing local server socket bound to local address " + this.ipcAddress);
+        LOG.log(Level.DEBUG, "Closing local server socket bound to local address " + this.ipcAddress);
         // Remove the server socket from the map
         synchronized (serverSockets)
         {

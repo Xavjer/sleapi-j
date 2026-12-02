@@ -5,8 +5,8 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Arrays;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -32,7 +32,7 @@ import esa.sle.impl.ifs.time.EE_ElapsedTimer;
 
 public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_TimeoutProcessor, ISLE_TraceControl
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_Channel.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_Channel.class.getName());
 
     protected ITMLState channelState;
 
@@ -175,17 +175,17 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
     @Override
     public void processTimeout(Object timer, int invocationId)
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("---------------PROCESS TIMEOUT--------------");
+            LOG.log(Level.TRACE, "---------------PROCESS TIMEOUT--------------");
         }
 
         if (this.hbrTimer.equals(timer)
             && this.timerInvokeIDS[EE_APIPX_TMLTimer.eeAPIPXtt_HBR.getCode()] == invocationId)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("HBR Timer expired. Timer object: " + timer + " forwarding rcv data state: " + this.forwardingRcvData);
+                LOG.log(Level.TRACE, "HBR Timer expired. Timer object: " + timer + " forwarding rcv data state: " + this.forwardingRcvData);
             }
 
             if(this.forwardingRcvData == false) // SLEAPIJ-27 ignore during forwarding state
@@ -208,9 +208,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         else if (this.hbtTimer.equals(timer)
                  && this.timerInvokeIDS[EE_APIPX_TMLTimer.eeAPIPXtt_HBT.getCode()] == invocationId)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("HBT Timer expired");
+                LOG.log(Level.TRACE, "HBT Timer expired");
             }
 
             if (this.traceLevel.getCode() >= SLE_TraceLevel.sleTL_high.getCode())
@@ -224,9 +224,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         else if (this.tmsTimer.equals(timer)
                  && this.timerInvokeIDS[EE_APIPX_TMLTimer.eeAPIPXtt_TMS.getCode()] == invocationId)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("TMS Timer expired");
+                LOG.log(Level.TRACE, "TMS Timer expired");
             }
 
             if (this.traceLevel.getCode() >= SLE_TraceLevel.sleTL_high.getCode())
@@ -240,9 +240,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         else if (this.cpaTimer.equals(timer)
                  && this.timerInvokeIDS[EE_APIPX_TMLTimer.eeAPIPXtt_CPA.getCode()] == invocationId)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("CPA expired");
+                LOG.log(Level.TRACE, "CPA expired");
             }
 
             if (this.traceLevel.getCode() >= SLE_TraceLevel.sleTL_high.getCode())
@@ -264,9 +264,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
     protected void startTimer(EE_APIPX_TMLTimer which)
     {
     
-    	 if (LOG.isLoggable(Level.FINEST))
+    	 if (LOG.isLoggable(Level.TRACE))
          {
-             LOG.finest("Start Timer hbt and hbr durations: "+this.hbtDuration.getSeconds()+" "+this.hbrDuration.getSeconds());
+             LOG.log(Level.TRACE, "Start Timer hbt and hbr durations: "+this.hbtDuration.getSeconds()+" "+this.hbrDuration.getSeconds());
          }	
 
         try
@@ -277,9 +277,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
                 {
                 case eeAPIPXtt_HBT:
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("Start the HBT Timer " + this.hbtDuration);
+                        LOG.log(Level.TRACE, "Start the HBT Timer " + this.hbtDuration);
                     }					
                     if (this.hbtDuration.getSeconds() > 0)
                     {
@@ -292,9 +292,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
                     		// OK , may have been cancelled already
                     	}
                     } else{
-                    	 if (LOG.isLoggable(Level.FINEST))
+                    	 if (LOG.isLoggable(Level.TRACE))
                          {
-                             LOG.finest("HBT Duration is 0");
+                             LOG.log(Level.TRACE, "HBT Duration is 0");
                          }
                     	 return;
                     }
@@ -302,16 +302,16 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
                 }
                 case eeAPIPXtt_HBR:
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("Start the HBR Timer " + this.hbrDuration);
+                        LOG.log(Level.TRACE, "Start the HBR Timer " + this.hbrDuration);
                     }					
                     if (this.hbrDuration.getSeconds()>0){
                     	this.hbrTimer.start(this.hbrDuration, this, ++this.timerInvokeIDS[which.getCode()]);
                     }else{
-                    	 if (LOG.isLoggable(Level.FINEST))
+                    	 if (LOG.isLoggable(Level.TRACE))
                          {
-                             LOG.finest("HBR Duration is 0");
+                             LOG.log(Level.TRACE, "HBR Duration is 0");
                          }
                     	 return;
                     }
@@ -319,9 +319,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
                 }
                 case eeAPIPXtt_TMS:
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("Start the TMS Timer " + this.tmsDuration);
+                        LOG.log(Level.TRACE, "Start the TMS Timer " + this.tmsDuration);
                     }
 
                     this.tmsTimer.start(this.tmsDuration, this, ++this.timerInvokeIDS[which.getCode()]);
@@ -329,9 +329,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
                 }
                 case eeAPIPXtt_CPA:
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("Start the CPA Timer " + this.hbrDuration);
+                        LOG.log(Level.TRACE, "Start the CPA Timer " + this.hbrDuration);
                     }
 
                     this.cpaTimer.start(this.hbrDuration, this, ++this.timerInvokeIDS[which.getCode()]);
@@ -339,9 +339,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
                 }
                 default:
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("No timer found ");
+                        LOG.log(Level.TRACE, "No timer found ");
                     }
                     break;
                 }
@@ -353,16 +353,16 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
                 {
                 case eeAPIPXtt_HBT:
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("Restart the HBT Timer " + this.hbtDuration);
+                        LOG.log(Level.TRACE, "Restart the HBT Timer " + this.hbtDuration);
                     }					
                     if (this.hbtDuration.getSeconds()>0){
                     	this.hbtTimer.restart(this.hbtDuration, ++this.timerInvokeIDS[which.getCode()]);
                     }else{
-                    	 if (LOG.isLoggable(Level.FINEST))
+                    	 if (LOG.isLoggable(Level.TRACE))
                          {
-                             LOG.finest("HBT Duration is 0");
+                             LOG.log(Level.TRACE, "HBT Duration is 0");
                          }
                     	 return;
                     }
@@ -371,16 +371,16 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
                 }
                 case eeAPIPXtt_HBR:
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("Restart the HBR Timer " + this.hbrDuration + " timer object: " + this.hbrTimer);
+                        LOG.log(Level.TRACE, "Restart the HBR Timer " + this.hbrDuration + " timer object: " + this.hbrTimer);
                     }					
                     if (this.hbrDuration.getSeconds()>0){
                     	this.hbrTimer.restart(this.hbrDuration, ++this.timerInvokeIDS[which.getCode()]);
                     } else{
-                    	 if (LOG.isLoggable(Level.FINEST))
+                    	 if (LOG.isLoggable(Level.TRACE))
                          {
-                             LOG.finest("HBR Duration is 0");
+                             LOG.log(Level.TRACE, "HBR Duration is 0");
                          }
                     	 return;
                     }
@@ -388,9 +388,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
                 }
                 case eeAPIPXtt_TMS:
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("Restart the TMS Timer " + this.hbrDuration);
+                        LOG.log(Level.TRACE, "Restart the TMS Timer " + this.hbrDuration);
                     }
 
                     this.tmsTimer.restart(this.hbrDuration, ++this.timerInvokeIDS[which.getCode()]);
@@ -398,9 +398,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
                 }
                 case eeAPIPXtt_CPA:
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("Restart the CPA Timer " + this.hbrDuration);
+                        LOG.log(Level.TRACE, "Restart the CPA Timer " + this.hbrDuration);
                     }
 
                     this.cpaTimer.restart(this.hbrDuration, ++this.timerInvokeIDS[which.getCode()]);
@@ -408,9 +408,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
                 }
                 default:
                 {
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("No timer found");
+                        LOG.log(Level.TRACE, "No timer found");
                     }
                     break;
                 }
@@ -419,11 +419,11 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         }
         catch (SleApiException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
             assert (e.getHResult() != HRESULT.S_OK) : "BAD TIMER INVOCATION";
         }
         catch (Throwable t) {
-        	LOG.log(Level.SEVERE, "Exception starting timer " + which + ": ", t);
+        	LOG.log(Level.ERROR, "Exception starting timer " + which + ": ", t);
         }
     }
 
@@ -436,18 +436,18 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         {
         case eeAPIPXtt_HBT:
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Cancel the HBT Timer");
+                LOG.log(Level.TRACE, "Cancel the HBT Timer");
             }
             this.hbtTimer.cancel();
             break;
         }
         case eeAPIPXtt_HBR:
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Cancel the HBR Timer");
+                LOG.log(Level.TRACE, "Cancel the HBR Timer");
             }
 
             this.hbrTimer.cancel();
@@ -455,9 +455,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         }
         case eeAPIPXtt_TMS:
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Cancel the TMS Timer");
+                LOG.log(Level.TRACE, "Cancel the TMS Timer");
             }
 
             this.tmsTimer.cancel();
@@ -465,9 +465,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         }
         case eeAPIPXtt_CPA:
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Cancel the CPA Timer");
+                LOG.log(Level.TRACE, "Cancel the CPA Timer");
             }
 
             this.cpaTimer.cancel();
@@ -493,9 +493,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
                   newState.toString());
         }
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Changing the channel state from: " + this.channelState + ", to: " + newState);
+            LOG.log(Level.TRACE, "Changing the channel state from: " + this.channelState + ", to: " + newState);
         }
 
         this.channelState = newState;
@@ -610,9 +610,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         IEE_ChannelInform chInform = getChannelInform();
         if (chInform != null)
         {
-            if (LOG.isLoggable(Level.FINE))
+            if (LOG.isLoggable(Level.DEBUG))
             {
-                LOG.fine("Forwarding PDU (length: " + data.length + " received on channel " + this);
+                LOG.log(Level.DEBUG, "Forwarding PDU (length: " + data.length + " received on channel " + this);
             }
             chInform.rcvSLEPDU(data);
         }
@@ -620,9 +620,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
 
     public void cleanup()
     {
-        if (LOG.isLoggable(Level.FINE))
+        if (LOG.isLoggable(Level.DEBUG))
         {
-            LOG.fine("Cleanup invoked on channel " + this);
+            LOG.log(Level.DEBUG, "Cleanup invoked on channel " + this);
         }
 
         stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_HBT);
@@ -642,15 +642,15 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         {
             try
             {
-                if (LOG.isLoggable(Level.FINE))
+                if (LOG.isLoggable(Level.DEBUG))
                 {
-                    LOG.fine("Ready to close socket " + cs);
+                    LOG.log(Level.DEBUG, "Ready to close socket " + cs);
                 }
                 cs.close();
             }
             catch (IOException e)
             {
-                LOG.log(Level.SEVERE, "Failure while closing the socket on channel " + this, e);
+                LOG.log(Level.ERROR, "Failure while closing the socket on channel " + this, e);
                 String msg = "Failure while closing the socket";
                 // logError(EE_LogMsg.TMLTR_IOEVENT.getCode(), true, msg);
                 tcpError(EE_LogMsg.TMLTR_IOEVENT.getCode(), true, msg);
@@ -721,7 +721,7 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         }
         else
         {
-        	LOG.fine("Discard HB to send, data is being sent out");
+        	LOG.log(Level.DEBUG, "Discard HB to send, data is being sent out");
         }
     }
 
@@ -777,9 +777,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         this.objMutex.lock();
 
         this.connectedSock = sock;
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("--------- CONNECTED SOCKET SET : " + this.connectedSock.getInetAddress() + ", "
+            LOG.log(Level.TRACE, "--------- CONNECTED SOCKET SET : " + this.connectedSock.getInetAddress() + ", "
                        + this.connectedSock.getPort() + ", hbt = " + hbt + " seconds, hbr = " + hbr + " seconds");
         }
 
@@ -841,9 +841,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
     {
         if (isLocalPeerAbort())
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("The peer has confirmed that its side of connection has been closed");
+                LOG.log(Level.TRACE, "The peer has confirmed that its side of connection has been closed");
             }
 
             this.channelState.tcpDisconnectInd();
@@ -882,7 +882,7 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
             String msg = "Failure while closing the socket";
             // logError(EE_LogMsg.TMLTR_IOEVENT.getCode(), true, msg);
             tcpError(EE_LogMsg.TMLTR_IOEVENT.getCode(), true, msg);
@@ -924,7 +924,7 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
             this.connectedSock.shutdownOutput();
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info("URGENT DATA SENT: " + diag);
+                LOG.log(Level.INFO, "URGENT DATA SENT: " + diag);
             }
             // stop the hbt and hbr timers
             stopTimer(EE_APIPX_TMLTimer.eeAPIPXtt_HBR);
@@ -932,9 +932,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
             // start the CPA timer
             startTimer(EE_APIPX_TMLTimer.eeAPIPXtt_CPA);
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("CPA timer started");
+                LOG.log(Level.TRACE, "CPA timer started");
             }
 
             // the peer has to close its side of connection before the CPA timer
@@ -943,7 +943,7 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
             String msg = "Failure while sending urgent data";
             // logError(EE_LogMsg.TMLTR_IOEVENT.getCode(), true, msg);
             tcpError(EE_LogMsg.TMLTR_IOEVENT.getCode(), true, msg);
@@ -1140,9 +1140,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
 
     public boolean isUsingHBT()
     {
-    	 if (LOG.isLoggable(Level.FINEST))
+    	 if (LOG.isLoggable(Level.TRACE))
          {
-             LOG.finest("isUsingHBT value " + this.usingHBT);
+             LOG.log(Level.TRACE, "isUsingHBT value " + this.usingHBT);
          }	
     	
         return this.usingHBT;
@@ -1150,18 +1150,18 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
 
     public void setUsingHBT(boolean usingHBT)
     {
-    	 if (LOG.isLoggable(Level.FINEST))
+    	 if (LOG.isLoggable(Level.TRACE))
          {
-             LOG.finest("usingHBT is set to: " + usingHBT);
+             LOG.log(Level.TRACE, "usingHBT is set to: " + usingHBT);
          }	
         this.usingHBT = usingHBT;
     }
 
     public EE_APIPX_TMLMessageFactory getTmlMsgFactory()
     {
-    	 if (LOG.isLoggable(Level.FINEST))
+    	 if (LOG.isLoggable(Level.TRACE))
          {
-    		 LOG.finest("Thread: "+Thread.currentThread().threadId()+" getTmlMsgFactory executed" );
+    		 LOG.log(Level.TRACE, "Thread: "+Thread.currentThread().threadId()+" getTmlMsgFactory executed" );
          }
         return this.tmlMsgFactory;
     }
@@ -1189,9 +1189,9 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
     @Override
     public void dispose()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("dispose() invoked on channel " + this);
+            LOG.log(Level.TRACE, "dispose() invoked on channel " + this);
         }
         cleanup();
     }

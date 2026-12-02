@@ -10,8 +10,8 @@ import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.Map;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -61,7 +61,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  */
 public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_AssocFactory, ISLE_TraceControl
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_Proxy.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_Proxy.class.getName());
 
     /**
      * Pointer to the operation factory interface.
@@ -205,7 +205,7 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
             }
             catch (SleApiException e)
             {
-                LOG.log(Level.FINE, "SleApiException ", e);
+                LOG.log(Level.DEBUG, "SleApiException ", e);
             }
         }
     }
@@ -252,9 +252,9 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
             {
                 // report an alarm
                 String mess = EE_MessageRepository.getMessage(1016, "Invalid argument");
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("Invalid argument");
+                    LOG.log(Level.TRACE, "Invalid argument");
                 }
                 preporter.logRecord(SLE_Component.sleCP_proxy, null, SLE_LogMessageType.sleLM_alarm, 1016, mess);
             }
@@ -273,9 +273,9 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
             this.objMutex.unlock();
             if (this.reporter != null)
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("Cannot access the Proxy configuration file");
+                    LOG.log(Level.TRACE, "Cannot access the Proxy configuration file");
                 }
                 // report an alarm
                 String mess = EE_MessageRepository.getMessage(1016, "Cannot access the Proxy configuration file");
@@ -304,6 +304,8 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
                 EE_Reference<Integer> lineNumber = new EE_Reference<Integer>();
 
                 res = this.database.readValues(diag, lineNumber);
+                // everything is read; closed here, also when the code below throws (P3.3)
+                this.database.close();
 
                 if (res == HRESULT.S_OK)
                 {
@@ -350,9 +352,9 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
                 {
                     if (this.reporter != null)
                     {
-                        if (LOG.isLoggable(Level.FINEST))
+                        if (LOG.isLoggable(Level.TRACE))
                         {
-                            LOG.finest("set an alarm");
+                            LOG.log(Level.TRACE, "set an alarm");
                         }
                         String line = lineNumber.getReference().toString();
                         String mess = EE_MessageRepository.getMessage(1006, line, diag.getReference(), null);
@@ -365,8 +367,6 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
 
                     res = HRESULT.SLE_E_CONFIG;
                 }
-
-                this.database.close();
             }
             else
             {
@@ -374,9 +374,9 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
                 {
                     // report alarm
                     String mess = EE_MessageRepository.getMessage(1016, "Cannot open the database");
-                    if (LOG.isLoggable(Level.FINEST))
+                    if (LOG.isLoggable(Level.TRACE))
                     {
-                        LOG.finest("Cannot open the database");
+                        LOG.log(Level.TRACE, "Cannot open the database");
                     }
                     this.reporter
                             .logRecord(SLE_Component.sleCP_proxy, null, SLE_LogMessageType.sleLM_alarm, 1016, mess);

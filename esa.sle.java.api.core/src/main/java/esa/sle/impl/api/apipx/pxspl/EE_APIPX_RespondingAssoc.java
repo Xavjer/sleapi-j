@@ -4,8 +4,8 @@
 
 package esa.sle.impl.api.apipx.pxspl;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -62,7 +62,7 @@ import esa.sle.impl.ifs.gen.EE_MessageRepository;
 public class EE_APIPX_RespondingAssoc extends EE_APIPX_Association
 {
 
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_RespondingAssoc.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_RespondingAssoc.class.getName());
 
 
     /**
@@ -283,7 +283,7 @@ public class EE_APIPX_RespondingAssoc extends EE_APIPX_Association
                                 }
                                 catch (SleApiException e)
                                 {
-                                    LOG.log(Level.FINE, "SleApiException ", e);
+                                    LOG.log(Level.DEBUG, "SleApiException ", e);
                                 }
                             }
                             catch (SleApiException e)
@@ -411,7 +411,7 @@ public class EE_APIPX_RespondingAssoc extends EE_APIPX_Association
             }
             catch (SleApiException e)
             {
-                LOG.log(Level.FINE, "SleApiException ", e);
+                LOG.log(Level.DEBUG, "SleApiException ", e);
             }
             finally
             {

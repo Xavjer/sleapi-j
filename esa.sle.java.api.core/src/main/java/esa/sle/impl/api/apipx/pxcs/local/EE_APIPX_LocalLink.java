@@ -1,8 +1,8 @@
 package esa.sle.impl.api.apipx.pxcs.local;
 
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import esa.sle.impl.api.apipx.pxcs.EE_APIPX_Link;
@@ -11,7 +11,7 @@ import esa.sle.impl.ifs.gen.EE_GenStrUtil;
 public class EE_APIPX_LocalLink extends EE_APIPX_Link
 {
 
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_LocalLink.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_LocalLink.class.getName());
 
     public static final String IPC_LOCAL_PREFIX = "LOCAL-";
 
@@ -43,15 +43,15 @@ public class EE_APIPX_LocalLink extends EE_APIPX_Link
     {
         try
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Creating the client socket on link " + this);
+                LOG.log(Level.TRACE, "Creating the client socket on link " + this);
             }
             this.socket = new EE_APIPX_LocalSocket(ipcAddress);
         }
         catch (IOException e1)
         {
-            LOG.log(Level.SEVERE, "Error on connect from local link " + this, e1);
+            LOG.log(Level.ERROR, "Error on connect from local link " + this, e1);
             return HRESULT.E_FAIL;
         }
 
@@ -66,17 +66,17 @@ public class EE_APIPX_LocalLink extends EE_APIPX_Link
     {
         if (this.disconnectionRequested)
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Disconnect has been already invoked on link " + this + ". Ignoring...");
+                LOG.log(Level.TRACE, "Disconnect has been already invoked on link " + this + ". Ignoring...");
             }
             return;
         }
 
         this.disconnectionRequested = true;
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Disconnect has been invoked on " + this.type + this);
+            LOG.log(Level.TRACE, "Disconnect has been invoked on " + this.type + this);
         }
 
         // stop the receiving thread
@@ -153,7 +153,7 @@ public class EE_APIPX_LocalLink extends EE_APIPX_Link
         }
         catch (IOException e)
         {
-            LOG.log(Level.SEVERE, "Cannot send data on the client socket on link " + this + ":" + e.getMessage(), e);
+            LOG.log(Level.ERROR, "Cannot send data on the client socket on link " + this + ":" + e.getMessage(), e);
             return HRESULT.E_FAIL;
         }
         finally
@@ -187,9 +187,9 @@ public class EE_APIPX_LocalLink extends EE_APIPX_Link
         int length = data.length;
         try
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("About to read " + toBeRead + " data on the " + this.type + " " + this);
+                LOG.log(Level.TRACE, "About to read " + toBeRead + " data on the " + this.type + " " + this);
             }
             //EGSINTEG-3861 read = this.socket.getInputStream().read(data, 0, data.length);    
     		while(dataRead < length) {
@@ -201,15 +201,15 @@ public class EE_APIPX_LocalLink extends EE_APIPX_Link
     		}
             
             
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Read " + dataRead + " data on the " + this.type + this);
+                LOG.log(Level.TRACE, "Read " + dataRead + " data on the " + this.type + this);
             }
             if (dataRead < 0)
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("The end of the stream has been reached on " + this.type + this);
+                    LOG.log(Level.TRACE, "The end of the stream has been reached on " + this.type + this);
                 }
                 return null;
             }
@@ -218,13 +218,13 @@ public class EE_APIPX_LocalLink extends EE_APIPX_Link
         {
             if (!this.disconnectionRequested)
             {
-                LOG.log(Level.SEVERE, "Link disconnection detected on " + this.type + this + ":" + e.getMessage(), e);
+                LOG.log(Level.ERROR, "Link disconnection detected on " + this.type + this + ":" + e.getMessage(), e);
             }
             return null;
         }
 
         // SLEAPIJ-14
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
         	EE_GenStrUtil.print("Read from socket on " + this.type + this + ": ", data);
         }
@@ -240,8 +240,8 @@ public class EE_APIPX_LocalLink extends EE_APIPX_Link
     	}
     	catch(Throwable t)
     	{
-    		LOG.log(Level.SEVERE, "Local link, exception in thread main " + this.type, t);
+    		LOG.log(Level.ERROR, "Local link, exception in thread main " + this.type, t);
     	}
-    	LOG.fine("Local link, leave thread main of " + this.type);
+    	LOG.log(Level.DEBUG, "Local link, leave thread main of " + this.type);
     }
 }

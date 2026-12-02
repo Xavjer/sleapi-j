@@ -5,12 +5,12 @@ import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 public class PXCS_Header_Mess extends PXCS_Message
 {
-    private static final Logger LOG = Logger.getLogger(PXCS_Header_Mess.class.getName());
+    private static final Logger LOG = System.getLogger(PXCS_Header_Mess.class.getName());
 
     public static final int hMsgLength = 9;
 
@@ -84,7 +84,7 @@ public class PXCS_Header_Mess extends PXCS_Message
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "SleApiException ", e);
+            LOG.log(Level.DEBUG, "SleApiException ", e);
             return null;
         }
 
@@ -110,7 +110,7 @@ public class PXCS_Header_Mess extends PXCS_Message
         }
         catch (IOException e1)
         {
-            LOG.log(Level.FINE, "IOException ", e1);
+            LOG.log(Level.DEBUG, "IOException ", e1);
             return;
         }
     }

@@ -9,8 +9,8 @@ import isp1.sle.bind.pdus.SleBindInvocationPdu;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import com.beanit.asn1bean.ber.BerTag;
 
@@ -38,7 +38,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  */
 public class EE_APIPX_Asn1Translator
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_Asn1Translator.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_Asn1Translator.class.getName());
 
     /**
      * Pointer to the operation factory interface.
@@ -98,9 +98,9 @@ public class EE_APIPX_Asn1Translator
                                  SLE_ApplicationIdentifier serviceType,
                                  EE_Reference<Boolean> isInvoke) throws SleApiException, IOException
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Decoding ASN.1 byte array (size " + encodedPdu.length + "): "
+            LOG.log(Level.TRACE, "Decoding ASN.1 byte array (size " + encodedPdu.length + "): "
                        + EE_GenStrUtil.convAscii(encodedPdu, encodedPdu.length));
         }
         ISLE_Operation retOp = null;
@@ -133,7 +133,7 @@ public class EE_APIPX_Asn1Translator
                     }
                     catch (IOException e)
                     {
-                        LOG.log(Level.FINE, "IOException ", e);
+                        LOG.log(Level.DEBUG, "IOException ", e);
                         throw new SleApiException(HRESULT.E_FAIL, "An I/O Exception has been catched");
                     }
 
@@ -175,7 +175,7 @@ public class EE_APIPX_Asn1Translator
                 }
                 catch (IOException e)
                 {
-                    LOG.log(Level.FINE, "IOException ", e);
+                    LOG.log(Level.DEBUG, "IOException ", e);
                     throw new SleApiException(HRESULT.E_FAIL, "An I/O Exception has been catched");
                 }
                 break;

@@ -1,8 +1,8 @@
 package esa.sle.impl.api.apise.rocfse;
 
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -76,7 +76,7 @@ import esa.sle.impl.ifs.gen.EE_LogMsg;
 public class EE_APISE_ROCF_PRSI extends EE_APISE_PRSI implements ISLE_SIOpFactory, IROCF_SIAdmin, IROCF_SIUpdate
 {
 
-    private static final Logger LOG = Logger.getLogger(EE_APISE_ROCF_PRSI.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APISE_ROCF_PRSI.class.getName());
 
     private final EE_APISE_ROCF_Configuration config = new EE_APISE_ROCF_Configuration();
 
@@ -1000,7 +1000,7 @@ public class EE_APISE_ROCF_PRSI extends EE_APISE_PRSI implements ISLE_SIOpFactor
                 }
                 catch (SleApiException e)
                 {
-                    LOG.log(Level.FINE, "SleApiException ", e);
+                    LOG.log(Level.DEBUG, "SleApiException ", e);
                 }
                 if (currentTime != null)
                 {

@@ -1,8 +1,8 @@
 package esa.sle.osgi.impl;
 
 import java.io.File;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import org.osgi.framework.ServiceException;
 import org.osgi.service.component.ComponentContext;
@@ -25,7 +25,7 @@ import esa.sle.osgi.ISLE_LibraryInstance;
  */
 public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
 {
-    private static final Logger LOG = Logger.getLogger(EE_SLE_LibraryInstance.class.getName());
+    private static final Logger LOG = System.getLogger(EE_SLE_LibraryInstance.class.getName());
 
     private String seConfigFilePath;
 
@@ -65,7 +65,7 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Service EE_SLE_LibraryInstance activate method called for @"
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service EE_SLE_LibraryInstance activate method called for @"
             		+ Integer.toHexString(hashCode()));
         }
 
@@ -80,7 +80,7 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
         {
         	scFile = new File(System.getProperty(SLE_CONFIG_DIR_SYSTEM_PROPERTY) + File.separatorChar + 
         					  context.getProperties().get(SE_CONFIG_PROPERTY).toString());
-        	LOG.info(Thread.currentThread().threadId() + " Use  " + SLE_CONFIG_DIR_SYSTEM_PROPERTY + ": " +
+        	LOG.log(Level.INFO, Thread.currentThread().threadId() + " Use  " + SLE_CONFIG_DIR_SYSTEM_PROPERTY + ": " +
         			System.getProperty(SLE_CONFIG_DIR_SYSTEM_PROPERTY));
         	this.seConfigFilePath = scFile.getAbsolutePath();
         }
@@ -95,7 +95,7 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
 
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(" Configuration files full path - seConfig: " + this.seConfigFilePath + ", proxyConfig: "
+            LOG.log(Level.INFO, " Configuration files full path - seConfig: " + this.seConfigFilePath + ", proxyConfig: "
                      + this.proxyConfigFilePath);
         }
 
@@ -103,7 +103,7 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
 
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId()
+            LOG.log(Level.INFO, Thread.currentThread().threadId()
                      + " Service EE_SLE_LibraryInstance initialised: seConfigFilePath = " + this.seConfigFilePath
                      + ", proxyConfigFilePath=" + this.proxyConfigFilePath + ", instanceName = " + this.instanceName);
         }
@@ -112,12 +112,12 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
         EE_APISE_Database db = EE_APISE_Database.getDb(this.instanceName);
 
         HRESULT rc = db.open(this.seConfigFilePath);
-        LOG.info("Open the database, result:" + rc);
+        LOG.log(Level.INFO, "Open the database, result:" + rc);
         if (rc != HRESULT.S_OK)
         {
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info(Thread.currentThread().threadId() + " *** WARNING: Open Configuration File <"
+                LOG.log(Level.INFO, Thread.currentThread().threadId() + " *** WARNING: Open Configuration File <"
                          + this.seConfigFilePath + "> failed: ");
             }
 
@@ -125,36 +125,36 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
             {
                 if (LOG.isLoggable(Level.INFO))
                 {
-                    LOG.info(Thread.currentThread().threadId() + " : access denied");
+                    LOG.log(Level.INFO, Thread.currentThread().threadId() + " : access denied");
                 }
             }
             else if (rc == HRESULT.SLE_E_NOFILE)
             {
                 if (LOG.isLoggable(Level.INFO))
                 {
-                    LOG.info(Thread.currentThread().threadId() + " : no such file");
+                    LOG.log(Level.INFO, Thread.currentThread().threadId() + " : no such file");
                 }
             }
             else
             {
                 if (LOG.isLoggable(Level.INFO))
                 {
-                    LOG.info("");
+                    LOG.log(Level.INFO, "");
                 }
             }
         }
 
         rc = db.readConfigPrms();
-        LOG.info("Read configuration parameters, result:" + rc);
+        LOG.log(Level.INFO, "Read configuration parameters, result:" + rc);
         if (rc != HRESULT.S_OK)
         {
             if (LOG.isLoggable(Level.INFO))
             {
-                LOG.info(Thread.currentThread().threadId() + " ");
-                LOG.info(Thread.currentThread().threadId() + " *** WARNING: Read Configuration Parameters failed. ");
-                LOG.info(Thread.currentThread().threadId() + "     File:  " + this.seConfigFilePath);
-                LOG.info(Thread.currentThread().threadId() + "     Error: " + db.getErrorText());
-                LOG.info(Thread.currentThread().threadId() + " ");
+                LOG.log(Level.INFO, Thread.currentThread().threadId() + " ");
+                LOG.log(Level.INFO, Thread.currentThread().threadId() + " *** WARNING: Read Configuration Parameters failed. ");
+                LOG.log(Level.INFO, Thread.currentThread().threadId() + "     File:  " + this.seConfigFilePath);
+                LOG.log(Level.INFO, Thread.currentThread().threadId() + "     Error: " + db.getErrorText());
+                LOG.log(Level.INFO, Thread.currentThread().threadId() + " ");
             }
             return;
         }
@@ -205,7 +205,7 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().threadId() + " Service EE_SLE_LibraryInstance deactivate method called");
+            LOG.log(Level.INFO, Thread.currentThread().threadId() + " Service EE_SLE_LibraryInstance deactivate method called");
         }
 
         this.siFactory = null;
@@ -269,7 +269,7 @@ public class EE_SLE_LibraryInstance implements ISLE_LibraryInstance
         this.reporterPxy.setReporter(reporter);
         if(reporter != null)
         {
-        	LOG.fine("The reporter (@" + Integer.toHexString(reporter.hashCode()) 
+        	LOG.log(Level.DEBUG, "The reporter (@" + Integer.toHexString(reporter.hashCode()) 
         			+ ") has been set into the SLE API Service Component @" 
         			+ Integer.toHexString(hashCode()));
         }

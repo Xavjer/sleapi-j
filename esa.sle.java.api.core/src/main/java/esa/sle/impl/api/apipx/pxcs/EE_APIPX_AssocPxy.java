@@ -5,8 +5,8 @@
 package esa.sle.impl.api.apipx.pxcs;
 
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -63,7 +63,7 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  */
 public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_ChannelInform
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_AssocPxy.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_AssocPxy.class.getName());
 
     private IEE_ChannelInitiate ieeChannelInitiate;
 
@@ -87,7 +87,11 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
      */
     private final EE_APIPX_Database eeAPIPXDatabase;
 
-    private EE_APIPX_Link eeAPIPXLink;
+    /**
+     * Set by the thread that registers the association, cleared by the threads that release or
+     * abort it; methods that use it after a check read it once (F21).
+     */
+    private volatile EE_APIPX_Link eeAPIPXLink;
 
     private final EE_APIPX_PDUTranslator eeAPIPXPDUTranslator;
 
@@ -137,9 +141,9 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
 
         if (dataType == PXCS_MessId.mid_SlePdu.getCode())
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Received SLE PDU to forward to the responding channel, lastPdu=" + lastPdu);
+                LOG.log(Level.TRACE, "Received SLE PDU to forward to the responding channel, lastPdu=" + lastPdu);
             }
             this.ieeChannelInitiate.sendSLEPDU(data, lastPdu);
             if (lastPdu)
@@ -150,9 +154,9 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
         else if (dataType == PXCS_MessId.mid_PeerAbort.getCode())
         {
             PXCS_AssocChannel_Mess mess = new PXCS_AssocChannel_Mess(data);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(mess.toString());
+                LOG.log(Level.TRACE, mess.toString());
             }
             this.ieeChannelInitiate.sendPeerAbort(mess.getDiagnostic());
             releaseChannel();
@@ -239,7 +243,7 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
             }
             catch (SleApiException e)
             {
-                LOG.log(Level.FINE, "Invalid operation", e);
+                LOG.log(Level.DEBUG, "Invalid operation", e);
                 if (e.getHResult() == HRESULT.SLE_E_UNKNOWN)
                 {
                     // bad service type
@@ -361,9 +365,9 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
         {
             // send the pdu on the link
             PXCS_Header_Mess header = new PXCS_Header_Mess(false, dataType, data.length);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(header.toString());
+                LOG.log(Level.TRACE, header.toString());
             }
 
             byte[] headerArray = header.toByteArray();
@@ -392,7 +396,8 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
     public void rcvPeerAbort(int diagnostic, boolean originatorIsLocal)
     {
         this.normalStop = true;
-        if (this.eeAPIPXLink == null)
+        EE_APIPX_Link link = this.eeAPIPXLink;
+        if (link == null)
         {
             // the first received pdu is not a bind
             if (this.ieeChannelInitiate != null)
@@ -407,9 +412,9 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
             acMess.setDiagnostic(diagnostic);
             acMess.setOriginatorIsLocal(originatorIsLocal);
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(acMess.toString());
+                LOG.log(Level.TRACE, acMess.toString());
             }
 
             byte[] acMessByteArray = acMess.toByteArray();
@@ -419,9 +424,9 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
                                                           PXCS_MessId.mid_PeerAbort.getCode(),
                                                           acMessByteArray.length);
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(hMess.toString());
+                LOG.log(Level.TRACE, hMess.toString());
             }
 
             // create a byte array that contains both
@@ -432,7 +437,7 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
             // send the message
             sendMessageNoWait(data);
             
-            this.eeAPIPXLink.setAssocPxy(null); // SLEAPIJ-75
+            link.setAssocPxy(null); // SLEAPIJ-75
         }
     }
 
@@ -444,7 +449,8 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
     {
         this.normalStop = true;
 
-        if (this.eeAPIPXLink == null)
+        EE_APIPX_Link link = this.eeAPIPXLink;
+        if (link == null)
         {
             // receive a protocol abort before a BIND pdu !!
             // do not report : done by TML
@@ -455,9 +461,9 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
             PXCS_AssocChannel_Mess acMess = new PXCS_AssocChannel_Mess();
             acMess.setPaOriginator(diagnostic);
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(acMess.toString());
+                LOG.log(Level.TRACE, acMess.toString());
             }
 
             byte[] acMessByteArray = acMess.toByteArray();
@@ -467,9 +473,9 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
                                                           PXCS_MessId.mid_ProtocolAbort.getCode(),
                                                           acMessByteArray.length);
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(hMess.toString());
+                LOG.log(Level.TRACE, hMess.toString());
             }
 
             // create a byte array that contains both
@@ -480,7 +486,7 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
             // send the message
             sendMessageNoWait(data);
             
-            this.eeAPIPXLink.setAssocPxy(null); // SLEAPIJ-18
+            link.setAssocPxy(null); // SLEAPIJ-18
         }
     }
 
@@ -493,18 +499,18 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
         // create the Assoc Channel Msg
         PXCS_AssocChannel_Mess acMess = new PXCS_AssocChannel_Mess();
         byte[] acMessByteArray = acMess.toByteArray();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(acMess.toString());
+            LOG.log(Level.TRACE, acMess.toString());
         }
 
         // create the Header Msg
         PXCS_Header_Mess hMess = new PXCS_Header_Mess(false,
                                                       PXCS_MessId.mid_SuspendXmit.getCode(),
                                                       acMessByteArray.length);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(hMess.toString());
+            LOG.log(Level.TRACE, hMess.toString());
         }
 
         // create a byte array that contains all zeroes
@@ -526,18 +532,18 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
         // create the Assoc Channel Msg
         PXCS_AssocChannel_Mess acMess = new PXCS_AssocChannel_Mess();
         byte[] acMessByteArray = acMess.toByteArray();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(acMess.toString());
+            LOG.log(Level.TRACE, acMess.toString());
         }
 
         // create the Header Msg
         PXCS_Header_Mess hMess = new PXCS_Header_Mess(false,
                                                       PXCS_MessId.mid_ResumeXmit.getCode(),
                                                       acMessByteArray.length);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(hMess.toString());
+            LOG.log(Level.TRACE, hMess.toString());
         }
 
         // create a byte array that contains all zeroes
@@ -612,9 +618,11 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
      */
     public void threadMain()
     {
-        waitForWrite(this.eeAPIPXLink);
+        EE_APIPX_Link link = this.eeAPIPXLink;
+        waitForWrite(link);
 
-        if (this.channelComplete || this.eeAPIPXLink == null || this.eeAPIPXLink.isClosed())
+        link = this.eeAPIPXLink;
+        if (this.channelComplete || link == null || link.isClosed())
         {
             this.writingTh.terminate();
         }
@@ -633,18 +641,19 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
      */
     public void releaseChannel()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Releasing channel on the association proxy");
+            LOG.log(Level.TRACE, "Releasing channel on the association proxy");
         }
         this.channelComplete = true;
         this.ieeChannelInitiate.dispose();
         // release the reference to the link
-        if (this.eeAPIPXLink != null)
+        EE_APIPX_Link link = this.eeAPIPXLink;
+        if (link != null)
         {
             // don't set linkClosed otherwise the last pdu is not transmitted
             // over the link !!
-            this.eeAPIPXLink.setAssocPxy(null);
+            link.setAssocPxy(null);
             this.eeAPIPXLink = null;
         }
 
@@ -808,7 +817,7 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
             }
             catch (SleApiException e)
             {
-                LOG.log(Level.FINE, "SleApiException ", e);
+                LOG.log(Level.DEBUG, "SleApiException ", e);
 
             }
 
@@ -944,11 +953,11 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
             }
             catch (SleApiException e)
             {
-                LOG.log(Level.FINE, "SleApiException ", e);
+                LOG.log(Level.DEBUG, "SleApiException ", e);
             }
             catch (IOException e)
             {
-                LOG.log(Level.FINE, "IOException ", e);
+                LOG.log(Level.DEBUG, "IOException ", e);
             }
         }
     }
@@ -999,7 +1008,7 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
             }
             catch (SleApiException e)
             {
-                LOG.log(Level.FINE, "SleApiException ", e);
+                LOG.log(Level.DEBUG, "SleApiException ", e);
             }
         }
     }
@@ -1057,7 +1066,7 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
 
     private class WritingThread extends Thread
     {
-        private boolean isRunning = true;
+        private volatile boolean isRunning = true; // stopped from another thread (P3.2)
 
         public WritingThread()
         {

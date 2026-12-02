@@ -4,8 +4,8 @@
 
 package esa.sle.impl.api.apipx.pxcs;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -34,7 +34,7 @@ import esa.sle.impl.ifs.gen.EE_MessageRepository;
 public class EE_APIPX_LoggerPxy extends EE_APIPX_LinkAdapter implements ESLE_DefaultLogger, ISLE_Trace,
                                                             ISLE_TraceControl, ISLE_Reporter
 {
-    private static final Logger LOG = Logger.getLogger(EE_APIPX_LoggerPxy.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APIPX_LoggerPxy.class.getName());
 
     /**
      * Trace level.
@@ -78,9 +78,9 @@ public class EE_APIPX_LoggerPxy extends EE_APIPX_LinkAdapter implements ESLE_Def
         if (dataType == PXCS_MessId.mid_StartTrace.getCode())
         {
             mess = new PXCS_TraceReporter_Mess(data);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest(mess.toString());
+                LOG.log(Level.TRACE, mess.toString());
             }
             // get the trace reference
             ISLE_Trace pTrace = EE_APIPX_ReportTrace.getTraceInterface(this.instanceId);
@@ -93,7 +93,7 @@ public class EE_APIPX_LoggerPxy extends EE_APIPX_LinkAdapter implements ESLE_Def
                 }
                 catch (SleApiException e)
                 {
-                    LOG.log(Level.FINE, "SleApiException ", e);
+                    LOG.log(Level.DEBUG, "SleApiException ", e);
                     res = e.getHResult();
                 }
 
@@ -110,7 +110,7 @@ public class EE_APIPX_LoggerPxy extends EE_APIPX_LinkAdapter implements ESLE_Def
             }
             catch (SleApiException e)
             {
-                LOG.log(Level.FINE, "SleApiException ", e);
+                LOG.log(Level.DEBUG, "SleApiException ", e);
                 res = e.getHResult();
             }
 

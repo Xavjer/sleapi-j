@@ -1,7 +1,7 @@
 package esa.sle.impl.api.apise.fspse;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.it.SLE_YesNo;
@@ -20,7 +20,7 @@ import esa.sle.impl.api.apise.slese.EE_APISE_MTSStatusInformation;
  */
 public class EE_APISE_FSP_StatusInformation extends EE_APISE_MTSStatusInformation
 {
-    private static final Logger LOG = Logger.getLogger(EE_APISE_FSP_StatusInformation.class.getName());
+    private static final Logger LOG = System.getLogger(EE_APISE_FSP_StatusInformation.class.getName());
 
     /**
      * The FSP production status
@@ -179,9 +179,9 @@ public class EE_APISE_FSP_StatusInformation extends EE_APISE_MTSStatusInformatio
     {
         FSP_ParameterName pname = prm.getRequestedParameter();
 
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(" pname: " + pname);
+            LOG.log(Level.TRACE, " pname: " + pname);
         }
 
         switch (pname)

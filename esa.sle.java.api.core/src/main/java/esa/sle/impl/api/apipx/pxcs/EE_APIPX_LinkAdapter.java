@@ -10,8 +10,8 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import esa.sle.impl.api.apipx.pxspl.IEE_ChannelInform;
@@ -26,7 +26,7 @@ public abstract class EE_APIPX_LinkAdapter
 {
     private final int maxQueueSize = 1000; // performance: 1000 needed for high rates
 
-	private static final Logger LOG = Logger.getLogger(EE_APIPX_LinkAdapter.class.getName());
+	private static final Logger LOG = System.getLogger(EE_APIPX_LinkAdapter.class.getName());
 	
 	private final ReentrantLock listRcvDataLock = new ReentrantLock();
 
@@ -77,27 +77,27 @@ public abstract class EE_APIPX_LinkAdapter
         {
             // send the message
             this.condVar.lock();
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("About to send data and wait on link " + link + ", data.length=" + data.length);
+                LOG.log(Level.TRACE, "About to send data and wait on link " + link + ", data.length=" + data.length);
             }
             res = sendAndWait(link, data, res);
 
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Message sent on link " + this + ", result=" + res);
+                LOG.log(Level.TRACE, "Message sent on link " + this + ", result=" + res);
             }
             // wait for the return code
             try
             {
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("Waiting for ack on link " + link);
+                    LOG.log(Level.TRACE, "Waiting for ack on link " + link);
                 }
                 this.condVar.timeWait(timer, TimeUnit.SECONDS);
-                if (LOG.isLoggable(Level.FINEST))
+                if (LOG.isLoggable(Level.TRACE))
                 {
-                    LOG.finest("Timeout or response on link " + link + " received");
+                    LOG.log(Level.TRACE, "Timeout or response on link " + link + " received");
                 }
                 this.condVar.unlock();
             }
@@ -108,14 +108,14 @@ public abstract class EE_APIPX_LinkAdapter
         }
         else
         {
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("About to send data with no timeout on link " + link + ", data.length=" + data.length);
+                LOG.log(Level.TRACE, "About to send data with no timeout on link " + link + ", data.length=" + data.length);
             }
             res = sendAndWait(link, data, res);
-            if (LOG.isLoggable(Level.FINEST))
+            if (LOG.isLoggable(Level.TRACE))
             {
-                LOG.finest("Message sent on link " + this + ", result=" + res);
+                LOG.log(Level.TRACE, "Message sent on link " + this + ", result=" + res);
             }
         }
 
@@ -148,7 +148,7 @@ public abstract class EE_APIPX_LinkAdapter
             }
             catch (InterruptedException e)
             {
-                LOG.log(Level.FINE, "Thread interrupted while trying to add data on the LinkAdapter queue", e);
+                LOG.log(Level.DEBUG, "Thread interrupted while trying to add data on the LinkAdapter queue", e);
                 Thread.interrupted();
             }
             catch (ExecutionException e)
@@ -163,16 +163,16 @@ public abstract class EE_APIPX_LinkAdapter
 
     public void signalResponseReceived()
     {
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Response received, about to signal...");
+            LOG.log(Level.TRACE, "Response received, about to signal...");
         }
         this.condVar.lock();
         this.condVar.signalAll();
         this.condVar.unlock();
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest("Response signalled");
+            LOG.log(Level.TRACE, "Response signalled");
         }
     }
 
@@ -183,16 +183,16 @@ public abstract class EE_APIPX_LinkAdapter
     protected void sendResultMessage(int messId, HRESULT result, int regid, EE_APIPX_Link link)
     {
         PXCS_Response_Mess rsp = new PXCS_Response_Mess(result, regid);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(rsp.toString());
+            LOG.log(Level.TRACE, rsp.toString());
         }
         byte[] rmByte = rsp.toByteArray();
 
         PXCS_Header_Mess header = new PXCS_Header_Mess(false, messId, rmByte.length);
-        if (LOG.isLoggable(Level.FINEST))
+        if (LOG.isLoggable(Level.TRACE))
         {
-            LOG.finest(header.toString());
+            LOG.log(Level.TRACE, header.toString());
         }
 
         byte[] data = new byte[rmByte.length + PXCS_Header_Mess.hMsgLength];
@@ -225,7 +225,7 @@ public abstract class EE_APIPX_LinkAdapter
         }
         catch (InterruptedException e)
         {
-            LOG.log(Level.FINE, "InterruptedException ", e);
+            LOG.log(Level.DEBUG, "InterruptedException ", e);
         }
         return false;
     }
@@ -257,7 +257,7 @@ public abstract class EE_APIPX_LinkAdapter
 			}
 			catch(Exception e) // SLEAPIJ-48
 			{
-				LOG.log(Level.SEVERE, "Exception resuming x-mit", e);
+				LOG.log(Level.ERROR, "Exception resuming x-mit", e);
 			}
 			finally
 			{

@@ -10,8 +10,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger.Level;
+import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -20,9 +20,9 @@ import ccsds.sle.api.isle.exception.SleApiException;
  * Provides text file handling and tokenising services and integer conversion.
  * Assumes syntax conformant with that described in AIN9904.
  */
-public class EE_Database
+public class EE_Database implements AutoCloseable
 {
-    static private Logger LOG = Logger.getLogger(EE_Database.class.getName());
+    static private Logger LOG = System.getLogger(EE_Database.class.getName());
 
     /**
      * This is set when the file is opened.
@@ -129,10 +129,8 @@ public class EE_Database
      */
     public HRESULT open(String filename)
     {
-        if (this.file != null)
-        {
-            this.file = null;
-        }
+        // a file still open from an earlier call is closed, not dropped (P3.3)
+        close();
         try
         {
 
@@ -149,7 +147,7 @@ public class EE_Database
         }
         catch (UnsupportedEncodingException e)
         {
-            LOG.log(Level.FINE, "UnsupportedEncodingException ", e);
+            LOG.log(Level.DEBUG, "UnsupportedEncodingException ", e);
             return HRESULT.SLE_E_NOFILE;
         }
 
@@ -158,18 +156,31 @@ public class EE_Database
     }
 
     /**
-     * Closes the database, and releases all internal references held.
+     * Closes the database file, if one is open. Can be called any number of times; the values
+     * read stay available.
      */
+    @Override
     public void close()
     {
         try
         {
-            this.file.close();
-            this.reader.close();
+            if (this.reader != null)
+            {
+                this.reader.close(); // closes the file stream as well
+            }
+            else if (this.file != null)
+            {
+                this.file.close();
+            }
         }
         catch (IOException e)
         {
-            LOG.log(Level.FINE, "IOException ", e);
+            LOG.log(Level.DEBUG, "IOException ", e);
+        }
+        finally
+        {
+            this.reader = null;
+            this.file = null;
         }
     }
 
@@ -297,9 +308,9 @@ public class EE_Database
                             if (!parseName(nextLine, lname, curPos.getReference(), curPos))
                             {
                                 this.currentError = "name token not alphanumeric or *,or :, or _,or .";
-                                if (LOG.isLoggable(Level.FINEST))
+                                if (LOG.isLoggable(Level.TRACE))
                                 {
-                                    LOG.finest(this.currentError);
+                                    LOG.log(Level.TRACE, this.currentError);
                                 }
                                 return EEGEN_TokenTypes.eeGEN_TTinvalidFileFormat;
                             }
@@ -361,7 +372,7 @@ public class EE_Database
             catch (IOException e)
             {
                 thrownException = true;
-                LOG.log(Level.FINE, "IOException ", e);
+                LOG.log(Level.DEBUG, "IOException ", e);
             }
             finally
             {
@@ -435,7 +446,7 @@ public class EE_Database
         }
         catch (IndexOutOfBoundsException e)
         {
-            LOG.log(Level.FINE, "IndexOutOfBoundsException ", e);
+            LOG.log(Level.DEBUG, "IndexOutOfBoundsException ", e);
             indexOutOfBounds = true;
         }
         StringBuilder desRef = new StringBuilder();
@@ -480,7 +491,7 @@ public class EE_Database
         }
         catch (IndexOutOfBoundsException e)
         {
-            LOG.log(Level.FINE, "IndexOutOfBoundsException ", e);
+            LOG.log(Level.DEBUG, "IndexOutOfBoundsException ", e);
             indexOutOfBounds = true;
         }
         StringBuilder desRef = to.getReference();
