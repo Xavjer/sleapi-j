@@ -887,14 +887,15 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
         catch (RuntimeException e)
         {
             LOG.log(Level.ERROR, poperation.getOperationType() + " failed in the service instance", e);
-            if (!sequenced)
-            {
-                this.aplOpSequencer.cont();
-            }
             rc = HRESULT.E_FAIL;
         }
         finally
         {
+            // also after an Error, for example an assertion of the core that fails
+            if (!sequenced)
+            {
+                this.aplOpSequencer.cont();
+            }
             this.objMutex.unlock();
         }
 //        this.outerMutex.unlock();
@@ -982,14 +983,15 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
         catch (RuntimeException e)
         {
             LOG.log(Level.ERROR, poperation.getOperationType() + " failed in the service instance", e);
-            if (!sequenced)
-            {
-                this.aplOpSequencer.cont();
-            }
             rc = HRESULT.E_FAIL;
         }
         finally
         {
+            // also after an Error, for example an assertion of the core that fails
+            if (!sequenced)
+            {
+                this.aplOpSequencer.cont();
+            }
             this.objMutex.unlock();
         }
 //        this.outerMutex.unlock();
@@ -1090,14 +1092,15 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
         catch (RuntimeException e)
         {
             LOG.log(Level.ERROR, poperation.getOperationType() + " failed in the service instance", e);
-            if (!sequenced)
-            {
-                this.pxyOpSequencer.cont();
-            }
             rc = HRESULT.E_FAIL;
         }
         finally
         {
+            // also after an Error, for example an assertion of the core that fails
+            if (!sequenced)
+            {
+                this.pxyOpSequencer.cont();
+            }
             this.objMutex.unlock();
         }
 //        this.outerMutex.unlock(); // DL: added
@@ -1175,14 +1178,15 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
         catch (RuntimeException e)
         {
             LOG.log(Level.ERROR, poperation.getOperationType() + " failed in the service instance", e);
-            if (!sequenced)
-            {
-                this.pxyOpSequencer.cont();
-            }
             rc = HRESULT.E_FAIL;
         }
         finally
         {
+            // also after an Error, for example an assertion of the core that fails
+            if (!sequenced)
+            {
+                this.pxyOpSequencer.cont();
+            }
             this.objMutex.unlock();
         }
 //        this.outerMutex.unlock(); // DL: added
