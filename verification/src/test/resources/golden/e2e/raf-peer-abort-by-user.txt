@@ -1,4 +1,10 @@
 user state after abort: unbound
-provider informed: no, within 65 s
-provider state: bound
+provider informed: invoke PEER-ABORT (within 5 s)
+provider received:
+   Operation              : RAF - PEER-ABORT
+   Version                : 5
+   Confirmed Operation    : false
+   Abort Originator       : peer system
+   Abort Diagnostic       : operational requirement
+provider state: unbound
 user events: []
