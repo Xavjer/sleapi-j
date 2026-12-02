@@ -5,6 +5,7 @@ junit4 = "4.13.2"
 junit-bom = "6.1.3"
 osgi-core = "7.0.0"
 osgi-component = "1.4.0"
+bnd = "7.4.0"
 
 [libraries]
 jasn1 = { module = "com.beanit:jasn1", version.ref = "jasn1" }
@@ -15,3 +16,4 @@ junit-vintage = { module = "org.junit.vintage:junit-vintage-engine" }
 junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 osgi-core = { module = "org.osgi:osgi.core", version.ref = "osgi-core" }
 osgi-component = { module = "org.osgi:org.osgi.service.component", version.ref = "osgi-component" }
+bnd-gradle = { module = "biz.aQute.bnd.builder:biz.aQute.bnd.builder.gradle.plugin", version.ref = "bnd" }

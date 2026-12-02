@@ -1,6 +1,6 @@
 // OSGi: loads service instances into the API (optional, decision D2).
 plugins {
-    id("sle.java-library")
+    id("sle.osgi")
 }
 
 sourceSets {
@@ -19,6 +19,11 @@ dependencies {
     compileOnly(libs.osgi.component)
 }
 
-tasks.jar {
-    manifest.from("META-INF/MANIFEST.MF")
+osgiBundle {
+    exports = listOf("esa.sle.service.loader", "esa.sle.service.loader.impl")
+    requiredBundles = listOf(
+        "esa.sle.java.api.core;bundle-version=\"5.1.1\"",
+        "esa.sle.sicf.si.descriptors",
+        "esa.sle.osgi",
+    )
 }

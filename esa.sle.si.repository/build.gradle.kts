@@ -1,6 +1,6 @@
 // OSGi: service instance repository backed by the file parser (optional, decision D2).
 plugins {
-    id("sle.java-library")
+    id("sle.osgi")
 }
 
 sourceSets {
@@ -20,6 +20,12 @@ dependencies {
     compileOnly(libs.osgi.component)
 }
 
-tasks.jar {
-    manifest.from("META-INF/MANIFEST.MF")
+osgiBundle {
+    exports = listOf("esa.sle.si.repository")
+    requiredBundles = listOf(
+        "esa.sle.java.api.core;bundle-version=\"5.1.1\"",
+        "esa.sle.sicf.si.parser.file;bundle-version=\"5.1.1\"",
+        "esa.sle.sicf.si.descriptors;bundle-version=\"5.1.1\"",
+        "esa.sle.service.loader;bundle-version=\"5.1.1\"",
+    )
 }

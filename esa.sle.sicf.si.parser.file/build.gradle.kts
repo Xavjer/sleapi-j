@@ -1,6 +1,6 @@
 // Service instance configuration: file parser.
 plugins {
-    id("sle.java-library")
+    id("sle.osgi")
 }
 
 sourceSets {
@@ -16,6 +16,10 @@ dependencies {
     api(project(":esa.sle.sicf.si.descriptors"))
 }
 
-tasks.jar {
-    manifest.from("META-INF/MANIFEST.MF")
+osgiBundle {
+    exports = listOf("esa.sle.sicf.si.parser.file")
+    requiredBundles = listOf(
+        "esa.sle.java.api.core;bundle-version=\"5.1.1\"",
+        "esa.sle.sicf.si.descriptors",
+    )
 }
