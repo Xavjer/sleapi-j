@@ -28,7 +28,8 @@ asn1 {
 }
 
 // The OSGi bundle nests the ASN.1 runtime, as 5.1.8 does (without the compiler, P1.2).
-val nested: Configuration by configurations.creating {
+val nested = configurations.create("nested") {
+    isCanBeConsumed = false
     isTransitive = false
 }
 

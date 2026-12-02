@@ -18,11 +18,13 @@ java {
 jacoco {
     toolVersion = libs.versions.jacoco.get()
 }
-val jacocoAgentRuntime: Configuration by configurations.creating
+val jacocoAgentRuntime = configurations.create("jacocoAgentRuntime") {
+    isCanBeConsumed = false
+}
 
 // Interop counterpart (P0.6): yamcs/jsle, LGPL, test only and never shipped. It contains ASN.1 classes
 // with the same names as the core's, so the peer program runs in its own JVM with this class path.
-val jslePeer: SourceSet by sourceSets.creating
+val jslePeer = sourceSets.create("jslePeer")
 
 // The jars of the shipped projects themselves (not their dependencies), as consumers get them
 fun shippedJars(name: String, vararg projects: String): Configuration = configurations.create(name) {
@@ -34,7 +36,7 @@ fun shippedJars(name: String, vararg projects: String): Configuration = configur
         attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.JAR))
         attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling.EXTERNAL))
     }
-    projects.forEach { dependencies.add(project.dependencies.create(project(it))) }
+    projects.forEach { dependencies.add(project.dependencies.project(it)) }
 }
 val shippedBundles = shippedJars(
     "shippedBundles",
@@ -43,7 +45,8 @@ val shippedBundles = shippedJars(
 val coreJar = shippedJars("coreJar", ":esa.sle.java.api.core")
 
 // OSGi framework side for OsgiBundlesTest (P1.3)
-val osgiRuntime: Configuration by configurations.creating {
+val osgiRuntime = configurations.create("osgiRuntime") {
+    isCanBeConsumed = false
     isTransitive = false
 }
 
@@ -84,8 +87,8 @@ tasks.test {
     systemProperty("harness.folders", providers.gradleProperty("harness.folders").getOrElse(""))
     systemProperty("harness.procedures", procedures.asFile.absolutePath)
     systemProperty("harness.workDir", layout.buildDirectory.dir("harness-runs").get().asFile.absolutePath)
-    val bundles = shippedBundles
-    val frameworkBundles = osgiRuntime
+    val bundles = files(shippedBundles)
+    val frameworkBundles = files(osgiRuntime)
     inputs.files(bundles).withPropertyName("osgiBundles")
     inputs.files(frameworkBundles).withPropertyName("osgiRuntime")
     jvmArgumentProviders.add(CommandLineArgumentProvider {
@@ -97,7 +100,7 @@ tasks.test {
     // The agent slows the harness processes down enough to change the outcome of timing dependent
     // procedures, so harness coverage is opt-in (-Pcoverage.harness=true) and never used for goldens.
     if (providers.gradleProperty("coverage.harness").getOrElse("false") == "true") {
-        val agent = jacocoAgentRuntime
+        val agent = files(jacocoAgentRuntime)
         val harnessExec = layout.buildDirectory.dir("jacoco/harness")
         inputs.files(agent).withPropertyName("jacocoAgent")
         jvmArgumentProviders.add(CommandLineArgumentProvider {
@@ -115,8 +118,9 @@ tasks.test {
 tasks.register<JacocoReport>("coverageReport") {
     description = "Coverage of the core by the verification tests"
     executionData(fileTree(layout.buildDirectory.dir("jacoco")).include("**/*.exec"))
-    classDirectories.setFrom(coreJar.elements.map { jars ->
-        jars.map { jar -> zipTree(jar.asFile).matching { include("esa/sle/**", "ccsds/sle/api/**") } }
+    dependsOn(coreJar)
+    classDirectories.setFrom(zipTree(coreJar.elements.map { it.single().asFile }).matching {
+        include("esa/sle/**", "ccsds/sle/api/**")
     })
     sourceDirectories.setFrom(rootProject.layout.projectDirectory.dir("esa.sle.java.api.core/src/main/java"))
     reports {
@@ -130,6 +134,7 @@ tasks.register<JacocoReport>("coverageReport") {
 // Only external modules: project dependencies are built, not downloaded.
 tasks.register("resolveDependencies") {
     description = "Downloads every external dependency of this project into the Gradle cache"
+    notCompatibleWithConfigurationCache("resolves every configuration of the project on purpose")
     val resolvable = configurations.matching { it.isCanBeResolved }
     doLast {
         resolvable.forEach { configuration ->

@@ -5,6 +5,7 @@ plugins {
 
 dependencies {
     implementation(libs.bnd.gradle)
+    implementation(libs.cyclonedx.gradle)
 }
 
 tasks.withType<JavaCompile>().configureEach {
