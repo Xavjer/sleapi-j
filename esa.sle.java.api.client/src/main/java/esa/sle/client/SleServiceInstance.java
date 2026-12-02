@@ -44,7 +44,7 @@ import ccsds.sle.api.isle.iutl.ISLE_UtilFactory;
  * thread too, so dependent actions should use the {@code ...Async} methods of
  * {@link CompletableFuture} if they block.
  */
-public abstract sealed class SleServiceInstance implements AutoCloseable permits ReturnUser
+public abstract sealed class SleServiceInstance implements AutoCloseable permits ReturnUser, CltuUser
 {
     private static final Logger LOG = System.getLogger("esa.sle.client");
 
@@ -364,6 +364,7 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
 
     private void onReturn(ISLE_ConfirmedOperation ret)
     {
+        returned(ret);
         for (Pending<?> entry : this.pending)
         {
             if (entry.answeredBy(ret))
@@ -415,6 +416,12 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
         {
             LOG.log(Level.WARNING, "listener failed on " + value, e);
         }
+    }
+
+    /** Every return, before its future completes: for services that track identifiers. */
+    void returned(ISLE_ConfirmedOperation ret)
+    {
+        // nothing by default
     }
 
     /** Invocations of the provider other than PEER-ABORT: data, notifications, status reports. */

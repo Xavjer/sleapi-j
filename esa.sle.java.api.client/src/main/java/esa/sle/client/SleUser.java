@@ -120,6 +120,18 @@ public final class SleUser implements AutoCloseable
         return add(new RocfUser(this, resolve(config)));
     }
 
+    /** A CLTU service instance with the defaults of {@link InstanceConfig#of(String)}; not yet bound. */
+    public CltuUser cltu(String sii)
+    {
+        return cltu(InstanceConfig.of(sii));
+    }
+
+    /** A CLTU service instance; configured, not yet bound. */
+    public CltuUser cltu(InstanceConfig config)
+    {
+        return add(new CltuUser(this, resolve(config)));
+    }
+
     private InstanceConfig resolve(InstanceConfig config)
     {
         checkOpen();
