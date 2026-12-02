@@ -186,7 +186,7 @@ Purpose: be able to prove later that nothing changed.
 - [x] **P0.6 Interop test against an independent implementation** (M)
   Test only, not shipped: use `yamcs/jsle` (implements RAF, RCF, FCLTU as user and provider) as counterpart in both directions. Check its licence before adding it.
   *Accept:* RAF, RCF and CLTU interop green in CI.
-  *Done as:* `verification/…/e2e/JsleInteropTest` with `org.yamcs:jsle:1.1.2` (LGPL, declared in its POM; used in tests only, never shipped). jsle ships ASN.1 classes with the same names as this library's, so its side runs in its own JVM (`src/jslePeer`, a scripted jsle provider or user). 21 cases: this library as user against a jsle provider (RAF, RCF, CLTU, versions 2 to 4, the versions jsle accepts) and a jsle user against this library as provider (versions 2 to 5). Each golden transcript under `verification/src/test/resources/golden/interop/` shows both sides. Where jsle itself failed, the test avoided the operation (J1 to J7 below); where this library fails, the transcript records it (F11, F12). Since the jsle defects are fixed in the fork `Xavjer/jsle` (1.2.0-xavjer.1, from its GitHub releases), the test runs every operation: GET-PARAMETER of every parameter of the version in all three services, and immediate as well as periodic status reports.
+  *Done as:* `verification/…/e2e/JsleInteropTest` with `org.yamcs:jsle:1.1.2` (LGPL, declared in its POM; used in tests only, never shipped). jsle ships ASN.1 classes with the same names as this library's, so its side runs in its own JVM (`src/jslePeer`, a scripted jsle provider or user). 21 cases: this library as user against a jsle provider (RAF, RCF, CLTU, versions 2 to 4, the versions jsle accepts) and a jsle user against this library as provider (versions 2 to 5). Each golden transcript under `verification/src/test/resources/golden/interop/` shows both sides. Where jsle itself failed, the test avoided the operation (J1 to J7 below); where this library fails, the transcript records it (F11, F12). Since the jsle defects are fixed in the fork `Xavjer/jsle` (1.2.0-xavjer.2, from its GitHub releases), the test runs every operation: GET-PARAMETER of every parameter of the version in all three services, and immediate as well as periodic status reports.
 
 - [x] **P0.7 Coverage report** (S)
   JaCoCo over unit, end-to-end and harness runs; publish as CI artifact.
@@ -409,7 +409,7 @@ Frozen as current behaviour in the golden files. Each fix is its own step (P3.0)
 
 ## 6b. Defects of the interop counterpart (jsle)
 
-Found with jsle 1.1.2. They are fixed in the fork `Xavjer/jsle` (pull request 2 there, one commit and test per defect), released as `1.2.0-xavjer.1`; the interop test uses the fork and no longer avoids any operation. Whether to offer the fixes to `yamcs/jsle` is the owner's decision.
+Found with jsle 1.1.2 (J1 to J7) and with the first fork release (J8, J9). They are fixed in the fork `Xavjer/jsle`, one commit and test per defect, released as `1.2.0-xavjer.2`; the interop test uses that release and no longer avoids any operation. Whether to offer the fixes to `yamcs/jsle` is the owner's decision.
 
 | ID | Defect in jsle 1.1.2 | Fix in the fork |
 |---|---|---|
@@ -420,6 +420,8 @@ Found with jsle 1.1.2. They are fixed in the fork `Xavjer/jsle` (pull request 2 
 | J5 | CLTU provider: GET-PARAMETER returned 0 for `maximum SLDU length` (and other parameters outside their ranges), which `EE_CLTU_GetParameter.verifyReturnArguments` rejects; the user aborted the association. | `CltuParameters` with valid defaults and setters; live values from the service. |
 | J6 | `Isp1Handler` printed the stack trace of a PDU it could not encode and dropped it, without completing the write: how J1 and J3 stayed unnoticed. | The write fails and the pipeline is told (`exceptionCaught`). |
 | J7 | RAF and RCF provider: negative START returns had no invoke id and no result and were dropped. | Complete returns. |
+| J8 | RAF and RCF provider: the status reports said 0 frames delivered whatever was sent; the counters were never increased (visible in every interop transcript). | Counted since BIND, error-free frames too (RAF). |
+| J9 | RCF provider (1.2.0-xavjer.1): with no permitted GVCID configured, GET-PARAMETER returned an empty permitted set, which is no valid answer; this library's user aborted on it. | 'other reason' while none is configured; the interop peer configures the GVCID it is asked for. |
 
 ## 7. Client API (as built in Phase 4)
 
@@ -533,4 +535,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | F20 | FSP blocking flag encoded as the ASN.1 defines it |
 | 2026-12-02 | P4.1, P4.3 to P4.7 | Client module: user side of RAF, RCF, ROCF, CLTU and FSP; README quick start |
 | 2026-12-02 | F21, F22 | Abort race on a released link; rebinding right after UNBIND no longer hangs; F23 recorded |
-| 2026-12-02 | P0.6 (J1 to J7) | jsle defects fixed in the fork `Xavjer/jsle` 1.2.0-xavjer.1; the interop test uses it and runs every operation |
+| 2026-12-02 | P0.6 (J1 to J9, F38) | jsle defects fixed in the fork `Xavjer/jsle` 1.2.0-xavjer.2; the interop test uses it and runs every operation; F38 found and fixed on the way |

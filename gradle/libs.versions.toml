@@ -13,7 +13,7 @@ osgi-promise = "1.3.0"
 osgi-function = "1.2.0"
 # the fork Xavjer/jsle, published as GitHub releases (settings.gradle.kts); its dependencies are
 # declared here because those releases carry no metadata Gradle reads
-jsle = "1.2.0-xavjer.1"
+jsle = "1.2.0-xavjer.2"
 jsle-jasn1 = "1.11.2"
 jsle-netty = "4.1.130.Final"
 jacoco = "0.8.15"
