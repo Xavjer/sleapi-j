@@ -79,7 +79,8 @@ class RafEndToEndTest
         GoldenFile.check("e2e/raf-lifecycle.txt", t.toString());
     }
 
-    private static SleNode.ServiceInstance providerInstance(SleNode provider, int version) throws SleApiException
+    /** Also used by ImmediateReturnTest. */
+    static SleNode.ServiceInstance providerInstance(SleNode provider, int version) throws SleApiException
     {
         SleNode.ServiceInstance si = provider.create(RAF, version, provider.siiFor(RAF, version));
         IRAF_SIAdmin raf = si.admin.queryInterface(IRAF_SIAdmin.class);
