@@ -46,8 +46,9 @@ procedures in separate processes.
 ## Client API
 
 `esa.sle.client` is written against `ccsds.sle.api.*` and the builders only. `SleUser` and
-`SleProvider` render a `SleConfig` into the two configuration files in a temporary directory
-(the API reads nothing else), start a builder and own the service instances:
+`SleProvider` render a `SleConfig` into the text of the two configurations the API knows and hand
+it to the builder in memory (`EE_ConfigSource`, no file), start the builder and own the service
+instances:
 
 - **User side.** `RafUser`, `RcfUser`, `RocfUser`, `CltuUser`, `FspUser`. Each invocation gets a
   sequence count and a `CompletableFuture`, matched with its return; data and notifications

@@ -37,6 +37,7 @@ import esa.sle.impl.eapi.dcw.IDCW_SIFactory;
 import esa.sle.impl.eapi.dfl.EE_DFL_DefaultLogger;
 import esa.sle.impl.ifs.gen.EE_MessageRepository;
 import esa.sle.impl.ifs.gen.EE_Reference;
+import esa.sle.impl.ifs.gen.EE_ConfigSource;
 
 /**
  * This is a standard Java class and not an interface following the conventions
@@ -111,7 +112,7 @@ public class ESLE_Builder
      */
     private boolean start = false;
 
-    private String pxConfigFilePath = null;
+    private EE_ConfigSource pxConfig = null;
 
     private ISLE_Reporter pReporter = null;
 
@@ -199,13 +200,29 @@ public class ESLE_Builder
                               SLE_BindRole bindRole,
                               ISLE_TimeSource ptimeSource)
     {
+        return initialise(SEconfigFilePath == null ? null : EE_ConfigSource.file(SEconfigFilePath),
+                          proxyConfigFilePath == null ? null : EE_ConfigSource.file(proxyConfigFilePath),
+                          preporter, bindRole, ptimeSource);
+    }
+
+    /**
+     * As {@link #initialise(String, String, ISLE_Reporter, SLE_BindRole, ISLE_TimeSource)}, with the
+     * service element and proxy configuration from files or from text the application holds
+     * ({@link EE_ConfigSource#text}) (P4.2 step B).
+     */
+    public HRESULT initialise(EE_ConfigSource seConfig,
+                              EE_ConfigSource proxyConfig,
+                              ISLE_Reporter preporter,
+                              SLE_BindRole bindRole,
+                              ISLE_TimeSource ptimeSource)
+    {
 
         if (this.init == true)
         {
             return HRESULT.SLE_E_STATE;
         }
         register(this);
-        this.pxConfigFilePath = proxyConfigFilePath;
+        this.pxConfig = proxyConfig;
         // without a reporter of the application, messages go to System.Logger (P3.1)
         this.pReporter = preporter != null ? preporter : new ESLE_LoggingReporter();
         this.pTimeSource = ptimeSource;
@@ -307,7 +324,7 @@ public class ESLE_Builder
         try
         {
             // proxyConfigFilePath
-            this.pSleAdmin.configure(SEconfigFilePath, this.pOpFactory, pUtilFactory, preporter);
+            serviceElement.configure(seConfig, this.pOpFactory, pUtilFactory, preporter);
         }
         catch (SleApiException e)
         {
@@ -332,7 +349,7 @@ public class ESLE_Builder
         res = HRESULT.S_OK;
         try
         {
-            this.pProxyAdmin.configure(proxyConfigFilePath, pLocator, this.pOpFactory, pUtilFactory, preporter);
+            proxyAdmin.configure(proxyConfig, pLocator, this.pOpFactory, pUtilFactory, preporter);
         }
         catch (SleApiException e)
         {
@@ -408,7 +425,7 @@ public class ESLE_Builder
         // with "LOCAL-")
         // -------------------------------------------
         EE_APIPX_Database database = new EE_APIPX_Database();
-        if ((res = database.open(this.pxConfigFilePath)) == HRESULT.S_OK)
+        if ((res = database.open(this.pxConfig)) == HRESULT.S_OK)
         {
             EE_Reference<String> diag = new EE_Reference<String>();
             EE_Reference<Integer> lineNumber = new EE_Reference<Integer>();

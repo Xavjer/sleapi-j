@@ -49,6 +49,7 @@ import esa.sle.impl.api.apise.rocfse.EE_APISE_ROCF_PRSI;
 import esa.sle.impl.api.apise.rocfse.EE_APISE_ROCF_URSI;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
 import esa.sle.impl.ifs.gen.EE_MessageRepository;
+import esa.sle.impl.ifs.gen.EE_ConfigSource;
 
 /**
  * The Service Element class implements the interfaces exported by the component
@@ -268,6 +269,19 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
                           ISLE_UtilFactory putilFactory,
                           ISLE_Reporter preporter) throws SleApiException
     {
+        configure(configFilePath == null ? null : EE_ConfigSource.file(configFilePath), popFactory, putilFactory,
+                  preporter);
+    }
+
+    /**
+     * As {@link #configure(String, ISLE_OperationFactory, ISLE_UtilFactory, ISLE_Reporter)}, with
+     * the configuration from a file or from text the application holds (P4.2 step B).
+     */
+    public void configure(EE_ConfigSource configSource,
+                          ISLE_OperationFactory popFactory,
+                          ISLE_UtilFactory putilFactory,
+                          ISLE_Reporter preporter) throws SleApiException
+    {
         if (this.isConfigured)
         {
             logRecord(SLE_LogMessageType.sleLM_alarm, EE_LogMsg.EE_SE_LM_ConfigError.getCode(), "already configured");
@@ -278,7 +292,7 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
             throw new SleApiException(HRESULT.E_FAIL, "already configured");
         }
 
-        if (configFilePath == null || popFactory == null || putilFactory == null || preporter == null)
+        if (configSource == null || popFactory == null || putilFactory == null || preporter == null)
         {
             if (LOG.isLoggable(Level.TRACE))
             {
@@ -293,14 +307,14 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
         this.reporter = preporter;
 
         this.database = EE_APISE_Database.getDb(this.instanceId);
-        HRESULT rc = this.database.open(configFilePath);
+        HRESULT rc = this.database.open(configSource);
         if (rc != HRESULT.S_OK)
         {
             this.database.close();
             this.database = null;
             if (rc == HRESULT.SLE_E_NOFILE)
             {
-                logRecord(SLE_LogMessageType.sleLM_alarm, EE_LogMsg.EE_SE_LM_NoSuchFile.getCode(), configFilePath);
+                logRecord(SLE_LogMessageType.sleLM_alarm, EE_LogMsg.EE_SE_LM_NoSuchFile.getCode(), configSource.name());
                 throw new SleApiException(rc);
             }
             else
