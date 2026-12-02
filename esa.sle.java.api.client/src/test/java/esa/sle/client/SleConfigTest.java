@@ -234,8 +234,14 @@ class SleConfigTest
         assertTrue(proxy.contains("PROXY_ROLE = INITIATOR\n"), proxy);
         assertTrue(proxy.contains("LOCAL_ID = MCS\n"), proxy);
         assertTrue(proxy.contains("LOCAL_PASSWORD = 0011223344556677\n"), proxy);
-        assertTrue(proxy.contains("  PORT_NAME = GS1_TC\n  PORT_DEAD_FACTOR = 5\n  PORT_HEARTBEAT_TIMER = 0\n"
-                                  + "  IP_ADDRESS = {\n    gs1.example.org:5101\n  }\n"), proxy);
+        assertTrue(proxy.contains("""
+                  PORT_NAME = GS1_TC
+                  PORT_DEAD_FACTOR = 5
+                  PORT_HEARTBEAT_TIMER = 0
+                  IP_ADDRESS = {
+                    gs1.example.org:5101
+                  }
+                """), proxy);
         assertTrue(proxy.contains("  ID = GS1\n  AUTHENTICATION_MODE = BIND\n  PASSWORD = 8899aabbccddeeff\n"), proxy);
     }
 
