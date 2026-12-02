@@ -39,11 +39,8 @@ class OsgiBundlesTest
 {
     private static final Set<String> SHIPPED = Set.of("esa.sle.java.api.core",
                                                       "esa.sle.java.api.core.test.harness",
-                                                      "esa.sle.sicf.si.descriptors",
-                                                      "esa.sle.sicf.si.parser.file",
-                                                      "esa.sle.osgi",
-                                                      "esa.sle.service.loader",
-                                                      "esa.sle.si.repository");
+                                                      "esa.sle.java.api.si.config",
+                                                      "esa.sle.java.api.osgi");
 
     @Test
     void bundlesResolveAndStart(@TempDir Path storage) throws Exception
@@ -107,8 +104,8 @@ class OsgiBundlesTest
             // the core imports nothing: everything it needs is inside the bundle
             assertTrue(importedPackages(core).isEmpty(), "core imports " + importedPackages(core));
 
-            // the DS bundles import the component API from the OSGi API bundle, not from a bundle of ours
-            for (String name : List.of("esa.sle.osgi", "esa.sle.service.loader", "esa.sle.si.repository"))
+            // the DS bundle imports the component API from the OSGi API bundle, not from a bundle of ours
+            for (String name : List.of("esa.sle.java.api.osgi"))
             {
                 Map<String, String> imports = importedPackages(ours.get(name));
                 assertEquals("org.osgi.service.component",

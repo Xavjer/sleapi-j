@@ -2,8 +2,10 @@ package esa.sle.build;
 
 import org.gradle.api.Plugin;
 import org.gradle.api.Project;
+import org.gradle.api.artifacts.Configuration;
 import org.gradle.api.artifacts.VersionCatalog;
 import org.gradle.api.artifacts.VersionCatalogsExtension;
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier;
 import org.gradle.api.attributes.java.TargetJvmVersion;
 import org.gradle.api.plugins.JavaLibraryPlugin;
 import org.gradle.api.plugins.JavaPlugin;
@@ -59,5 +61,16 @@ public final class JavaLibraryConventionPlugin implements Plugin<Project>
                                       project.getDependencies().platform(libs.findLibrary("junit-bom").orElseThrow()));
         project.getDependencies().add("testRuntimeOnly", libs.findLibrary("junit-launcher").orElseThrow());
         project.getTasks().withType(Test.class).configureEach(Test::useJUnitPlatform);
+
+        // CI resolves everything once (job 'dependencies'); the other jobs run with --offline.
+        // Only external modules: project dependencies are built, not downloaded.
+        var resolvable = project.getConfigurations().matching(Configuration::isCanBeResolved);
+        project.getTasks().register("resolveDependencies", task -> {
+            task.setDescription("Downloads every external dependency of this project into the Gradle cache");
+            task.doLast(t -> resolvable.forEach(c -> c.getIncoming()
+                    .artifactView(view -> view.componentFilter(id -> id instanceof ModuleComponentIdentifier))
+                    .getFiles()
+                    .getFiles()));
+        });
     }
 }

@@ -66,7 +66,7 @@ class HarnessProcedureTest
     Stream<DynamicTest> procedures()
     {
         String folders = System.getProperty("harness.folders", "");
-        Path root = Path.of(System.getProperty("harness.procedures", "../esa.sle.java.api.feature/test_procedures"));
+        Path root = Path.of(System.getProperty("harness.procedures", "../esa.sle.java.api.core.test.harness/procedures"));
         return Arrays.stream(folders.split(","))
                 .map(String::strip)
                 .filter(f -> !f.isEmpty())

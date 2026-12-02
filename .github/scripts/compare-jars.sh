@@ -3,8 +3,10 @@
 # Every difference must be listed, with its reason, in jar-differences.txt next to this script:
 #   <jar name> <+|-> <entry regex> # reason
 #   <jar name> missing             # reason (no Gradle counterpart)
-# '+' only in the Gradle jar, '-' only in the Tycho jar. Unlisted differences fail the job.
-# Helper classes only javac emits (see javac_synthetic) are recognised with javap.
+#   <jar name> merged <Gradle jar> # reason (the Tycho jar's content is part of that Gradle jar, P1.1b)
+# '+' only in the Gradle jar, '-' only in the Tycho jar(s); entries are matched per Gradle jar.
+# Unlisted differences fail the job. Helper classes only javac emits (see javac_synthetic) are
+# recognised with javap.
 set -euo pipefail
 tycho="$1"
 gradle="$2"
@@ -36,10 +38,27 @@ listed() {
   return 1
 }
 
+# Gradle jar that holds the content of a Tycho jar: its own name unless listed as merged
+target_of() {
+  local merged
+  merged="$(grep -v '^#' "$allow" | awk -v j="$1" '$1 == j && $2 == "merged" { print $3 }')"
+  echo "${merged:-$1}"
+}
+
+# Tycho jars grouped by the Gradle jar that holds their content
+declare -A sources
 for t in "$tycho"/*/target/*.jar; do
-  name="$(basename "$t")"
-  g="$(find "$gradle" -name "$name" | head -1)"
+  target="$(target_of "$(basename "$t")")"
+  sources[$target]="${sources[$target]:-} $t"
+done
+
+for name in $(printf '%s\n' "${!sources[@]}" | sort); do
+  read -r -a group <<< "${sources[$name]}"
   echo "=== $name"
+  if [ "${#group[@]}" -gt 1 ]; then
+    echo "holds:$(for t in "${group[@]}"; do printf ' %s' "$(basename "$t")"; done)"
+  fi
+  g="$(find "$gradle" -name "$name" | head -1)"
   if [ -z "$g" ]; then
     if listed "$name" missing ".*"; then
       echo "no Gradle counterpart (listed)"
@@ -49,7 +68,7 @@ for t in "$tycho"/*/target/*.jar; do
     fi
     continue
   fi
-  unzip -Z1 "$t" | grep -v '/$' | sort > "$work/t"
+  for t in "${group[@]}"; do unzip -Z1 "$t"; done | grep -v '/$' | sort -u > "$work/t"
   unzip -Z1 "$g" | grep -v '/$' | sort > "$work/g"
   { comm -13 "$work/t" "$work/g" | sed 's/^/+ /'; comm -23 "$work/t" "$work/g" | sed 's/^/- /'; } > "$work/d"
   echo "entries: $(wc -l < "$work/t") Tycho, $(wc -l < "$work/g") Gradle, $(wc -l < "$work/d") different"
@@ -64,13 +83,18 @@ for t in "$tycho"/*/target/*.jar; do
     fi
   done < "$work/d"
   # P1.3: bnd computes the manifest; the exported packages must be those of 5.1.8
-  exports="$(diff <("$here/manifest-header.py" "$t" Export-Package) <("$here/manifest-header.py" "$g" Export-Package) || true)"
+  exports="$(diff <(for t in "${group[@]}"; do "$here/manifest-header.py" "$t" Export-Package; done | sort -u) \
+                  <("$here/manifest-header.py" "$g" Export-Package | sort -u) || true)"
   if [ -n "$exports" ]; then
     echo "  unexplained: Export-Package differs"
     echo "$exports" | sed 's/^/    /'
     status=1
   fi
   echo "manifest (informative):"
-  diff <(manifest "$t") <(manifest "$g") | grep '^[<>]' | sed 's/^</  Tycho: /; s/^>/  Gradle:/' || true
+  if [ "${#group[@]}" -gt 1 ]; then
+    manifest "$g" | sed 's/^/  Gradle: /'
+  else
+    diff <(manifest "${group[0]}") <(manifest "$g") | grep '^[<>]' | sed 's/^</  Tycho: /; s/^>/  Gradle:/' || true
+  fi
 done
 exit $status

@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 /**
  * A provider and a user control file of the ESA test harness that belong together.
  * <p>
- * Pairing rules found in {@code test_procedures}: {@code x-provider.ctl}/{@code x-user.ctl},
+ * Pairing rules found in {@code esa.sle.java.api.core.test.harness/procedures}: {@code x-provider.ctl}/{@code x-user.ctl},
  * {@code x-provider-y.ctl}/{@code x-user-y.ctl} and {@code SPR-nnnnp.ctl}/{@code SPR-nnnnu.ctl}.
  * Files without a counterpart (SLE test tool scripts, alternative variants) are not run.
  */

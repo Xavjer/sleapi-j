@@ -4,21 +4,8 @@ plugins {
     id("sle.asn1")
 }
 
-// Same source layout as the Tycho build; files other than Java in src/main/java (the ASN.1 modules)
-// are resources, as in the 5.1.8 jar.
-sourceSets {
-    main {
-        resources.setSrcDirs(listOf("src/main/java"))
-        resources.exclude("**/*.java")
-    }
-    test {
-        java.setSrcDirs(listOf("../esa.sle.java.api.core.test/test"))
-        resources.setSrcDirs(listOf("../esa.sle.java.api.core.test/test"))
-        resources.exclude("**/*.java")
-    }
-}
-
-val asn1Dir = "src/main/java/esa/sle/impl/ifs/asn1"
+// The ASN.1 modules are resources, as in the 5.1.8 jar, and the input of the code generation.
+val asn1Dir = "src/main/resources/esa/sle/impl/ifs/asn1"
 
 // Order as in the 5.1.8 pom: common, RAF, CLTU, RCF, ROCF, FSP
 asn1 {
