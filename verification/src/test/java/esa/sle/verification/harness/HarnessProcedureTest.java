@@ -311,11 +311,35 @@ class HarnessProcedureTest
         }
     }
 
+    /** More than any procedure writes; a process that runs away gets its beginning and end compared. */
+    static final int MAX_OUTPUT = 8 * 1024 * 1024;
+
     private static String read(Path file)
     {
         try
         {
-            return Files.exists(file) ? Files.readString(file, StandardCharsets.ISO_8859_1) : "";
+            if (!Files.exists(file))
+            {
+                return "";
+            }
+            long size = Files.size(file);
+            if (size <= MAX_OUTPUT)
+            {
+                return Files.readString(file, StandardCharsets.ISO_8859_1);
+            }
+            // a harness process wrote gigabytes once (control-v51, PR 16) and reading it all ended
+            // the test JVM with an OutOfMemoryError; the ends show what it repeated
+            int part = 64 * 1024;
+            byte[] head = new byte[part];
+            byte[] tail = new byte[part];
+            try (java.io.RandomAccessFile f = new java.io.RandomAccessFile(file.toFile(), "r"))
+            {
+                f.readFully(head);
+                f.seek(size - part);
+                f.readFully(tail);
+            }
+            return new String(head, StandardCharsets.ISO_8859_1) + "\n[... " + (size - 2L * part)
+                   + " bytes left out ...]\n" + new String(tail, StandardCharsets.ISO_8859_1);
         }
         catch (IOException e)
         {
