@@ -296,26 +296,31 @@ Purpose: a normal library build, with zero behaviour change.
 
 Built only on `ccsds.sle.api.*`; no implementation changes needed. Lives in its own module `esa.sle.java.api.client` (D3). Covers all five services on the user side (D5); the provider side follows in Phase 5.
 
-- [ ] **P4.1 API design document** (M)
+- [x] **P4.1 API design document** (M)
   README driven: write the target examples first, review them with you, then implement. Draft below in section 7.
+  *Done as:* section 7 now shows the API as built; the README quick start is compiled by the build (`ReadmeExamples`). Changes against the draft: one `InstanceConfig` for all services instead of `RafInstance` (the peer and responder port default to the only ones configured, so `sle.raf(sii)` suffices); `onData` for frames and control words; `ReturnEvent` shared by RAF, RCF and ROCF; the delivery mode is the provider's and is read with `getParameter`, not set by the user.
 
 - [ ] **P4.2 Typed configuration** (M)
   Records with builders for local identity, peers (id, password, authentication mode), responder ports (host, port, heartbeat, dead factor, buffers), service instances. Loaders: from the legacy SE/proxy files, from SI files (`esa.sle.java.api.si.config`), from a flat property map (for Spring Boot or plain properties).
   Implementation step A: render the typed config into the existing text format and feed the existing parser (no risk). Step B, later: in-memory database without files.
 
-- [ ] **P4.3 Lifecycle** (S)
+- [x] **P4.3 Lifecycle** (S)
   `SleUser` (and later `SleProvider`) is `AutoCloseable` and hides `initialise/start/terminate/shutdown`, instance keys, reporter and time source.
+  *Done as:* `SleUser.start(config)` writes the two configuration files to a temporary directory (step A of P4.2), initialises and starts a builder under a unique key with the logging reporter, and `close()` releases the service instances (aborting what is bound), terminates, shuts down and deletes the files. Each service instance is `AutoCloseable` too.
 
-- [ ] **P4.4 Return services: RAF, RCF** (L)
+- [x] **P4.4 Return services: RAF, RCF** (L)
   `bind()`, `start(...)`, `stop()`, `unbind()`, `getParameter(...)`, `scheduleStatusReport(...)` return `CompletableFuture` and fail with typed exceptions carrying the SLE diagnostic. Incoming data as records (`Frame` with `Instant earthReceiveTime`, antenna id, data link continuity, quality, data, private annotation) and a sealed `RafEvent` hierarchy for sync notifications, delivered to a listener or as a `Flow.Publisher` with configurable executor.
+  *Done as:* `RafUser`, `RcfUser` on `ReturnUser<D>`; listeners only, no `Flow.Publisher` yet (a listener can hand the data to one). The client keeps the sequence counts and restarts them with every association; returns are matched to their invocation, so several operations can be on their way at once. `ClientReturnTest` runs both against a core provider in the same JVM; it found F19.
 
-- [ ] **P4.5 Forward service: CLTU** (L)
+- [x] **P4.5 Forward service: CLTU** (L)
   `transferData(cltu, options)` returns a future per CLTU; async notifications (radiated, expired, production status, buffer empty) as sealed events; `throwEvent`, `getParameter`.
+  *Done as:* `CltuUser` numbers CLTUs and thrown events itself, serialised so the order of the calls is the order on the wire, and continues from the provider's expected identification after a rejection. `Cltu` carries the radiation window, delay and notification flag. `ClientCltuTest`.
 
-- [ ] **P4.6 ROCF and FSP** (M each)
+- [x] **P4.6 ROCF and FSP** (M each)
   Same pattern as RAF/RCF and CLTU: ROCF with its OCF records and GVCID/TC VCID selection, FSP with packet transfer, directives (`invokeDirective`) and its async notifications.
+  *Done as:* `RocfUser` (`ControlWord`, `RocfStart` with control word type, TC virtual channel and update mode); `FspUser` with `FspPacket`, the sealed `FspDirective` set, `FspEvent` for every notification and typed `FspParameter`s. `ClientReturnTest`, `ClientFspTest`; the latter found F20.
 
-- [ ] **P4.7 Escape hatch** (S)
+- [x] **P4.7 Escape hatch** (S)
   `unwrap(Class<T>)` gives access to the underlying `ISLE_*`/`IRAF_*` interfaces for anything the facade does not cover.
 
 - [ ] **P4.8 Threading contract and back pressure** (M)
@@ -382,7 +387,7 @@ Not ours to fix; the interop test works around them and names them. Candidates f
 | J4 | RAF user: `getParameter` completes its `CompletableFuture<SleParameter>` with a `RafGetParameter`; callers get a ClassCastException. | The peer reads the result as a plain object. |
 | J5 | CLTU provider, version 4: since F12 the user gets past START; its GET-PARAMETER return for `maximum SLDU length` fails the return check of this library (`EE_CLTU_GetParameter.verifyReturnArguments`, which rejects a length of 0 and a returned parameter other than the requested one), and the user aborts the association (`interop/cltu-v4-jsle-provider.txt`). Which of the two jsle sends is still to be read from its PDU. | The CLTU version 4 interop run ends there; the parameters after it are not exercised against jsle. |
 
-## 7. Target API (draft for P4.1, not final)
+## 7. Client API (as built in Phase 4)
 
 ```java
 var config = SleConfig.builder()
@@ -392,39 +397,48 @@ var config = SleConfig.builder()
         .build();
 
 try (var sle = SleUser.start(config);
-     var raf = sle.raf(RafInstance.builder()
-             .sii("sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt1")
-             .peer("SLENET1-GSX-TLM")
-             .responderPort("GSX_TM1")
+     var raf = sle.raf(InstanceConfig.builder("sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt1")
              .version(5)
-             .deliveryMode(DeliveryMode.TIMELY_ONLINE)
              .build())) {
 
-    raf.onFrame(frame -> process(frame.data(), frame.earthReceiveTime()));
+    raf.onData(frame -> process(frame.data(), frame.earthReceiveTime()));
     raf.onEvent(event -> {
         switch (event) {
-            case RafEvent.LossFrameSync l -> log(l);
-            case RafEvent.EndOfData e     -> done();
-            default                       -> { }
+            case ReturnEvent.LossOfFrameSync l -> log(l);
+            case ReturnEvent.EndOfData e       -> done();
+            default                            -> { }
         }
     });
 
     raf.bind().join();
     raf.start(RafStart.allFrames()).join();
+    DeliveryMode mode = raf.getParameter(RafParameter.DELIVERY_MODE).join();
     ...
     raf.stop().join();
     raf.unbind().join();
 }
 
 // CLTU
-try (var cltu = sle.cltu(cltuInstance)) {
+try (var cltu = sle.cltu("sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1")) {
     cltu.bind().join();
     cltu.start().join();
-    CltuReceipt receipt = cltu.transferData(cltuBytes).join();
+    CltuReceipt receipt = cltu.transferData(Cltu.of(cltuBytes).radiateBetween(from, until)).join();
 }
+
+// FSP
+fsp.transferData(FspPacket.of(packet).map(1)).join();
+fsp.invokeDirective(new FspDirective.SetVs(0)).join();
 ```
 
-Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` instead of CDS byte arrays, records and sealed types for data and events, `AutoCloseable` everywhere, thread safe.
+| Service | Class | START | Data or progress | Events | Parameters |
+|---|---|---|---|---|---|
+| RAF | `RafUser` | `RafStart` | `Frame` | `ReturnEvent` | `RafParameter` |
+| RCF | `RcfUser` | `RcfStart` (`Gvcid`) | `Frame` | `ReturnEvent` | `RcfParameter` |
+| ROCF | `RocfUser` | `RocfStart` | `ControlWord` | `ReturnEvent` | `RocfParameter` |
+| CLTU | `CltuUser` | first CLTU id | `Cltu` in, `CltuReceipt` out | `CltuEvent` | `CltuParameter` |
+| FSP | `FspUser` | first packet id | `FspPacket` in, `FspReceipt` out | `FspEvent` | `FspParameter` |
+
+Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` instead of CDS byte arrays, records and sealed types for data and events, `AutoCloseable` everywhere, thread safe. Failures are `SleException` with the operation and the SLE diagnostic as text.
 
 ---
 
@@ -483,3 +497,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | P3.2 (timers) | All elapsed timers on one scheduler, expiries on virtual threads; no thread per confirmed operation |
 | 2026-12-02 | F19 | Permitted GVCID sets of RCF and ROCF keep virtual channels next to their master channel |
 | 2026-12-02 | F20 | FSP blocking flag encoded as the ASN.1 defines it |
+| 2026-12-02 | P4.1, P4.3 to P4.7 | Client module: user side of RAF, RCF, ROCF, CLTU and FSP; README quick start |
