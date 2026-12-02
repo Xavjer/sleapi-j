@@ -1690,7 +1690,8 @@ public class EE_APISE_FSP_PFSI extends EE_APISE_PFSI implements IFSP_SIUpdate, I
                      && newStatus == FSP_ProductionStatus.fspPS_interrupted
                      && (affectedPackets == null || affectedPackets.length == 0))
             {
-                sendNotification(FSP_NotificationType.fspNT_transmissionModeCapabilityChange);
+                // with the FOP alert the application gave, as in the other capability changes (F18)
+                sendNotification(FSP_NotificationType.fspNT_transmissionModeCapabilityChange, pId, fopAlert);
             }
             else if (this.statusInfo.isOperational(newStatus)
                      && this.lastSentNotification != FSP_NotificationType.fspNT_productionOperational)

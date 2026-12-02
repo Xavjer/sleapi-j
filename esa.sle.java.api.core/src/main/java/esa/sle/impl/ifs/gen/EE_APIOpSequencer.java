@@ -103,6 +103,13 @@ public class EE_APIOpSequencer
 
     private EE_TI_GEN_PState state;
 
+    /**
+     * Set by a reset and by a PEER-ABORT, cleared by the first operation of the next association
+     * (finding F8). Until then an operation with any other sequence count is left over from the
+     * association that ended: the counts before it never come, and it would wait forever.
+     */
+    private boolean restarting;
+
     private final LinkedList<EE_APIOpSeqElement> opList = new LinkedList<>();
 
     private final ReentrantLock objMutex = new ReentrantLock();
@@ -171,6 +178,7 @@ public class EE_APIOpSequencer
         if (pop.getOperationType() == SLE_OpType.sleOT_peerAbort)
         {
             this.state = EE_TI_GEN_PState.eeGEN_aborting;
+            this.restarting = true;
 
             // CS 2013-04-16 sleapi#1448
             if (this.thrCount > 0)
@@ -197,6 +205,22 @@ public class EE_APIOpSequencer
 
             this.state = EE_TI_GEN_PState.eeGEN_idle;
             return HRESULT.S_OK;
+        }
+
+        if (this.restarting)
+        {
+            if (seqCount != this.opList.getFirst().getSeqCount())
+            {
+                if (LOG.isLoggable(Level.FINE))
+                {
+                    LOG.fine("Sequence count " + seqCount + " of " + pop.getOperationType()
+                             + " rejected: the association ended, counting restarts at "
+                             + this.opList.getFirst().getSeqCount());
+                }
+                this.objMutex.unlock();
+                return HRESULT.SLE_E_SEQUENCE;
+            }
+            this.restarting = false;
         }
 
         switch (this.state)
@@ -391,6 +415,7 @@ public class EE_APIOpSequencer
             this.objMutex.lock();
         }
         this.state = EE_TI_GEN_PState.eeGEN_idle;
+        this.restarting = true;
         this.objMutex.unlock();
     }
 
