@@ -28,5 +28,6 @@ felix-scr = { module = "org.apache.felix:org.apache.felix.scr", version.ref = "f
 osgi-promise = { module = "org.osgi:org.osgi.util.promise", version.ref = "osgi-promise" }
 osgi-function = { module = "org.osgi:org.osgi.util.function", version.ref = "osgi-function" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-api = { module = "org.junit.jupiter:junit-jupiter-api" }
 jsle = { module = "org.yamcs:jsle", version.ref = "jsle" }
 jacoco-agent = { module = "org.jacoco:org.jacoco.agent", version.ref = "jacoco" }

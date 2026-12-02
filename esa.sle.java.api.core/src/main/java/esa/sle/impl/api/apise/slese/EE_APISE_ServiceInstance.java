@@ -830,54 +830,74 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
         }
 //        this.outerMutex.lock();
         this.objMutex.lock();
-        if (LOG.isLoggable(Level.TRACE))
+        // F32: an exception from the application or the state processing left the lock held
+        // and the sequencer waiting, so every other thread blocked on this service instance
+        boolean sequenced = false;
+        try
         {
-            LOG.log(Level.TRACE, "after double locking " + Thread.currentThread().threadId());
-        }
+            if (LOG.isLoggable(Level.TRACE))
+            {
+                LOG.log(Level.TRACE, "after double locking " + Thread.currentThread().threadId());
+            }
 
-        if (this.trace != null && this.traceLevel.getCode() >= SLE_TraceLevel.sleTL_medium.getCode())
-        {
-            String txt = poperation.getOperationType().toString();
-            txt += " invocation received from the application";
-            trace(SLE_TraceLevel.sleTL_medium, txt);
-        }
+            if (this.trace != null && this.traceLevel.getCode() >= SLE_TraceLevel.sleTL_medium.getCode())
+            {
+                String txt = poperation.getOperationType().toString();
+                txt += " invocation received from the application";
+                trace(SLE_TraceLevel.sleTL_medium, txt);
+            }
 
-        rc = doInitiateOpInvoke(poperation);
+            rc = doInitiateOpInvoke(poperation);
 
-        if (rc == HRESULT.SLE_S_TRANSMITTED || rc == HRESULT.SLE_S_QUEUED)
-        {
-            rc = HRESULT.S_OK;
-        }
-        else if (rc == HRESULT.EE_E_NOSUCHEVENT)
-        {
-            rc = HRESULT.SLE_E_INVALIDPDU;
-        }
+            if (rc == HRESULT.SLE_S_TRANSMITTED || rc == HRESULT.SLE_S_QUEUED)
+            {
+                rc = HRESULT.S_OK;
+            }
+            else if (rc == HRESULT.EE_E_NOSUCHEVENT)
+            {
+                rc = HRESULT.SLE_E_INVALIDPDU;
+            }
 
-        // only for failed invokes, the default dump is shifted to
-        // initiatePxyOpInvoke
-        if (rc != HRESULT.S_OK)
-        {
-            traceOperation(poperation, " invocation received from the application");
-        }
+            // only for failed invokes, the default dump is shifted to
+            // initiatePxyOpInvoke
+            if (rc != HRESULT.S_OK)
+            {
+                traceOperation(poperation, " invocation received from the application");
+            }
 
-        // check if a BIND invocation was successful and reset sequencer if
-        // necessary:
-        if (rc != HRESULT.S_OK && this.state == SLE_SIState.sleSIS_unbound
-            && poperation.getOperationType() == SLE_OpType.sleOT_bind)
-        {
-            this.aplOpSequencer.reset(HRESULT.SLE_E_ABORTED);
-        }
-        else
-        {
-            this.aplOpSequencer.cont();
-        }
+            // check if a BIND invocation was successful and reset sequencer if
+            // necessary:
+            if (rc != HRESULT.S_OK && this.state == SLE_SIState.sleSIS_unbound
+                && poperation.getOperationType() == SLE_OpType.sleOT_bind)
+            {
+                this.aplOpSequencer.reset(HRESULT.SLE_E_ABORTED);
+            }
+            else
+            {
+                this.aplOpSequencer.cont();
+            }
 
-        if (LOG.isLoggable(Level.TRACE))
-        {
-            LOG.log(Level.TRACE, "before double unlocking " + Thread.currentThread().threadId() + " objMutex="
-                       + this.objMutex.getHoldCount()/* + " outerMutex=" + this.outerMutex.getHoldCount()*/);
+            if (LOG.isLoggable(Level.TRACE))
+            {
+                LOG.log(Level.TRACE, "before double unlocking " + Thread.currentThread().threadId() + " objMutex="
+                           + this.objMutex.getHoldCount()/* + " outerMutex=" + this.outerMutex.getHoldCount()*/);
+            }
+            sequenced = true;
         }
-        this.objMutex.unlock();
+        catch (RuntimeException e)
+        {
+            LOG.log(Level.ERROR, poperation.getOperationType() + " failed in the service instance", e);
+            rc = HRESULT.E_FAIL;
+        }
+        finally
+        {
+            // also after an Error, for example an assertion of the core that fails
+            if (!sequenced)
+            {
+                this.aplOpSequencer.cont();
+            }
+            this.objMutex.unlock();
+        }
 //        this.outerMutex.unlock();
         if (LOG.isLoggable(Level.TRACE))
         {
@@ -916,44 +936,64 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
         
 //        this.outerMutex.lock();
         this.objMutex.lock();
-        if (LOG.isLoggable(Level.TRACE))
+        // F32: an exception from the application or the state processing left the lock held
+        // and the sequencer waiting, so every other thread blocked on this service instance
+        boolean sequenced = false;
+        try
         {
-            LOG.log(Level.TRACE, "after double locking " + Thread.currentThread().threadId() + " objMutex="
-                       + this.objMutex.getHoldCount()/* + " outerMutex=" + this.outerMutex.getHoldCount()*/);
-        }
+            if (LOG.isLoggable(Level.TRACE))
+            {
+                LOG.log(Level.TRACE, "after double locking " + Thread.currentThread().threadId() + " objMutex="
+                           + this.objMutex.getHoldCount()/* + " outerMutex=" + this.outerMutex.getHoldCount()*/);
+            }
 
-        if (this.trace != null && this.traceLevel.getCode() >= SLE_TraceLevel.sleTL_medium.getCode())
+            if (this.trace != null && this.traceLevel.getCode() >= SLE_TraceLevel.sleTL_medium.getCode())
+            {
+                String txt = poperation.getOperationType().toString();
+                txt += " return received from the application";
+                trace(SLE_TraceLevel.sleTL_medium, txt);
+            }
+
+            rc = doInitiateOpReturn(poperation);
+
+            if (rc == HRESULT.SLE_S_TRANSMITTED || rc == HRESULT.SLE_S_QUEUED)
+            {
+                rc = HRESULT.S_OK;
+            }
+            else if (rc == HRESULT.EE_E_NOSUCHEVENT)
+            {
+                rc = HRESULT.SLE_E_INVALIDPDU;
+            }
+
+            // valid operations tracing shifted to initiatePxyRtn
+            if (rc != HRESULT.S_OK)
+            {
+                traceOperation(poperation, " return received from the application");
+            }
+
+            this.aplOpSequencer.cont();
+
+            if (LOG.isLoggable(Level.TRACE))
+            {
+                LOG.log(Level.TRACE, "before double unlocking " + Thread.currentThread().threadId() + " objMutex="
+                           + this.objMutex.getHoldCount()/* + " outerMutex=" + this.outerMutex.getHoldCount()*/);
+            }
+            sequenced = true;
+        }
+        catch (RuntimeException e)
         {
-            String txt = poperation.getOperationType().toString();
-            txt += " return received from the application";
-            trace(SLE_TraceLevel.sleTL_medium, txt);
+            LOG.log(Level.ERROR, poperation.getOperationType() + " failed in the service instance", e);
+            rc = HRESULT.E_FAIL;
         }
-
-        rc = doInitiateOpReturn(poperation);
-
-        if (rc == HRESULT.SLE_S_TRANSMITTED || rc == HRESULT.SLE_S_QUEUED)
+        finally
         {
-            rc = HRESULT.S_OK;
+            // also after an Error, for example an assertion of the core that fails
+            if (!sequenced)
+            {
+                this.aplOpSequencer.cont();
+            }
+            this.objMutex.unlock();
         }
-        else if (rc == HRESULT.EE_E_NOSUCHEVENT)
-        {
-            rc = HRESULT.SLE_E_INVALIDPDU;
-        }
-
-        // valid operations tracing shifted to initiatePxyRtn
-        if (rc != HRESULT.S_OK)
-        {
-            traceOperation(poperation, " return received from the application");
-        }
-
-        this.aplOpSequencer.cont();
-
-        if (LOG.isLoggable(Level.TRACE))
-        {
-            LOG.log(Level.TRACE, "before double unlocking " + Thread.currentThread().threadId() + " objMutex="
-                       + this.objMutex.getHoldCount()/* + " outerMutex=" + this.outerMutex.getHoldCount()*/);
-        }
-        this.objMutex.unlock();
 //        this.outerMutex.unlock();
         if (LOG.isLoggable(Level.TRACE))
         {
@@ -1001,48 +1041,68 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
 
 //        this.outerMutex.lock(); // DL: added
         this.objMutex.lock();
-        if (LOG.isLoggable(Level.TRACE))
+        // F32: an exception from the application or the state processing left the lock held
+        // and the sequencer waiting, so every other thread blocked on this service instance
+        boolean sequenced = false;
+        try
         {
-            LOG.log(Level.TRACE, "after locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
-        }
+            if (LOG.isLoggable(Level.TRACE))
+            {
+                LOG.log(Level.TRACE, "after locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
+            }
 
-        traceOperation(poperation, " invocation received from the proxy");
+            traceOperation(poperation, " invocation received from the proxy");
 
-        rc = doInformOpInvoke(poperation);
-        if (rc == HRESULT.SLE_E_ROLE)
-        {
-            String name = poperation.getOperationType().toString();
-            logRecord(SLE_LogMessageType.sleLM_alarm, EE_LogMsg.EE_SE_LM_IncompatibleInvPDU.getCode(), name);
-            abort(SLE_PeerAbortDiagnostic.slePAD_protocolError);
-        }
+            rc = doInformOpInvoke(poperation);
+            if (rc == HRESULT.SLE_E_ROLE)
+            {
+                String name = poperation.getOperationType().toString();
+                logRecord(SLE_LogMessageType.sleLM_alarm, EE_LogMsg.EE_SE_LM_IncompatibleInvPDU.getCode(), name);
+                abort(SLE_PeerAbortDiagnostic.slePAD_protocolError);
+            }
 
-        if (rc == HRESULT.EE_E_REJECTED || rc == HRESULT.SLE_E_ROLE)
-        {
-            rc = HRESULT.S_OK;
-        }
-        else if (rc == HRESULT.EE_E_NOSUCHEVENT)
-        {
-            rc = HRESULT.SLE_E_INVALIDPDU;
-        }
+            if (rc == HRESULT.EE_E_REJECTED || rc == HRESULT.SLE_E_ROLE)
+            {
+                rc = HRESULT.S_OK;
+            }
+            else if (rc == HRESULT.EE_E_NOSUCHEVENT)
+            {
+                rc = HRESULT.SLE_E_INVALIDPDU;
+            }
 
-        // check if a BIND invocation was successful and reset
-        // sequencer if necessary:
-        if (rc != HRESULT.S_OK && this.state == SLE_SIState.sleSIS_unbound
-            && poperation.getOperationType() == SLE_OpType.sleOT_bind)
-        {
-            this.pxyOpSequencer.reset(HRESULT.SLE_E_ABORTED);
-        }
-        else
-        {
-            this.pxyOpSequencer.cont();
-        }
+            // check if a BIND invocation was successful and reset
+            // sequencer if necessary:
+            if (rc != HRESULT.S_OK && this.state == SLE_SIState.sleSIS_unbound
+                && poperation.getOperationType() == SLE_OpType.sleOT_bind)
+            {
+                this.pxyOpSequencer.reset(HRESULT.SLE_E_ABORTED);
+            }
+            else
+            {
+                this.pxyOpSequencer.cont();
+            }
 
-        if (LOG.isLoggable(Level.TRACE))
-        {
-            LOG.log(Level.TRACE, "before unlocking " + Thread.currentThread().threadId() + " objMutex="
-                       + this.objMutex.getHoldCount());
+            if (LOG.isLoggable(Level.TRACE))
+            {
+                LOG.log(Level.TRACE, "before unlocking " + Thread.currentThread().threadId() + " objMutex="
+                           + this.objMutex.getHoldCount());
+            }
+            sequenced = true;
         }
-        this.objMutex.unlock();
+        catch (RuntimeException e)
+        {
+            LOG.log(Level.ERROR, poperation.getOperationType() + " failed in the service instance", e);
+            rc = HRESULT.E_FAIL;
+        }
+        finally
+        {
+            // also after an Error, for example an assertion of the core that fails
+            if (!sequenced)
+            {
+                this.pxyOpSequencer.cont();
+            }
+            this.objMutex.unlock();
+        }
 //        this.outerMutex.unlock(); // DL: added
         if (LOG.isLoggable(Level.TRACE))
         {
@@ -1077,38 +1137,58 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
         }
 //        this.outerMutex.lock(); // DL: added
         this.objMutex.lock();
-        if (LOG.isLoggable(Level.TRACE))
+        // F32: an exception from the application or the state processing left the lock held
+        // and the sequencer waiting, so every other thread blocked on this service instance
+        boolean sequenced = false;
+        try
         {
-            LOG.log(Level.TRACE, "after locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
+            if (LOG.isLoggable(Level.TRACE))
+            {
+                LOG.log(Level.TRACE, "after locking " + Thread.currentThread().threadId() + " objMutex=" + this.objMutex.getHoldCount());
+            }
+
+            traceOperation(poperation, " return received from the proxy");
+
+            rc = doInformOpReturn(poperation);
+            if (rc == HRESULT.SLE_E_ROLE)
+            {
+                String name = poperation.getOperationType().toString();
+                logRecord(SLE_LogMessageType.sleLM_alarm, EE_LogMsg.EE_SE_LM_IncompatibleRtnPDU.getCode(), name);
+                abort(SLE_PeerAbortDiagnostic.slePAD_protocolError);
+            }
+
+            if (rc == HRESULT.EE_E_NOSUCHEVENT)
+            {
+                rc = HRESULT.SLE_E_INVALIDPDU;
+            }
+            else if (rc == HRESULT.EE_E_REJECTED || rc == HRESULT.SLE_E_ROLE)
+            {
+                rc = HRESULT.S_OK;
+            }
+
+            this.pxyOpSequencer.cont();
+
+            if (LOG.isLoggable(Level.TRACE))
+            {
+                LOG.log(Level.TRACE, "before unlocking " + Thread.currentThread().threadId() + " objMutex="
+                           + this.objMutex.getHoldCount());
+            }
+            sequenced = true;
         }
-
-        traceOperation(poperation, " return received from the proxy");
-
-        rc = doInformOpReturn(poperation);
-        if (rc == HRESULT.SLE_E_ROLE)
+        catch (RuntimeException e)
         {
-            String name = poperation.getOperationType().toString();
-            logRecord(SLE_LogMessageType.sleLM_alarm, EE_LogMsg.EE_SE_LM_IncompatibleRtnPDU.getCode(), name);
-            abort(SLE_PeerAbortDiagnostic.slePAD_protocolError);
+            LOG.log(Level.ERROR, poperation.getOperationType() + " failed in the service instance", e);
+            rc = HRESULT.E_FAIL;
         }
-
-        if (rc == HRESULT.EE_E_NOSUCHEVENT)
+        finally
         {
-            rc = HRESULT.SLE_E_INVALIDPDU;
+            // also after an Error, for example an assertion of the core that fails
+            if (!sequenced)
+            {
+                this.pxyOpSequencer.cont();
+            }
+            this.objMutex.unlock();
         }
-        else if (rc == HRESULT.EE_E_REJECTED || rc == HRESULT.SLE_E_ROLE)
-        {
-            rc = HRESULT.S_OK;
-        }
-
-        this.pxyOpSequencer.cont();
-
-        if (LOG.isLoggable(Level.TRACE))
-        {
-            LOG.log(Level.TRACE, "before unlocking " + Thread.currentThread().threadId() + " objMutex="
-                       + this.objMutex.getHoldCount());
-        }
-        this.objMutex.unlock();
 //        this.outerMutex.unlock(); // DL: added
         if (LOG.isLoggable(Level.TRACE))
         {

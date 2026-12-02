@@ -1693,8 +1693,10 @@ public class EE_APISE_FSP_PFSI extends EE_APISE_PFSI implements IFSP_SIUpdate, I
                 // with the FOP alert the application gave, as in the other capability changes (F18)
                 sendNotification(FSP_NotificationType.fspNT_transmissionModeCapabilityChange, pId, fopAlert);
             }
-            else if (this.statusInfo.isOperational(newStatus)
-                     && this.lastSentNotification != FSP_NotificationType.fspNT_productionOperational)
+            // F29: decided by the last notification sent before, so the first change between two
+            // operational states of an association (AD lost, AD back) went out as 'production
+            // operational' and the packets it cost were never named
+            else if (this.statusInfo.isOperational(newStatus) && !this.statusInfo.isOperational(oldProductionStatus))
             {
                 sendNotification(FSP_NotificationType.fspNT_productionOperational, pId);
                 this.lastSentNotification = FSP_NotificationType.fspNT_productionOperational;

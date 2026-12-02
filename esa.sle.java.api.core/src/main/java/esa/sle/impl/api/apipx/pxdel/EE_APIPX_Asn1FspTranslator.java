@@ -2104,7 +2104,11 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else
         {
-            eeaFspO.setFspPacketLastProc(new FspPacketLastProcessed());
+            // F27: no element of the CHOICE was selected before, so encoding failed and the
+            // association was aborted whenever no packet had been processed yet
+            FspPacketLastProcessed none = new FspPacketLastProcessed();
+            none.setNoPacketProcessed(new BerNull());
+            eeaFspO.setFspPacketLastProc(none);
         }
 
         // the fsp last ok
@@ -2294,7 +2298,11 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else
         {
-            eeaFspO.setFspPacketLastProc(new FspPacketLastProcessed());
+            // F27: no element of the CHOICE was selected before, so encoding failed and the
+            // association was aborted whenever no packet had been processed yet
+            FspPacketLastProcessed none = new FspPacketLastProcessed();
+            none.setNoPacketProcessed(new BerNull());
+            eeaFspO.setFspPacketLastProc(none);
         }
 
         // the fsp last ok
@@ -2415,9 +2423,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaFspO.getFspNotification().getPositiveConfirmResponceToDirective() != null)
         {
             pAsyncNotifyOperation.setNotificationType(FSP_NotificationType.fspNT_positiveConfirmResponseToDirective);
-            FSP_FopAlert alert = FSP_FopAlert
-                    .getFopAlertByCode(eeaFspO.getFspNotification().getPositiveConfirmResponceToDirective().value.intValue());
-            pAsyncNotifyOperation.setFopAlert(alert);
+            // F28: the directive identification was also taken as a FOP alert code before, which
+            // the operation then refused as inconsistent and the user aborted the association
             pAsyncNotifyOperation
                     .setDirectiveExecutedId(eeaFspO.getFspNotification().getPositiveConfirmResponceToDirective().value.longValue());
         }
@@ -2576,9 +2583,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaFspO.getFspNotification().getPositiveConfirmResponceToDirective() != null)
         {
             pAsyncNotifyOperation.setNotificationType(FSP_NotificationType.fspNT_positiveConfirmResponseToDirective);
-            FSP_FopAlert alert = FSP_FopAlert
-                    .getFopAlertByCode(eeaFspO.getFspNotification().getPositiveConfirmResponceToDirective().value.intValue());
-            pAsyncNotifyOperation.setFopAlert(alert);
+            // F28: the directive identification was also taken as a FOP alert code before, which
+            // the operation then refused as inconsistent and the user aborted the association
             pAsyncNotifyOperation
                     .setDirectiveExecutedId(eeaFspO.getFspNotification().getPositiveConfirmResponceToDirective().value.longValue());
         }

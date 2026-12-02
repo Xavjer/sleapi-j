@@ -296,38 +296,48 @@ Purpose: a normal library build, with zero behaviour change.
 
 Built only on `ccsds.sle.api.*`; no implementation changes needed. Lives in its own module `esa.sle.java.api.client` (D3). Covers all five services on the user side (D5); the provider side follows in Phase 5.
 
-- [ ] **P4.1 API design document** (M)
+- [x] **P4.1 API design document** (M)
   README driven: write the target examples first, review them with you, then implement. Draft below in section 7.
+  *Done as:* section 7 now shows the API as built; the README quick start is compiled by the build (`ReadmeExamples`). Changes against the draft: one `InstanceConfig` for all services instead of `RafInstance` (the peer and responder port default to the only ones configured, so `sle.raf(sii)` suffices); `onData` for frames and control words; `ReturnEvent` shared by RAF, RCF and ROCF; the delivery mode is the provider's and is read with `getParameter`, not set by the user.
 
 - [ ] **P4.2 Typed configuration** (M)
   Records with builders for local identity, peers (id, password, authentication mode), responder ports (host, port, heartbeat, dead factor, buffers), service instances. Loaders: from the legacy SE/proxy files, from SI files (`esa.sle.java.api.si.config`), from a flat property map (for Spring Boot or plain properties).
   Implementation step A: render the typed config into the existing text format and feed the existing parser (no risk). Step B, later: in-memory database without files.
+  *Progress:* records with builders and step A are in (`SleConfig`, `Peer`, `ResponderPort`, `InstanceConfig`, `Secret`), with the property map loader `SleConfig.fromProperties`. `SleConfig.fromProxyFile` reads the identity, peers and ports of an existing proxy file (the role decides between foreign and local ports); the API's tuning values in it are not taken. A responder port has a list of addresses, as the proxy files allow: the user API connects to all of them at once and keeps the first connection (`ClientProviderReturnTest.redundantAddresses`); a provider listens on the port of the first one, on every interface. The service element file holds nothing the client takes from the application. Open: loader from SI files, step B.
 
-- [ ] **P4.3 Lifecycle** (S)
+- [x] **P4.3 Lifecycle** (S)
   `SleUser` (and later `SleProvider`) is `AutoCloseable` and hides `initialise/start/terminate/shutdown`, instance keys, reporter and time source.
+  *Done as:* `SleUser.start(config)` writes the two configuration files to a temporary directory (step A of P4.2), initialises and starts a builder under a unique key with the logging reporter, and `close()` releases the service instances (aborting what is bound), terminates, shuts down and deletes the files. Each service instance is `AutoCloseable` too.
 
-- [ ] **P4.4 Return services: RAF, RCF** (L)
+- [x] **P4.4 Return services: RAF, RCF** (L)
   `bind()`, `start(...)`, `stop()`, `unbind()`, `getParameter(...)`, `scheduleStatusReport(...)` return `CompletableFuture` and fail with typed exceptions carrying the SLE diagnostic. Incoming data as records (`Frame` with `Instant earthReceiveTime`, antenna id, data link continuity, quality, data, private annotation) and a sealed `RafEvent` hierarchy for sync notifications, delivered to a listener or as a `Flow.Publisher` with configurable executor.
+  *Done as:* `RafUser`, `RcfUser` on `ReturnUser<D>`; listeners only, no `Flow.Publisher` yet (a listener can hand the data to one). The client keeps the sequence counts and restarts them with every association; returns are matched to their invocation, so several operations can be on their way at once. `ClientReturnTest` runs both against a core provider in the same JVM; it found F19.
 
-- [ ] **P4.5 Forward service: CLTU** (L)
+- [x] **P4.5 Forward service: CLTU** (L)
   `transferData(cltu, options)` returns a future per CLTU; async notifications (radiated, expired, production status, buffer empty) as sealed events; `throwEvent`, `getParameter`.
+  *Done as:* `CltuUser` numbers CLTUs and thrown events itself, serialised so the order of the calls is the order on the wire, and continues from the provider's expected identification after a rejection. `Cltu` carries the radiation window, delay and notification flag. `ClientCltuTest`.
 
-- [ ] **P4.6 ROCF and FSP** (M each)
+- [x] **P4.6 ROCF and FSP** (M each)
   Same pattern as RAF/RCF and CLTU: ROCF with its OCF records and GVCID/TC VCID selection, FSP with packet transfer, directives (`invokeDirective`) and its async notifications.
+  *Done as:* `RocfUser` (`ControlWord`, `RocfStart` with control word type, TC virtual channel and update mode); `FspUser` with `FspPacket`, the sealed `FspDirective` set, `FspEvent` for every notification and typed `FspParameter`s. `ClientReturnTest`, `ClientFspTest`; the latter found F20.
 
-- [ ] **P4.7 Escape hatch** (S)
+- [x] **P4.7 Escape hatch** (S)
   `unwrap(Class<T>)` gives access to the underlying `ISLE_*`/`IRAF_*` interfaces for anything the facade does not cover.
 
-- [ ] **P4.8 Threading contract and back pressure** (M)
+- [x] **P4.8 Threading contract and back pressure** (M)
   Documented: which thread calls callbacks, what happens when a consumer is slow, how the transfer buffer maps to back pressure.
+  *Done as:* the README states it for both sides. User side: listeners and future completions run on the API's receiving thread in the order the provider sent; a slow listener is back pressure in complete online delivery and discarded data (`ReturnEvent.DataDiscarded`) in timely online delivery; listener exceptions are logged. Provider side: policies and listeners run on the receiving thread and the return goes out when the policy returns; `transferData` blocks while the user's buffer is full in complete online delivery (`ClientProviderReturnTest.completeOnlineLosesNothing`, 300 frames to a slow user); reporting calls are thread safe.
 
 *Phase acceptance:* README quick start under 30 lines for a RAF user and a CLTU user; the end-to-end scenarios from P0.5 also exist in a version written against the new API and pass.
 
 ### Phase 5: provider side and test support
 
-- [ ] **P5.1 Provider facade for RAF, RCF, CLTU** (L): accept binds, feed frames, receive CLTUs, report status; same style as the user API.
-- [ ] **P5.2 Provider facade for ROCF and FSP** (M each).
-- [ ] **P5.3 Test support module** (M): JUnit extension that starts an in-JVM provider on a free port, so downstream applications can test their SLE client without a ground station.
+- [x] **P5.1 Provider facade for RAF, RCF, CLTU** (L): accept binds, feed frames, receive CLTUs, report status; same style as the user API.
+  *Progress:* `SleProvider`, the base `ProviderInstance` (BIND policy, UNBIND, aborts, association events, sequence counts) and `ReturnProvider` for RAF, RCF and ROCF (START policy with `StartRejection`, STOP listener, `transferData` with back pressure in complete online and offline delivery, loss of frame sync, production and lock status, end of data; `ReturnProviderSettings`, RCF's permitted channels, `RocfPermissions`). `ClientProviderReturnTest` runs both sides on the client API: RAF timely online with a rebind, 300 frames complete online with a slow user, rejecting policies, RCF with a channel the API refuses (found F25), ROCF with a refused update mode, OCFs, production change and status report. `CltuProvider` checks the sequence of the CLTU identifications and keeps account of its buffer; the application decides on each CLTU and reports radiation started, radiated or not radiated, production and uplink status and completed events; START and THROW-EVENT have policies. `ClientProviderCltuTest` (found F26): a CLTU that does not fit the buffer and is sent again, radiation, buffer empty, expiry, events, CLCW parameters, status report.
+- [x] **P5.2 Provider facade for ROCF and FSP** (M each).
+  *Progress:* ROCF is in (see P5.1). `FspProvider` checks that packets come in sequence, are whole TC space packets of a permitted APID and fit the buffer; the application decides on each packet, directive and event and reports processing started, radiated, acknowledged, not started, production status (the packets a change costs are named for it), VC aborted, directive executed or failed (a parameter directive updates what GET-PARAMETER reports) and completed events. `FspProviderSettings` with a builder covers the virtual channel, MAPs, packets, buffer, blocking, multiplexing, CLCW and the initial FOP. THROW-EVENT types are shared with CLTU (`ThrownEvent`, `ThrowEventRejection`, `EventResult`). `ClientProviderFspTest` (found F27, F28, F29): an event before any packet, AD and BD packets on two MAPs, rejections by APID, buffer and MAP, radiation, acknowledgement, buffer empty, expiry, an executed and a failed directive, losing AD with a waiting packet, parameters and status report.
+- [x] **P5.3 Test support module** (M): JUnit extension that starts an in-JVM provider on a free port, so downstream applications can test their SLE client without a ground station.
+  *Done as:* `esa.sle.java.api.testing`. `SleTestEnvironment` starts a `SleProvider` on a free port with generated identifiers and passwords and gives the matching user configuration (and a user API on demand, closed with it); `SleProviderExtension.perClass()` or `perTest()` manages it for JUnit and resolves `SleProvider`, `SleUser` and `SleTestEnvironment` parameters; `@Nested` classes share the provider of their class. JUnit is compile only: the consumer brings it. On the way the client checks identifiers (3 to 16 characters) and passwords (6 to 16 octets) when the configuration is built, as the API's configuration files require; before, a wrong length surfaced as `SLE_E_CONFIG` at start with the cause only in the log.
 
 ### Phase 6: integrations (optional)
 
@@ -372,6 +382,13 @@ Frozen as current behaviour in the golden files. Each fix is its own step (P3.0)
 | F21 | P4 | The association proxy and the channel proxy check their link for null and then use the field again; another thread can release the link in between. A PEER-ABORT that arrives while the other side aborts too ends in a NullPointerException on the TCP receiving thread (`EE_APIPX_AssocPxy.rcvPeerAbort`), which then dies without cleaning up and keeps the JVM alive. | Seen in the client tests when both ends abort on close. **Fixed:** the field is volatile and read once where it is checked and used (`EE_APIPX_AssocPxy`, `EE_APIPX_ChannelPxy`). |
 | F22 | P4 | A user that binds again as soon as it has the UNBIND return (or a PEER-ABORT) can hang in 'bind pending'. The service instance told the application first and cleaned up afterwards, while the application could already invoke from its callback: the BIND left with the old sequence count, the proxy's sequencer (reset by the UNBIND) answered `SLE_E_SEQUENCE`, which the association does not report (F23), so the BIND was silently dropped; or the BIND went out and the late cleanup removed its pending return, so the provider's positive return was discarded as unsolicited. Present in 5.1.8 (with the old sequencer the BIND blocked instead). | Found by the client test of RAF (rebind after UNBIND), reproduced in 2 to 33 rounds by a probe. **Fixed:** at the end of an association (`EE_APISE_USI` UNBIND return and PEER-ABORT, `EE_APISE_PSI` PEER-ABORT) the service instance cleans up first and then passes the operation on, with the sequence count it would have had. `RebindTest` (30 rounds of BIND and UNBIND; fails within a few rounds without the fix). |
 | F23 | P4 | `EE_APIPX_Association.initiateOpInvoke` throws only for `SLE_S_SUSPEND` and `SLE_S_QUEUED`; any other failure of the pre-processing or the state processing (`SLE_E_SEQUENCE`, `SLE_E_PROTOCOL`) is dropped, and the service instance reports success to the application. | **Open:** reporting the failures changes what harness procedures with invalid operations show; to be done with a harness run. |
+| F24 | P5 | A provider started with `ESLE_APIBuilder` and the in-process communication server starts the default logger without giving it a reporter, so `connect` fails with `SLE_E_CONFIG`: every start reports the alarm "Cannot start the local default logger" (it is in many harness transcripts) and the log records of the communication server go nowhere. | **Open:** set the builder's reporter on the default logger before connecting; changes the harness transcripts, to be done with a harness run (with F23). |
+| F25 | P5 | RCF START return: the encoder has no case for the diagnostic `invalid GVCID`, so it goes out as -1. The user API finds the return inconsistent and aborts the association; the provider API itself sends this diagnostic when a user asks for a channel that is not permitted (`EE_APIPX_Asn1RcfTranslator`, all versions). | Found by the RCF provider test of the client API; the PDU golden had recorded the -1. **Fixed:** the diagnostic is encoded as 5. |
+| F26 | P5 | `ICLTU_SIUpdate.cltuNotStarted` throws a `SleApiException` at its end in every case, `S_OK` included, so a provider application cannot tell success from failure (`EE_APISE_CLTU_PFSI`). | Found by the CLTU provider of the client API. **Fixed:** thrown only for a failure. The harness takes the result code from the exception, so its transcripts do not change. |
+| F27 | P5 | FSP ASYNC-NOTIFY with no packet processed yet: the encoder leaves the CHOICE `packet-last-processed` empty instead of selecting `noPacketProcessed` (`EE_APIPX_Asn1FspTranslator`, versions 1 to 4 and 5). | Encoding fails and the provider aborts the association, for example when an event completes or the production status changes before the first packet. Found by `ClientProviderFspTest`. **Fixed:** `noPacketProcessed` as in the status report. |
+| F28 | P5 | FSP ASYNC-NOTIFY `positive confirm response to directive`: the decoder also takes the directive identification as a FOP alert code (`EE_APIPX_Asn1FspTranslator`). | The operation then has a FOP alert it must not have, the user finds it inconsistent and aborts the association: every executed directive cost the association. Found by `ClientProviderFspTest`. **Fixed:** no FOP alert for a positive confirmation. |
+| F29 | P5 | FSP provider: whether a production status change is announced as `production operational` depends on the last notification sent in the association, not on the old status (`EE_APISE_FSP_PFSI.productionStatusChange`). | The first change between two operational states of an association (AD and BD to BD: AD lost) goes out as `production operational`, without the TRANSMISSION MODE CAPABILITY CHANGE and without naming the packets it discarded. Found by `ClientProviderFspTest`. **Fixed:** `production operational` only when the old status was not operational. |
+| F32 | P5 | `EE_APISE_ServiceInstance`: `initiateOpInvoke`, `initiateOpReturn`, `informOpInvoke` and `informOpReturn` take the service instance lock and release it at the end of the normal path only. An unchecked exception in between, from the application callback or the state processing, leaves the lock held by that thread and the operation sequencer waiting. | Every other thread then blocks on the service instance for good: `ClientProviderReturnTest.rocf` hung in CI in `SleUser.close` (abort waiting for the lock); the thread dump showed no thread inside the API. The exception was an `AssertionError` of the core (the client asked a ROCF TRANSFER-DATA with a global antenna identifier for its local form; CI runs with `-ea`), which also ended the receiving thread. **Fixed:** the lock is released and the sequencer continued on every path; an unchecked exception is logged and reported as `E_FAIL`. The client asks for the local form of an antenna identifier only when it is local, and catches what its own handling throws before it reaches the API. |
 
 ## 6b. Defects of the interop counterpart (jsle 1.1.2)
 
@@ -385,7 +402,7 @@ Not ours to fix; the interop test works around them and names them. Candidates f
 | J4 | RAF user: `getParameter` completes its `CompletableFuture<SleParameter>` with a `RafGetParameter`; callers get a ClassCastException. | The peer reads the result as a plain object. |
 | J5 | CLTU provider, version 4: since F12 the user gets past START; its GET-PARAMETER return for `maximum SLDU length` fails the return check of this library (`EE_CLTU_GetParameter.verifyReturnArguments`, which rejects a length of 0 and a returned parameter other than the requested one), and the user aborts the association (`interop/cltu-v4-jsle-provider.txt`). Which of the two jsle sends is still to be read from its PDU. | The CLTU version 4 interop run ends there; the parameters after it are not exercised against jsle. |
 
-## 7. Target API (draft for P4.1, not final)
+## 7. Client API (as built in Phase 4)
 
 ```java
 var config = SleConfig.builder()
@@ -395,39 +412,48 @@ var config = SleConfig.builder()
         .build();
 
 try (var sle = SleUser.start(config);
-     var raf = sle.raf(RafInstance.builder()
-             .sii("sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt1")
-             .peer("SLENET1-GSX-TLM")
-             .responderPort("GSX_TM1")
+     var raf = sle.raf(InstanceConfig.builder("sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt1")
              .version(5)
-             .deliveryMode(DeliveryMode.TIMELY_ONLINE)
              .build())) {
 
-    raf.onFrame(frame -> process(frame.data(), frame.earthReceiveTime()));
+    raf.onData(frame -> process(frame.data(), frame.earthReceiveTime()));
     raf.onEvent(event -> {
         switch (event) {
-            case RafEvent.LossFrameSync l -> log(l);
-            case RafEvent.EndOfData e     -> done();
-            default                       -> { }
+            case ReturnEvent.LossOfFrameSync l -> log(l);
+            case ReturnEvent.EndOfData e       -> done();
+            default                            -> { }
         }
     });
 
     raf.bind().join();
     raf.start(RafStart.allFrames()).join();
+    DeliveryMode mode = raf.getParameter(RafParameter.DELIVERY_MODE).join();
     ...
     raf.stop().join();
     raf.unbind().join();
 }
 
 // CLTU
-try (var cltu = sle.cltu(cltuInstance)) {
+try (var cltu = sle.cltu("sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1")) {
     cltu.bind().join();
     cltu.start().join();
-    CltuReceipt receipt = cltu.transferData(cltuBytes).join();
+    CltuReceipt receipt = cltu.transferData(Cltu.of(cltuBytes).radiateBetween(from, until)).join();
 }
+
+// FSP
+fsp.transferData(FspPacket.of(packet).map(1)).join();
+fsp.invokeDirective(new FspDirective.SetVs(0)).join();
 ```
 
-Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` instead of CDS byte arrays, records and sealed types for data and events, `AutoCloseable` everywhere, thread safe.
+| Service | Class | START | Data or progress | Events | Parameters |
+|---|---|---|---|---|---|
+| RAF | `RafUser` | `RafStart` | `Frame` | `ReturnEvent` | `RafParameter` |
+| RCF | `RcfUser` | `RcfStart` (`Gvcid`) | `Frame` | `ReturnEvent` | `RcfParameter` |
+| ROCF | `RocfUser` | `RocfStart` | `ControlWord` | `ReturnEvent` | `RocfParameter` |
+| CLTU | `CltuUser` | first CLTU id | `Cltu` in, `CltuReceipt` out | `CltuEvent` | `CltuParameter` |
+| FSP | `FspUser` | first packet id | `FspPacket` in, `FspReceipt` out | `FspEvent` | `FspParameter` |
+
+Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` instead of CDS byte arrays, records and sealed types for data and events, `AutoCloseable` everywhere, thread safe. Failures are `SleException` with the operation and the SLE diagnostic as text.
 
 ---
 
@@ -486,4 +512,5 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | P3.2 (timers) | All elapsed timers on one scheduler, expiries on virtual threads; no thread per confirmed operation |
 | 2026-12-02 | F19 | Permitted GVCID sets of RCF and ROCF keep virtual channels next to their master channel |
 | 2026-12-02 | F20 | FSP blocking flag encoded as the ASN.1 defines it |
+| 2026-12-02 | P4.1, P4.3 to P4.7 | Client module: user side of RAF, RCF, ROCF, CLTU and FSP; README quick start |
 | 2026-12-02 | F21, F22 | Abort race on a released link; rebinding right after UNBIND no longer hangs; F23 recorded |

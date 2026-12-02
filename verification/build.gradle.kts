@@ -41,6 +41,7 @@ fun shippedJars(name: String, vararg projects: String): Configuration = configur
 val shippedBundles = shippedJars(
     "shippedBundles",
     ":esa.sle.java.api.core", ":esa.sle.java.api.core.test.harness", ":esa.sle.java.api.si.config", ":esa.sle.java.api.osgi",
+    ":esa.sle.java.api.client",
 )
 val coreJar = shippedJars("coreJar", ":esa.sle.java.api.core")
 
@@ -52,6 +53,8 @@ val osgiRuntime = configurations.create("osgiRuntime") {
 
 dependencies {
     testImplementation(project(":esa.sle.java.api.core"))
+    // Phase 4: the client API, tested against an in-JVM provider of the core
+    testImplementation(project(":esa.sle.java.api.client"))
     // ESA test harness (THApiexe), started in separate JVMs by the harness procedure tests
     testRuntimeOnly(project(":esa.sle.java.api.core.test.harness"))
 
@@ -81,6 +84,9 @@ tasks.test {
     // Transcripts print times in the default time zone; the goldens were recorded in UTC (CI). The
     // harness processes inherit TZ.
     systemProperty("user.timezone", "UTC")
+    // warnings and errors only, shown with the test they belong to (testLogging below)
+    systemProperty("java.util.logging.config.file",
+                   layout.projectDirectory.file("src/test/resources/logging.properties").asFile.absolutePath)
     environment("TZ", "UTC")
     systemProperty("golden.record", goldenRecord)
     systemProperty("golden.dir", layout.projectDirectory.dir("src/test/resources/golden").asFile.absolutePath)
@@ -112,7 +118,9 @@ tasks.test {
         })
     }
     testLogging {
-        events("failed", "skipped")
+        // 'started' shows which test a hanging run is in; standard output carries the thread dump
+        // JUnit writes when a test times out
+        events("started", "failed", "skipped", "standard_out", "standard_error")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }

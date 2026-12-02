@@ -694,6 +694,12 @@ public class EE_APIPX_Asn1RcfTranslator extends EE_APIPX_Asn1SleTranslator
                     repSpecific.setSpecific(new BerInteger(RCF_StartDiagnostic.rcfSD_missingTimeValue.getCode()));
                     break;
                 }
+                case rcfSD_invalidGvcId:
+                {
+                    // F25: was missing, so the diagnostic went out as -1
+                    repSpecific.setSpecific(new BerInteger(RCF_StartDiagnostic.rcfSD_invalidGvcId.getCode()));
+                    break;
+                }
                 default:
                 {
                     repSpecific.setSpecific( new BerInteger(RCF_StartDiagnostic.rcfSD_invalid.getCode()));

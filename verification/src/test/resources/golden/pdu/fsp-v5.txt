@@ -7309,7 +7309,7 @@
       Directive executed ID  : 3
       Event thrown ID        : 0
       Packet identification list: <not set>
-      FOP alert              : synch
+      FOP alert              : invalid
       Packets processed      : true
       Packet last processed  : 2
       Production start time  : 2019-09-01T10:42:00.500000Z
