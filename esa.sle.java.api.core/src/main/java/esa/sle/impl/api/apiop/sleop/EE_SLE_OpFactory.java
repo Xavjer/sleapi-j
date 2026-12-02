@@ -81,6 +81,14 @@ public class EE_SLE_OpFactory implements ISLE_OperationFactory
     }
 
     /**
+     * Forgets the operation factory of an API instance that shut down (roadmap P3.4).
+     */
+    public static synchronized void release(String instanceKey)
+    {
+        instanceMap.remove(instanceKey);
+    }
+
+    /**
      * This method is called every time the EE_SLE_OpFactory instance is needed
      * 
      * @return

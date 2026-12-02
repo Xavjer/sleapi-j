@@ -61,12 +61,20 @@ public class EE_SLE_UtilityFactory implements ISLE_UtilFactory
     }
 
     /**
+     * Forgets the utility factory of an API instance that shut down (roadmap P3.4).
+     */
+    public static synchronized void release(String instanceKey)
+    {
+        instanceMap.remove(instanceKey);
+    }
+
+    /**
      * This method is called every time the EE_SLE_Utilityfactory instance is
      * needed
      * 
      * @return
      */
-    public static EE_SLE_UtilityFactory getInstance(String instanceKey)
+    public static synchronized EE_SLE_UtilityFactory getInstance(String instanceKey)
     {
     	EE_SLE_UtilityFactory instance = instanceMap.get(instanceKey);
         if (instance == null)

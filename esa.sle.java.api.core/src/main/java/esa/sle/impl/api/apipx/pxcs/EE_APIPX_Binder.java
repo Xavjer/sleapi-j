@@ -114,6 +114,14 @@ public class EE_APIPX_Binder implements IEE_Binder, ISLE_TraceControl
     }
 
     /**
+     * Forgets the binder of the communication server of an API instance that shut down (roadmap P3.4).
+     */
+    public static synchronized void release(String instanceKey)
+    {
+        instanceMap.remove(instanceKey);
+    }
+
+    /**
      * This method is called every time the EE_APIPX_Binder instance is needed
      * 
      * @return
