@@ -11,7 +11,7 @@ import esa.sle.verification.support.FreePorts;
 
 /**
  * Writes Service Element and proxy configuration files in the 5.1.8 text format, modelled on the
- * test harness databases in {@code esa.sle.java.api.feature/test_procedures/database}.
+ * test harness databases in {@code esa.sle.java.api.core.test.harness/procedures/database}.
  */
 final class ConfigFiles
 {

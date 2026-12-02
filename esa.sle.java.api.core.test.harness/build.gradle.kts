@@ -1,14 +1,7 @@
-// ESA's test harness (THApiexe), driven by the control files in esa.sle.java.api.feature/test_procedures.
+// ESA's test harness (THApiexe), driven by the control files in procedures/ (run by the verification
+// project's harness tests).
 plugins {
     id("sle.osgi")
-}
-
-sourceSets {
-    main {
-        java.setSrcDirs(listOf("src"))
-        resources.setSrcDirs(listOf("src"))
-        resources.exclude("**/*.java")
-    }
 }
 
 dependencies {

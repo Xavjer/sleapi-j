@@ -1,10 +1,9 @@
-# Job 'tycho': baseline build of the unmodified upstream code (roadmap P0.2),
-# exactly as documented upstream (Maven 3.8.x, Java 11). Removed in P1.4.
-# Job 'gradle': the main build (P1.1); job 'compare' checks its jars against Tycho's.
-# Job 'verification': Phase 0 safety net (P0.4 to P0.7) run against the
-# jars of the Gradle build, on Java 25.
+# Job 'dependencies': resolves every external dependency once; the Gradle jobs run --offline from it.
+# Job 'gradle': the build (P1.1), unit tests and the Phase 0 safety net (P0.4 to P0.6, P1.3) on Java 25.
 # Job 'harness': the ESA harness procedures (P0.3), one job per control folder.
-# Job 'coverage': JaCoCo over the verification and harness jobs (P0.7).
+# Job 'coverage': JaCoCo over the gradle and harness jobs (P0.7).
+# Job 'tycho': baseline build of the unmodified upstream release 5.1.8 (P0.2);
+# job 'compare' checks the Gradle jars against it (P1.1 to P1.3).
 name: ci
 
 on:
@@ -31,41 +30,71 @@ concurrency:
 
 env:
   MAVEN_VERSION: 3.8.8
+  # Upstream commit 'Release 5.1.8' (branch 5.1), the baseline the Gradle jars are compared with
+  BASELINE_REF: d683093476cb688a7a843998131477467a2e0f1c
 
 jobs:
-  gradle:
-    name: Gradle build (JDK 21, release 8)
+  dependencies:
+    name: Gradle dependencies (once for all jobs)
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Set up Java 21
-        uses: actions/setup-java@v5
+      - name: Gradle setup
+        uses: ./.github/actions/gradle
         with:
-          distribution: temurin
-          java-version: '21'
+          module-cache: 'false'
 
-      # The wrapper (gradle/wrapper) is validated against Gradle's published checksums.
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
-
-      - name: Build and run unit tests
+      # Seven jobs resolving from Maven Central at the same moment get 429 (too many requests).
+      # This job resolves once; the others run offline from its module cache.
+      - name: Resolve
         run: |
-          for attempt in 1 2 3; do
-            ./gradlew build --stacktrace && exit 0
+          for attempt in 1 2 3 4 5; do
+            ./gradlew resolveDependencies --no-daemon --stacktrace && break
+            [ "$attempt" = 5 ] && exit 1
             sleep $((attempt * 60))
           done
-          exit 1
+          tar -C ~/.gradle/caches -cf "$RUNNER_TEMP/gradle-modules.tar" modules-2
+
+      - name: Upload module cache
+        uses: actions/upload-artifact@v6
+        with:
+          name: gradle-modules
+          path: ${{ runner.temp }}/gradle-modules.tar
+          retention-days: 1
+
+  gradle:
+    name: Gradle build and verification
+    needs: [dependencies]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Gradle setup
+        uses: ./.github/actions/gradle
+
+      - name: Build, unit tests and verification tests
+        run: ./gradlew build --offline --stacktrace
 
       # P1.2: the ASN.1 compiler and ANTLR are build tools, not runtime dependencies
       - name: Check the runtime classpath
         run: |
-          ./gradlew -q :esa.sle.java.api.core:dependencies --configuration runtimeClasspath | tee "$RUNNER_TEMP/runtime.txt"
+          ./gradlew -q --offline :esa.sle.java.api.core:dependencies --configuration runtimeClasspath | tee "$RUNNER_TEMP/runtime.txt"
           if grep -E 'jasn1-compiler|antlr' "$RUNNER_TEMP/runtime.txt"; then exit 1; fi
+
+      # Golden files cannot be downloaded from the cloud workspace that maintains this
+      # fork, so on failure they are printed as chunked base64 (tar.gz) for review.
+      - name: Print produced golden files
+        if: failure()
+        run: |
+          if [ -d verification/build/golden-actual ]; then
+            tar -C verification/build -czf "$RUNNER_TEMP/golden-actual.tgz" golden-actual
+            base64 -w 3000 "$RUNNER_TEMP/golden-actual.tgz" | awk '{ print "@@GOLDEN " NR " " $0 }'
+          fi
 
       - name: Upload generated ASN.1 sources
         uses: actions/upload-artifact@v6
@@ -73,11 +102,11 @@ jobs:
           name: gradle-generated
           path: esa.sle.java.api.core/build/generated/sources/asn1/java/main/
 
-      # Same layout as the Tycho artifact, so the verification build tests these jars unchanged.
+      # Same layout as the Tycho artifact, for job 'compare'
       - name: Stage jars
         run: |
-          for p in esa.sle.java.api.core esa.sle.java.api.core.test.harness esa.sle.sicf.si.descriptors \
-                   esa.sle.sicf.si.parser.file esa.sle.osgi esa.sle.service.loader esa.sle.si.repository; do
+          for p in esa.sle.java.api.core esa.sle.java.api.core.test.harness esa.sle.java.api.si.config \
+                   esa.sle.java.api.osgi; do
             mkdir -p "staged/$p/target"
             cp "$p/build/libs/$p-5.1.8.jar" "staged/$p/target/"
           done
@@ -94,206 +123,10 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: gradle-test-reports
-          path: '*/build/reports/tests/'
-          if-no-files-found: ignore
-
-  # P1.1 acceptance: the Gradle jars hold the same entries as the Tycho jars, apart from listed ones.
-  compare:
-    name: Compare Gradle and Tycho jars
-    needs: [tycho, gradle]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Fetch Tycho jars
-        uses: actions/download-artifact@v7
-        with:
-          name: baseline-jars
-          path: tycho
-
-      - name: Fetch Gradle jars
-        uses: actions/download-artifact@v7
-        with:
-          name: gradle-jars
-          path: gradle-jars
-
-      - name: Fetch generated sources of both builds
-        uses: actions/download-artifact@v7
-        with:
-          pattern: '*-generated'
-          path: generated
-
-      # P1.2: same jASN1 version, same modules, so the same sources
-      - name: Compare generated ASN.1 sources
-        run: |
-          echo "$(find generated/tycho-generated -name '*.java' | wc -l) Tycho, $(find generated/gradle-generated -name '*.java' | wc -l) Gradle"
-          diff -r generated/tycho-generated generated/gradle-generated
-
-      - name: Compare entries and manifests
-        if: always()
-        run: .github/scripts/compare-jars.sh tycho gradle-jars
-
-  tycho:
-    name: Tycho build (Java 11, Maven 3.8)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Set up Java 11
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '11'
-          cache: maven
-
-      - name: Install Maven ${{ env.MAVEN_VERSION }}
-        run: |
-          base="https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries"
-          file="apache-maven-${MAVEN_VERSION}-bin.tar.gz"
-          cd "$RUNNER_TEMP"
-          curl -fsSLO "${base}/${file}"
-          curl -fsSLO "${base}/${file}.sha512"
-          echo "$(cut -d' ' -f1 "${file}.sha512")  ${file}" | sha512sum -c -
-          tar xzf "${file}"
-          echo "$RUNNER_TEMP/apache-maven-${MAVEN_VERSION}/bin" >> "$GITHUB_PATH"
-
-      # esa.sle.java.api.feature.p2 is ESA's release publishing: it clones
-      # esa/sleapi-j-p2 and commits into it during 'verify' (push on 'deploy').
-      # Not part of the library, dropped in P1.1 (decision D2), so excluded here.
-      # Maven Central sometimes answers runner IPs with 429; -U makes Maven retry what failed.
-      - name: Build and run unit tests
-        run: |
-          for attempt in 1 2 3; do
-            mvn -B -ntp -e -V -U install -pl '!esa.sle.java.api.feature.p2' && exit 0
-            sleep $((attempt * 60))
-          done
-          exit 1
-
-      - name: Upload jars
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: baseline-jars
-          path: '*/target/*.jar'
-          if-no-files-found: warn
-
-      - name: Upload generated ASN.1 sources
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: tycho-generated
-          path: esa.sle.java.api.core/src/main/generated/
-          if-no-files-found: warn
-
-      - name: Upload test reports
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: baseline-test-reports
-          path: '**/target/surefire-reports/**'
-          if-no-files-found: warn
-
-  dependencies:
-    name: Gradle dependencies (once for all jobs)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Set up Java 25
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '25'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '9.9.0'
-          # main is not the default branch yet; write the cache there so pull requests can use it
-          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
-
-      # Seven test jobs resolving from Maven Central at the same moment get 429 (too many
-      # requests). This job resolves once; the others run offline from its module cache.
-      - name: Resolve
-        run: |
-          for attempt in 1 2 3 4 5; do
-            gradle -p verification resolveDependencies --no-daemon --stacktrace && break
-            [ "$attempt" = 5 ] && exit 1
-            sleep $((attempt * 60))
-          done
-          tar -C ~/.gradle/caches -cf "$RUNNER_TEMP/gradle-modules.tar" modules-2
-
-      - name: Upload module cache
-        uses: actions/upload-artifact@v6
-        with:
-          name: gradle-modules
-          path: ${{ runner.temp }}/gradle-modules.tar
-          retention-days: 1
-
-  verification:
-    name: Verification (Java 25, Gradle jars)
-    needs: [gradle, dependencies]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Fetch Gradle jars
-        uses: actions/download-artifact@v7
-        with:
-          name: gradle-jars
-          path: .
-
-      - name: Set up Java 25
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '25'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '9.9.0'
-          cache-disabled: true
-
-      - name: Fetch Gradle module cache
-        uses: actions/download-artifact@v7
-        with:
-          name: gradle-modules
-          path: ${{ runner.temp }}
-
-      - name: Restore Gradle module cache
-        run: mkdir -p ~/.gradle/caches && tar -C ~/.gradle/caches -xf "$RUNNER_TEMP/gradle-modules.tar"
-
-      - name: Run verification tests
-        run: gradle -p verification test --offline --stacktrace
-
-      # Golden files cannot be downloaded from the cloud workspace that maintains this
-      # fork, so on failure they are printed as chunked base64 (tar.gz) for review.
-      - name: Print produced golden files
-        if: failure()
-        run: |
-          if [ -d verification/build/golden-actual ]; then
-            tar -C verification/build -czf "$RUNNER_TEMP/golden-actual.tgz" golden-actual
-            base64 -w 3000 "$RUNNER_TEMP/golden-actual.tgz" | awk '{ print "@@GOLDEN " NR " " $0 }'
-          fi
-
-      - name: Upload verification reports
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: verification-reports
           path: |
-            verification/build/reports/tests/
+            */build/reports/tests/
             verification/build/golden-actual/
-          if-no-files-found: warn
+          if-no-files-found: ignore
 
       - name: Upload coverage data
         if: always()
@@ -305,8 +138,8 @@ jobs:
           if-no-files-found: ignore
 
   harness:
-    name: Harness ${{ matrix.folder }} (Gradle jars)
-    needs: [gradle, dependencies]
+    name: Harness ${{ matrix.folder }}
+    needs: [dependencies]
     if: github.event_name != 'workflow_dispatch' || inputs.harness
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -318,37 +151,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Fetch Gradle jars
-        uses: actions/download-artifact@v7
-        with:
-          name: gradle-jars
-          path: .
-
-      - name: Set up Java 25
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '25'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '9.9.0'
-          cache-disabled: true
-
-      - name: Fetch Gradle module cache
-        uses: actions/download-artifact@v7
-        with:
-          name: gradle-modules
-          path: ${{ runner.temp }}
-
-      - name: Restore Gradle module cache
-        run: mkdir -p ~/.gradle/caches && tar -C ~/.gradle/caches -xf "$RUNNER_TEMP/gradle-modules.tar"
+      - name: Gradle setup
+        uses: ./.github/actions/gradle
 
       - name: Run harness procedures
         continue-on-error: ${{ inputs.harness_coverage == true }}
         run: >
-          gradle -p verification test --offline --stacktrace
+          ./gradlew :verification:test --offline --stacktrace
           --tests 'esa.sle.verification.harness.*'
           -Pharness.folders=${{ matrix.folder }}
           -Pcoverage.harness=${{ inputs.harness_coverage == true }}
@@ -387,19 +196,16 @@ jobs:
 
   coverage:
     name: Coverage (P0.7)
-    needs: [gradle, dependencies, verification, harness]
-    if: always() && needs.gradle.result == 'success' && needs.dependencies.result == 'success'
+    needs: [gradle, harness]
+    if: always() && needs.gradle.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Fetch Gradle jars
-        uses: actions/download-artifact@v7
-        with:
-          name: gradle-jars
-          path: .
+      - name: Gradle setup
+        uses: ./.github/actions/gradle
 
       - name: Fetch coverage data
         uses: actions/download-artifact@v7
@@ -407,29 +213,8 @@ jobs:
           pattern: coverage-*
           path: verification/build/jacoco
 
-      - name: Set up Java 25
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '25'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '9.9.0'
-          cache-disabled: true
-
-      - name: Fetch Gradle module cache
-        uses: actions/download-artifact@v7
-        with:
-          name: gradle-modules
-          path: ${{ runner.temp }}
-
-      - name: Restore Gradle module cache
-        run: mkdir -p ~/.gradle/caches && tar -C ~/.gradle/caches -xf "$RUNNER_TEMP/gradle-modules.tar"
-
       - name: Coverage report
-        run: gradle -p verification coverageReport --offline --stacktrace
+        run: ./gradlew :verification:coverageReport --offline --stacktrace
 
       # Line coverage per package, smallest first, so blind spots are visible in the log.
       - name: Summary
@@ -449,3 +234,105 @@ jobs:
         with:
           name: coverage-report
           path: verification/build/reports/jacoco/coverageReport/
+
+  tycho:
+    name: Tycho baseline (upstream 5.1.8, Java 11, Maven 3.8)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout upstream 5.1.8
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.BASELINE_REF }}
+
+      - name: Set up Java 11
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: maven
+
+      - name: Install Maven ${{ env.MAVEN_VERSION }}
+        run: |
+          base="https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries"
+          file="apache-maven-${MAVEN_VERSION}-bin.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "${base}/${file}"
+          curl -fsSLO "${base}/${file}.sha512"
+          echo "$(cut -d' ' -f1 "${file}.sha512")  ${file}" | sha512sum -c -
+          tar xzf "${file}"
+          echo "$RUNNER_TEMP/apache-maven-${MAVEN_VERSION}/bin" >> "$GITHUB_PATH"
+
+      # esa.sle.java.api.feature.p2 is ESA's release publishing: it clones
+      # esa/sleapi-j-p2 and commits into it during 'verify' (push on 'deploy').
+      # Not part of the library, dropped (decision D2), so excluded here.
+      # Maven Central sometimes answers runner IPs with 429; -U makes Maven retry what failed.
+      - name: Build and run unit tests
+        run: |
+          for attempt in 1 2 3; do
+            mvn -B -ntp -e -V -U install -pl '!esa.sle.java.api.feature.p2' && exit 0
+            sleep $((attempt * 60))
+          done
+          exit 1
+
+      - name: Upload jars
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: baseline-jars
+          path: '*/target/*.jar'
+          if-no-files-found: warn
+
+      - name: Upload generated ASN.1 sources
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: tycho-generated
+          path: esa.sle.java.api.core/src/main/generated/
+          if-no-files-found: warn
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: baseline-test-reports
+          path: '**/target/surefire-reports/**'
+          if-no-files-found: warn
+
+  # P1.1 acceptance: the Gradle jars hold the same entries as the Tycho jars, apart from listed ones.
+  compare:
+    name: Compare Gradle and Tycho jars
+    needs: [tycho, gradle]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Fetch Tycho jars
+        uses: actions/download-artifact@v7
+        with:
+          name: baseline-jars
+          path: tycho
+
+      - name: Fetch Gradle jars
+        uses: actions/download-artifact@v7
+        with:
+          name: gradle-jars
+          path: gradle-jars
+
+      - name: Fetch generated sources of both builds
+        uses: actions/download-artifact@v7
+        with:
+          pattern: '*-generated'
+          path: generated
+
+      # P1.2: same jASN1 version, same modules, so the same sources
+      - name: Compare generated ASN.1 sources
+        run: |
+          echo "$(find generated/tycho-generated -name '*.java' | wc -l) Tycho, $(find generated/gradle-generated -name '*.java' | wc -l) Gradle"
+          diff -r generated/tycho-generated generated/gradle-generated
+
+      - name: Compare entries and manifests
+        if: always()
+        run: .github/scripts/compare-jars.sh tycho gradle-jars

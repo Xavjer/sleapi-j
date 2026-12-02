@@ -1,20 +1,22 @@
+// Verification of the shipped jars (roadmap P0.3 to P0.7, P1.3): golden PDUs, end to end sessions,
+// interop with yamcs/jsle, ESA's harness procedures, OSGi resolution and coverage. Part of the main
+// build since P1.1b; the tests run on Java 25 against the jars the other projects build.
 plugins {
     java
     jacoco
 }
 
-// Root of the repository that contains the baseline build output (target/ folders).
-val repoRoot: Directory = layout.projectDirectory.dir(providers.gradleProperty("sle.repoRoot").getOrElse(".."))
-val sleVersion: String = providers.gradleProperty("sle.version").getOrElse("5.1.8")
 val goldenRecord: String = providers.gradleProperty("golden.record").getOrElse("false")
 
-repositories {
-    mavenCentral()
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 // Coverage (P0.7): the test JVM through the jacoco plugin, the harness JVMs through the agent jar
 jacoco {
-    toolVersion = "0.8.15"
+    toolVersion = libs.versions.jacoco.get()
 }
 val jacocoAgentRuntime: Configuration by configurations.creating
 
@@ -22,40 +24,50 @@ val jacocoAgentRuntime: Configuration by configurations.creating
 // with the same names as the core's, so the peer program runs in its own JVM with this class path.
 val jslePeer: SourceSet by sourceSets.creating
 
-// Bundles of the shipped jars, installed into an OSGi framework by OsgiBundlesTest
+// The jars of the shipped projects themselves (not their dependencies), as consumers get them
+fun shippedJars(name: String, vararg projects: String): Configuration = configurations.create(name) {
+    isCanBeConsumed = false
+    isTransitive = false
+    attributes {
+        attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
+        attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))
+        attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.JAR))
+        attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling.EXTERNAL))
+    }
+    projects.forEach { dependencies.add(project.dependencies.create(project(it))) }
+}
+val shippedBundles = shippedJars(
+    "shippedBundles",
+    ":esa.sle.java.api.core", ":esa.sle.java.api.core.test.harness", ":esa.sle.java.api.si.config", ":esa.sle.java.api.osgi",
+)
+val coreJar = shippedJars("coreJar", ":esa.sle.java.api.core")
+
+// OSGi framework side for OsgiBundlesTest (P1.3)
 val osgiRuntime: Configuration by configurations.creating {
     isTransitive = false
 }
-val shippedBundles = listOf(
-    "esa.sle.java.api.core", "esa.sle.java.api.core.test.harness", "esa.sle.sicf.si.descriptors",
-    "esa.sle.sicf.si.parser.file", "esa.sle.osgi", "esa.sle.service.loader", "esa.sle.si.repository",
-).map { repoRoot.file("$it/target/$it-$sleVersion.jar") }
 
 dependencies {
-    // Baseline core bundle. Its nested lib/jasn1.jar is not usable on a plain classpath,
-    // so the ASN.1 runtime comes from Maven Central in the exact same version.
-    testImplementation(files(repoRoot.file("esa.sle.java.api.core/target/esa.sle.java.api.core-$sleVersion.jar")))
-    testImplementation("com.beanit:jasn1:1.11.2")
+    testImplementation(project(":esa.sle.java.api.core"))
     // ESA test harness (THApiexe), started in separate JVMs by the harness procedure tests
-    testRuntimeOnly(files(repoRoot.file("esa.sle.java.api.core.test.harness/target/esa.sle.java.api.core.test.harness-$sleVersion.jar")))
+    testRuntimeOnly(project(":esa.sle.java.api.core.test.harness"))
 
     // OSGi (P1.3): the bundles are installed into Equinox, with the DS API bundle and Felix SCR
-    testImplementation("org.eclipse.platform:org.eclipse.osgi:3.24.100")
-    osgiRuntime("org.osgi:org.osgi.service.component:1.5.1")
-    osgiRuntime("org.apache.felix:org.apache.felix.scr:2.2.18")
-    osgiRuntime("org.osgi:org.osgi.util.promise:1.3.0")
-    osgiRuntime("org.osgi:org.osgi.util.function:1.2.0")
+    testImplementation(libs.equinox)
+    osgiRuntime(libs.osgi.component.runtime)
+    osgiRuntime(libs.felix.scr)
+    osgiRuntime(libs.osgi.promise)
+    osgiRuntime(libs.osgi.function)
 
-    "jslePeerImplementation"("org.yamcs:jsle:1.1.2")
-    jacocoAgentRuntime("org.jacoco:org.jacoco.agent:0.8.15:runtime")
+    "jslePeerImplementation"(libs.jsle)
+    jacocoAgentRuntime(variantOf(libs.jacoco.agent) { classifier("runtime") })
 
-    testImplementation(platform("org.junit:junit-bom:6.1.3"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.launcher)
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    options.release.set(25)
     options.encoding = "UTF-8"
 }
 
@@ -67,10 +79,12 @@ tasks.test {
     systemProperty("golden.dir", layout.projectDirectory.dir("src/test/resources/golden").asFile.absolutePath)
     systemProperty("golden.actualDir", layout.buildDirectory.dir("golden-actual").get().asFile.absolutePath)
     // Harness procedures are opt-in (CI runs one control folder per job): -Pharness.folders=control-v5
+    val procedures = rootProject.layout.projectDirectory.dir("esa.sle.java.api.core.test.harness/procedures")
+    inputs.dir(procedures).withPropertyName("harnessProcedures").withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("harness.folders", providers.gradleProperty("harness.folders").getOrElse(""))
-    systemProperty("harness.procedures", repoRoot.dir("esa.sle.java.api.feature/test_procedures").asFile.absolutePath)
+    systemProperty("harness.procedures", procedures.asFile.absolutePath)
     systemProperty("harness.workDir", layout.buildDirectory.dir("harness-runs").get().asFile.absolutePath)
-    val bundles = files(shippedBundles)
+    val bundles = shippedBundles
     val frameworkBundles = osgiRuntime
     inputs.files(bundles).withPropertyName("osgiBundles")
     inputs.files(frameworkBundles).withPropertyName("osgiRuntime")
@@ -96,16 +110,15 @@ tasks.test {
     }
 }
 
-// Coverage of the baseline core by everything this build runs, including exec files that CI jobs
-// collected elsewhere (build/jacoco/**). Generated ASN.1 classes are left out.
-val coreJar = repoRoot.file("esa.sle.java.api.core/target/esa.sle.java.api.core-$sleVersion.jar")
+// Coverage of the core by everything this build runs, including exec files that CI jobs collected
+// elsewhere (build/jacoco/**). Generated ASN.1 classes are left out.
 tasks.register<JacocoReport>("coverageReport") {
-    description = "Coverage of the baseline core by the verification tests"
+    description = "Coverage of the core by the verification tests"
     executionData(fileTree(layout.buildDirectory.dir("jacoco")).include("**/*.exec"))
-    classDirectories.setFrom(zipTree(coreJar).matching {
-        include("esa/sle/**", "ccsds/sle/api/**")
+    classDirectories.setFrom(coreJar.elements.map { jars ->
+        jars.map { jar -> zipTree(jar.asFile).matching { include("esa/sle/**", "ccsds/sle/api/**") } }
     })
-    sourceDirectories.setFrom(repoRoot.dir("esa.sle.java.api.core/src/main/java"))
+    sourceDirectories.setFrom(rootProject.layout.projectDirectory.dir("esa.sle.java.api.core/src/main/java"))
     reports {
         html.required = true
         csv.required = true
@@ -113,11 +126,16 @@ tasks.register<JacocoReport>("coverageReport") {
     }
 }
 
-// CI resolves everything once (job 'dependencies') and runs the test jobs with --offline.
+// CI resolves everything once (job 'dependencies') and runs the other jobs with --offline.
+// Only external modules: project dependencies are built, not downloaded.
 tasks.register("resolveDependencies") {
-    description = "Downloads every dependency of this build into the Gradle cache"
+    description = "Downloads every external dependency of this project into the Gradle cache"
     val resolvable = configurations.matching { it.isCanBeResolved }
     doLast {
-        resolvable.forEach { it.resolve() }
+        resolvable.forEach { configuration ->
+            configuration.incoming.artifactView {
+                componentFilter { it is ModuleComponentIdentifier }
+            }.files.files
+        }
     }
 }
