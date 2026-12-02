@@ -4,37 +4,52 @@
 
 package esa.sle.impl.ifs.time;
 
-import java.util.Timer;
-import java.util.TimerTask;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.ReentrantLock;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
 import ccsds.sle.api.isle.icc.ISLE_TimeoutProcessor;
 
 /**
- * Class provides an elapsed time timer. Client of this class should not call
- * the base class (thread) functions with the exception of _AddRef(), and
- * _Release(). When the timer expires, the timer will call ProcessTimeout A
- * condition variable to provide the actual waiting. Note that due to threading
- * scheduling considerations, it is not guaranteed that the accuracy is to the
- * precision of the arguments.
+ * Elapsed time timer: when it expires, it calls {@link ISLE_TimeoutProcessor#processTimeout} with
+ * the invocation id it was started with. At most one expiry is pending at a time. After
+ * {@link #cancel()} the timer cannot be started again, as with the {@code java.util.Timer} it was
+ * built on before.
+ * <p>
+ * P3.2: every timer had a {@code java.util.Timer}, that is a thread of its own, and a confirmed
+ * operation creates one for its return timeout, so every CLTU or FSP TRANSFER-DATA started and
+ * ended a thread. All timers now share one scheduler thread; each expiry runs on a virtual
+ * thread, so a slow timeout handler delays no other timer. The expiries of one timer still run
+ * one after the other, as on its own thread before.
  */
 public class EE_ElapsedTimer
 {
+    private static final ScheduledThreadPoolExecutor SCHEDULER = createScheduler();
 
-    private final Timer timer;
+    /** Guards {@link #currentTask} and {@link #cancelled}. */
+    private final Object lock = new Object();
+
+    /** Serialises the expiries of this timer. */
+    private final ReentrantLock expiryLock = new ReentrantLock();
 
     private RemindTask currentTask;
 
+    private boolean cancelled;
+
     private ISLE_TimeoutProcessor gtp;
 
-
-    public EE_ElapsedTimer()
+    private static ScheduledThreadPoolExecutor createScheduler()
     {
-        // A daemon thread (F9): a timer of a service instance or association that is never
-        // cancelled, for example the return timer of an UNBIND still pending at shutdown, kept the
-        // JVM alive.
-        this.timer = new Timer("SLE EE_ElapsedTimer", true);
+        ScheduledThreadPoolExecutor scheduler = new ScheduledThreadPoolExecutor(1, runnable -> {
+            Thread thread = new Thread(runnable, "SLE EE_ElapsedTimer");
+            thread.setDaemon(true);
+            return thread;
+        });
+        scheduler.setRemoveOnCancelPolicy(true);
+        return scheduler;
     }
 
     public void start(EE_Duration argexpiry, ISLE_TimeoutProcessor argtimeoutproc, int invocationId) throws SleApiException
@@ -44,25 +59,25 @@ public class EE_ElapsedTimer
         {
             throw new SleApiException(HRESULT.SLE_E_TIME);
         }
-        else
+        synchronized (this.lock)
         {
-            synchronized (this.timer)
+            if (this.cancelled)
             {
-                if (this.currentTask != null)
-                {
-                    throw new SleApiException(HRESULT.SLE_E_TIME);
-                }
-                RemindTask rt = new RemindTask(argtimeoutproc, invocationId);
-
-                this.timer.schedule(rt, argexpiry.getSeconds() * 1000);
-                this.currentTask = rt;
+                throw new IllegalStateException("Timer already cancelled.");
             }
+            if (this.currentTask != null)
+            {
+                throw new SleApiException(HRESULT.SLE_E_TIME);
+            }
+            RemindTask rt = new RemindTask(argtimeoutproc, invocationId);
+            rt.future = SCHEDULER.schedule(rt::expire, argexpiry.getSeconds() * 1000, TimeUnit.MILLISECONDS);
+            this.currentTask = rt;
         }
     }
 
     public void restart(EE_Duration argexpiry, int invocationId) throws SleApiException
     {
-        synchronized (this.timer)
+        synchronized (this.lock)
         {
             if (this.currentTask != null)
             {
@@ -75,9 +90,9 @@ public class EE_ElapsedTimer
 
     public void cancel()
     {
-        this.timer.cancel();
-        synchronized (this.timer)
+        synchronized (this.lock)
         {
+            this.cancelled = true;
             if (this.currentTask != null)
             {
                 this.currentTask.cancelTask();
@@ -86,47 +101,58 @@ public class EE_ElapsedTimer
         }
     }
 
-
-    class RemindTask extends TimerTask
+    private final class RemindTask
     {
-
-        private int localInvocationId = 0;
+        private final int localInvocationId;
 
         private final ISLE_TimeoutProcessor localTimeoutProcessor;
 
-        private volatile boolean mustRun = true;
+        /** Guarded by {@link EE_ElapsedTimer#lock}. */
+        private boolean mustRun = true;
 
+        private ScheduledFuture<?> future;
 
-        public RemindTask(ISLE_TimeoutProcessor argtimeoutproc, int invocationId)
+        RemindTask(ISLE_TimeoutProcessor argtimeoutproc, int invocationId)
         {
             this.localInvocationId = invocationId;
             this.localTimeoutProcessor = argtimeoutproc;
         }
 
-        public void cancelTask()
+        /** Called with {@link EE_ElapsedTimer#lock} held. */
+        void cancelTask()
         {
-            synchronized (EE_ElapsedTimer.this.timer)
+            this.mustRun = false;
+            if (this.future != null)
             {
-                this.mustRun = false;
-                cancel();
+                this.future.cancel(false);
             }
         }
 
-        @Override
-        public void run()
+        /** On the scheduler thread: hands the expiry to a virtual thread. */
+        void expire()
         {
-            synchronized (EE_ElapsedTimer.this.timer)
+            Thread.ofVirtual().name("SLE EE_ElapsedTimer expiry").start(this::run);
+        }
+
+        private void run()
+        {
+            EE_ElapsedTimer.this.expiryLock.lock();
+            try
             {
-                if (!this.mustRun)
+                synchronized (EE_ElapsedTimer.this.lock)
                 {
-                    return;
-                }
-                else
-                {
+                    if (!this.mustRun)
+                    {
+                        return;
+                    }
                     EE_ElapsedTimer.this.currentTask = null;
                 }
+                this.localTimeoutProcessor.processTimeout(EE_ElapsedTimer.this, this.localInvocationId);
             }
-            this.localTimeoutProcessor.processTimeout(EE_ElapsedTimer.this, this.localInvocationId);
+            finally
+            {
+                EE_ElapsedTimer.this.expiryLock.unlock();
+            }
         }
     }
 }

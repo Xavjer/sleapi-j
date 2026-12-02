@@ -508,7 +508,7 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
 
         private final ServerSocket servSocket;
 
-        private boolean isRunning;
+        private volatile boolean isRunning; // stopped from another thread (P3.2)
 
 
         public ConnManagerThread(ServerSocket servSocket)

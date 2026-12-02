@@ -275,6 +275,7 @@ Purpose: a normal library build, with zero behaviour change.
 - [ ] **P3.2 Threads and timers** (L)
   The 9 `Thread` subclasses become `Runnable` tasks on named thread factories (`Thread.ofPlatform().name(...)`), `java.util.Timer` becomes a `ScheduledExecutorService`, clean interrupt and shutdown handling. Option for virtual threads where a thread mostly blocks on sockets.
   *Accept:* end-to-end and harness green; new soak test (one hour RAF at high frame rate, one hour CLTU) without thread or memory leak, run nightly.
+  *Progress:* timers done. Every `EE_ElapsedTimer` was a `java.util.Timer`, a thread of its own, and every confirmed operation creates one for its return timeout, so each CLTU or FSP TRANSFER-DATA started and ended a thread. All timers now share one daemon scheduler thread; each expiry runs on a virtual thread, the expiries of one timer still one after the other, and a cancelled timer still cannot be started again. `EE_ElapsedTimerTest` (500 timers: 500 threads before, none now). The run flags of the remaining loop threads are volatile (as F9 found for the TCP sending thread). Local runs: all end-to-end tests and five harness procedures (`control-v1/SPR-1262`, `control-v2/raf5`, `cltu3`, `SPR-1254`, `control-v5/fsp2`) identical. Open: the thread classes as tasks on named factories, and the soak test.
 
 - [x] **P3.3 Resource handling** (S)
   Sockets, streams and selectors in try-with-resources; `AutoCloseable` where an object owns a resource.
@@ -477,3 +478,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | P3.1 | `System.Logger` instead of `java.util.logging`; default reporter `ESLE_LoggingReporter` |
 | 2026-12-02 | P3.5 | `SecureRandom` for ISP1 credentials; passwords no longer logged |
 | 2026-12-02 | P3.3 | Configuration files closed on every path; two crashes on missing files fixed |
+| 2026-12-02 | P3.2 (timers) | All elapsed timers on one scheduler, expiries on virtual threads; no thread per confirmed operation |

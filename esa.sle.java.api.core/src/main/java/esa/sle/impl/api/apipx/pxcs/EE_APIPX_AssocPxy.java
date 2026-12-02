@@ -1057,7 +1057,7 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
 
     private class WritingThread extends Thread
     {
-        private boolean isRunning = true;
+        private volatile boolean isRunning = true; // stopped from another thread (P3.2)
 
         public WritingThread()
         {

@@ -517,7 +517,7 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
 
     private class WritingThread extends Thread
     {
-        private boolean isRunning = true;
+        private volatile boolean isRunning = true; // stopped from another thread (P3.2)
 
         public WritingThread()
         {
