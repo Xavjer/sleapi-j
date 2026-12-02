@@ -108,7 +108,7 @@ public abstract sealed class ProviderInstance implements AutoCloseable permits R
         @Override
         public void informOpInvoke(ISLE_Operation op, long seqCount)
         {
-            onInvoke(op);
+            SleServiceInstance.guarded(op, () -> onInvoke(op));
         }
 
         @Override

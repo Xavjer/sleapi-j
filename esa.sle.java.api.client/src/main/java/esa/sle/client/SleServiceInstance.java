@@ -137,13 +137,13 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
         @Override
         public void informOpInvoke(ISLE_Operation op, long seqCount)
         {
-            onInvoke(op);
+            guarded(op, () -> onInvoke(op));
         }
 
         @Override
         public void informOpReturn(ISLE_ConfirmedOperation op, long seqCount)
         {
-            onReturn(op);
+            guarded(op, () -> onReturn(op));
         }
 
         @Override
@@ -440,6 +440,22 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
             this.pending.remove(entry);
             entry.future().completeExceptionally(new SleException(entry.invoked().getOperationType().toString(),
                                                                   how + " (" + detail + ")"));
+        }
+    }
+
+    /**
+     * Runs the handling of what the API delivers. Nothing may escape into the API's receiving
+     * thread: before F32 an exception there left the service instance locked for good.
+     */
+    static void guarded(ISLE_Operation op, Runnable handling)
+    {
+        try
+        {
+            handling.run();
+        }
+        catch (RuntimeException e)
+        {
+            LOG.log(Level.WARNING, "handling " + op.getOperationType() + " failed", e);
         }
     }
 
