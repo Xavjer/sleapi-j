@@ -41,6 +41,7 @@ import ccsds.sle.api.isrv.icltu.ICLTU_Start;
 import ccsds.sle.api.isrv.icltu.ICLTU_ThrowEvent;
 import ccsds.sle.api.isrv.icltu.ICLTU_TransferData;
 import ccsds.sle.api.isrv.icltu.types.CLTU_ParameterName;
+import ccsds.sle.api.isrv.iraf.IRAF_GetParameter;
 import ccsds.sle.api.isrv.iraf.IRAF_SIAdmin;
 import ccsds.sle.api.isrv.iraf.IRAF_Start;
 import ccsds.sle.api.isrv.iraf.IRAF_TransferData;
@@ -48,8 +49,10 @@ import ccsds.sle.api.isrv.iraf.types.RAF_DeliveryMode;
 import ccsds.sle.api.isrv.iraf.types.RAF_FrameQuality;
 import ccsds.sle.api.isrv.iraf.types.RAF_LockStatus;
 import ccsds.sle.api.isrv.iraf.types.RAF_ParFrameQuality;
+import ccsds.sle.api.isrv.iraf.types.RAF_ParameterName;
 import ccsds.sle.api.isrv.iraf.types.RAF_ProductionStatus;
 import ccsds.sle.api.isrv.iraf.types.RAF_RequestedFrameQuality;
+import ccsds.sle.api.isrv.ircf.IRCF_GetParameter;
 import ccsds.sle.api.isrv.ircf.IRCF_SIAdmin;
 import ccsds.sle.api.isrv.ircf.IRCF_Start;
 import ccsds.sle.api.isrv.ircf.IRCF_TransferData;
@@ -57,13 +60,16 @@ import ccsds.sle.api.isrv.ircf.types.RCF_ChannelType;
 import ccsds.sle.api.isrv.ircf.types.RCF_DeliveryMode;
 import ccsds.sle.api.isrv.ircf.types.RCF_Gvcid;
 import ccsds.sle.api.isrv.ircf.types.RCF_LockStatus;
+import ccsds.sle.api.isrv.ircf.types.RCF_ParameterName;
 import ccsds.sle.api.isrv.ircf.types.RCF_ProductionStatus;
+import esa.sle.impl.api.apise.slese.EE_APISE_ParameterVersions;
 import esa.sle.verification.support.CdsTime;
 import esa.sle.verification.support.Enums;
 import esa.sle.verification.support.GoldenFile;
 
 /**
- * Interoperability with an independent implementation, {@code yamcs/jsle} (roadmap P0.6).
+ * Interoperability with an independent implementation, jsle (roadmap P0.6): the fork {@code Xavjer/jsle},
+ * which has the fixes of the jsle defects these tests found (J1 to J7).
  * <p>
  * Both directions for RAF, RCF and CLTU: this library as user against a jsle provider (jsle accepts
  * SLE versions 2 to 4) and a jsle user against this library as provider (versions 2 to 5). Each case
@@ -171,7 +177,20 @@ class JsleInteropTest
             {
                 return;
             }
-            // no GET-PARAMETER: the jsle 1.1.2 RAF provider cannot encode its return (finding J1)
+            for (RAF_ParameterName name : Enums.valid(RAF_ParameterName.class))
+            {
+                if (EE_APISE_ParameterVersions.isDefined(name, version))
+                {
+                    IRAF_GetParameter gp = user.op(IRAF_GetParameter.class, SLE_OpType.sleOT_getParameter);
+                    gp.setRequestedParameter(name);
+                    user.invoke(gp);
+                    t.line("GET-PARAMETER " + name);
+                    if (!records(t, user, 1))
+                    {
+                        return;
+                    }
+                }
+            }
         }
         case "rcf" -> {
             IRCF_Start start = user.op(IRCF_Start.class, SLE_OpType.sleOT_start);
@@ -181,7 +200,20 @@ class JsleInteropTest
             {
                 return;
             }
-            // no GET-PARAMETER: the jsle 1.1.2 RCF provider cannot encode its return (finding J1)
+            for (RCF_ParameterName name : Enums.valid(RCF_ParameterName.class))
+            {
+                if (EE_APISE_ParameterVersions.isDefined(name, version))
+                {
+                    IRCF_GetParameter gp = user.op(IRCF_GetParameter.class, SLE_OpType.sleOT_getParameter);
+                    gp.setRequestedParameter(name);
+                    user.invoke(gp);
+                    t.line("GET-PARAMETER " + name);
+                    if (!records(t, user, 1))
+                    {
+                        return;
+                    }
+                }
+            }
         }
         default -> {
             ICLTU_Start start = user.op(ICLTU_Start.class, SLE_OpType.sleOT_start);
@@ -214,10 +246,12 @@ class JsleInteropTest
             {
                 return;
             }
-            // jsle encodes GET-PARAMETER returns with the version 4 CHOICE only (finding J2)
-            for (CLTU_ParameterName name : version >= 4 ? Enums.valid(CLTU_ParameterName.class)
-                    : List.<CLTU_ParameterName> of())
+            for (CLTU_ParameterName name : Enums.valid(CLTU_ParameterName.class))
             {
+                if (!EE_APISE_ParameterVersions.isDefined(name, version))
+                {
+                    continue;
+                }
                 ICLTU_GetParameter gp = user.op(ICLTU_GetParameter.class, SLE_OpType.sleOT_getParameter);
                 gp.setRequestedParameter(name);
                 user.invoke(gp);
@@ -230,8 +264,16 @@ class JsleInteropTest
         }
         }
 
-        // periodic, not immediately: jsle 1.1.2 sends no return for an immediate report (finding J3);
-        // the first report follows at once, the next one only after the cycle
+        // one report now: the return, then the report
+        ISLE_ScheduleStatusReport immediately = user.op(ISLE_ScheduleStatusReport.class,
+                                                        SLE_OpType.sleOT_scheduleStatusReport);
+        immediately.setReportRequestType(SLE_ReportRequestType.sleRRT_immediately);
+        user.invoke(immediately);
+        if (!records(t, user, 2))
+        {
+            return;
+        }
+        // periodic: the first report follows at once, the next one only after the cycle
         ISLE_ScheduleStatusReport periodic = user.op(ISLE_ScheduleStatusReport.class,
                                                      SLE_OpType.sleOT_scheduleStatusReport);
         periodic.setReportRequestType(SLE_ReportRequestType.sleRRT_periodically);

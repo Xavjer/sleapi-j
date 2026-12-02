@@ -22,8 +22,9 @@ val jacocoAgentRuntime = configurations.create("jacocoAgentRuntime") {
     isCanBeConsumed = false
 }
 
-// Interop counterpart (P0.6): yamcs/jsle, LGPL, test only and never shipped. It contains ASN.1 classes
-// with the same names as the core's, so the peer program runs in its own JVM with this class path.
+// Interop counterpart (P0.6): jsle, LGPL, test only and never shipped; the fork Xavjer/jsle, which has the
+// fixes of the defects these tests found (J1 to J7). It contains ASN.1 classes with the same names as the
+// core's, so the peer program runs in its own JVM with this class path.
 val jslePeer = sourceSets.create("jslePeer")
 
 // The jars of the shipped projects themselves (not their dependencies), as consumers get them
@@ -66,6 +67,8 @@ dependencies {
     osgiRuntime(libs.osgi.function)
 
     "jslePeerImplementation"(libs.jsle)
+    "jslePeerImplementation"(libs.jsle.jasn1)
+    "jslePeerImplementation"(libs.jsle.netty)
     jacocoAgentRuntime(variantOf(libs.jacoco.agent) { classifier("runtime") })
 
     testImplementation(platform(libs.junit.bom))

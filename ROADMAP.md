@@ -186,7 +186,7 @@ Purpose: be able to prove later that nothing changed.
 - [x] **P0.6 Interop test against an independent implementation** (M)
   Test only, not shipped: use `yamcs/jsle` (implements RAF, RCF, FCLTU as user and provider) as counterpart in both directions. Check its licence before adding it.
   *Accept:* RAF, RCF and CLTU interop green in CI.
-  *Done as:* `verification/…/e2e/JsleInteropTest` with `org.yamcs:jsle:1.1.2` (LGPL, declared in its POM; used in tests only, never shipped). jsle ships ASN.1 classes with the same names as this library's, so its side runs in its own JVM (`src/jslePeer`, a scripted jsle provider or user). 21 cases: this library as user against a jsle provider (RAF, RCF, CLTU, versions 2 to 4, the versions jsle accepts) and a jsle user against this library as provider (versions 2 to 5). Each golden transcript under `verification/src/test/resources/golden/interop/` shows both sides. Where jsle itself fails, the test avoids the operation and says so (J1 to J3 below); where this library fails, the transcript records it (F11, F12).
+  *Done as:* `verification/…/e2e/JsleInteropTest` with `org.yamcs:jsle:1.1.2` (LGPL, declared in its POM; used in tests only, never shipped). jsle ships ASN.1 classes with the same names as this library's, so its side runs in its own JVM (`src/jslePeer`, a scripted jsle provider or user). 21 cases: this library as user against a jsle provider (RAF, RCF, CLTU, versions 2 to 4, the versions jsle accepts) and a jsle user against this library as provider (versions 2 to 5). Each golden transcript under `verification/src/test/resources/golden/interop/` shows both sides. Where jsle itself failed, the test avoided the operation (J1 to J7 below); where this library fails, the transcript records it (F11, F12). Since the jsle defects are fixed in the fork `Xavjer/jsle` (1.2.0-xavjer.1, from its GitHub releases), the test runs every operation: GET-PARAMETER of every parameter of the version in all three services, and immediate as well as periodic status reports.
 
 - [x] **P0.7 Coverage report** (S)
   JaCoCo over unit, end-to-end and harness runs; publish as CI artifact.
@@ -406,17 +406,19 @@ Frozen as current behaviour in the golden files. Each fix is its own step (P3.0)
 | F36 | P3.2 | The client provider recorded an accepted CLTU, packet or directive only after its policy returned. A policy that handed it to the station at once, which reported radiation (or production, or the directive executed) right away, got `IllegalStateException: ... is not stored` now and then. | Natural use of `onCltu` failed at random; the soak test hit it within a second. **Fixed:** such a report waits until the return to the invocation went out (`DecisionGate`), so the user also sees the acceptance before the notification; a report from inside the policy itself fails with a message saying to report after it returned. Test: `ClientProviderCltuTest.radiationReportedBeforeThePolicyReturned`. |
 | F37 | P3.2 | The down call wrapper (`EE_DCW_DownCallWrapper`, used by `ESLE_Builder` and the harness) kept its service instances in a `TreeMap` ordered by a generated `hashCode` that included their flushing state and source, both of which change while the instance is in the map. | An instance whose state changed was no longer found: its events reached the application without their service instance, and a released one could stay in the map. Whether it happened depended on identity hash codes; P3.2 changed the order in which threads start, and `control-v2/SPR-1254` then failed on every attempt. **Fixed:** the wrapper instances have identity (no generated `equals`, `hashCode`, `compareTo`), the map keeps them in creation order. Test: `EE_DCW_DownCallWrapperTest`, which fails on the old map. |
 
-## 6b. Defects of the interop counterpart (jsle 1.1.2)
+## 6b. Defects of the interop counterpart (jsle)
 
-Not ours to fix; the interop test works around them and names them. Candidates for a report to `yamcs/jsle` (the owner decides).
+Found with jsle 1.1.2. They are fixed in the fork `Xavjer/jsle` (pull request 2 there, one commit and test per defect), released as `1.2.0-xavjer.1`; the interop test uses the fork and no longer avoids any operation. Whether to offer the fixes to `yamcs/jsle` is the owner's decision.
 
-| ID | Defect | Work-around in `JsleInteropTest` |
+| ID | Defect in jsle 1.1.2 | Fix in the fork |
 |---|---|---|
-| J1 | RAF and RCF provider: the GET-PARAMETER return has no performer credentials; encoding fails with a NullPointerException and no return is sent. | No GET-PARAMETER against jsle RAF and RCF providers. |
-| J2 | CLTU GET-PARAMETER returns are encoded and decoded with the version 4 CHOICE in every version; versions 1 to 3 use a different CHOICE (`bit-lock-required` is [0] there, [1] from version 4). | CLTU GET-PARAMETER with jsle only from version 4. |
-| J3 | Provider: an immediate SCHEDULE-STATUS-REPORT gets no return (the result CHOICE is never set, encoding fails). | Periodic report (60 s) and stop instead. |
-| J4 | RAF user: `getParameter` completes its `CompletableFuture<SleParameter>` with a `RafGetParameter`; callers get a ClassCastException. | The peer reads the result as a plain object. |
-| J5 | CLTU provider, version 4: since F12 the user gets past START; its GET-PARAMETER return for `maximum SLDU length` fails the return check of this library (`EE_CLTU_GetParameter.verifyReturnArguments`, which rejects a length of 0 and a returned parameter other than the requested one), and the user aborts the association (`interop/cltu-v4-jsle-provider.txt`). Which of the two jsle sends is still to be read from its PDU. | The CLTU version 4 interop run ends there; the parameters after it are not exercised against jsle. |
+| J1 | RAF and RCF provider: the GET-PARAMETER return has no performer credentials; encoding fails with a NullPointerException and no return is sent. Most parameters had no value either. | Credentials; every parameter has its value (service configuration through `getParameters()`, the provider's settings, the last START). |
+| J2 | CLTU GET-PARAMETER results are encoded and decoded with one CHOICE in every version; versions 1 to 3 number the alternatives differently (`bit-lock-required` is [0] there, [1] from version 4), version 4 has other CLCW types. RCF versions 2 to 4 have SEQUENCE OF in the permitted GVCID set. | ASN.1 types of the earlier versions, generated; `GetParameterVersions` converts on the provider and the user side. |
+| J3 | Provider: an immediate SCHEDULE-STATUS-REPORT gets no return (the result CHOICE is never set, encoding fails). | Positive return, then the report; cycle limits, 'already stopped', reports end at UNBIND. |
+| J4 | RAF user: `getParameter` completes its `CompletableFuture<SleParameter>` with a `RafGetParameter`; callers get a ClassCastException. | Completes with `SleParameter`. |
+| J5 | CLTU provider: GET-PARAMETER returned 0 for `maximum SLDU length` (and other parameters outside their ranges), which `EE_CLTU_GetParameter.verifyReturnArguments` rejects; the user aborted the association. | `CltuParameters` with valid defaults and setters; live values from the service. |
+| J6 | `Isp1Handler` printed the stack trace of a PDU it could not encode and dropped it, without completing the write: how J1 and J3 stayed unnoticed. | The write fails and the pipeline is told (`exceptionCaught`). |
+| J7 | RAF and RCF provider: negative START returns had no invoke id and no result and were dropped. | Complete returns. |
 
 ## 7. Client API (as built in Phase 4)
 
@@ -530,3 +532,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | F20 | FSP blocking flag encoded as the ASN.1 defines it |
 | 2026-12-02 | P4.1, P4.3 to P4.7 | Client module: user side of RAF, RCF, ROCF, CLTU and FSP; README quick start |
 | 2026-12-02 | F21, F22 | Abort race on a released link; rebinding right after UNBIND no longer hangs; F23 recorded |
+| 2026-12-02 | P0.6 (J1 to J7) | jsle defects fixed in the fork `Xavjer/jsle` 1.2.0-xavjer.1; the interop test uses it and runs every operation |

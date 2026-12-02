@@ -14,6 +14,21 @@ dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     repositories {
         mavenCentral()
+        // The interop counterpart (verification, P0.6): the fork Xavjer/jsle with the fixes of J1 to J7,
+        // from the assets of its GitHub releases, and from nowhere else
+        exclusiveContent {
+            forRepository {
+                ivy {
+                    name = "jsleReleases"
+                    url = uri("https://github.com/Xavjer/jsle/releases/download")
+                    patternLayout {
+                        artifact("v[revision]/[artifact]-[revision](-[classifier]).[ext]")
+                    }
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeModule("org.yamcs", "jsle") }
+        }
     }
 }
 

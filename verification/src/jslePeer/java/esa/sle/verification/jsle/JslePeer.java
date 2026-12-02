@@ -193,10 +193,19 @@ public final class JslePeer
         {
         case "raf" -> new RafServiceProvider(new Frames());
         case "rcf" -> new RcfServiceProvider(new Frames());
-        case "cltu" -> new CltuServiceProvider(new Uplink());
+        case "cltu" -> cltuProvider();
         default -> throw new IllegalArgumentException(this.service);
         };
         return r;
+    }
+
+    /** With the CLCW parameters configured: versions 2 to 4 have no 'not configured' for them. */
+    private static CltuServiceProvider cltuProvider()
+    {
+        CltuServiceProvider csp = new CltuServiceProvider(new Uplink());
+        csp.getParameters().setClcwGlobalVcId(new GVCID(0, 100, 1));
+        csp.getParameters().setClcwPhysicalChannel("S-band 1");
+        return csp;
     }
 
     /** Sends {@link #FRAMES} frames once a START has been accepted. */
@@ -343,6 +352,7 @@ public final class JslePeer
                 {
                     parameter(p, raf.getParameter(p.id()));
                 }
+                step("SCHEDULE-STATUS-REPORT immediately", raf.requestStatusReport());
                 step("SCHEDULE-STATUS-REPORT", raf.schedulePeriodicStatusReport(10));
             }
             case "rcf" -> {
@@ -353,6 +363,7 @@ public final class JslePeer
                 {
                     parameter(p, rcf.getParameter(p.id()));
                 }
+                step("SCHEDULE-STATUS-REPORT immediately", rcf.requestStatusReport());
                 step("SCHEDULE-STATUS-REPORT", rcf.schedulePeriodicStatusReport(10));
             }
             default -> {
@@ -367,11 +378,11 @@ public final class JslePeer
                     monitor.awaitCltus();
                 }
                 step("THROW-EVENT", cltu.throwEvent(7, new byte[] { 1, 2, 3 }));
-                // jsle decodes GET-PARAMETER returns with the version 4 CHOICE only (finding J2)
-                for (ParameterName p : this.version >= 4 ? CLTU_PARAMETERS : List.<ParameterName> of())
+                for (ParameterName p : CLTU_PARAMETERS)
                 {
                     parameter(p, cltu.getParameter(p));
                 }
+                step("SCHEDULE-STATUS-REPORT immediately", cltu.requestStatusReport());
                 step("SCHEDULE-STATUS-REPORT", cltu.schedulePeriodicStatusReport(10));
             }
             }
@@ -404,15 +415,10 @@ public final class JslePeer
         await(result.whenComplete((r, e) -> out(e == null ? name + " positive" : name + " failed: " + cause(e))));
     }
 
-    /**
-     * The future is declared as {@code SleParameter}, but jsle 1.1.2 completes it with the ASN.1 type
-     * ({@code RafGetParameter}) for RAF; it is read as a plain object.
-     */
-    private static void parameter(ParameterName name, CompletableFuture<?> result) throws Exception
+    private static void parameter(ParameterName name, CompletableFuture<SleParameter> result) throws Exception
     {
         await(result.whenComplete((p, e) -> out("GET-PARAMETER " + name + (e != null ? " failed: " + cause(e)
-                : " = " + (p instanceof SleParameter sp ? sp.getParameterName() + " " + value(sp.getParameterValue())
-                        : value(p))))));
+                : " = " + p.getParameterName() + " " + value(p.getParameterValue())))));
     }
 
     private static void await(CompletableFuture<?> printed) throws Exception

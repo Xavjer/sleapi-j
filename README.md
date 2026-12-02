@@ -166,7 +166,7 @@ void archivesFrames() throws Exception
 | `esa.sle.java.api.si.config` | Service instance descriptors and their file parser |
 | `esa.sle.java.api.osgi` | Optional OSGi integration: library instance and service loader as DS components, service instance repository |
 | `esa.sle.java.api.core.test.harness` | ESA's test harness `THApiexe` and the control procedures in `procedures/` |
-| `verification` | Tests of the jars above (golden PDUs, end to end sessions, interop with yamcs/jsle, harness procedures, OSGi resolution); not shipped |
+| `verification` | Tests of the jars above (golden PDUs, end to end sessions, interop with jsle (the fork Xavjer/jsle), harness procedures, OSGi resolution); not shipped |
 
 All other jars are OSGi bundles. Documents of the original release (reference manual, release notes, test
 specification) are in `docs/` next to the migration guide and the architecture overview, licences of the

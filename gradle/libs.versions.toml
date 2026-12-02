@@ -11,7 +11,11 @@ equinox = "3.24.100"
 felix-scr = "2.2.18"
 osgi-promise = "1.3.0"
 osgi-function = "1.2.0"
-jsle = "1.1.2"
+# the fork Xavjer/jsle, published as GitHub releases (settings.gradle.kts); its dependencies are
+# declared here because those releases carry no metadata Gradle reads
+jsle = "1.2.0-xavjer.1"
+jsle-jasn1 = "1.11.2"
+jsle-netty = "4.1.130.Final"
 jacoco = "0.8.15"
 errorprone = "2.52.0"
 errorprone-gradle = "5.1.1"
@@ -38,4 +42,6 @@ osgi-function = { module = "org.osgi:org.osgi.util.function", version.ref = "osg
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-api = { module = "org.junit.jupiter:junit-jupiter-api" }
 jsle = { module = "org.yamcs:jsle", version.ref = "jsle" }
+jsle-jasn1 = { module = "com.beanit:jasn1", version.ref = "jsle-jasn1" }
+jsle-netty = { module = "io.netty:netty-handler", version.ref = "jsle-netty" }
 jacoco-agent = { module = "org.jacoco:org.jacoco.agent", version.ref = "jacoco" }
