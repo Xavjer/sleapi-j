@@ -4,6 +4,9 @@ This repository is a fork of ESA's [SLE API for Java](https://github.com/esa/sle
 It is not endorsed by ESA. [ROADMAP.md](ROADMAP.md) lists what changes here and why: a Gradle build,
 Java 25, and a simpler way to use the library.
 
+Coming from 5.1.x: [docs/MIGRATION.md](docs/MIGRATION.md) lists what changes for existing code and how
+the CCSDS API maps to the simplified one. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows the layers.
+
 The SLE API package supports the following SLE transfer services:
 - the Return All Frames (RAF) service specified in [CCSDS 911.1];
 - the Return Channel Frames (RCF) service specified in [CCSDS 911.2];
@@ -134,7 +137,8 @@ void archivesFrames() throws Exception
 | `verification` | Tests of the jars above (golden PDUs, end to end sessions, interop with yamcs/jsle, harness procedures, OSGi resolution); not shipped |
 
 All other jars are OSGi bundles. Documents of the original release (reference manual, release notes, test
-specification) are in `docs/`, licences of the dependencies in `licenses/`.
+specification) are in `docs/` next to the migration guide and the architecture overview, licences of the
+dependencies in `licenses/`.
 
 ### Build
 
