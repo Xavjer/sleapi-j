@@ -1,0 +1,21 @@
+# Dependency updates (P1.4). Gradle updates also need new checksums in
+# gradle/verification-metadata.xml: run the workflow 'verification-metadata' on the Dependabot branch.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      gradle-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/gradle
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

@@ -84,8 +84,8 @@ tasks.test {
     systemProperty("harness.folders", providers.gradleProperty("harness.folders").getOrElse(""))
     systemProperty("harness.procedures", procedures.asFile.absolutePath)
     systemProperty("harness.workDir", layout.buildDirectory.dir("harness-runs").get().asFile.absolutePath)
-    val bundles = shippedBundles
-    val frameworkBundles = osgiRuntime
+    val bundles = files(shippedBundles)
+    val frameworkBundles = files(osgiRuntime)
     inputs.files(bundles).withPropertyName("osgiBundles")
     inputs.files(frameworkBundles).withPropertyName("osgiRuntime")
     jvmArgumentProviders.add(CommandLineArgumentProvider {
@@ -97,7 +97,7 @@ tasks.test {
     // The agent slows the harness processes down enough to change the outcome of timing dependent
     // procedures, so harness coverage is opt-in (-Pcoverage.harness=true) and never used for goldens.
     if (providers.gradleProperty("coverage.harness").getOrElse("false") == "true") {
-        val agent = jacocoAgentRuntime
+        val agent = files(jacocoAgentRuntime)
         val harnessExec = layout.buildDirectory.dir("jacoco/harness")
         inputs.files(agent).withPropertyName("jacocoAgent")
         jvmArgumentProviders.add(CommandLineArgumentProvider {
@@ -115,8 +115,9 @@ tasks.test {
 tasks.register<JacocoReport>("coverageReport") {
     description = "Coverage of the core by the verification tests"
     executionData(fileTree(layout.buildDirectory.dir("jacoco")).include("**/*.exec"))
-    classDirectories.setFrom(coreJar.elements.map { jars ->
-        jars.map { jar -> zipTree(jar.asFile).matching { include("esa/sle/**", "ccsds/sle/api/**") } }
+    dependsOn(coreJar)
+    classDirectories.setFrom(zipTree(coreJar.elements.map { it.single().asFile }).matching {
+        include("esa/sle/**", "ccsds/sle/api/**")
     })
     sourceDirectories.setFrom(rootProject.layout.projectDirectory.dir("esa.sle.java.api.core/src/main/java"))
     reports {
@@ -130,6 +131,7 @@ tasks.register<JacocoReport>("coverageReport") {
 // Only external modules: project dependencies are built, not downloaded.
 tasks.register("resolveDependencies") {
     description = "Downloads every external dependency of this project into the Gradle cache"
+    notCompatibleWithConfigurationCache("resolves every configuration of the project on purpose")
     val resolvable = configurations.matching { it.isCanBeResolved }
     doLast {
         resolvable.forEach { configuration ->

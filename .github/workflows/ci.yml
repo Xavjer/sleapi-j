@@ -80,6 +80,16 @@ jobs:
       - name: Build, unit tests and verification tests
         run: ./gradlew build --offline --stacktrace
 
+      # P1.4: CycloneDX SBOM of each module's runtime classpath
+      - name: SBOM
+        run: ./gradlew cyclonedxDirectBom --offline --stacktrace
+
+      - name: Upload SBOMs
+        uses: actions/upload-artifact@v6
+        with:
+          name: sbom
+          path: '*/build/reports/cyclonedx-direct/'
+
       # P1.2: the ASN.1 compiler and ANTLR are build tools, not runtime dependencies
       - name: Check the runtime classpath
         run: |
@@ -136,6 +146,13 @@ jobs:
           path: verification/build/jacoco/
           retention-days: 3
           if-no-files-found: ignore
+
+      # P1.4: a second clean build produces the same jars, byte for byte (last: clean removes reports)
+      - name: Reproducible jars
+        run: |
+          sha256sum */build/libs/*.jar | tee "$RUNNER_TEMP/jars.sha256"
+          ./gradlew clean assemble --offline --no-build-cache --stacktrace
+          sha256sum -c "$RUNNER_TEMP/jars.sha256"
 
   harness:
     name: Harness ${{ matrix.folder }}

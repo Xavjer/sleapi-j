@@ -1,5 +1,8 @@
 package esa.sle.build;
 
+import java.util.List;
+
+import org.cyclonedx.gradle.CyclonedxDirectTask;
 import org.gradle.api.Plugin;
 import org.gradle.api.Project;
 import org.gradle.api.artifacts.Configuration;
@@ -19,7 +22,8 @@ import org.gradle.jvm.toolchain.JavaLanguageVersion;
  * {@code sle.java-library}: a Java library of this repository.
  * <p>
  * Phase 1 keeps the bytecode level of 5.1.8: compiled by a JDK 21 toolchain with {@code --release 8}
- * (P1.1); Java 25 follows in P2.1. Archives are reproducible; tests run on the JUnit platform.
+ * (P1.1); Java 25 follows in P2.1. Archives are reproducible; tests run on the JUnit platform; a
+ * CycloneDX SBOM lists the runtime dependencies.
  */
 public final class JavaLibraryConventionPlugin implements Plugin<Project>
 {
@@ -31,6 +35,10 @@ public final class JavaLibraryConventionPlugin implements Plugin<Project>
     public void apply(Project project)
     {
         project.getPluginManager().apply(JavaLibraryPlugin.class);
+        // SBOM (P1.4) of what a consumer gets: the runtime classpath; build/reports/cyclonedx-direct/
+        project.getPluginManager().apply("org.cyclonedx.bom");
+        project.getTasks().named("cyclonedxDirectBom", CyclonedxDirectTask.class, sbom -> sbom.getIncludeConfigs()
+                .set(List.of(JavaPlugin.RUNTIME_CLASSPATH_CONFIGURATION_NAME)));
 
         JavaPluginExtension java = project.getExtensions().getByType(JavaPluginExtension.class);
         java.getToolchain().getLanguageVersion().set(JavaLanguageVersion.of(TOOLCHAIN));
@@ -67,6 +75,7 @@ public final class JavaLibraryConventionPlugin implements Plugin<Project>
         var resolvable = project.getConfigurations().matching(Configuration::isCanBeResolved);
         project.getTasks().register("resolveDependencies", task -> {
             task.setDescription("Downloads every external dependency of this project into the Gradle cache");
+            task.notCompatibleWithConfigurationCache("resolves every configuration of the project on purpose");
             task.doLast(t -> resolvable.forEach(c -> c.getIncoming()
                     .artifactView(view -> view.componentFilter(id -> id instanceof ModuleComponentIdentifier))
                     .getFiles()
