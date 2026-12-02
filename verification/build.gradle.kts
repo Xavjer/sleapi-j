@@ -115,7 +115,8 @@ tasks.test {
         })
     }
     testLogging {
-        events("failed", "skipped")
+        // 'started' shows which test a hanging run is in
+        events("started", "failed", "skipped")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }
