@@ -66,14 +66,13 @@ public class WatchDirectory implements Runnable
             Path prev = this.keys.get(key);
             if (prev == null)
             {
-                LOG.log(Level.DEBUG, "register: ", dir);
+                LOG.log(Level.DEBUG, () -> "register: " + dir);
             }
             else
             {
                 if (!dir.equals(prev))
                 {
-                    Path[] param = { prev, dir };
-                    LOG.log(Level.DEBUG, "update: ", param);
+                    LOG.log(Level.DEBUG, () -> "update: " + prev + " -> " + dir);
                 }
             }
         }
