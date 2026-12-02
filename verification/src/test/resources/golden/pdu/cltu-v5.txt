@@ -1222,7 +1222,7 @@
       CLCW Physical Channel       : Not configured
       Minimum Delay Time          : 0
 << GET-PARAMETER bit lock required (provider return)
-   pdu: a70f800002011ea008a106020103020101
+   pdu: a70f800002011ea008a106020103020100
    user decoded (invoke=false):
       
       Operation              : FCLTU - GET-PARAMETER
@@ -1942,7 +1942,7 @@
       CLCW Physical Channel       : Not configured
       Minimum Delay Time          : 0
 << GET-PARAMETER rf available required (provider return)
-   pdu: a70f8000020128a008b10602011f020100
+   pdu: a70f8000020128a008b10602011f020101
    user decoded (invoke=false):
       
       Operation              : FCLTU - GET-PARAMETER

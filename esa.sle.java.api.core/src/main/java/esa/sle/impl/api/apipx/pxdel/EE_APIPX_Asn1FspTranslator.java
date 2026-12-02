@@ -3440,12 +3440,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parDirInv.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parDirInv.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parDirInv.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parDirInv.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -3465,12 +3465,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parDirInv.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parDirInv.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parDirInv.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parDirInv.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -3490,12 +3490,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parBitLockReq.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parBitLockReq.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parBitLockReq.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parBitLockReq.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -3515,12 +3515,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parRfAvailReq.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parRfAvailReq.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parRfAvailReq.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parRfAvailReq.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -3787,12 +3787,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parSegmHeader.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parSegmHeader.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parSegmHeader.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parSegmHeader.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -3970,12 +3970,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-            	teo.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+            	teo.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-            	teo.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+            	teo.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -4092,12 +4092,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parDirInv.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parDirInv.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parDirInv.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parDirInv.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -4117,12 +4117,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parDirInv.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parDirInv.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parDirInv.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parDirInv.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -4142,12 +4142,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parBitLockReq.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parBitLockReq.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parBitLockReq.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parBitLockReq.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -4167,12 +4167,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parRfAvailReq.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parRfAvailReq.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parRfAvailReq.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parRfAvailReq.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -4439,12 +4439,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parSegmHeader.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parSegmHeader.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parSegmHeader.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parSegmHeader.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -4623,23 +4623,19 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (eeaO.getParDirectiveInvoc() != null)
         {
-            pGetParameterOperation.setDirectiveInvocationEnabled(SLE_YesNo
-                    .getYesNoByCode(eeaO.getParDirectiveInvoc().getParameterValue().value.intValue()));
+            pGetParameterOperation.setDirectiveInvocationEnabled(EE_APIPX_Asn1YesNo.decode(eeaO.getParDirectiveInvoc().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParDirInvocOnl() != null)
         {
-            pGetParameterOperation.setDirectiveInvocationOnline(SLE_YesNo
-                    .getYesNoByCode( eeaO.getParDirInvocOnl().getParameterValue().value.intValue()));
+            pGetParameterOperation.setDirectiveInvocationOnline(EE_APIPX_Asn1YesNo.decode( eeaO.getParDirInvocOnl().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParBitLockRequired() != null)
         {
-            pGetParameterOperation.setBitLockRequired(SLE_YesNo
-                    .getYesNoByCode(eeaO.getParBitLockRequired().getParameterValue().value.intValue()));
+            pGetParameterOperation.setBitLockRequired(EE_APIPX_Asn1YesNo.decode(eeaO.getParBitLockRequired().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParRfAvailableRequired() != null)
         {
-            pGetParameterOperation.setRfAvailableRequired(SLE_YesNo
-                    .getYesNoByCode(eeaO.getParRfAvailableRequired().getParameterValue().value.intValue()));
+            pGetParameterOperation.setRfAvailableRequired(EE_APIPX_Asn1YesNo.decode(eeaO.getParRfAvailableRequired().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParExpectDirectiveId() != null)
         {
@@ -4751,8 +4747,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (eeaO.getParSegmHeader() != null)
         {
-            pGetParameterOperation.setSegmentHeaderPresent(SLE_YesNo
-                    .getYesNoByCode(eeaO.getParSegmHeader().getParameterValue().value.intValue()));
+            pGetParameterOperation.setSegmentHeaderPresent(EE_APIPX_Asn1YesNo.decode(eeaO.getParSegmHeader().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParTimeoutType() != null)
         {
@@ -4846,7 +4841,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (eeaO.getParThrowEventOperation() != null)
         {
-        	pGetParameterOperation.setThrowEventOperation(SLE_YesNo.getYesNoByCode(
+        	pGetParameterOperation.setThrowEventOperation(EE_APIPX_Asn1YesNo.decode(
         			eeaO.getParThrowEventOperation().getParameterValue().intValue()));
         }
     }
@@ -4898,23 +4893,19 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (eeaO.getParDirectiveInvoc() != null)
         {
-            pGetParameterOperation.setDirectiveInvocationEnabled(SLE_YesNo
-                    .getYesNoByCode(eeaO.getParDirectiveInvoc().getParameterValue().value.intValue()));
+            pGetParameterOperation.setDirectiveInvocationEnabled(EE_APIPX_Asn1YesNo.decode(eeaO.getParDirectiveInvoc().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParDirInvocOnl() != null)
         {
-            pGetParameterOperation.setDirectiveInvocationOnline(SLE_YesNo
-                    .getYesNoByCode( eeaO.getParDirInvocOnl().getParameterValue().value.intValue()));
+            pGetParameterOperation.setDirectiveInvocationOnline(EE_APIPX_Asn1YesNo.decode( eeaO.getParDirInvocOnl().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParBitLockRequired() != null)
         {
-            pGetParameterOperation.setBitLockRequired(SLE_YesNo
-                    .getYesNoByCode(eeaO.getParBitLockRequired().getParameterValue().value.intValue()));
+            pGetParameterOperation.setBitLockRequired(EE_APIPX_Asn1YesNo.decode(eeaO.getParBitLockRequired().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParRfAvailableRequired() != null)
         {
-            pGetParameterOperation.setRfAvailableRequired(SLE_YesNo
-                    .getYesNoByCode(eeaO.getParRfAvailableRequired().getParameterValue().value.intValue()));
+            pGetParameterOperation.setRfAvailableRequired(EE_APIPX_Asn1YesNo.decode(eeaO.getParRfAvailableRequired().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParExpectDirectiveId() != null)
         {
@@ -5026,8 +5017,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (eeaO.getParSegmHeader() != null)
         {
-            pGetParameterOperation.setSegmentHeaderPresent(SLE_YesNo
-                    .getYesNoByCode(eeaO.getParSegmHeader().getParameterValue().value.intValue()));
+            pGetParameterOperation.setSegmentHeaderPresent(EE_APIPX_Asn1YesNo.decode(eeaO.getParSegmHeader().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParTimeoutType() != null)
         {
@@ -5343,12 +5333,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parDirInv.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parDirInv.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parDirInv.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parDirInv.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -5368,12 +5358,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parDirInv.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parDirInv.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parDirInv.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parDirInv.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -5647,12 +5637,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             case sleYN_Yes:
             {
-                parSegmHeader.setParameterValue(new BerInteger(SLE_YesNo.sleYN_Yes.getCode()));
+                parSegmHeader.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.YES));
                 break;
             }
             case sleYN_No:
             {
-                parSegmHeader.setParameterValue(new BerInteger(SLE_YesNo.sleYN_No.getCode()));
+                parSegmHeader.setParameterValue(new BerInteger(EE_APIPX_Asn1YesNo.NO));
                 break;
             }
             default:
@@ -5824,13 +5814,11 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (eeaO.getParDirectiveInvoc() != null)
         {
-            pGetParameterOperation.setDirectiveInvocationEnabled(SLE_YesNo
-                    .getYesNoByCode(eeaO.getParDirectiveInvoc().getParameterValue().value.intValue()));
+            pGetParameterOperation.setDirectiveInvocationEnabled(EE_APIPX_Asn1YesNo.decode(eeaO.getParDirectiveInvoc().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParDirInvocOnl() != null)
         {
-            pGetParameterOperation.setDirectiveInvocationOnline(SLE_YesNo
-                    .getYesNoByCode(eeaO.getParDirInvocOnl().getParameterValue().value.intValue()));
+            pGetParameterOperation.setDirectiveInvocationOnline(EE_APIPX_Asn1YesNo.decode(eeaO.getParDirInvocOnl().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParExpectDirectiveId() != null)
         {
@@ -5949,8 +5937,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (eeaO.getParSegmHeader() != null)
         {
-            pGetParameterOperation.setSegmentHeaderPresent(SLE_YesNo
-                    .getYesNoByCode(eeaO.getParSegmHeader().getParameterValue().value.intValue()));
+            pGetParameterOperation.setSegmentHeaderPresent(EE_APIPX_Asn1YesNo.decode(eeaO.getParSegmHeader().getParameterValue().value.intValue()));
         }
         else if (eeaO.getParTimeoutType() != null)
         {

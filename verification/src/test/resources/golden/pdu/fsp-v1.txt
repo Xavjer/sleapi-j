@@ -3346,7 +3346,7 @@
       Seq ctrl frame rep         : 0
       Throw event operation      : no
 << GET-PARAMETER directive invocation enabled (provider return)
-   pdu: a70f800002013fa008a406020107020101
+   pdu: a70f800002013fa008a406020107020100
    user decoded (invoke=false):
       
       Operation              : FSP - GET-PARAMETER
@@ -4806,7 +4806,7 @@
       Seq ctrl frame rep         : 0
       Throw event operation      : no
 << GET-PARAMETER segment header (provider return)
-   pdu: a70f800002014da008b306020120020101
+   pdu: a70f800002014da008b306020120020100
    user decoded (invoke=false):
       
       Operation              : FSP - GET-PARAMETER
@@ -5778,7 +5778,7 @@
       Seq ctrl frame rep         : 0
       Throw event operation      : no
 << GET-PARAMETER directive invocation online (provider return)
-   pdu: a70f8000020156a008a50602016c020101
+   pdu: a70f8000020156a008a50602016c020100
    user decoded (invoke=false):
       
       Operation              : FSP - GET-PARAMETER
