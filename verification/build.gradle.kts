@@ -18,11 +18,13 @@ java {
 jacoco {
     toolVersion = libs.versions.jacoco.get()
 }
-val jacocoAgentRuntime: Configuration by configurations.creating
+val jacocoAgentRuntime = configurations.create("jacocoAgentRuntime") {
+    isCanBeConsumed = false
+}
 
 // Interop counterpart (P0.6): yamcs/jsle, LGPL, test only and never shipped. It contains ASN.1 classes
 // with the same names as the core's, so the peer program runs in its own JVM with this class path.
-val jslePeer: SourceSet by sourceSets.creating
+val jslePeer = sourceSets.create("jslePeer")
 
 // The jars of the shipped projects themselves (not their dependencies), as consumers get them
 fun shippedJars(name: String, vararg projects: String): Configuration = configurations.create(name) {
@@ -43,7 +45,8 @@ val shippedBundles = shippedJars(
 val coreJar = shippedJars("coreJar", ":esa.sle.java.api.core")
 
 // OSGi framework side for OsgiBundlesTest (P1.3)
-val osgiRuntime: Configuration by configurations.creating {
+val osgiRuntime = configurations.create("osgiRuntime") {
+    isCanBeConsumed = false
     isTransitive = false
 }
 
