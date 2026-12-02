@@ -178,7 +178,7 @@ class ClientFspTest
                 mux.setInvokeDirectiveDiagnostic(FSP_InvokeDirectiveDiagnostic.fspID_directiveInvocationNotAllowed);
                 mux.setExpectedDirectiveId(1);
                 provider.respond(mux);
-                CompletionException rejected = assertThrows(CompletionException.class, second::join);
+                CompletionException rejected = assertThrows(CompletionException.class, () -> second.orTimeout(10, TimeUnit.SECONDS).join());
                 assertEquals(FSP_InvokeDirectiveDiagnostic.fspID_directiveInvocationNotAllowed.toString(),
                              assertInstanceOf(SleException.class, rejected.getCause()).diagnostic());
 

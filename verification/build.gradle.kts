@@ -115,8 +115,9 @@ tasks.test {
         })
     }
     testLogging {
-        // 'started' shows which test a hanging run is in
-        events("started", "failed", "skipped")
+        // 'started' shows which test a hanging run is in; standard output carries the thread dump
+        // JUnit writes when a test times out
+        events("started", "failed", "skipped", "standard_out")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }

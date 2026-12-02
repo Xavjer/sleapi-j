@@ -64,7 +64,7 @@ class ClientProviderFspTest
 
     private static String rejection(Supplier<CompletableFuture<?>> call)
     {
-        CompletionException e = assertThrows(CompletionException.class, () -> call.get().join());
+        CompletionException e = assertThrows(CompletionException.class, () -> call.get().orTimeout(10, TimeUnit.SECONDS).join());
         return assertInstanceOf(SleException.class, e.getCause()).diagnostic();
     }
 

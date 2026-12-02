@@ -250,14 +250,14 @@ class ClientReturnTest
                 IRAF_Start start = provider.events.expectInvoke(IRAF_Start.class, SLE_OpType.sleOT_start);
                 start.setStartDiagnostic(RAF_StartDiagnostic.rafSD_invalidStopTime);
                 provider.respond(start);
-                CompletionException e = assertThrows(CompletionException.class, started::join);
+                CompletionException e = assertThrows(CompletionException.class, () -> started.orTimeout(10, TimeUnit.SECONDS).join());
                 SleException rejected = assertInstanceOf(SleException.class, e.getCause());
                 assertEquals(SLE_OpType.sleOT_start.toString(), rejected.operation());
                 assertEquals(RAF_StartDiagnostic.rafSD_invalidStopTime.toString(), rejected.diagnostic());
 
                 // minimum reporting cycle is a version 5 parameter (F3)
                 CompletionException unknown = assertThrows(CompletionException.class,
-                        () -> raf.getParameter(RafParameter.MINIMUM_REPORTING_CYCLE).join());
+                        () -> raf.getParameter(RafParameter.MINIMUM_REPORTING_CYCLE).orTimeout(10, TimeUnit.SECONDS).join());
                 assertInstanceOf(SleException.class, unknown.getCause());
             }
         }
@@ -277,7 +277,7 @@ class ClientReturnTest
                 ISLE_Bind bind = provider.events.expectInvoke(ISLE_Bind.class, SLE_OpType.sleOT_bind);
                 bind.setBindDiagnostic(SLE_BindDiagnostic.sleBD_outOfService);
                 provider.respond(bind);
-                CompletionException e = assertThrows(CompletionException.class, first::join);
+                CompletionException e = assertThrows(CompletionException.class, () -> first.orTimeout(10, TimeUnit.SECONDS).join());
                 assertEquals(SLE_BindDiagnostic.sleBD_outOfService.toString(),
                              assertInstanceOf(SleException.class, e.getCause()).diagnostic());
 
