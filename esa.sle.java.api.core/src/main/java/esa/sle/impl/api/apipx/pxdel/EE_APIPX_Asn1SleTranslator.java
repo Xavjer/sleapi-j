@@ -151,7 +151,8 @@ public class EE_APIPX_Asn1SleTranslator extends EE_APIPX_Asn1BindTranslator
             {
                 // negative result
             	Result res = new Result();
-            	res.setNegativeResult(new Diagnostics(pStopOperation.getResult().getCode()));
+            	// F2: the diagnostic, not the result code (negative = 1)
+            	res.setNegativeResult(new Diagnostics(pStopOperation.getDiagnostics().getCode()));
                 eea_stop_o.setResult(res);
             }
         }
@@ -522,6 +523,8 @@ public class EE_APIPX_Asn1SleTranslator extends EE_APIPX_Asn1BindTranslator
                     repCommon.setCommon(new Diagnostics(pSSROperation.getDiagnostics().getCode()));
                     negResult.setNegativeResult(repCommon);
                 }
+                // F1: the negative result was built but never set, so encoding failed
+                eea_scheduleSR_o.setResult(negResult);
             }
         }
     }

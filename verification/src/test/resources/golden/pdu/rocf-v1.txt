@@ -2013,7 +2013,21 @@
       Reporting Cycle        : 20 seconds
       SSR Diagnostic         : invalid
 << SCHEDULE-STATUS-REPORT rejected not supported in this delivery mode (provider return)
-   encode failed: NullPointerException
+   pdu: a50a8000020128a103810100
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 40
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : not supported in this delivery mode
 >> SCHEDULE-STATUS-REPORT rejected already stopped (user invoke)
    pdu: a4088000020129810114
    provider decoded (invoke=true):
@@ -2031,7 +2045,21 @@
       Reporting Cycle        : 20 seconds
       SSR Diagnostic         : invalid
 << SCHEDULE-STATUS-REPORT rejected already stopped (provider return)
-   encode failed: NullPointerException
+   pdu: a50a8000020129a103810101
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 41
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : already stopped
 >> SCHEDULE-STATUS-REPORT rejected invalid reporting cycle (user invoke)
    pdu: a408800002012a810114
    provider decoded (invoke=true):
@@ -2049,7 +2077,21 @@
       Reporting Cycle        : 20 seconds
       SSR Diagnostic         : invalid
 << SCHEDULE-STATUS-REPORT rejected invalid reporting cycle (provider return)
-   encode failed: NullPointerException
+   pdu: a50a800002012aa103810102
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 42
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid reporting cycle
 >> SCHEDULE-STATUS-REPORT rejected duplicate invoke id (user invoke)
    pdu: a407800002012b8000
    provider decoded (invoke=true):
@@ -2067,7 +2109,21 @@
       Reporting Cycle        : 0 seconds
       SSR Diagnostic         : invalid
 << SCHEDULE-STATUS-REPORT rejected duplicate invoke id (provider return)
-   encode failed: NullPointerException
+   pdu: a50a800002012ba103800164
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 43
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
 >> SCHEDULE-STATUS-REPORT rejected other reason (user invoke)
    pdu: a407800002012c8000
    provider decoded (invoke=true):
@@ -2085,7 +2141,21 @@
       Reporting Cycle        : 0 seconds
       SSR Diagnostic         : invalid
 << SCHEDULE-STATUS-REPORT rejected other reason (provider return)
-   encode failed: NullPointerException
+   pdu: a50a800002012ca10380017f
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - SCHEDULE-STATUS-REPORT
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 44
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
 
 == STOP
 >> STOP (user invoke)
@@ -2128,9 +2198,18 @@
       Invocation Identifier  : 46
       Performer Credentials  :
 << STOP rejected duplicate invoke id (provider return)
-   pdu: a308800002012e810101
+   pdu: a308800002012e810164
    user decoded (invoke=false):
-   user decode failed: NullPointerException
+      
+      Operation              : RCOCF - STOP
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 46
+      Performer Credentials  :
 >> STOP rejected other reason (user invoke)
    pdu: a205800002012f
    provider decoded (invoke=true):
@@ -2145,9 +2224,18 @@
       Invocation Identifier  : 47
       Performer Credentials  :
 << STOP rejected other reason (provider return)
-   pdu: a308800002012f810101
+   pdu: a308800002012f81017f
    user decoded (invoke=false):
-   user decode failed: NullPointerException
+      
+      Operation              : RCOCF - STOP
+      Version                : 1
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 47
+      Performer Credentials  :
 
 == UNBIND
 >> UNBIND end (user invoke)
