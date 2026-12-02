@@ -214,7 +214,7 @@ public class EE_Time implements Comparable<EE_Time>
     @Override
     public int compareTo(EE_Time o)
     {
-        return compareTo(this, o);
+        return compare(this, o);
     }
 
     /**
@@ -226,9 +226,9 @@ public class EE_Time implements Comparable<EE_Time>
      * @param t2
      * @return
      */
-    private int compareTo(EE_Time t1, EE_Time t2)
+    private static int compare(EE_Time t1, EE_Time t2)
     {
-        return this.duration.compareTo(t2.duration);
+        return t1.duration.compareTo(t2.duration);
     }
 
     /**
