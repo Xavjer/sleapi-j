@@ -333,9 +333,10 @@ Selection :
 ####   SLE EE_APIPX_AssocPxy.WritingThread
 ####   SLE EE_APIPX_ChannelPxy.WritingThread
 ####   SLE EE_APIPX_Link Thread (IPC read / socket write)
+####   SLE EE_APIPX_Listener.ConnManagerThread
+####   SLE EE_APIPX_LocalWaitingCnx.ConnAcceptingThread
 ####   SLE EE_APIPX_TCPCommMng.ReceivingThread
 ####   SLE EE_APIPX_TCPCommMng.SendingThread
-####   Thread-N
 
 ## user
 SLE API Test Harness, trace high
