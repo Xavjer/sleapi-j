@@ -33,7 +33,8 @@ public final class OsgiBundlePlugin implements Plugin<Project>
         Provider<String> instructions = project.provider(() -> {
             List<String> lines = new ArrayList<>();
             lines.add("Bundle-Name: " + bundle.getName().get());
-            lines.add("Bundle-RequiredExecutionEnvironment: JavaSE-1.8,JavaSE-11");
+            // no Bundle-RequiredExecutionEnvironment (deprecated): bnd derives the osgi.ee requirement
+            // (JavaSE 25) from the class files
             if (!bundle.getExports().get().isEmpty())
             {
                 lines.add("-exportcontents: " + bundle.getExports()
@@ -59,7 +60,7 @@ public final class OsgiBundlePlugin implements Plugin<Project>
             lines.add("-noextraheaders: true");
             lines.add("-reproducible: true");
             lines.add("-removeheaders: Private-Package");
-            // frameworks before OSGi R7 (5.1.8 named Equinox 3.10) do not resolve imports of java.*
+            // java.* comes from the boot class path; importing it is allowed since OSGi R7 but adds nothing
             lines.add("-noimportjava: true");
             return String.join("\n", lines);
         });

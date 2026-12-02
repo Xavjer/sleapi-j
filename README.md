@@ -26,9 +26,9 @@ specification) are in `docs/`, licences of the dependencies in `licenses/`.
 
 ### Build
 
-Requires a JDK 17 or newer to run Gradle. The library is compiled with JDK 21 (bytecode for Java 8 until
-the switch to Java 25, roadmap P2.1) and the verification tests run on JDK 25; Gradle uses installed
-JDKs and downloads missing ones.
+Requires Java 25: the library is compiled for it and Gradle itself runs on it
+(`gradle/gradle-daemon-jvm.properties`). Gradle finds installed JDKs and downloads a missing one for
+the compilation.
 
     ./gradlew build
 
