@@ -36,7 +36,7 @@ fun shippedJars(name: String, vararg projects: String): Configuration = configur
         attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.JAR))
         attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling.EXTERNAL))
     }
-    projects.forEach { dependencies.add(project.dependencies.create(project(it))) }
+    projects.forEach { dependencies.add(project.dependencies.project(it)) }
 }
 val shippedBundles = shippedJars(
     "shippedBundles",
