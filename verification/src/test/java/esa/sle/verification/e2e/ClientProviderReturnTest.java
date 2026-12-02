@@ -18,6 +18,7 @@ import java.util.concurrent.CompletionException;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Supplier;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
@@ -105,6 +106,20 @@ class ClientProviderReturnTest
         assertEquals(size, list.size(), "received " + list);
     }
 
+    /**
+     * The provider moves to its next state after it sent the return, so the user can see the
+     * confirmation first: wait for the state rather than reading it once.
+     */
+    private static void awaitState(Supplier<InstanceState> state, InstanceState expected) throws InterruptedException
+    {
+        long deadline = System.nanoTime() + WAIT.toNanos();
+        while (state.get() != expected && System.nanoTime() < deadline)
+        {
+            Thread.sleep(5);
+        }
+        assertEquals(expected, state.get());
+    }
+
     @Test
     void timelyOnline() throws Exception
     {
@@ -133,11 +148,11 @@ class ClientProviderReturnTest
             done(user.bind());
             await(association, 1);
             assertEquals(new AssociationEvent.Bound(ConfigFiles.USER_ID, 5), association.getFirst());
-            assertEquals(InstanceState.BOUND, provider.state());
+            awaitState(provider::state, InstanceState.BOUND);
 
             done(user.start(RafStart.goodFramesOnly()));
             assertEquals(RafStart.RequestedQuality.GOOD_FRAMES_ONLY, started.get().quality());
-            assertEquals(InstanceState.ACTIVE, provider.state());
+            awaitState(provider::state, InstanceState.ACTIVE);
 
             for (int i = 0; i < 5; i++)
             {
@@ -206,7 +221,7 @@ class ClientProviderReturnTest
         {
             RafUser raf = userSide.raf(SII);
             done(raf.bind());
-            assertEquals(InstanceState.BOUND, provider.state());
+            awaitState(provider::state, InstanceState.BOUND);
             done(raf.unbind());
         }
     }

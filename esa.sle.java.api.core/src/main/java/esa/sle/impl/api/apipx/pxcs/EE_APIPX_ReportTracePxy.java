@@ -26,7 +26,7 @@ public class EE_APIPX_ReportTracePxy implements ISLE_Trace, ISLE_Reporter
     /**
      * Reference to the default logger link.
      */
-    private EE_APIPX_Link dflLink;
+    private volatile EE_APIPX_Link dflLink;
 
     /**
      * The pointer to the local default logger interface.
@@ -57,6 +57,17 @@ public class EE_APIPX_ReportTracePxy implements ISLE_Trace, ISLE_Reporter
     public void setDflLink(EE_APIPX_Link dflLink)
     {
         this.dflLink = dflLink;
+    }
+
+    /**
+     * Forgets the link to the default logger if it is the given one.
+     */
+    public void clearDflLink(EE_APIPX_Link closedLink)
+    {
+        if (this.dflLink == closedLink)
+        {
+            this.dflLink = null;
+        }
     }
 
     private EE_APIPX_LoggerPxy getLoggerPxy(ISLE_SII psii)

@@ -79,8 +79,11 @@ public class EE_APIPX_LocalLink extends EE_APIPX_Link
             LOG.log(Level.TRACE, "Disconnect has been invoked on " + this.type + this);
         }
 
-        // stop the receiving thread
-        this.recThread.cancel();
+        // stop the receiving thread, if it was started
+        if (this.recThread != null)
+        {
+            this.recThread.cancel();
+        }
 
         // close the client socket
         try
@@ -112,6 +115,9 @@ public class EE_APIPX_LocalLink extends EE_APIPX_Link
             {
                 this.eeAPIPXLoggerPxy.ipcClosed(this);
             }
+
+            // a closed link to the default logger must not stay registered for reporting
+            unregisterDefaultLogger();
         }
         else
         {

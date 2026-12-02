@@ -93,6 +93,21 @@ public class EE_APIPX_ReportTrace
     }
 
     /**
+     * Forgets the report and trace proxy of a communication server that shut down, and the link
+     * to the default logger it holds. Other objects of the instance keep the proxy, so the link
+     * goes too: it closes only after this call, when the accepting thread ends, and with the
+     * buffers of its socket it would stay reachable otherwise.
+     */
+    public static synchronized void release(String instanceKey)
+    {
+        EE_APIPX_ReportTracePxy pReportTrace = pReportTraceMap.remove(instanceKey);
+        if (pReportTrace != null)
+        {
+            pReportTrace.setDflLink(null);
+        }
+    }
+
+    /**
      * Sets the reference of the link to the default logger in the
      * ReportTracePxy object.
      */
@@ -103,6 +118,20 @@ public class EE_APIPX_ReportTrace
         if (pReportTrace != null)
         {
             pReportTrace.setDflLink(pLink);
+        }
+    }
+
+    /**
+     * Forgets the link to the default logger when that link closes, so that the closed link and
+     * the buffers of its socket can be collected.
+     */
+    public static synchronized void clearDefaultLogger(String instanceKey, EE_APIPX_Link pLink)
+    {
+        EE_APIPX_ReportTracePxy pReportTrace = pReportTraceMap.get(instanceKey);
+
+        if (pReportTrace != null)
+        {
+            pReportTrace.clearDflLink(pLink);
         }
     }
 

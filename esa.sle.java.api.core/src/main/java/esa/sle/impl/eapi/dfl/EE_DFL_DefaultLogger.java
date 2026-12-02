@@ -48,7 +48,16 @@ public class EE_DFL_DefaultLogger implements ISLE_TraceControl, ESLE_DefaultLogg
         }
     }
 
-    public static EE_DFL_DefaultLogger getInstance(String instanceKey)
+    /**
+     * Forgets the default logger of an API instance that terminated. With a reporter it connects
+     * (F24), and the registry would keep it and its link afterwards.
+     */
+    public static synchronized void releaseInstance(String instanceKey)
+    {
+        instanceMap.remove(instanceKey);
+    }
+
+    public static synchronized EE_DFL_DefaultLogger getInstance(String instanceKey)
     {
     	EE_DFL_DefaultLogger instance = instanceMap.get(instanceKey);
         if (instance == null)

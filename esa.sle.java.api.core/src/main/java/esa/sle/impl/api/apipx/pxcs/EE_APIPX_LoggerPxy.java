@@ -146,7 +146,11 @@ public class EE_APIPX_LoggerPxy extends EE_APIPX_LinkAdapter implements ESLE_Def
                 psii = pBinder.getSii(this.eeAPIPXLink);
             }
 
-            ISLE_Reporter pIsleReporter = EE_APIPX_ReportTrace.getReporterInterface(this.instanceId);
+            // The application closes its default logging link itself when it terminates, and that
+            // link is its reporting channel: its end is no broken link to the application.
+            ISLE_Reporter pIsleReporter = pLink != null && pLink.servesDefaultLogger()
+                    ? null
+                    : EE_APIPX_ReportTrace.getReporterInterface(this.instanceId);
             if (pIsleReporter != null)
             {
                 String mess = EE_MessageRepository.getMessage(1003, diag.toString());

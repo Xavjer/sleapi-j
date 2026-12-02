@@ -2605,7 +2605,9 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
         // SLEAPIJ-31 No pending return (and no return timer) if the invocation failed or the service
         // instance is unbound, which happens if we cannot connect for a BIND. If the return has already
         // been processed, the pair is no longer in the list and its timer is cancelled.
-        if (pendingReturn != null && (rc == HRESULT.E_FAIL || this.state == SLE_SIState.sleSIS_unbound)
+        // F23: the proxy reports every failure now, not only E_FAIL
+        boolean failed = rc != HRESULT.S_OK && !rc.name().startsWith("SLE_S_");
+        if (pendingReturn != null && (failed || this.state == SLE_SIState.sleSIS_unbound)
             && this.remoteReturns.remove(pendingReturn))
         {
             pendingReturn.getElapsTimer().cancel();

@@ -720,14 +720,6 @@ Nb of Event to wait for :
 INFO: Creating and binding the server socket to LOCAL-12980
 <log> esa.sle.impl.api.apipx.pxcs.local.EE_APIPX_LocalWaitingCnx servListen
 INFO: Creating and binding the server socket to LOCAL-12981
--------------------------------------------------
-<time>
-Message received from component: application
-    no service instance associated
-   message type: alarm
-   message id: 1017
-   message: Initialisation error: Cannot start the local default logger
-
 
 ## provider main thread at the timeout
 "main"
