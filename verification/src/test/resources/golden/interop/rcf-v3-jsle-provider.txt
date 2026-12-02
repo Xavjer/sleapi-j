@@ -65,6 +65,147 @@ user received return START positive no diagnostics:
    Spacecraft identifier  : 100
    Version number         : 0
    Virtual channel id     : 1
+GET-PARAMETER buffer size
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter    : buffer size
+   Returned parameter     : buffer size
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 1
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+GET-PARAMETER delivery mode
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter    : delivery mode
+   Returned parameter     : delivery mode
+   Delivery mode          : timely online
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+GET-PARAMETER latency limit
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter    : latency limit
+   Returned parameter     : latency limit
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 1
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+GET-PARAMETER permitted global VcId Set
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter    : permitted global VcId Set
+   Returned parameter     : permitted global VcId Set
+   Delivery mode          : invalid
+   Global VC              :
+   Permitted VC list      :
+   Permitted VC type         : virtual channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 1
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+GET-PARAMETER reporting cycle
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter    : reporting cycle
+   Returned parameter     : reporting cycle
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+GET-PARAMETER requested global VcId
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter    : requested global VcId
+   Returned parameter     : requested global VcId
+   Delivery mode          : invalid
+   Global VC type         : virtual channel
+   Global VC scId         : 100
+   Global VC version      : 0
+   Global VC channel ID   : 1
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+GET-PARAMETER timeout period
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter    : timeout period
+   Returned parameter     : timeout period
+   Delivery mode          : invalid
+   Global VC              :
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 30
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
 user received invoke STATUS-REPORT:
    Operation              : RCF - STATUS-REPORT
    Version                : 3
@@ -82,7 +223,28 @@ user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
    Operation Result       : positive
    Diagnostic Type        : no diagnostics
    Common Diagnostics     : invalid
-   Invocation Identifier  : 2
+   Invocation Identifier  : 9
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+user received invoke STATUS-REPORT:
+   Operation              : RCF - STATUS-REPORT
+   Version                : 3
+   Confirmed Operation    : false
+   Number of frames       : 0
+   Frame sync lock        : in lock
+   Symbol sync lock       : in lock
+   Carrier demod lock     : in lock
+   Subcarrier demod lock  : in lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RCF - SCHEDULE-STATUS-REPORT
+   Version                : 3
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
    Report Request Type    : periodically
    Reporting Cycle        : 60 seconds
    SSR Diagnostic         : invalid
@@ -93,7 +255,7 @@ user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
    Operation Result       : positive
    Diagnostic Type        : no diagnostics
    Common Diagnostics     : invalid
-   Invocation Identifier  : 3
+   Invocation Identifier  : 11
    Report Request Type    : stop
    Reporting Cycle        : 0 seconds
    SSR Diagnostic         : invalid
@@ -104,7 +266,7 @@ user received return STOP positive no diagnostics:
    Operation Result       : positive
    Diagnostic Type        : no diagnostics
    Common Diagnostics     : invalid
-   Invocation Identifier  : 4
+   Invocation Identifier  : 12
 user received return UNBIND positive no diagnostics:
    Operation              : RCF - UNBIND
    Version                : 3
