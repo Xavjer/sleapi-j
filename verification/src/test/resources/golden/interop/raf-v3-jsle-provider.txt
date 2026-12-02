@@ -189,8 +189,8 @@ user received invoke STATUS-REPORT:
    Operation              : RAF - STATUS-REPORT
    Version                : 3
    Confirmed Operation    : false
-   Num  error free frames : 0
-   Number of frames       : 0
+   Num  error free frames : 3
+   Number of frames       : 3
    Frame sync lock        : in lock
    Symbol sync lock       : in lock
    Carrier demod lock     : in lock
@@ -211,8 +211,8 @@ user received invoke STATUS-REPORT:
    Operation              : RAF - STATUS-REPORT
    Version                : 3
    Confirmed Operation    : false
-   Num  error free frames : 0
-   Number of frames       : 0
+   Num  error free frames : 3
+   Number of frames       : 3
    Frame sync lock        : in lock
    Symbol sync lock       : in lock
    Carrier demod lock     : in lock
