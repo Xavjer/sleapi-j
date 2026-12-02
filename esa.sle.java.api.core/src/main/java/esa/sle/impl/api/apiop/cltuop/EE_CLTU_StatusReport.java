@@ -131,7 +131,7 @@ public class EE_CLTU_StatusReport extends IEE_SLE_Operation implements ICLTU_Sta
     @Override
     public synchronized ISLE_Time getRadiationStartTime()
     {
-        assert (((this.numberOfCLTUsProcessed > 0 && (this.cltuStatus != CLTU_Status.cltuST_expired) || (this.cltuStatus != CLTU_Status.cltuST_radiationNotStarted)))) : "error";
+        assert (this.numberOfCLTUsProcessed > 0) : "error";
         return this.radiationStartTime;
     }
 

@@ -17,7 +17,7 @@ public interface ICLTU_AsyncNotify extends ISLE_Operation
     CLTU_NotificationType getNotificationType();
 
     /**
-     * Gets event thrown id.
+     * Gets event thrown id. Defined only for the notification types action list completed, action list not completed and event condition evaluated to false (checked by a Java assertion).
      * 
      * @return
      */
@@ -31,21 +31,21 @@ public interface ICLTU_AsyncNotify extends ISLE_Operation
     boolean getCltusProcessed();
 
     /**
-     * Gets last processed cltu.
+     * Gets last processed cltu. Defined only if {@link #getCltusProcessed()} is true (checked by a Java assertion).
      * 
      * @return
      */
     long getCltuLastProcessed();
 
     /**
-     * Gets radiation start time.
+     * Gets radiation start time, null if radiation did not start. Defined only if {@link #getCltusProcessed()} is true (checked by a Java assertion).
      * 
      * @return
      */
     ISLE_Time getRadiationStartTime();
 
     /**
-     * Gets cltu status.
+     * Gets cltu status. Defined only if {@link #getCltusProcessed()} is true (checked by a Java assertion).
      * 
      * @return
      */
@@ -59,14 +59,14 @@ public interface ICLTU_AsyncNotify extends ISLE_Operation
     boolean getCltusRadiated();
 
     /**
-     * Gets cltu last ok.
+     * Gets cltu last ok. Defined only if {@link #getCltusRadiated()} is true (checked by a Java assertion).
      * 
      * @return
      */
     long getCltuLastOk();
 
     /**
-     * Gets radiation stop time.
+     * Gets radiation stop time. Defined only if {@link #getCltusRadiated()} is true (checked by a Java assertion).
      * 
      * @return
      */

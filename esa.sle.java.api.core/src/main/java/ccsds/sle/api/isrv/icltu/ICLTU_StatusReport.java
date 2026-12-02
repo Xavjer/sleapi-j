@@ -9,35 +9,35 @@ import ccsds.sle.api.isrv.icltu.types.CLTU_UplinkStatus;
 public interface ICLTU_StatusReport extends ISLE_Operation
 {
     /**
-     * Gets last processed cltu.
+     * Gets last processed cltu. Defined only if {@link #getNumberOfCltusProcessed()} is greater than zero (checked by a Java assertion).
      * 
      * @return
      */
     long getCltuLastProcessed();
 
     /**
-     * Gets radiation start time.
+     * Gets radiation start time, null if radiation did not start. Defined only if {@link #getNumberOfCltusProcessed()} is greater than zero (checked by a Java assertion).
      * 
      * @return
      */
     ISLE_Time getRadiationStartTime();
 
     /**
-     * Gets cltu status.
+     * Gets cltu status. Defined only if {@link #getNumberOfCltusProcessed()} is greater than zero (checked by a Java assertion).
      * 
      * @return
      */
     CLTU_Status getCltuStatus();
 
     /**
-     * Gets cltu last ok.
+     * Gets cltu last ok. Defined only if {@link #getNumberOfCltusRadiated()} is greater than zero (checked by a Java assertion).
      * 
      * @return
      */
     long getCltuLastOk();
 
     /**
-     * Gets radiation stop time.
+     * Gets radiation stop time. Defined only if {@link #getNumberOfCltusRadiated()} is greater than zero (checked by a Java assertion).
      * 
      * @return
      */

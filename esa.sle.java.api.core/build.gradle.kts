@@ -53,8 +53,3 @@ osgiBundle {
     instructions = listOf("Bundle-ClassPath: .,lib/asn1bean.jar")
 }
 
-tasks.test {
-    // As in the Tycho build: the unit tests of 5.1.8 pass only with Java assertions off, because
-    // EE_CLTU_StatusReport asserts in its getters (finding F13).
-    enableAssertions = false
-}
