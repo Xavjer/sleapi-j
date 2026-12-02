@@ -215,7 +215,8 @@ public abstract class IEE_SLE_Operation implements ISLE_Operation
     @Override
     public void unlock()
     {
-        unlock();
+        // F31: called itself, a StackOverflowError for every caller
+        this.lock.unlock();
     }
 
     /**
