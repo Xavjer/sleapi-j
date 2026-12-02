@@ -1048,14 +1048,6 @@ INFO: Creating and binding the server socket to LOCAL-12980
 INFO: Creating and binding the server socket to LOCAL-12981
 -------------------------------------------------
 <time>
-Message received from component: application
-    no service instance associated
-   message type: alarm
-   message id: 1017
-   message: Initialisation error: Cannot start the local default logger
-
--------------------------------------------------
-<time>
 Message received from component: service element
     service instance: raf=raf2
    message type: information
