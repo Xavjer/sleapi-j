@@ -236,9 +236,10 @@ Purpose: a normal library build, with zero behaviour change.
 
 ### Phase 2: Java 25
 
-- [ ] **P2.1 Switch the toolchain** (S)
+- [x] **P2.1 Switch the toolchain** (S)
   Toolchain `languageVersion = 25`, `options.release = 25`, Gradle daemon on Java 25, CI on Temurin 25.
   *Accept:* all checks green on Java 25.
+  *Done as:* `sle.java-library` compiles main and test code with a JDK 25 toolchain for release 25; `gradle/gradle-daemon-jvm.properties` puts the Gradle daemon on Java 25; the bundles drop `Bundle-RequiredExecutionEnvironment` and bnd derives `osgi.ee` JavaSE 25 from the class files. CI installs only Temurin 25 for the Gradle jobs (the Tycho baseline keeps Java 11). All goldens unchanged, harness included; the jar comparison still holds (same entries; class file contents differ by design).
 
 - [ ] **P2.2 Automated migration** (M)
   Run OpenRewrite `org.openrewrite.java.migrate.UpgradeToJava25` (Gradle plugin `org.openrewrite.rewrite`, applied only for this step) in its own commit, review every hunk, revert anything that touches encoding logic. Then manual fixes: `Thread.getId()` to `threadId()` (152), wrapper constructors to `valueOf` (87), `-Xlint:all` clean.
@@ -440,3 +441,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | P1.3 | OSGi manifests from bnd; export sets equal to 5.1.8; bundles start in Equinox with Felix SCR |
 | 2026-12-02 | P1.1b | Standard layout, four shipped modules, Tycho files removed (baseline built from upstream `d683093`), verification in the main build |
 | 2026-12-02 | P1.4 | Configuration cache, reproducible jars checked in CI, CycloneDX SBOM, dependency verification, Dependabot; Phase 1 complete |
+| 2026-12-02 | P2.1 | Java 25 toolchain, bytecode and Gradle daemon; all checks green |
