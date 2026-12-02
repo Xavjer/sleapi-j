@@ -22,6 +22,15 @@ val jacocoAgentRuntime: Configuration by configurations.creating
 // with the same names as the core's, so the peer program runs in its own JVM with this class path.
 val jslePeer: SourceSet by sourceSets.creating
 
+// Bundles of the shipped jars, installed into an OSGi framework by OsgiBundlesTest
+val osgiRuntime: Configuration by configurations.creating {
+    isTransitive = false
+}
+val shippedBundles = listOf(
+    "esa.sle.java.api.core", "esa.sle.java.api.core.test.harness", "esa.sle.sicf.si.descriptors",
+    "esa.sle.sicf.si.parser.file", "esa.sle.osgi", "esa.sle.service.loader", "esa.sle.si.repository",
+).map { repoRoot.file("$it/target/$it-$sleVersion.jar") }
+
 dependencies {
     // Baseline core bundle. Its nested lib/jasn1.jar is not usable on a plain classpath,
     // so the ASN.1 runtime comes from Maven Central in the exact same version.
@@ -29,6 +38,13 @@ dependencies {
     testImplementation("com.beanit:jasn1:1.11.2")
     // ESA test harness (THApiexe), started in separate JVMs by the harness procedure tests
     testRuntimeOnly(files(repoRoot.file("esa.sle.java.api.core.test.harness/target/esa.sle.java.api.core.test.harness-$sleVersion.jar")))
+
+    // OSGi (P1.3): the bundles are installed into Equinox, with the DS API bundle and Felix SCR
+    testImplementation("org.eclipse.platform:org.eclipse.osgi:3.24.100")
+    osgiRuntime("org.osgi:org.osgi.service.component:1.5.1")
+    osgiRuntime("org.apache.felix:org.apache.felix.scr:2.2.18")
+    osgiRuntime("org.osgi:org.osgi.util.promise:1.3.0")
+    osgiRuntime("org.osgi:org.osgi.util.function:1.2.0")
 
     "jslePeerImplementation"("org.yamcs:jsle:1.1.2")
     jacocoAgentRuntime("org.jacoco:org.jacoco.agent:0.8.15:runtime")
@@ -54,6 +70,13 @@ tasks.test {
     systemProperty("harness.folders", providers.gradleProperty("harness.folders").getOrElse(""))
     systemProperty("harness.procedures", repoRoot.dir("esa.sle.java.api.feature/test_procedures").asFile.absolutePath)
     systemProperty("harness.workDir", layout.buildDirectory.dir("harness-runs").get().asFile.absolutePath)
+    val bundles = files(shippedBundles)
+    val frameworkBundles = osgiRuntime
+    inputs.files(bundles).withPropertyName("osgiBundles")
+    inputs.files(frameworkBundles).withPropertyName("osgiRuntime")
+    jvmArgumentProviders.add(CommandLineArgumentProvider {
+        listOf("-Dosgi.bundles=${bundles.asPath}", "-Dosgi.runtime=${frameworkBundles.asPath}")
+    })
     val peerClasspath = jslePeer.runtimeClasspath
     inputs.files(peerClasspath).withPropertyName("jslePeerClasspath").withNormalizer(ClasspathNormalizer::class)
     jvmArgumentProviders.add(CommandLineArgumentProvider { listOf("-Djsle.classpath=${peerClasspath.asPath}") })

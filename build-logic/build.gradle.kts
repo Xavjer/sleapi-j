@@ -3,6 +3,10 @@ plugins {
     `java-gradle-plugin`
 }
 
+dependencies {
+    implementation(libs.bnd.gradle)
+}
+
 tasks.withType<JavaCompile>().configureEach {
     options.release = 17
     options.encoding = "UTF-8"
@@ -17,6 +21,10 @@ gradlePlugin {
         register("asn1") {
             id = "sle.asn1"
             implementationClass = "esa.sle.build.Asn1Plugin"
+        }
+        register("osgi") {
+            id = "sle.osgi"
+            implementationClass = "esa.sle.build.OsgiBundlePlugin"
         }
     }
 }

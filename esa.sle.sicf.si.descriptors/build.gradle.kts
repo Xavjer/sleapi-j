@@ -1,6 +1,6 @@
 // Service instance configuration: descriptors.
 plugins {
-    id("sle.java-library")
+    id("sle.osgi")
 }
 
 sourceSets {
@@ -15,6 +15,9 @@ dependencies {
     api(project(":esa.sle.java.api.core"))
 }
 
-tasks.jar {
-    manifest.from("META-INF/MANIFEST.MF")
+osgiBundle {
+    exports = listOf("esa.sle.sicf.si.descriptors")
+    requiredBundles = listOf(
+        "esa.sle.java.api.core;bundle-version=\"5.1.1\"",
+    )
 }

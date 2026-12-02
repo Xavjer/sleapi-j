@@ -2,6 +2,12 @@
 // verification/ is a separate build that tests the jars of either.
 pluginManagement {
     includeBuild("build-logic")
+    // The convention plugins' own dependencies (bnd) are plain Maven Central artifacts; without this
+    // they would be fetched through the plugin portal's mirror of Central, which fails intermittently.
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
 }
 
 dependencyResolutionManagement {

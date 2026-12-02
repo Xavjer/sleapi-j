@@ -1,6 +1,6 @@
 // The SLE API: CCSDS interfaces, ESA implementation and the classes generated from the ASN.1 modules.
 plugins {
-    id("sle.java-library")
+    id("sle.osgi")
     id("sle.asn1")
 }
 
@@ -40,8 +40,7 @@ asn1 {
     )
 }
 
-// The OSGi bundle nests the ASN.1 runtime, as 5.1.8 does (without the compiler, P1.2);
-// bnd replaces the hand written manifest in P1.3.
+// The OSGi bundle nests the ASN.1 runtime, as 5.1.8 does (without the compiler, P1.2).
 val nested: Configuration by configurations.creating {
     isTransitive = false
 }
@@ -58,15 +57,14 @@ tasks.jar {
         into("lib")
         rename { "jasn1.jar" }
     }
-    manifest {
-        from("META-INF/MANIFEST.MF") {
-            eachEntry {
-                if (key == "Bundle-ClassPath") {
-                    value = ".,lib/jasn1.jar"
-                }
-            }
-        }
-    }
+}
+
+osgiBundle {
+    name = "SLEJAVA"
+    // esa.sle.impl.ifs.asn1 holds only the ASN.1 modules (resources); 5.1.8 does not export it
+    exports = listOf("!esa.sle.impl.ifs.asn1", "ccsds.*", "esa.sle.impl.*", "isp1.*")
+    notImported = listOf("com.beanit.*")
+    instructions = listOf("Bundle-ClassPath: .,lib/jasn1.jar")
 }
 
 tasks.test {

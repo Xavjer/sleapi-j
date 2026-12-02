@@ -8,7 +8,8 @@
 set -euo pipefail
 tycho="$1"
 gradle="$2"
-allow="$(dirname "$0")/jar-differences.txt"
+here="$(dirname "$0")"
+allow="$here/jar-differences.txt"
 work="$(mktemp -d)"
 status=0
 
@@ -62,7 +63,14 @@ for t in "$tycho"/*/target/*.jar; do
       status=1
     fi
   done < "$work/d"
-  echo "manifest:"
+  # P1.3: bnd computes the manifest; the exported packages must be those of 5.1.8
+  exports="$(diff <("$here/manifest-header.py" "$t" Export-Package) <("$here/manifest-header.py" "$g" Export-Package) || true)"
+  if [ -n "$exports" ]; then
+    echo "  unexplained: Export-Package differs"
+    echo "$exports" | sed 's/^/    /'
+    status=1
+  fi
+  echo "manifest (informative):"
   diff <(manifest "$t") <(manifest "$g") | grep '^[<>]' | sed 's/^</  Tycho: /; s/^>/  Gradle:/' || true
 done
 exit $status

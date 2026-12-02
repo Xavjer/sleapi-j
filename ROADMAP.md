@@ -223,9 +223,10 @@ Purpose: a normal library build, with zero behaviour change.
   *Accept:* generated sources identical to the Tycho build; `jasn1-compiler` and `antlr` absent from the runtime jar and from `runtimeClasspath`.
   *Done as:* `sle.asn1` (`GenerateAsn1`, a cacheable task running jASN1 1.11.2 in a worker process from the `asn1Compiler` configuration). CI compares the generated sources with Tycho's (`diff -r`) and fails if `jasn1-compiler` or `antlr` show up in the core's `runtimeClasspath`. The core jar still nests `lib/jasn1.jar` for OSGi, as 5.1.8 does, but no longer the compiler.
 
-- [ ] **P1.3 OSGi manifest via bnd** (S)
+- [x] **P1.3 OSGi manifest via bnd** (S)
   bnd Gradle plugin (`biz.aQute.bnd.builder`); export the same packages as today's `MANIFEST.MF`, with versions.
   *Accept:* `Export-Package` set equals the 5.1.8 manifest.
+  *Done as:* convention plugin `sle.osgi` (bnd 7.4.0) with an `osgiBundle { }` block per project; the hand written manifests are no longer used by the Gradle build. Exports carry `version="5.1.8"` and bnd's `uses:` constraints; `esa.sle.impl.ifs.asn1`, which only holds the ASN.1 sources as resources, stays unexported as in 5.1.8. Own packages are still wired through `Require-Bundle` and never imported; `java.*` is not imported, so frameworks before R7 resolve the bundles. The three DS bundles no longer require the Equinox bundles `org.eclipse.osgi` and `org.eclipse.osgi.services`: they import `org.osgi.framework` `[1.8,2)` and `org.osgi.service.component` `[1.2,2)`, the API versions of the Equinox release 5.1.8 named, so any framework with a DS implementation works. The core bundle nests only `lib/jasn1.jar` (P1.2). CI: `compare` fails when an `Export-Package` set differs from Tycho's; `OsgiBundlesTest` installs all seven jars into Equinox together with the DS API bundle and Felix SCR, starts them and checks the wiring (nested ASN.1 runtime private to the core, component API from the API bundle, no imports of own packages).
 
 - [ ] **P1.4 Build hygiene** (S)
   Wrapper with `distributionSha256Sum`, dependency verification (`gradle/verification-metadata.xml`), reproducible archives, configuration cache, CycloneDX SBOM, Dependabot for Gradle and GitHub Actions. Baseline Tycho workflow from P0.2 removed.
@@ -434,3 +435,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-01 | P0.6 | Interop with jsle 1.1.2 in both directions (21 cases: RAF, RCF, CLTU) recorded and reproduced; findings F11 and F12, jsle defects J1 to J4 |
 | 2026-12-02 | P0.7 | Coverage job in CI; core line coverage 62.7 % (verification), 69.3 % with harness; blind spots listed and accepted |
 | 2026-12-02 | P1.1, P1.2 | Gradle build next to Tycho; jars equal apart from listed differences; all Phase 0 checks green on the Gradle jars; finding F13 |
+| 2026-12-02 | P1.3 | OSGi manifests from bnd; export sets equal to 5.1.8; bundles start in Equinox with Felix SCR |
