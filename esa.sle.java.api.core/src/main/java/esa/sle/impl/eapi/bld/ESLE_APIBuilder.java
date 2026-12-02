@@ -511,6 +511,9 @@ public class ESLE_APIBuilder
         {
             // Ignore
         }
+        // the logger may exist without being connected, when connect failed
+        EE_DFL_DefaultLogger.releaseInstance(this.instanceId);
+        this.localDflStarted = false;
         if (this.localLinkStarted)
         {
             EE_APIPX_LocalMasterLink.shutdown(this.instanceId);

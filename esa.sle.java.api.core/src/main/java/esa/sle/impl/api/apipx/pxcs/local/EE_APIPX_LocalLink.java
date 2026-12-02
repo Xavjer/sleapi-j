@@ -112,6 +112,9 @@ public class EE_APIPX_LocalLink extends EE_APIPX_Link
             {
                 this.eeAPIPXLoggerPxy.ipcClosed(this);
             }
+
+            // a closed link to the default logger must not stay registered for reporting
+            unregisterDefaultLogger();
         }
         else
         {

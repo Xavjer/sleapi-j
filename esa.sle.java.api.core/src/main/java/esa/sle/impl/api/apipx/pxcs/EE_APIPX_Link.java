@@ -35,6 +35,12 @@ public class EE_APIPX_Link
      */
     protected boolean isDefaultLogger;
 
+    /**
+     * Indicates, in the communication server, that the application connected this link for
+     * default logging.
+     */
+    private boolean servesDefaultLogger;
+
     protected IEE_APIPX_LoggerAdapter ieeAPIPXLoggerAdapter;
 
     protected EE_APIPX_AssocPxy eeAPIPXAssocPxy;
@@ -86,6 +92,7 @@ public class EE_APIPX_Link
         this.eeAPIPXLoggerPxy = new EE_APIPX_LoggerPxy(instanceKey);
         this.eeAPIPXLoggerPxy.setLink(this);
 
+        this.servesDefaultLogger = isDfl;
         if (isDfl)
         {
             EE_APIPX_ReportTrace.setDefaultLogger(this.instanceId, this);
@@ -167,6 +174,15 @@ public class EE_APIPX_Link
     }
 
     /**
+     * Tells, in the communication server, whether the application connected this link for
+     * default logging.
+     */
+    public boolean servesDefaultLogger()
+    {
+        return this.servesDefaultLogger;
+    }
+
+    /**
      * Gets the IsDefaultLogger attribute.
      */
     public boolean getIsDefaultLogger()
@@ -186,6 +202,15 @@ public class EE_APIPX_Link
         }
         this.recThread.cancel();
 
+    }
+
+    /**
+     * Forgets this link as the link to the default logger, if it is that link. A closed link
+     * stays registered otherwise, and with it the buffers of its socket.
+     */
+    protected void unregisterDefaultLogger()
+    {
+        EE_APIPX_ReportTrace.clearDefaultLogger(this.instanceId, this);
     }
 
     /**
@@ -536,6 +561,9 @@ public class EE_APIPX_Link
             {
                 this.eeAPIPXLoggerPxy.ipcClosed(this);
             }
+
+            // a closed link to the default logger must not stay registered for reporting
+            unregisterDefaultLogger();
         }
         else
         {

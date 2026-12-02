@@ -68,6 +68,10 @@ public class EE_APIPX_LocalWaitingCnx
     public void shutdown()
     {
         terminateThread();
+        // Unlike a TCP server socket, closing a local one closes every socket it accepted. Disconnect
+        // the links first, as the accepting thread does for TCP, so that their receiving threads see a
+        // requested disconnection rather than reporting a broken link.
+        cleanLink(true);
 
         try
         {

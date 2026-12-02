@@ -127,5 +127,6 @@ public class EE_APIPX_LocalMasterLink
         waitCnxApplMap.remove(instanceKey);
         waitCnxDflMap.remove(instanceKey);
         eeAPIPXDatabaseMap.remove(instanceKey);
+        EE_APIPX_ReportTrace.release(instanceKey);
     }
 }
