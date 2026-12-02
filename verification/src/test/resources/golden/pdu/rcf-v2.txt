@@ -384,7 +384,7 @@
       Version number         : 0
       Virtual channel id     : 1
 << START rejected invalid GvcId (provider return)
-   pdu: a10a800002010aa1038101ff
+   pdu: a10a800002010aa103810105
    user decoded (invoke=false):
       
       Operation              : RCF - START
@@ -398,7 +398,7 @@
       Performer Credentials  :
       Start time             : 2019-09-01T10:42:00.500000Z
       Stop time              : 2020-09-01T11:42:00.500123Z
-      Start diagnostic       : invalid
+      Start diagnostic       : invalid GvcId
       Type                   : virtual channel
       Spacecraft identifier  : 100
       Version number         : 0
