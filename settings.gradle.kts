@@ -10,12 +10,6 @@ pluginManagement {
     }
 }
 
-// The JDK the toolchains ask for (25) is downloaded when not installed; CI installs it and switches
-// downloading off.
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-}
-
 dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     repositories {

@@ -1156,7 +1156,7 @@ public abstract class EE_APIPX_Channel implements IEE_ChannelInitiate, ISLE_Time
     {
     	 if (LOG.isLoggable(Level.FINEST))
          {
-    		 LOG.finest("Thread: "+Thread.currentThread().getId()+" getTmlMsgFactory executed" );
+    		 LOG.finest("Thread: "+Thread.currentThread().threadId()+" getTmlMsgFactory executed" );
          }
         return this.tmlMsgFactory;
     }

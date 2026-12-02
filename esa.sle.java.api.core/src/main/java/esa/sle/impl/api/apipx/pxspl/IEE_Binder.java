@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) IEE_Binder.java
  */
 

@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_Asn1CommonTranslator.java
  */
 
@@ -12,11 +12,11 @@ import java.io.InputStream;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-//import com.beanit.jasn1.ber.BerByteArrayOutputStream;
-import com.beanit.jasn1.ber.ReverseByteArrayOutputStream;
-import com.beanit.jasn1.ber.types.BerInteger;
-import com.beanit.jasn1.ber.types.BerNull;
-import com.beanit.jasn1.ber.types.BerOctetString;
+//import com.beanit.asn1bean.ber.BerByteArrayOutputStream;
+import com.beanit.asn1bean.ber.ReverseByteArrayOutputStream;
+import com.beanit.asn1bean.ber.types.BerInteger;
+import com.beanit.asn1bean.ber.types.BerNull;
+import com.beanit.asn1bean.ber.types.BerOctetString;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;

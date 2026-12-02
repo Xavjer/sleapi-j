@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_SLE_TimeSource.java
  */
 

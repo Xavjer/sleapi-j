@@ -997,7 +997,7 @@ public abstract class EE_APIPX_Association implements ISLE_SrvProxyInitiate, ISL
             //
             if (LOG.isLoggable(Level.FINEST))
             {
-                LOG.finest("th" + Thread.currentThread().getId() + " is calling initAssoc()");
+                LOG.finest("th" + Thread.currentThread().threadId() + " is calling initAssoc()");
             }
             initAssoc();
 

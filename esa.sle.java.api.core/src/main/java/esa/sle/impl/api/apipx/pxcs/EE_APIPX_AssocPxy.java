@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_AssocPxy.java
  */
 
@@ -210,7 +210,7 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
     {
         boolean doSend = false;
         EE_Reference<Boolean> authOk = new EE_Reference<Boolean>();
-        authOk.setReference(new Boolean(false));
+        authOk.setReference(Boolean.valueOf(false));
         SLE_BindDiagnostic diag = SLE_BindDiagnostic.sleBD_invalid;
         ISLE_Operation pOperation = null;
         EE_Reference<Boolean> isInvoke = new EE_Reference<Boolean>();

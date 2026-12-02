@@ -241,20 +241,24 @@ Purpose: a normal library build, with zero behaviour change.
   *Accept:* all checks green on Java 25.
   *Done as:* `sle.java-library` compiles main and test code with a JDK 25 toolchain for release 25; `gradle/gradle-daemon-jvm.properties` puts the Gradle daemon on Java 25; the bundles drop `Bundle-RequiredExecutionEnvironment` and bnd derives `osgi.ee` JavaSE 25 from the class files. CI installs only Temurin 25 for the Gradle jobs (the Tycho baseline keeps Java 11). All goldens unchanged, harness included; the jar comparison still holds (same entries; class file contents differ by design).
 
-- [ ] **P2.2 Automated migration** (M)
+- [x] **P2.2 Automated migration** (M)
   Run OpenRewrite `org.openrewrite.java.migrate.UpgradeToJava25` (Gradle plugin `org.openrewrite.rewrite`, applied only for this step) in its own commit, review every hunk, revert anything that touches encoding logic. Then manual fixes: `Thread.getId()` to `threadId()` (152), wrapper constructors to `valueOf` (87), `-Xlint:all` clean.
   *Accept:* no deprecation warnings left in core; golden tests unchanged.
+  *Done as:* without OpenRewrite: its Gradle plugin (7.40 and 7.41) named a `rewrite-bom` that Maven Central did not have, so the recipe never ran. The migration is driven by javac instead: a CI run with `-Xlint:all` listed 573 warnings in the maintained code, and a script changed exactly the reported positions: 151 `Thread.getId()` to `threadId()`, 87 wrapper constructors to `valueOf` (checked: no identity comparison or locking on these values), 149 redundant casts removed, 141 doc comments that document nothing turned into block comments. By hand: four compound assignments with an implicit narrowing cast written out (same semantics), one harmless fall-through closed with a `break`, six fall-throughs that are defects marked and suppressed per method (F14 in the FSP translator, F15 in the harness; behaviour unchanged until P3.0). The generated ASN.1 classes compile as their own source set without lint and stay part of the main classes. All projects compile with `-Xlint:all,-this-escape -Werror`; `this-escape` (31 constructors) follows with P3.2 and P3.4.
 
-- [ ] **P2.3 jasn1 to asn1bean** (M)
+- [x] **P2.3 jasn1 to asn1bean** (M)
   Switch to the maintained `com.beanit:asn1bean` (compiler and runtime), regenerate, adapt the translators.
   *Accept:* golden PDU tests byte identical, interop green. This step alone justifies P0.4.
+  *Done as:* ASN1bean 1.16.0 (compiler and runtime, Apache 2.0, Java 21) replaces jASN1 1.11.2. The generated classes keep their public API; ASN1bean rewrote the decoders (indefinite lengths) and made the cached `code` field private, which no hand written code used. The translators only needed the package rename `com.beanit.jasn1` to `com.beanit.asn1bean`; the core bundle nests `lib/asn1bean.jar`. Before CI, both compilers were built from their tagged sources and run on the 25 modules, and the golden PDU transcripts were played against both: identical. The verification tests now pin the time zone to UTC (the transcripts print times in the default zone, the goldens were recorded in UTC). The Tycho baseline and the jar comparison are gone from CI: the generated classes no longer come from the same compiler, so comparing jars says nothing any more.
 
-- [ ] **P2.4 Test stack** (M)
+- [x] **P2.4 Test stack** (M)
   JUnit 4 tests to JUnit 6 (Jupiter), AssertJ, Awaitility for asynchronous assertions; JUnit Vintage removed afterwards.
   *Accept:* same test count, all green.
+  *Done as:* the core's 28 test classes run on Jupiter (imports and lifecycle annotations; the one `@Test(expected = ...)` became `assertThrows`); JUnit 4, Hamcrest and the Vintage engine are gone from the build and from the checksums. `sle.java-library` adds Jupiter to every project's tests. AssertJ and Awaitility were not added: the converted tests compare plain values, and the asynchronous verification tests already wait on queues with time-outs, so neither library would be used yet. CI prints the test count per project (95 in the core, as before).
 
-- [ ] **P2.5 Dependency and plugin refresh** (S)
+- [x] **P2.5 Dependency and plugin refresh** (S)
   Everything on current releases; update automation active.
+  *Done as:* Gradle 9.9.2 (patch release with security fixes; wrapper jar unchanged), OSGi compile APIs `osgi.core` 8.0.0 and `org.osgi.service.component` 1.5.1 (the bundles' import ranges are explicit, so the manifests do not change). Checked current: bnd 7.4.0, JUnit 6.1.3, JaCoCo 0.8.15, ASN1bean 1.16.0, CycloneDX plugin 3.6.1, Felix SCR 2.2.18. The Foojay toolchain plugin is gone: with the Gradle daemon pinned to Java 25 it could not provision anything a developer lacks, and resolving it from the plugin portal failed in CI now and then. Job `dependencies` uses the Actions cache of `setup-gradle` for the same reason. Dependabot (P1.4) only runs from the default branch, so it starts once `main` is the default branch (owner action).
 
 ### Phase 3: best practices inside the implementation (behaviour preserving, small PRs)
 
@@ -352,6 +356,8 @@ Frozen as current behaviour in the golden files. Each fix is its own step (P3.0)
 | F11 | P0.6 | Yes/no parameter values are inverted on the wire: the CLTU translator puts `SLE_YesNo.getCode()` (no = 0, yes = 1) into GET-PARAMETER fields that the ASN.1 defines as `yes (0), no (1)` (`bit-lock-required`, `rf-available-required`) and reads them back the same way. The FSP translator follows the same pattern (`directive-invocation-enabled`/`-online`, `bit-lock-required`, `rf-available-required`). | Two instances of this library agree with each other, other implementations do not: a CLTU provider configured with bit lock required = yes reports "no" to jsle (`interop/cltu-v4-jsle-user.txt`). |
 | F12 | P0.6 | `EE_APIPX_Asn1CommonTranslator.decodeTime` accepts only `ccsdsFormat`; a `Time` in `ccsdsPicoFormat` decodes to null and the PDU is rejected. Earth receive times are decoded elsewhere and accept both. | jsle answers a CLTU START in versions 3 and 4 with a pico-second start time; this library aborts the association with "encoding-decoding error" (`interop/cltu-v3-jsle-provider.txt`). Which versions allow `ccsdsPicoFormat` there is to be checked against CCSDS 912.1. |
 | F13 | P1.1 | `EE_CLTU_StatusReport` checks with Java `assert` in its getters that a CLTU was radiated (`getRadiationStopTime`, `getCltuLastOk`); its own unit test `EE_APISE_CLTU_LastOKTest.testSetUpReport` calls them without one. | The 5.1.8 unit tests pass only with assertions off (Tycho's default); the Gradle build keeps them off for parity. P3 decides whether the getters or the test are wrong. |
+| F14 | P2.2 | Two missing `break`s in `EE_APIPX_Asn1FspTranslator`, found by `-Xlint:fallthrough`: GET-PARAMETER `blocking-usage` (V1 and V4 encoders) sends `notPermitted` as `invalid`, and the ASYNC-NOTIFY encoders set the `invokeDirectiveCapabilityOnThisVC` alternative in addition to `eventConditionEvaluatedToFalse`. | Kept (marked in the code) until P3.0 fixes them with a test each. |
+| F15 | P2.2 | Two missing `break`s in the harness: in `EE_SYSTST_RAFAssocClient.startUIF` the protocol abort command also sends the pending return; in `EE_SYSTST_RAFSIClient.autoSendTD` a suspended send prints `Error!` after handling the event. | Harness only; the golden transcripts contain the resulting output. Fixed together with the goldens in P3.0. |
 
 ## 6b. Defects of the interop counterpart (jsle 1.1.2)
 
@@ -442,3 +448,7 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | P1.1b | Standard layout, four shipped modules, Tycho files removed (baseline built from upstream `d683093`), verification in the main build |
 | 2026-12-02 | P1.4 | Configuration cache, reproducible jars checked in CI, CycloneDX SBOM, dependency verification, Dependabot; Phase 1 complete |
 | 2026-12-02 | P2.1 | Java 25 toolchain, bytecode and Gradle daemon; all checks green |
+| 2026-12-02 | P2.2 | Deprecated APIs replaced, `-Xlint:all -Werror` (except `this-escape`); findings F14, F15 |
+| 2026-12-02 | P2.3 | ASN1bean 1.16.0 instead of jASN1 1.11.2; golden PDUs identical; Tycho baseline and jar comparison retired |
+| 2026-12-02 | P2.4 | Core unit tests on JUnit Jupiter; JUnit 4 and Vintage removed |
+| 2026-12-02 | P2.5 | Gradle 9.9.2, current OSGi compile APIs, Foojay plugin removed; Phase 2 complete |

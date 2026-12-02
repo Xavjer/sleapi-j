@@ -85,7 +85,7 @@ public class SIRepository implements ISLE_SIRepository
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().getId() + " subscribe request received ");
+            LOG.info(Thread.currentThread().threadId() + " subscribe request received ");
         }
         synchronized (this)
         {
@@ -99,7 +99,7 @@ public class SIRepository implements ISLE_SIRepository
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().getId() + " unsubscribe request received");
+            LOG.info(Thread.currentThread().threadId() + " unsubscribe request received");
         }
         synchronized (this)
         {
@@ -111,7 +111,7 @@ public class SIRepository implements ISLE_SIRepository
     {
         if (LOG.isLoggable(Level.INFO))
         {
-            LOG.info(Thread.currentThread().getId() + " notifySiUpdated ");
+            LOG.info(Thread.currentThread().threadId() + " notifySiUpdated ");
         }
 
         for (ISLE_SIRepositoryInform inform : this.subscribed)

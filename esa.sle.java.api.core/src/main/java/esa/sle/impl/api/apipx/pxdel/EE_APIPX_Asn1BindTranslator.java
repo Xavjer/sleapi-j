@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_Asn1BindTranslator.java
  */
 
@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import com.beanit.jasn1.ber.types.BerObjectIdentifier;
-import com.beanit.jasn1.ber.types.string.BerVisibleString;
+import com.beanit.asn1bean.ber.types.BerObjectIdentifier;
+import com.beanit.asn1bean.ber.types.string.BerVisibleString;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -108,7 +108,7 @@ public class EE_APIPX_Asn1BindTranslator extends EE_APIPX_Asn1CommonTranslator
         }
 
         decodeBindInvokeOp(eea_bind_o, pOp);
-        isInvoke.setReference(new Boolean(true));
+        isInvoke.setReference(Boolean.valueOf(true));
         retOp = pOp.queryInterface(ISLE_Operation.class);
 
         return retOp;

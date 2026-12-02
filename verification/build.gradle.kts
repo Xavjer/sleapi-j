@@ -57,7 +57,7 @@ dependencies {
 
     // OSGi (P1.3): the bundles are installed into Equinox, with the DS API bundle and Felix SCR
     testImplementation(libs.equinox)
-    osgiRuntime(libs.osgi.component.runtime)
+    osgiRuntime(libs.osgi.component)
     osgiRuntime(libs.felix.scr)
     osgiRuntime(libs.osgi.promise)
     osgiRuntime(libs.osgi.function)
@@ -78,6 +78,10 @@ tasks.test {
     useJUnitPlatform()
     // End-to-end tests bind fixed loopback ports; keep everything in one JVM, one test at a time.
     maxParallelForks = 1
+    // Transcripts print times in the default time zone; the goldens were recorded in UTC (CI). The
+    // harness processes inherit TZ.
+    systemProperty("user.timezone", "UTC")
+    environment("TZ", "UTC")
     systemProperty("golden.record", goldenRecord)
     systemProperty("golden.dir", layout.projectDirectory.dir("src/test/resources/golden").asFile.absolutePath)
     systemProperty("golden.actualDir", layout.buildDirectory.dir("golden-actual").get().asFile.absolutePath)

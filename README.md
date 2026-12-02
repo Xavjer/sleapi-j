@@ -26,9 +26,8 @@ specification) are in `docs/`, licences of the dependencies in `licenses/`.
 
 ### Build
 
-Requires Java 25: the library is compiled for it and Gradle itself runs on it
-(`gradle/gradle-daemon-jvm.properties`). Gradle finds installed JDKs and downloads a missing one for
-the compilation.
+Requires a JDK 25: the library is compiled for it and Gradle itself runs on it
+(`gradle/gradle-daemon-jvm.properties`).
 
     ./gradlew build
 

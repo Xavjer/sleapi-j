@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_PDUTranslator.java
  */
 
@@ -243,7 +243,7 @@ public class EE_APIPX_PDUTranslator implements ISLE_TraceControl
         ISLE_ConfirmedOperation pConfirmedOperation = null;
         ISLE_Operation pOperation = null;
 
-        Integer index = new Integer(invokeid.value.intValue());
+        Integer index = Integer.valueOf(invokeid.value.intValue());
 
         this.accessPendingReturn.lock();
         ISLE_ConfirmedOperation mi = this.pendingReturn.get(index);
@@ -395,7 +395,7 @@ public class EE_APIPX_PDUTranslator implements ISLE_TraceControl
                 int invokeId = pConfOp.getInvokeId();
                 this.accessPendingReturn.lock();
                 // check if the invoke id is already in the map
-                if (this.pendingReturn.get(new Integer(invokeId)) != null)
+                if (this.pendingReturn.get(Integer.valueOf(invokeId)) != null)
                 {
                     // already a pending return with this invoke id
                 	this.accessPendingReturn.unlock(); // SLEAPIJ-28
@@ -404,7 +404,7 @@ public class EE_APIPX_PDUTranslator implements ISLE_TraceControl
                 }
                 else
                 {
-                    this.pendingReturn.put(new Integer(invokeId), pConfOp);
+                    this.pendingReturn.put(Integer.valueOf(invokeId), pConfOp);
                 }
                 this.accessPendingReturn.unlock();
             }

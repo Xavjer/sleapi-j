@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_APIPX_IPCConfig.java
  */
 

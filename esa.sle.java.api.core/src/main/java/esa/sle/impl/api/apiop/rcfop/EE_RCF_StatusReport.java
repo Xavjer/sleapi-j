@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_RCF_StatusReport.java
  */
 

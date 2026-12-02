@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_RAF_TransferData.java
  */
 
@@ -44,7 +44,7 @@ public class EE_RAF_TransferData extends IEE_SLE_Operation implements IRAF_Trans
      */
     private byte[] antennaIDLF = null;
 
-    /**
+    /*
      * The number of octets in the antenna identifier in the local form.
      */
     // private long antennaIDLFSize = 0;
@@ -54,7 +54,7 @@ public class EE_RAF_TransferData extends IEE_SLE_Operation implements IRAF_Trans
      */
     private int[] antennaIDGF = null;
 
-    /**
+    /*
      * The number of elements in the antenna identifier in the global form.
      */
     // private long antennaIDGFSize = 0;
@@ -74,7 +74,7 @@ public class EE_RAF_TransferData extends IEE_SLE_Operation implements IRAF_Trans
      */
     private byte[] privateAnnotation = null;
 
-    /**
+    /*
      * The length of the private annotation in bytes.
      */
     // private long privateAnnotationSize = 0;

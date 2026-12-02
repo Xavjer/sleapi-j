@@ -46,26 +46,26 @@ public class EE_APIPX_TMLMessageFactory {
 			// }
 			final int length = this.buf.length;
 			if(this.logFine == true) {
-				LOG.log(Level.FINE, "Thread: " + Thread.currentThread().getId()
+				LOG.log(Level.FINE, "Thread: " + Thread.currentThread().threadId()
 						+ " initial length " + length);
 			}
 			while (dataRead < length) {
 				if(this.logFine == true) {
-					LOG.log(Level.FINE, "Thread: " + Thread.currentThread().getId()
+					LOG.log(Level.FINE, "Thread: " + Thread.currentThread().threadId()
 							+ " begin of while dataRead " + dataRead);
 				}
 				
 				int left = (length - dataRead);
 				
 				if(this.logFine == true) {
-					LOG.log(Level.FINE, "Thread: " + Thread.currentThread().getId()
+					LOG.log(Level.FINE, "Thread: " + Thread.currentThread().threadId()
 							+ " left " + left);
 				}
 				
 				int currentlyRead = is.read(this.buf, dataRead, left);
 				
 				if(this.logFine == true) {
-					LOG.log(Level.FINE, "Thread: " + Thread.currentThread().getId()
+					LOG.log(Level.FINE, "Thread: " + Thread.currentThread().threadId()
 							+ " currentlyRead " + currentlyRead);
 				}
 				
@@ -81,7 +81,7 @@ public class EE_APIPX_TMLMessageFactory {
 				dataRead += currentlyRead;
 				
 				if(this.logFine == true) {
-					LOG.log(Level.FINE, "Thread: " + Thread.currentThread().getId()
+					LOG.log(Level.FINE, "Thread: " + Thread.currentThread().threadId()
 							+ " end of while dataRead " + dataRead);
 				}
 			}

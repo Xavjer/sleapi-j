@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) EE_Duration.java
  */
 

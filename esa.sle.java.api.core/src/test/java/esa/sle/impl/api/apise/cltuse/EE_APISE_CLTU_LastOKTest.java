@@ -1,10 +1,10 @@
 package esa.sle.impl.api.apise.cltuse;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import ccsds.sle.api.isle.iapl.ISLE_Reporter;
 import ccsds.sle.api.isrv.icltu.ICLTU_GetParameter;
@@ -29,7 +29,7 @@ public class EE_APISE_CLTU_LastOKTest
     EE_APISE_CLTU_LastOK lastOk = null;
 
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception
     {
         this.lastOk = new EE_APISE_CLTU_LastOK();

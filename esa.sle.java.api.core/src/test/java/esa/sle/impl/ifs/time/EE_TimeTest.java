@@ -1,16 +1,16 @@
 package esa.sle.impl.ifs.time;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.text.ParseException;
 import java.util.Calendar;
 import java.util.regex.Pattern;
 
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import ccsds.sle.api.isle.exception.SleApiException;
 import esa.sle.impl.ifs.gen.EE_IntegralEncoder;
@@ -25,7 +25,7 @@ public class EE_TimeTest
     static EE_Duration duration;
 
 
-    @BeforeClass
+    @BeforeAll
     public static void setUpBeforeClass() throws Exception
     {
         duration = new EE_Duration(500, 12, EE_TIME_Prec.eeTIME_PrecSECONDS);
@@ -37,7 +37,7 @@ public class EE_TimeTest
         ee_time[5] = new EE_Time(600, 134354);
     }
 
-    @AfterClass
+    @AfterAll
     public static void tearDownAfterClass() throws Exception
     {
         for (int i = 0; i < n; i++)
@@ -47,7 +47,7 @@ public class EE_TimeTest
         duration = null;
     }
 
-    @Before
+    @BeforeEach
     public void before()
     {
         duration = new EE_Duration(500, 12, EE_TIME_Prec.eeTIME_PrecSECONDS);

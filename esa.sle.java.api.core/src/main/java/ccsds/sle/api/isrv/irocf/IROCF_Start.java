@@ -1,4 +1,4 @@
-/**
+/*
  * @(#) IROCF_Start.java
  */
 
