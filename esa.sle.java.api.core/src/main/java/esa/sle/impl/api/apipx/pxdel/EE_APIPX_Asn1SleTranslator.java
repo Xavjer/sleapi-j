@@ -7,10 +7,10 @@ package esa.sle.impl.api.apipx.pxdel;
 import isp1.sle.bind.pdus.SleUnbindInvocationPdu;
 import isp1.sle.bind.pdus.SleUnbindReturnPdu;
 
-import com.beanit.jasn1.ber.types.BerInteger;
-//import com.beanit.jasn1.ber.types.BerNull;
+import com.beanit.asn1bean.ber.types.BerInteger;
+//import com.beanit.asn1bean.ber.types.BerNull;
 
-import com.beanit.jasn1.ber.types.BerNull;
+import com.beanit.asn1bean.ber.types.BerNull;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;

@@ -7,7 +7,7 @@ import org.gradle.api.provider.ListProperty;
 import org.gradle.workers.WorkAction;
 import org.gradle.workers.WorkParameters;
 
-/** Calls the jASN1 compiler's {@code main} inside the worker process, where it is on the classpath. */
+/** Calls the ASN1bean compiler's {@code main} inside the worker process, where it is on the classpath. */
 public abstract class Asn1CompilerAction implements WorkAction<Asn1CompilerAction.Parameters>
 {
     public interface Parameters extends WorkParameters
@@ -15,7 +15,7 @@ public abstract class Asn1CompilerAction implements WorkAction<Asn1CompilerActio
         ListProperty<String> getArguments();
     }
 
-    static final String COMPILER = "com.beanit.jasn1.compiler.Compiler";
+    static final String COMPILER = "com.beanit.asn1bean.compiler.Compiler";
 
     @Override
     public void execute()
@@ -27,11 +27,11 @@ public abstract class Asn1CompilerAction implements WorkAction<Asn1CompilerActio
         }
         catch (InvocationTargetException e)
         {
-            throw new GradleException("jASN1 failed: " + e.getCause(), e.getCause());
+            throw new GradleException("ASN1bean failed: " + e.getCause(), e.getCause());
         }
         catch (ReflectiveOperationException e)
         {
-            throw new GradleException("jASN1 compiler not found on the asn1Compiler classpath", e);
+            throw new GradleException("ASN1bean compiler not found on the asn1Compiler classpath", e);
         }
     }
 }

@@ -246,9 +246,10 @@ Purpose: a normal library build, with zero behaviour change.
   *Accept:* no deprecation warnings left in core; golden tests unchanged.
   *Done as:* without OpenRewrite: its Gradle plugin (7.40 and 7.41) named a `rewrite-bom` that Maven Central did not have, so the recipe never ran. The migration is driven by javac instead: a CI run with `-Xlint:all` listed 573 warnings in the maintained code, and a script changed exactly the reported positions: 151 `Thread.getId()` to `threadId()`, 87 wrapper constructors to `valueOf` (checked: no identity comparison or locking on these values), 149 redundant casts removed, 141 doc comments that document nothing turned into block comments. By hand: four compound assignments with an implicit narrowing cast written out (same semantics), one harmless fall-through closed with a `break`, six fall-throughs that are defects marked and suppressed per method (F14 in the FSP translator, F15 in the harness; behaviour unchanged until P3.0). The generated ASN.1 classes compile as their own source set without lint and stay part of the main classes. All projects compile with `-Xlint:all,-this-escape -Werror`; `this-escape` (31 constructors) follows with P3.2 and P3.4.
 
-- [ ] **P2.3 jasn1 to asn1bean** (M)
+- [x] **P2.3 jasn1 to asn1bean** (M)
   Switch to the maintained `com.beanit:asn1bean` (compiler and runtime), regenerate, adapt the translators.
   *Accept:* golden PDU tests byte identical, interop green. This step alone justifies P0.4.
+  *Done as:* ASN1bean 1.16.0 (compiler and runtime, Apache 2.0, Java 21) replaces jASN1 1.11.2. The generated classes keep their public API; ASN1bean rewrote the decoders (indefinite lengths) and made the cached `code` field private, which no hand written code used. The translators only needed the package rename `com.beanit.jasn1` to `com.beanit.asn1bean`; the core bundle nests `lib/asn1bean.jar`. Before CI, both compilers were built from their tagged sources and run on the 25 modules, and the golden PDU transcripts were played against both: identical. The verification tests now pin the time zone to UTC (the transcripts print times in the default zone, the goldens were recorded in UTC). The Tycho baseline and the jar comparison are gone from CI: the generated classes no longer come from the same compiler, so comparing jars says nothing any more.
 
 - [ ] **P2.4 Test stack** (M)
   JUnit 4 tests to JUnit 6 (Jupiter), AssertJ, Awaitility for asynchronous assertions; JUnit Vintage removed afterwards.
@@ -446,3 +447,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | P1.4 | Configuration cache, reproducible jars checked in CI, CycloneDX SBOM, dependency verification, Dependabot; Phase 1 complete |
 | 2026-12-02 | P2.1 | Java 25 toolchain, bytecode and Gradle daemon; all checks green |
 | 2026-12-02 | P2.2 | Deprecated APIs replaced, `-Xlint:all -Werror` (except `this-escape`); findings F14, F15 |
+| 2026-12-02 | P2.3 | ASN1bean 1.16.0 instead of jASN1 1.11.2; golden PDUs identical; Tycho baseline and jar comparison retired |

@@ -27,12 +27,12 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import com.beanit.jasn1.ber.ReverseByteArrayOutputStream ;
-import com.beanit.jasn1.ber.BerTag;
-import com.beanit.jasn1.ber.types.BerInteger;
-import com.beanit.jasn1.ber.types.BerNull;
-import com.beanit.jasn1.ber.types.BerObjectIdentifier;
-import com.beanit.jasn1.ber.types.BerOctetString;
+import com.beanit.asn1bean.ber.ReverseByteArrayOutputStream ;
+import com.beanit.asn1bean.ber.BerTag;
+import com.beanit.asn1bean.ber.types.BerInteger;
+import com.beanit.asn1bean.ber.types.BerNull;
+import com.beanit.asn1bean.ber.types.BerObjectIdentifier;
+import com.beanit.asn1bean.ber.types.BerOctetString;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;

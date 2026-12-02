@@ -34,8 +34,8 @@ val nested = configurations.create("nested") {
 }
 
 dependencies {
-    api(libs.jasn1)
-    nested(libs.jasn1)
+    api(libs.asn1bean)
+    nested(libs.asn1bean)
     testImplementation(libs.junit4)
     testRuntimeOnly(libs.junit.vintage)
 }
@@ -43,7 +43,7 @@ dependencies {
 tasks.jar {
     from(nested) {
         into("lib")
-        rename { "jasn1.jar" }
+        rename { "asn1bean.jar" }
     }
 }
 
@@ -52,7 +52,7 @@ osgiBundle {
     // esa.sle.impl.ifs.asn1 holds only the ASN.1 modules (resources); 5.1.8 does not export it
     exports = listOf("!esa.sle.impl.ifs.asn1", "ccsds.*", "esa.sle.impl.*", "isp1.*")
     notImported = listOf("com.beanit.*")
-    instructions = listOf("Bundle-ClassPath: .,lib/jasn1.jar")
+    instructions = listOf("Bundle-ClassPath: .,lib/asn1bean.jar")
 }
 
 tasks.test {

@@ -30,12 +30,12 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-import com.beanit.jasn1.ber.ReverseByteArrayOutputStream ;
-import com.beanit.jasn1.ber.BerTag;
-import com.beanit.jasn1.ber.types.BerInteger;
-import com.beanit.jasn1.ber.types.BerNull;
-import com.beanit.jasn1.ber.types.BerOctetString;
-import com.beanit.jasn1.ber.types.string.BerVisibleString;
+import com.beanit.asn1bean.ber.ReverseByteArrayOutputStream ;
+import com.beanit.asn1bean.ber.BerTag;
+import com.beanit.asn1bean.ber.types.BerInteger;
+import com.beanit.asn1bean.ber.types.BerNull;
+import com.beanit.asn1bean.ber.types.BerOctetString;
+import com.beanit.asn1bean.ber.types.string.BerVisibleString;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -2349,7 +2349,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
     /**
      * This method encodes the ClcwGlobalVcId parameter of SLES V5
      * @param clcwgvcid
-     * @return an object of jASN1 generated class ClcwGvcId, which will be encoded later.
+     * @return an object of the ASN1bean generated class ClcwGvcId, which will be encoded later.
      */
     private ClcwGvcId encodeClcwGlobalVcid(CLTU_ClcwGvcId clcwgvcid)
     {
@@ -2411,7 +2411,7 @@ public class EE_APIPX_Asn1CltuTranslator extends EE_APIPX_Asn1SleTranslator
     /**
      * This method encodes the ClcwGlobalVcId parameter of SLES V1 .. V4
      * @param clcwgvcid
-     * @return an object of jASN1 generated class GvcId, which will be encoded later.
+     * @return an object of the ASN1bean generated class GvcId, which will be encoded later.
      */
     private GvcId encodeClcwGlobalVcidV4(CLTU_ClcwGvcId clcwGvcid)
     { 

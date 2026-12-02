@@ -15,7 +15,7 @@ import org.gradle.api.tasks.compile.JavaCompile;
 import org.gradle.api.tasks.TaskProvider;
 
 /**
- * {@code sle.asn1}: generates Java classes from ASN.1 modules with the jASN1 compiler (P1.2).
+ * {@code sle.asn1}: generates Java classes from ASN.1 modules with the ASN1bean compiler (P1.2, P2.3).
  * <p>
  * The compiler comes from its own configuration {@code asn1Compiler} and runs in a separate worker
  * process, so neither it nor ANTLR reaches the library's classpath. The generated sources go to
@@ -33,13 +33,13 @@ public final class Asn1Plugin implements Plugin<Project>
         Configuration compiler = project.getConfigurations().create("asn1Compiler", c -> {
             c.setCanBeConsumed(false);
             c.setCanBeResolved(true);
-            c.setDescription("The jASN1 compiler, used only to generate sources");
+            c.setDescription("The ASN1bean compiler, used only to generate sources");
         });
         project.getDependencies().add(compiler.getName(),
                                       project.getExtensions()
                                               .getByType(VersionCatalogsExtension.class)
                                               .named("libs")
-                                              .findLibrary("jasn1-compiler")
+                                              .findLibrary("asn1bean-compiler")
                                               .orElseThrow());
 
         TaskProvider<GenerateAsn1> generate = project.getTasks().register("generateAsn1", GenerateAsn1.class, task -> {
