@@ -180,6 +180,10 @@ user received GET-PARAMETER permitted global VCID set:
    Permitted VC scId          : 100
    Permitted VC version       : 0
    Permitted VC channel ID    : 0
+   Permitted VC type          : virtual channel
+   Permitted VC scId          : 100
+   Permitted VC version       : 0
+   Permitted VC channel ID    : 1
    Req. control word type  : invalid
    Requested TC VCID       :
    Requested update mode   : invalid
@@ -620,6 +624,10 @@ user received GET-PARAMETER permitted global VCID set:
    Permitted VC scId          : 100
    Permitted VC version       : 0
    Permitted VC channel ID    : 0
+   Permitted VC type          : virtual channel
+   Permitted VC scId          : 100
+   Permitted VC version       : 0
+   Permitted VC channel ID    : 1
    Req. control word type  : invalid
    Requested TC VCID       :
    Requested update mode   : invalid
@@ -1060,6 +1068,10 @@ user received GET-PARAMETER permitted global VCID set:
    Permitted VC scId          : 100
    Permitted VC version       : 0
    Permitted VC channel ID    : 0
+   Permitted VC type          : virtual channel
+   Permitted VC scId          : 100
+   Permitted VC version       : 0
+   Permitted VC channel ID    : 1
    Req. control word type  : invalid
    Requested TC VCID       :
    Requested update mode   : invalid
@@ -1521,6 +1533,10 @@ user received GET-PARAMETER permitted global VCID set:
    Permitted VC scId          : 100
    Permitted VC version       : 0
    Permitted VC channel ID    : 0
+   Permitted VC type          : virtual channel
+   Permitted VC scId          : 100
+   Permitted VC version       : 0
+   Permitted VC channel ID    : 1
    Req. control word type  : invalid
    Requested TC VCID       :
    Requested update mode   : invalid

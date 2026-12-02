@@ -179,6 +179,10 @@ user received GET-PARAMETER permitted global VcId Set:
    Permitted VC scId         : 100
    Permitted VC version      : 0
    Permitted VC channel ID   : 0
+   Permitted VC type         : virtual channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 1
    Latency limit          : 0
    Transfer buffer size   : 0
    Reporting cycle        : 0
@@ -478,6 +482,10 @@ user received GET-PARAMETER permitted global VcId Set:
    Permitted VC scId         : 100
    Permitted VC version      : 0
    Permitted VC channel ID   : 0
+   Permitted VC type         : virtual channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 1
    Latency limit          : 0
    Transfer buffer size   : 0
    Reporting cycle        : 0
@@ -777,6 +785,10 @@ user received GET-PARAMETER permitted global VcId Set:
    Permitted VC scId         : 100
    Permitted VC version      : 0
    Permitted VC channel ID   : 0
+   Permitted VC type         : virtual channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 1
    Latency limit          : 0
    Transfer buffer size   : 0
    Reporting cycle        : 0
@@ -1076,6 +1088,10 @@ user received GET-PARAMETER permitted global VcId Set:
    Permitted VC scId         : 100
    Permitted VC version      : 0
    Permitted VC channel ID   : 0
+   Permitted VC type         : virtual channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 1
    Latency limit          : 0
    Transfer buffer size   : 0
    Reporting cycle        : 0
@@ -1375,6 +1391,10 @@ user received GET-PARAMETER permitted global VcId Set:
    Permitted VC scId         : 100
    Permitted VC version      : 0
    Permitted VC channel ID   : 0
+   Permitted VC type         : virtual channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 1
    Latency limit          : 0
    Transfer buffer size   : 0
    Reporting cycle        : 0

@@ -1144,7 +1144,7 @@
       Get parameter diag.     : invalid
       Minimum reporting cycle : 0
 << GET-PARAMETER permitted global VCID set (provider return)
-   pdu: a7188000020118a011a30f020118310a30080201640201008000
+   pdu: a7258000020118a01ea31c020118311730080201640201008000300b020164020100a103020101
    user decoded (invoke=false):
       
       Operation              : RCOCF - GET-PARAMETER
@@ -1167,6 +1167,12 @@
       Permitted VC scId          : 100
       Permitted VC version       : 0
       Permitted VC channel ID    : 0
+      
+      Permitted VC type          : virtual channel
+      Permitted VC scId          : 100
+      Permitted VC version       : 0
+      Permitted VC channel ID    : 1
+      
       Req. control word type  : invalid
       Requested TC VCID       :
       Requested update mode   : invalid
