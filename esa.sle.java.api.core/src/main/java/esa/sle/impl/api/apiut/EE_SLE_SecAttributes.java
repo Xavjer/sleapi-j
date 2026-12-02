@@ -8,7 +8,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
 import java.util.Formatter;
-import java.util.Random;
+import java.security.SecureRandom;
 import java.lang.System.Logger.Level;
 import java.lang.System.Logger;
 
@@ -29,6 +29,12 @@ import esa.sle.impl.ifs.gen.EE_GenStrUtil;
 public class EE_SLE_SecAttributes implements ISLE_SecAttributes
 {
     private static final Logger LOG = System.getLogger(EE_SLE_SecAttributes.class.getName());
+
+    /** Source of the random number in ISP1 credentials. */
+    private static final SecureRandom RANDOM = new SecureRandom();
+
+    /** Upper bound (exclusive) of that random number, an INTEGER (0 .. 2147483647) in ISP1. */
+    private static final long MAX_RANDOM = 2147483647L;
 
     /**
      * The user name.
@@ -124,7 +130,7 @@ public class EE_SLE_SecAttributes implements ISLE_SecAttributes
         if (LOG.isLoggable(Level.DEBUG))
         {
             LOG.log(Level.DEBUG, "Authenticating credentials " + credentials);
-            LOG.log(Level.DEBUG, "Username=" + this.username + ", password=" + Arrays.toString(this.password));
+            LOG.log(Level.DEBUG, "Username=" + this.username); // never the password (P3.5)
         }
 
         ISLE_UtilFactory pUtilFactory = null;
@@ -232,11 +238,8 @@ public class EE_SLE_SecAttributes implements ISLE_SecAttributes
         pTime.update();
         pCredentials.setTimeRef(pTime);
 
-        // Fill the random of the credentials
-        Random rand = new Random();
-        long max = 2147483647;
-        long randomNumber = (Math.abs(rand.nextLong())) % max;
-        pCredentials.setRandomNumber(randomNumber);
+        // Fill the random of the credentials: unpredictable (P3.5), same range as before, 0 to 2^31 - 2
+        pCredentials.setRandomNumber(RANDOM.nextLong(MAX_RANDOM));
 
         // Set the protected of the credentials
         byte[] hash_buffer = buildProtected(pCredentials, sleVersion);
@@ -245,7 +248,7 @@ public class EE_SLE_SecAttributes implements ISLE_SecAttributes
         if (LOG.isLoggable(Level.DEBUG))
         {
             LOG.log(Level.DEBUG, "Generating credentials with result " + pCredentials);
-            LOG.log(Level.DEBUG, "Username=" + this.username + ", password=" + Arrays.toString(this.password));
+            LOG.log(Level.DEBUG, "Username=" + this.username); // never the password (P3.5)
         }
 
         return pCredentials;
@@ -294,7 +297,7 @@ public class EE_SLE_SecAttributes implements ISLE_SecAttributes
         {
             LOG.log(Level.DEBUG, "Credentials attributes to be encoded: time_cds=" + Arrays.toString(time_cds)
                                 + ", random=" + credentials.getRandomNumber());
-            LOG.log(Level.DEBUG, "Username=" + this.username + ", password=" + Arrays.toString(this.password));
+            LOG.log(Level.DEBUG, "Username=" + this.username); // never the password (P3.5)
         }
         buffer[l++] = 0x04;
         buffer[l++] = 0x08;

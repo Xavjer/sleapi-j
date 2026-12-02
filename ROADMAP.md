@@ -283,8 +283,9 @@ Purpose: a normal library build, with zero behaviour change.
   Replace the 19 static registries and 7 `getInstance(String)` singletons with one context object per API instance, passed down explicitly. `ESLE_APIBuilder` keeps working as a thin adapter.
   *Accept:* two independent API instances in one JVM without shared state; all checks green.
 
-- [ ] **P3.5 Security details** (S)
+- [x] **P3.5 Security details** (S)
   `SecureRandom` for ISP1 credentials. Hash algorithms stay as they are (SHA-1 up to SLE version 4, SHA-256 for version 5, see `EE_SLE_SecAttributes.buildProtected`), otherwise interop breaks.
+  *Done as:* the random number of the credentials comes from one `SecureRandom`, in the same range as before (0 to 2^31 - 2; the old `Math.abs(nextLong()) % max` could even be negative for `Long.MIN_VALUE`). Found on the way: generating and checking credentials logged the password in clear at debug level, three times; the log keeps the user name only. `EE_SLE_SecAttributesTest` checks both (the old code fails the second).
 
 - [ ] **P3.6 Static analysis** (M)
   Error Prone with NullAway (or SpotBugs), JSpecify annotations on public API, ArchUnit rules (new API must not expose `esa.sle.impl.*` types). Formatting rules only for new modules while D4 is "soft fork".
@@ -473,3 +474,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | P3.0 (F8, F18) | Left-over sequence counts rejected instead of blocking; FSP capability change carries its FOP alert |
 | 2026-12-02 | P3.0 (F5) | Status reports count the frames and OCFs delivered |
 | 2026-12-02 | P3.1 | `System.Logger` instead of `java.util.logging`; default reporter `ESLE_LoggingReporter` |
+| 2026-12-02 | P3.5 | `SecureRandom` for ISP1 credentials; passwords no longer logged |
