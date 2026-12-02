@@ -7,13 +7,13 @@ package esa.sle.impl.api.apipx.pxcs.local;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.lang.System.Logger.Level;
 import java.lang.System.Logger;
 
 import ccsds.sle.api.isle.exception.HRESULT;
 import esa.sle.impl.api.apipx.pxcs.EE_APIPX_Link;
+import esa.sle.impl.ifs.gen.EE_Threads;
 
 public class EE_APIPX_LocalWaitingCnx
 {
@@ -30,6 +30,9 @@ public class EE_APIPX_LocalWaitingCnx
     private ConnAcceptingThread connAccTh;
 
     private final String instanceId;
+
+    /** How long shutdown waits for the receiving thread of each link it disconnected. */
+    private static final Duration LINK_THREAD_END = Duration.ofSeconds(5);
 
     /** How long shutdown waits for the accepting thread, which ends at once when its socket closes. */
     private static final Duration ACCEPTING_THREAD_END = Duration.ofSeconds(5);
@@ -88,11 +91,11 @@ public class EE_APIPX_LocalWaitingCnx
 
         // The accepting thread ends now and disconnects what it accepted meanwhile. Wait for it, so
         // that nothing of the communication server runs after its shutdown returned.
-        if (this.connAccTh != null && this.connAccTh != Thread.currentThread())
+        if (this.connAccTh != null && !this.connAccTh.isCurrentThread())
         {
             try
             {
-                this.connAccTh.join(ACCEPTING_THREAD_END.toMillis());
+                this.connAccTh.join(ACCEPTING_THREAD_END);
             }
             catch (InterruptedException e)
             {
@@ -150,20 +153,27 @@ public class EE_APIPX_LocalWaitingCnx
 
     public synchronized void cleanLink(boolean forceClose)
     {
-        for (Iterator<EE_APIPX_Link> it = this.eeAPIPXLink.iterator(); it.hasNext();)
+        if (forceClose)
         {
-            EE_APIPX_Link link = it.next();
-            if (forceClose)
+            // force the links to be closed, and wait for their receiving threads, so that nothing
+            // of a link runs after the communication server shut down (P3.2)
+            this.eeAPIPXLink.forEach(EE_APIPX_Link::disconnect);
+            try
             {
-                // force the link to be closed and deleted
-                link.disconnect();
-                it.remove();
+                for (EE_APIPX_Link link : this.eeAPIPXLink)
+                {
+                    link.awaitReceivingEnd(LINK_THREAD_END);
+                }
             }
-            else if (link.isClosed())
+            catch (InterruptedException e)
             {
-                it.remove();
+                Thread.currentThread().interrupt();
             }
+            this.eeAPIPXLink.clear();
+            return;
         }
+        // a closed link stays until its receiving thread has seen the close
+        this.eeAPIPXLink.removeIf(link -> link.isClosed() && link.receivingEnded());
     }
 
     private void terminateThread()
@@ -172,9 +182,28 @@ public class EE_APIPX_LocalWaitingCnx
     }
 
 
-    private class ConnAcceptingThread extends Thread
+    private class ConnAcceptingThread implements Runnable
     {
         private volatile boolean isRunning;
+
+        private final Thread thread = EE_Threads.newThread("SLE EE_APIPX_LocalWaitingCnx.ConnAcceptingThread", this);
+
+        /** Starts the task on its thread. */
+        public void start()
+        {
+            this.thread.start();
+        }
+
+        /** Waits for the task to end, at most for the given time; false if it runs on. */
+        public boolean join(Duration timeout) throws InterruptedException
+        {
+            return this.thread.join(timeout);
+        }
+
+        public boolean isCurrentThread()
+        {
+            return this.thread == Thread.currentThread();
+        }
 
 
         public ConnAcceptingThread()

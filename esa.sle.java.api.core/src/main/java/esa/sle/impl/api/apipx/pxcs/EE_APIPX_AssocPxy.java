@@ -45,6 +45,7 @@ import esa.sle.impl.api.apipx.pxtml.EE_APIPX_ISP1ProtocolAbortDiagnostics;
 import esa.sle.impl.ifs.gen.EE_GenStrUtil;
 import esa.sle.impl.ifs.gen.EE_MessageRepository;
 import esa.sle.impl.ifs.gen.EE_Reference;
+import esa.sle.impl.ifs.gen.EE_Threads;
 
 /**
  * The class is the proxy of the class EE_APISE_Association in the communication
@@ -1064,13 +1065,16 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
     }
 
 
-    private class WritingThread extends Thread
+    private class WritingThread implements Runnable
     {
         private volatile boolean isRunning = true; // stopped from another thread (P3.2)
 
-        public WritingThread()
+        private final Thread thread = EE_Threads.newThread("SLE EE_APIPX_AssocPxy.WritingThread", this);
+
+        /** Starts the task on its thread. */
+        public void start()
         {
-        	super("SLE EE_APIPX_AssocPxy.WritingThread");
+            this.thread.start();
         }
         
         @Override

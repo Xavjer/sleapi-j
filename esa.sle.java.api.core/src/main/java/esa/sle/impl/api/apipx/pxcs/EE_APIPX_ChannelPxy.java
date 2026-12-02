@@ -24,6 +24,7 @@ import esa.sle.impl.api.apipx.pxtml.EE_APIPX_ISP1ProtocolAbortDiagnostics;
 import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_ISP1ProtocolAbortOriginator;
 import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_TCPErrors;
 import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_TMLErrors;
+import esa.sle.impl.ifs.gen.EE_Threads;
 
 /**
  * The class implements the interface IEE_ChannelInitiate and transfers encoded
@@ -44,7 +45,7 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
 {
     private static final Logger LOG = System.getLogger(EE_APIPX_ChannelPxy.class.getName());
 
-    private IEE_ChannelInform ieeChannelInform;
+    private volatile IEE_ChannelInform ieeChannelInform;
 
     /** Cleared by the thread that closes the link; read once where it is checked and used (F21). */
     private volatile EE_APIPX_Link eeAPIPXLink;
@@ -83,18 +84,20 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
     @Override
     public void takeData(byte[] data, int dataType, EE_APIPX_Link pLink, boolean lastPdu)
     {
-        if (this.ieeChannelInform == null)
+        // read once: the application thread clears the field when it aborts or resets (F35)
+        IEE_ChannelInform inform = this.ieeChannelInform;
+        if (inform == null)
         {
             return;
         }
 
         if (dataType == PXCS_MessId.mid_SlePdu.getCode() || dataType == PXCS_MessId.mid_BindPdu.getCode())
         {
-            this.ieeChannelInform.rcvSLEPDU(data);
+            inform.rcvSLEPDU(data);
         }
         else if (dataType == PXCS_MessId.mid_Connect.getCode())
         {
-            this.ieeChannelInform.rcvConnect();
+            inform.rcvConnect();
         }
         else if (dataType == PXCS_MessId.mid_PeerAbort.getCode())
         {
@@ -103,7 +106,7 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
             {
                 LOG.log(Level.TRACE, mess.toString());
             }
-            this.ieeChannelInform.rcvPeerAbort(mess.getDiagnostic(), mess.isOriginatorIsLocal());
+            inform.rcvPeerAbort(mess.getDiagnostic(), mess.isOriginatorIsLocal());
             this.ieeChannelInform = null;
         }
         else if (dataType == PXCS_MessId.mid_ProtocolAbort.getCode())
@@ -114,16 +117,16 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
                 LOG.log(Level.TRACE, mess.toString());
             }
             EE_APIPX_ISP1ProtocolAbortDiagnostics paDiag = mess.getPaOriginator();
-            this.ieeChannelInform.rcvProtocolAbort(paDiag);
+            inform.rcvProtocolAbort(paDiag);
             this.ieeChannelInform = null;
         }
         else if (dataType == PXCS_MessId.mid_SuspendReceive.getCode())
         {
-            this.ieeChannelInform.suspendXmit();
+            inform.suspendXmit();
         }
         else if (dataType == PXCS_MessId.mid_ResumeReceive.getCode())
         {
-            this.ieeChannelInform.resumeXmit();
+            inform.resumeXmit();
         }
         else
         {
@@ -270,9 +273,6 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
     @Override
     public void sendReset()
     {
-        // FIXME: remove        
-        new Exception().printStackTrace();
-
         PXCS_AssocChannel_Mess mess = new PXCS_AssocChannel_Mess();
         byte[] messByteArray = mess.toByteArray();
         if (LOG.isLoggable(Level.TRACE))
@@ -515,14 +515,17 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
     }
 
 
-    private class WritingThread extends Thread
+    private class WritingThread implements Runnable
     {
         private volatile boolean isRunning = true; // stopped from another thread (P3.2)
 
-        public WritingThread()
+        private final Thread thread = EE_Threads.newThread("SLE EE_APIPX_ChannelPxy.WritingThread", this);
+
+        /** Starts the task on its thread. */
+        public void start()
         {
-        	super("SLE EE_APIPX_ChannelPxy.WritingThread");
-        }        
+            this.thread.start();
+        }
 
         @Override
         public void run()

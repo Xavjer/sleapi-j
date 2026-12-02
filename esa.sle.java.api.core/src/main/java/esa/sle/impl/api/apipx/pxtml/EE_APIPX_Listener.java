@@ -33,6 +33,7 @@ import esa.sle.impl.api.apipx.pxspl.IEE_ChannelInitiate;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
 import esa.sle.impl.ifs.gen.EE_MessageRepository;
 import esa.sle.impl.ifs.gen.EE_Reference;
+import esa.sle.impl.ifs.gen.EE_Threads;
 
 /**
  * Accepts requests to listen on channels, maintains the list of listening
@@ -510,13 +511,21 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
     }
 
 
-    private class ConnManagerThread extends Thread
+    private class ConnManagerThread implements Runnable
     {
         private IEE_ChannelInitiate pchan;
 
         private final ServerSocket servSocket;
 
         private volatile boolean isRunning; // stopped from another thread (P3.2)
+
+        private final Thread thread = EE_Threads.newThread("SLE EE_APIPX_Listener.ConnManagerThread", this);
+
+        /** Starts the task on its thread. */
+        public void start()
+        {
+            this.thread.start();
+        }
 
 
         public ConnManagerThread(ServerSocket servSocket)

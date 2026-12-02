@@ -12,6 +12,7 @@ import ccsds.sle.api.isle.it.SLE_TraceLevel;
 import esa.sle.impl.api.apipx.pxtml.types.EE_APIPX_TMLErrors;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
 import esa.sle.impl.ifs.gen.EE_Reference;
+import esa.sle.impl.ifs.gen.EE_Threads;
 
 public class EE_APIPX_TCPCommMng
 {
@@ -254,17 +255,24 @@ public class EE_APIPX_TCPCommMng
     }
 
 
-    private class SendingThread extends Thread
+    private class SendingThread implements Runnable
     {
         // volatile (F9): set by stopThreads on another thread; without it the loop could miss the
         // change and the thread, non-daemon, kept the JVM alive after the connection was closed
         private volatile boolean isRunning;
 
+        private final Thread thread = EE_Threads.newThread("SLE EE_APIPX_TCPCommMng.SendingThread", this);
+
 
         public SendingThread()
         {
-        	super("SLE EE_APIPX_TCPCommMng.SendingThread");
             this.isRunning = false;
+        }
+
+        /** Starts the task on its thread. */
+        public void start()
+        {
+            this.thread.start();
         }
 
         @Override
@@ -283,15 +291,22 @@ public class EE_APIPX_TCPCommMng
         }
     }
 
-    private class ReceivingThread extends Thread
+    private class ReceivingThread implements Runnable
     {
         private volatile boolean isRunning;
+
+        private final Thread thread = EE_Threads.newThread("SLE EE_APIPX_TCPCommMng.ReceivingThread", this);
 
 
         public ReceivingThread()
         {
-        	super("SLE EE_APIPX_TCPCommMng.ReceivingThread");
             this.isRunning = false;
+        }
+
+        /** Starts the task on its thread. */
+        public void start()
+        {
+            this.thread.start();
         }
 
         @Override

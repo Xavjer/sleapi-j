@@ -156,3 +156,10 @@ are named after the classes (`esa.sle.impl...`); the detailed traces are at `DEB
 An application that passes no `ISLE_Reporter` to `ESLE_APIBuilder.initialise` gets
 `ESLE_LoggingReporter`: the API's log records and alarm notifications go to the logger
 `esa.sle.api`, alarms at `WARNING`, information at `INFO`.
+
+### Threads
+
+The API runs each of its loops on a thread of its own, named after it (`SLE EE_APIPX_Link ...`).
+They are platform threads by default. With `-Desa.sle.virtualThreads=true` they are virtual
+threads, which suits many associations in one JVM; virtual threads are daemon threads, so the
+application then has to keep the JVM alive itself.

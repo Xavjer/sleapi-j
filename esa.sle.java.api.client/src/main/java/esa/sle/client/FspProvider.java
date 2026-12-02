@@ -121,6 +121,12 @@ public final class FspProvider extends ProviderInstance
 
     private final Object account = new Object();
 
+    /** Reports about a packet wait until its TRANSFER-DATA return went out (F36). */
+    private final DecisionGate packetDecisions = new DecisionGate(this.account);
+
+    /** Reports about a directive wait until its INVOKE-DIRECTIVE return went out (F36). */
+    private final DecisionGate directiveDecisions = new DecisionGate(this.account);
+
     /** Guarded by {@link #account}: accepted packets whose production has not started, in order. */
     private final Map<Long, Stored> stored = new LinkedHashMap<>();
 
@@ -275,6 +281,7 @@ public final class FspProvider extends ProviderInstance
         long available;
         synchronized (this.account)
         {
+            this.packetDecisions.awaitDecided(id, "packet");
             s = this.stored.remove(id);
             if (s == null)
             {
@@ -344,6 +351,7 @@ public final class FspProvider extends ProviderInstance
         long available;
         synchronized (this.account)
         {
+            this.packetDecisions.awaitDecided(id, "packet");
             s = this.stored.get(id);
             if (s == null)
             {
@@ -618,30 +626,51 @@ public final class FspProvider extends ProviderInstance
                 }
             }
         }
-        @Nullable FspPacket packet = null;
-        if (!refused && rejection.isEmpty())
+        boolean gated = !refused && rejection.isEmpty();
+        if (gated)
         {
-            packet = packet(td, data);
-            rejection = decide(this.packetPolicy, new ReceivedPacket(id, packet), TransferRejection.UNABLE_TO_PROCESS);
+            synchronized (this.account)
+            {
+                this.packetDecisions.begin(id);
+            }
         }
-        synchronized (this.account)
+        try
         {
-            // packet is set exactly when the API and the checks above let it through
-            if (packet != null && rejection.isEmpty())
+            @Nullable FspPacket packet = null;
+            if (!refused && rejection.isEmpty())
             {
-                this.stored.put(id, new Stored(packet.mode(), data.length, packet.notifications()));
-                this.bufferUsed += data.length;
-                this.expectedPacketId++;
-                td.setPositiveResult();
+                packet = packet(td, data);
+                rejection = decide(this.packetPolicy, new ReceivedPacket(id, packet), TransferRejection.UNABLE_TO_PROCESS);
             }
-            else if (!refused)
+            synchronized (this.account)
             {
-                td.setTransferDataDiagnostic(diagnostic(rejection.get()));
+                // packet is set exactly when the API and the checks above let it through
+                if (packet != null && rejection.isEmpty())
+                {
+                    this.stored.put(id, new Stored(packet.mode(), data.length, packet.notifications()));
+                    this.bufferUsed += data.length;
+                    this.expectedPacketId++;
+                    td.setPositiveResult();
+                }
+                else if (!refused)
+                {
+                    td.setTransferDataDiagnostic(diagnostic(rejection.get()));
+                }
+                td.setExpectedPacketId(this.expectedPacketId);
+                td.setPacketBufferAvailable(available());
             }
-            td.setExpectedPacketId(this.expectedPacketId);
-            td.setPacketBufferAvailable(available());
+            respond(td);
         }
-        respond(td);
+        finally
+        {
+            if (gated)
+            {
+                synchronized (this.account)
+                {
+                    this.packetDecisions.end();
+                }
+            }
+        }
     }
 
     private void invokeDirective(IFSP_InvokeDirective op)
@@ -653,43 +682,64 @@ public final class FspProvider extends ProviderInstance
             rejection = id != this.expectedDirectiveId ? Optional.of(DirectiveRejection.OUT_OF_SEQUENCE)
                     : Optional.empty();
         }
-        @Nullable FspDirective directive = null;
-        if (rejection.isEmpty())
+        boolean gated = rejection.isEmpty();
+        if (gated)
         {
-            try
+            synchronized (this.account)
             {
-                directive = directive(op);
-            }
-            catch (IllegalArgumentException e)
-            {
-                rejection = Optional.of(DirectiveRejection.DIRECTIVE_ERROR);
+                this.directiveDecisions.begin(id);
             }
         }
-        if (rejection.isEmpty())
+        try
         {
-            rejection = directive == null ? Optional.of(DirectiveRejection.DIRECTIVE_ERROR)
-                    : decide(this.directivePolicy, new ReceivedDirective(id, directive), DirectiveRejection.DIRECTIVE_ERROR);
-        }
-        synchronized (this.account)
-        {
-            if (directive != null && rejection.isEmpty())
+            @Nullable FspDirective directive = null;
+            if (rejection.isEmpty())
             {
-                this.directives.put(id, directive);
-                this.expectedDirectiveId++;
-                op.setPositiveResult();
-            }
-            else
-            {
-                op.setInvokeDirectiveDiagnostic(switch (rejection.get())
+                try
                 {
-                case NOT_ALLOWED -> FSP_InvokeDirectiveDiagnostic.fspID_directiveInvocationNotAllowed;
-                case OUT_OF_SEQUENCE -> FSP_InvokeDirectiveDiagnostic.fspID_directiveIdentificationOutOfSequence;
-                case DIRECTIVE_ERROR -> FSP_InvokeDirectiveDiagnostic.fspID_directiveError;
-                });
+                    directive = directive(op);
+                }
+                catch (IllegalArgumentException e)
+                {
+                    rejection = Optional.of(DirectiveRejection.DIRECTIVE_ERROR);
+                }
             }
-            op.setExpectedDirectiveId(this.expectedDirectiveId);
+            if (rejection.isEmpty())
+            {
+                rejection = directive == null ? Optional.of(DirectiveRejection.DIRECTIVE_ERROR)
+                        : decide(this.directivePolicy, new ReceivedDirective(id, directive), DirectiveRejection.DIRECTIVE_ERROR);
+            }
+            synchronized (this.account)
+            {
+                if (directive != null && rejection.isEmpty())
+                {
+                    this.directives.put(id, directive);
+                    this.expectedDirectiveId++;
+                    op.setPositiveResult();
+                }
+                else
+                {
+                    op.setInvokeDirectiveDiagnostic(switch (rejection.get())
+                    {
+                    case NOT_ALLOWED -> FSP_InvokeDirectiveDiagnostic.fspID_directiveInvocationNotAllowed;
+                    case OUT_OF_SEQUENCE -> FSP_InvokeDirectiveDiagnostic.fspID_directiveIdentificationOutOfSequence;
+                    case DIRECTIVE_ERROR -> FSP_InvokeDirectiveDiagnostic.fspID_directiveError;
+                    });
+                }
+                op.setExpectedDirectiveId(this.expectedDirectiveId);
+            }
+            respond(op);
         }
-        respond(op);
+        finally
+        {
+            if (gated)
+            {
+                synchronized (this.account)
+                {
+                    this.directiveDecisions.end();
+                }
+            }
+        }
     }
 
     private void throwEvent(IFSP_ThrowEvent te)
@@ -756,6 +806,7 @@ public final class FspProvider extends ProviderInstance
         FspDirective directive;
         synchronized (this.account)
         {
+            this.directiveDecisions.awaitDecided(directiveId, "directive");
             directive = this.directives.remove(directiveId);
         }
         if (directive == null)
