@@ -96,14 +96,14 @@ final class RocfScript
         }
     }
 
-    private static IROCF_GetParameter newGetParameter(Conversation c, ROCF_ParameterName name) throws SleApiException
+    static IROCF_GetParameter newGetParameter(Conversation c, ROCF_ParameterName name) throws SleApiException
     {
         IROCF_GetParameter gp = c.userOp(IROCF_GetParameter.class, SLE_OpType.sleOT_getParameter);
         gp.setRequestedParameter(name);
         return gp;
     }
 
-    private static void answer(IROCF_GetParameter gp, ROCF_ParameterName name)
+    static void answer(IROCF_GetParameter gp, ROCF_ParameterName name)
     {
         switch (name)
         {

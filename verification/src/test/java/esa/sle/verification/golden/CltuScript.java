@@ -242,7 +242,7 @@ final class CltuScript
         }
     }
 
-    private static ICLTU_GetParameter newGetParameter(Conversation c, CLTU_ParameterName name) throws SleApiException
+    static ICLTU_GetParameter newGetParameter(Conversation c, CLTU_ParameterName name) throws SleApiException
     {
         ICLTU_GetParameter gp = c.userOp(ICLTU_GetParameter.class, SLE_OpType.sleOT_getParameter);
         gp.setRequestedParameter(name);
@@ -259,7 +259,7 @@ final class CltuScript
         return id;
     }
 
-    private static void answer(ICLTU_GetParameter gp, CLTU_ParameterName name)
+    static void answer(ICLTU_GetParameter gp, CLTU_ParameterName name)
     {
         switch (name)
         {

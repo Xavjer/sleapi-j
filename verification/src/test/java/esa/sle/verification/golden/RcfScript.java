@@ -82,14 +82,14 @@ final class RcfScript
         }
     }
 
-    private static IRCF_GetParameter newGetParameter(Conversation c, RCF_ParameterName name) throws SleApiException
+    static IRCF_GetParameter newGetParameter(Conversation c, RCF_ParameterName name) throws SleApiException
     {
         IRCF_GetParameter gp = c.userOp(IRCF_GetParameter.class, SLE_OpType.sleOT_getParameter);
         gp.setRequestedParameter(name);
         return gp;
     }
 
-    private static void answer(IRCF_GetParameter gp, RCF_ParameterName name)
+    static void answer(IRCF_GetParameter gp, RCF_ParameterName name)
     {
         switch (name)
         {

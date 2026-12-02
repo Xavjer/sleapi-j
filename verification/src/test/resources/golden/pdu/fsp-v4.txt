@@ -3074,7 +3074,59 @@
       Seq ctrl frame rep         : 0
       Throw event operation      : no
 << GET-PARAMETER APID list (provider return)
-   encode failed: NullPointerException
+   pdu: a717800002013ca010a00e0201023009020101020102020103
+   user decoded (invoke=false):
+      
+      Operation              : FSP - GET-PARAMETER
+      Version                : 4
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 60
+      Performer Credentials  :
+      Requested parameter    : APID list
+      Returned Paramter      : APID list
+      Application ID list    : 1 2 3
+      Bit lock required      : invalid YN field
+      Blocking timeout       : 0
+      Blocking usage         : invalid
+      Dir. invocation enabled: invalid YN field
+      Dir. invocation online : invalid YN field
+      Delivery mode          : invalid
+      Expected directive ID  : 0
+      Expected event inv. ID : 0
+      Expected SLDU ID       : 0
+      FOP sliding window     : 0
+      FOP state              : invalid
+      MAP ID list            :
+      MAP priority list (map/pri):
+      MAP polling vector     :
+      MAP mux scheme             : invalid
+      Maximum frame length       : 0
+      Maximum packet length      : 0
+      Perm. transmission mode    : invalid
+      Reporting cycle            : 0
+      Return timeout period      : 0
+      Rf available required      : invalid YN field
+      Segment header present     : invalid YN field
+      Timeout type               : invalid
+      Timer initial              : 0
+      Transmission limit         : 0
+      Trans. frame sequ. no.     : 0
+      FOP sliding window         : 0
+      VC priority list (VC/pri)  :
+      VC polling vector          :
+      VC mux scheme              : invalid
+      Virtual channel            : 0
+      Parameter Diagnostic       : invalid
+      CLCW Global VC             : Invalid
+      CLCW Physical Channel      : Not configured
+      COP ctrl frames rep        : 0
+      Min report cycle           : 1
+      Seq ctrl frame rep         : 0
+      Throw event operation      : no
 >> GET-PARAMETER bit lock required (user invoke)
    pdu: a608800002013d020103
    provider decoded (invoke=true):
@@ -6382,7 +6434,59 @@
       Seq ctrl frame rep         : 0
       Throw event operation      : no
 << GET-PARAMETER fspPN_vcMuxControl polling vector (provider return)
-   encode failed: NullPointerException
+   pdu: a714800002015ea00db80b020127a206020101020100
+   user decoded (invoke=false):
+      
+      Operation              : FSP - GET-PARAMETER
+      Version                : 4
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 94
+      Performer Credentials  :
+      Requested parameter    : VC multiplexing control
+      Returned Paramter      : VC multiplexing control
+      Application ID list    :
+      Bit lock required      : invalid YN field
+      Blocking timeout       : 0
+      Blocking usage         : invalid
+      Dir. invocation enabled: invalid YN field
+      Dir. invocation online : invalid YN field
+      Delivery mode          : invalid
+      Expected directive ID  : 0
+      Expected event inv. ID : 0
+      Expected SLDU ID       : 0
+      FOP sliding window     : 0
+      FOP state              : invalid
+      MAP ID list            :
+      MAP priority list (map/pri):
+      MAP polling vector     :
+      MAP mux scheme             : invalid
+      Maximum frame length       : 0
+      Maximum packet length      : 0
+      Perm. transmission mode    : invalid
+      Reporting cycle            : 0
+      Return timeout period      : 0
+      Rf available required      : invalid YN field
+      Segment header present     : invalid YN field
+      Timeout type               : invalid
+      Timer initial              : 0
+      Transmission limit         : 0
+      Trans. frame sequ. no.     : 0
+      FOP sliding window         : 0
+      VC priority list (VC/pri)  :
+      VC polling vector          : 1 0
+      VC mux scheme              : invalid
+      Virtual channel            : 0
+      Parameter Diagnostic       : invalid
+      CLCW Global VC             : Invalid
+      CLCW Physical Channel      : Not configured
+      COP ctrl frames rep        : 0
+      Min report cycle           : 1
+      Seq ctrl frame rep         : 0
+      Throw event operation      : no
 >> GET-PARAMETER rejected unknown parameter (user invoke)
    pdu: a608800002015f020103
    provider decoded (invoke=true):

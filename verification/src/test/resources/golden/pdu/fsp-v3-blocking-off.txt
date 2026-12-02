@@ -45,6 +45,9 @@
 == GET-PARAMETER blocking usage not permitted
    GET-PARAMETER blocking usage not permitted: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
 
+== GET-PARAMETER blocking timeout off
+   GET-PARAMETER blocking timeout off: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
+
 == SCHEDULE-STATUS-REPORT
    SSR immediately: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)
    SSR periodically: setup failed: SleApiException SLE_E_INCONSISTENT (HRESULT = SLE_E_INCONSISTENT)

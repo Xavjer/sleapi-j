@@ -44,13 +44,13 @@ class PduGoldenTest
 
     /** Single cases kept out of the main transcripts, so adding them does not shift those. */
     @TestFactory
-    Stream<DynamicTest> fspBlockingUsageNotPermitted()
+    Stream<DynamicTest> fspBlockingOff()
     {
         return IntStream.rangeClosed(1, 5)
                 .mapToObj(version -> DynamicTest.dynamicTest("fsp v" + version, () -> {
                     Conversation conversation = new Conversation(SLE_ApplicationIdentifier.sleAI_fwdTcSpacePkt, version);
-                    FspScript.blockingUsageNotPermitted(conversation);
-                    GoldenFile.check("pdu/fsp-v" + version + "-blocking-usage.txt", conversation.transcript());
+                    FspScript.blockingOff(conversation);
+                    GoldenFile.check("pdu/fsp-v" + version + "-blocking-off.txt", conversation.transcript());
                 }));
     }
 

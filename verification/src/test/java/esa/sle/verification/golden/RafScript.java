@@ -74,7 +74,7 @@ final class RafScript
         }
     }
 
-    private static IRAF_GetParameter newGetParameter(Conversation c, RAF_ParameterName name) throws SleApiException
+    static IRAF_GetParameter newGetParameter(Conversation c, RAF_ParameterName name) throws SleApiException
     {
         IRAF_GetParameter gp = c.userOp(IRAF_GetParameter.class, SLE_OpType.sleOT_getParameter);
         gp.setRequestedParameter(name);
@@ -82,7 +82,7 @@ final class RafScript
     }
 
     /** Every setter also selects the returned parameter, so only the requested one is set. */
-    private static void answer(IRAF_GetParameter gp, RAF_ParameterName name)
+    static void answer(IRAF_GetParameter gp, RAF_ParameterName name)
     {
         switch (name)
         {

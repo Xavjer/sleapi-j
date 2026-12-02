@@ -47,6 +47,7 @@ import ccsds.sle.api.isrv.ifsp.types.FSP_TransferDataDiagnostic;
 import ccsds.sle.api.isrv.ifsp.types.FSP_TransmissionMode;
 import esa.sle.impl.api.apise.slese.EE_APISE_PConfiguration;
 import esa.sle.impl.api.apise.slese.EE_APISE_PFSI;
+import esa.sle.impl.api.apise.slese.EE_APISE_ParameterVersions;
 import esa.sle.impl.api.apise.slese.types.EE_TI_SLESE_Event;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
 
@@ -596,6 +597,13 @@ public class EE_APISE_FSP_PFSI extends EE_APISE_PFSI implements IFSP_SIUpdate, I
         if (LOG.isLoggable(Level.FINEST))
         {
             LOG.finest(" pname: " + pname);
+        }
+
+        // A parameter this version does not have cannot be returned (F3)
+        if (!EE_APISE_ParameterVersions.isDefined(pname, getVersion()))
+        {
+            gp.setGetParameterDiagnostic(FSP_GetParameterDiagnostic.fspGP_unknownParameter);
+            return initiatePxyOpRtn(gp, false);
         }
 
         HRESULT rc = HRESULT.SLE_E_UNKNOWN;

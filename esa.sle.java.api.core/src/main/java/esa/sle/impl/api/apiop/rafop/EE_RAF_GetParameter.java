@@ -295,6 +295,13 @@ public class EE_RAF_GetParameter extends IEE_SLE_ConfirmedOperation implements I
     public synchronized void verifyReturnArguments() throws SleApiException
     {
         super.verifyReturnArguments();
+        // A rejection carries no parameter: nothing more to check (F3). The user aborted the
+        // association on every negative GET-PARAMETER return.
+        if (getResult() == SLE_Result.sleRES_negative)
+        {
+            return;
+        }
+
         if (this.returnedParam != this.requestedParam)
         {
             throw new SleApiException(HRESULT.SLE_E_INCONSISTENT);

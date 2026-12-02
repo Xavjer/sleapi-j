@@ -67,7 +67,8 @@ final class FspScript
     }
 
     /** Finding F14: GET-PARAMETER blocking usage 'not permitted' was encoded as 'invalid'. */
-    static void blockingUsageNotPermitted(Conversation c)
+    /** Blocking switched off: usage not permitted (F14) and no timeout (F6). */
+    static void blockingOff(Conversation c)
     {
         CommonSteps.bind(c);
         c.section("GET-PARAMETER blocking usage not permitted");
@@ -75,6 +76,13 @@ final class FspScript
                 "GET-PARAMETER fspPN_blockingUsage not permitted",
                 newGetParameter(c, FSP_ParameterName.fspPN_blockingUsage), op -> {
                     op.queryInterface(IFSP_GetParameter.class).setBlockingUsage(FSP_BlockingUsage.fspAU_notPermitted);
+                    op.setPositiveResult();
+                }));
+        c.section("GET-PARAMETER blocking timeout off");
+        c.attempt("GET-PARAMETER blocking timeout off", () -> c.exchange(
+                "GET-PARAMETER fspPN_blockingTimeoutPeriod off",
+                newGetParameter(c, FSP_ParameterName.fspPN_blockingTimeoutPeriod), op -> {
+                    op.queryInterface(IFSP_GetParameter.class).setBlockingTimeout(0);
                     op.setPositiveResult();
                 }));
         CommonSteps.closing(c);
@@ -269,7 +277,7 @@ final class FspScript
         }
     }
 
-    private static IFSP_GetParameter newGetParameter(Conversation c, FSP_ParameterName name) throws SleApiException
+    static IFSP_GetParameter newGetParameter(Conversation c, FSP_ParameterName name) throws SleApiException
     {
         IFSP_GetParameter gp = c.userOp(IFSP_GetParameter.class, SLE_OpType.sleOT_getParameter);
         gp.setRequestedParameter(name);
@@ -286,7 +294,7 @@ final class FspScript
         return id;
     }
 
-    private static void answer(IFSP_GetParameter gp, FSP_ParameterName name)
+    static void answer(IFSP_GetParameter gp, FSP_ParameterName name)
     {
         SLE_YesNo yes = SLE_YesNo.sleYN_Yes;
         switch (name)

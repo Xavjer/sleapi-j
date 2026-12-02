@@ -168,6 +168,7 @@ import ccsds.sle.transfer.service.fsp.structures.FspGetParameter.ParVcMuxScheme;
 import ccsds.sle.transfer.service.fsp.structures.FspGetParameter.ParVirtualChannel;
 import ccsds.sle.transfer.service.fsp.structures.FspGetParameterV1;
 import ccsds.sle.transfer.service.fsp.structures.FspGetParameterV2to4;
+import ccsds.sle.transfer.service.fsp.outgoing.pdus.FspGetParameterReturnV2to4;
 import ccsds.sle.transfer.service.fsp.structures.FspNotification;
 import ccsds.sle.transfer.service.fsp.structures.FspNotificationV1To4;
 import ccsds.sle.transfer.service.fsp.structures.FspPacketCount;
@@ -351,7 +352,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
                     }
                     else if (this.sleVersionNumber <= 4)
                     {
-                        FspGetParameterReturnPdu obj = new FspGetParameterReturnPdu();
+                        FspGetParameterReturnPduV2to4 obj = new FspGetParameterReturnPduV2to4();
                         encodeGetParameterReturnOpV4(pOp, obj);
                         obj.encode(berBAOStream, true);
                     }
@@ -1160,6 +1161,42 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
     }
     
     /**
+     * Multiplexing control of a GET-PARAMETER return, the same in every version: a priority list
+     * if there is one, else a polling vector, else FIFO. Versions 1 to 4 failed on a polling vector
+     * without priority list (NullPointerException) and on FIFO (no alternative chosen).
+     */
+    private static MuxControl encodeMuxControl(FSP_AbsolutePriority[] priorityList, long[] pollingVector)
+    {
+        MuxControl muxControl = new MuxControl();
+        if (priorityList != null && priorityList.length != 0)
+        {
+            MuxSchemeIsPriority elem = new MuxSchemeIsPriority();
+            for (FSP_AbsolutePriority i : priorityList)
+            {
+                AbsolutePriority ap = new AbsolutePriority();
+                ap.setVcOrMapId(new VcOrMapId(i.getMapOrVc()));
+                ap.setPriority(new Priority(i.getPriority()));
+                elem.getAbsolutePriority().add(ap);
+            }
+            muxControl.setMuxSchemeIsPriority(elem);
+        }
+        else if (pollingVector != null && pollingVector.length != 0)
+        {
+            MuxSchemeIsVector elem = new MuxSchemeIsVector();
+            for (long i : pollingVector)
+            {
+                elem.getVcOrMapId().add(new VcOrMapId(i));
+            }
+            muxControl.setMuxSchemeIsVector(elem);
+        }
+        else
+        {
+            muxControl.setMuxSchemeIsFifo(new BerNull());
+        }
+        return muxControl;
+    }
+
+    /**
      * Fills the object used for the encoding of Fsp GetParameter return
      * operation. S_OK The FSP GetParameter operation has been encoded. E_FAIL
      * Unable to encode the FSP GetParameter operation.
@@ -1236,7 +1273,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
      * @throws SleApiException
      * @throws IOException 
      */
-    private void encodeGetParameterReturnOpV4(IFSP_GetParameter pGetParameterOperation, FspGetParameterReturnPdu eeaFspO) throws SleApiException
+    private void encodeGetParameterReturnOpV4(IFSP_GetParameter pGetParameterOperation, FspGetParameterReturnPduV2to4 eeaFspO) throws SleApiException
     {
         // the performer credentials
         ISLE_Credentials pCredentials = null;
@@ -1249,17 +1286,17 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         // the result
         if (pGetParameterOperation.getResult() == SLE_Result.sleRES_positive)
         {
-            FspGetParameter fspGetParam = new FspGetParameter();
+            FspGetParameterV2to4 fspGetParam = new FspGetParameterV2to4();
             encodeParameterV4(pGetParameterOperation, fspGetParam);
-            
-            FspGetParameterReturn.Result posResult = new FspGetParameterReturn.Result();
+
+            FspGetParameterReturnV2to4.Result posResult = new FspGetParameterReturnV2to4.Result();
             posResult.setPositiveResult(fspGetParam);
             eeaFspO.setResult(posResult);
             //eeaFspO.setResult(new ccsds.sle.transfer.service.fsp.outgoing.pdus.FspGetParameterReturn.SubChoice_result(fspGetParam, null);
         }
         else
         {
-            ccsds.sle.transfer.service.fsp.outgoing.pdus.FspGetParameterReturn.Result negResult = new ccsds.sle.transfer.service.fsp.outgoing.pdus.FspGetParameterReturn.Result();
+            FspGetParameterReturnV2to4.Result negResult = new FspGetParameterReturnV2to4.Result();
 
             if (pGetParameterOperation.getDiagnosticType() == SLE_DiagnosticType.sleDT_specificDiagnostics)
             {
@@ -3356,7 +3393,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             {
             	ParameterValue parVal = new ParameterValue();
             	parVal.setBlockingOff(new BerNull());
-                parBlockTOPeriod.setParameterValue(new ParameterValue());
+                parBlockTOPeriod.setParameterValue(parVal); // was an empty CHOICE, encoding failed
             }
             else
             {
@@ -3637,41 +3674,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         {
             ParMapMuxControl parMapMuxControl = new ParMapMuxControl();
             parMapMuxControl.setParameterName(new ParameterName(FSP_ParameterName.fspPN_mapMuxControl.getCode()));
-            FSP_AbsolutePriority[] priorityList = pGetParameterOperation.getMapPriorityList();
-            long[] pollingVector = pGetParameterOperation.getMapPollingVector();
-            if (priorityList != null)
-            {
-                MuxControl muxControl = new MuxControl();
-                MuxSchemeIsPriority elem = new MuxSchemeIsPriority();
-                for (FSP_AbsolutePriority i : priorityList)
-                {
-                    AbsolutePriority ap = new AbsolutePriority();
-                    ap.setVcOrMapId(new VcOrMapId(i.getMapOrVc()));
-                    ap.setPriority(new Priority(i.getPriority()));
-                    elem.getAbsolutePriority().add(ap);
-                }
-                muxControl.setMuxSchemeIsPriority(elem);
-                parMapMuxControl.setParameterValue(muxControl);
-            }
-            else if (pollingVector != null)
-            {
-                MuxControl muxControl = new MuxControl();
-                MuxSchemeIsVector elem = new MuxSchemeIsVector();
-                for (long i : pollingVector)
-                {
-                    VcOrMapId e = new VcOrMapId(i);
-                    elem.getVcOrMapId().add(e);
-                }
-                muxControl.setMuxSchemeIsVector(elem);
-                parMapMuxControl.setParameterValue(muxControl);
-            }
-            else
-            {
-            	// setup a null value for successful encoding.
-            	MuxControl fifo = new MuxControl();
-            	fifo.setMuxSchemeIsFifo(new BerNull());
-                parMapMuxControl.setParameterValue(fifo);
-            }
+            parMapMuxControl.setParameterValue(encodeMuxControl(pGetParameterOperation.getMapPriorityList(),
+                                                                 pGetParameterOperation.getMapPollingVector()));
             eeaO.setParMapMuxControl(parMapMuxControl);
             break;
         }
@@ -3857,40 +3861,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         {
             ParVcMuxControl parVcMuxControl = new ParVcMuxControl();
             parVcMuxControl.setParameterName(new ParameterName(FSP_ParameterName.fspPN_vcMuxControl.getCode()));
-            FSP_AbsolutePriority[] priorityList = pGetParameterOperation.getVcPriorityList();
-            long[] pollingVector = pGetParameterOperation.getVcPollingVector();
-            if (priorityList != null && priorityList.length != 0)
-            {
-                MuxControl muxControl = new MuxControl();
-                MuxSchemeIsPriority elem = new MuxSchemeIsPriority();
-                for (FSP_AbsolutePriority i : priorityList)
-                {
-                    AbsolutePriority ap = new AbsolutePriority();
-                    ap.setVcOrMapId(new VcOrMapId(i.getMapOrVc()));
-                    ap.setPriority(new Priority(i.getPriority()));
-                    elem.getAbsolutePriority().add(ap);
-                }
-                muxControl.setMuxSchemeIsPriority(elem);
-                parVcMuxControl.setParameterValue(muxControl);
-            }
-            else if (pollingVector != null && pollingVector.length != 0)
-            {
-                MuxControl muxControl = new MuxControl();
-                MuxSchemeIsVector elem = new MuxSchemeIsVector();
-                for (long i : pollingVector)
-                {
-                    VcOrMapId e = new VcOrMapId(i);
-                    elem.getVcOrMapId().add(e);
-                }
-                muxControl.setMuxSchemeIsVector(elem);
-                parVcMuxControl.setParameterValue(muxControl);
-            }
-            else
-            {
-            	MuxControl fifo = new MuxControl();
-            	fifo.setMuxSchemeIsFifo(new BerNull());
-                parVcMuxControl.setParameterValue(fifo);
-            }
+            parVcMuxControl.setParameterValue(encodeMuxControl(pGetParameterOperation.getVcPriorityList(),
+                                                                 pGetParameterOperation.getVcPollingVector()));
             eeaO.setParVcMuxControl(parVcMuxControl);
             break;
         }
@@ -4005,24 +3977,24 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
      * Fills the FSP Parameter of the Asn1 object of SLES V2 .. V4.
      * @throws IOException 
      */
-    private void encodeParameterV4(IFSP_GetParameter pGetParameterOperation, FspGetParameter eeaO) 
+    private void encodeParameterV4(IFSP_GetParameter pGetParameterOperation, FspGetParameterV2to4 eeaO) 
     {
         switch (pGetParameterOperation.getReturnedParameter())
         {
         case fspPN_blockingTimeoutPeriod:
         {
-            ParBlockingTimeout parBlockTOPeriod = new ParBlockingTimeout();
+            FspGetParameterV2to4.ParBlockingTimeout parBlockTOPeriod = new FspGetParameterV2to4.ParBlockingTimeout();
             parBlockTOPeriod.setParameterName(new ParameterName(FSP_ParameterName.fspPN_blockingTimeoutPeriod.getCode()));
             if (pGetParameterOperation.getBlockingTimeout() == 0)
             {
-            	ParameterValue parVal = new ParameterValue();
+            	FspGetParameterV2to4.ParBlockingTimeout.ParameterValue parVal = new FspGetParameterV2to4.ParBlockingTimeout.ParameterValue();
             	parVal.setBlockingOff(new BerNull());
-                parBlockTOPeriod.setParameterValue(new ParameterValue());
+                parBlockTOPeriod.setParameterValue(parVal); // was an empty CHOICE, encoding failed
             }
             else
             {
             	BlockingTimeoutPeriod btp = new BlockingTimeoutPeriod(pGetParameterOperation.getBlockingTimeout());
-            	ParameterValue pv = new ParameterValue();
+            	FspGetParameterV2to4.ParBlockingTimeout.ParameterValue pv = new FspGetParameterV2to4.ParBlockingTimeout.ParameterValue();
             	pv.setBlockingOn(btp);
                 parBlockTOPeriod.setParameterValue(pv);
             }
@@ -4031,7 +4003,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_blockingUsage:
         {
-            ParBlockingUsage parBlockUsage = new ParBlockingUsage();
+            FspGetParameterV2to4.ParBlockingUsage parBlockUsage = new FspGetParameterV2to4.ParBlockingUsage();
             parBlockUsage.setParameterName(new ParameterName(FSP_ParameterName.fspPN_blockingUsage.getCode()));
             switch (pGetParameterOperation.getBlockingUsage())
             {
@@ -4055,30 +4027,22 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_apidList:
         {
-            ParApidList parApidList = new ParApidList();
+            // F6: versions 2 to 4 have the plain list of version 1, not the CHOICE of version 5
+            FspGetParameterV2to4.ParApidList parApidList = new FspGetParameterV2to4.ParApidList();
             parApidList.setParameterName(new ParameterName(FSP_ParameterName.fspPN_apidList.getCode()));
-            parApidList.setParameterValue(new ApidList());
+            parApidList.setParameterValue(new ApidListV1to4());
             long[] list = pGetParameterOperation.getApIdList();
-            // A nonzero pGetParameterOperation.getApIdList() of length zero indicates any
-            if(list.length == 1 && list[0] == -1)
+            for (long i : list)
             {
-            	parApidList.getParameterValue().setAny(new BerNull());
-            }
-            else
-            {
-	            for (long i : list)
-	            {
-	                Apid e = new Apid(i);
-	            	//os.write(e.code);
-	                parApidList.getParameterValue().getApidListType().getApid().add(e);
-	            }
+                Apid e = new Apid(i);
+                parApidList.getParameterValue().getApid().add(e);
             }
             eeaO.setParApidList(parApidList);
             break;
         }
         case fspPN_deliveryMode:
         {
-            ParDeliveryMode parDeliveryMode = new ParDeliveryMode();
+            FspGetParameterV2to4.ParDeliveryMode parDeliveryMode = new FspGetParameterV2to4.ParDeliveryMode();
             parDeliveryMode.setParameterName(new ParameterName(FSP_ParameterName.fspPN_deliveryMode.getCode()));
             parDeliveryMode.setParameterValue(new FspDeliveryMode(pGetParameterOperation.getDeliveryMode().getCode()));
             eeaO.setParDeliveryMode(parDeliveryMode);
@@ -4086,7 +4050,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_directiveInvocationEnabled:
         {
-            ParDirectiveInvoc parDirInv = new ParDirectiveInvoc();
+            FspGetParameterV2to4.ParDirectiveInvoc parDirInv = new FspGetParameterV2to4.ParDirectiveInvoc();
             parDirInv.setParameterName(new ParameterName(FSP_ParameterName.fspPN_directiveInvocationEnabled.getCode()));
             switch (pGetParameterOperation.getDirectiveInvocationEnabled())
             {
@@ -4111,7 +4075,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_directiveInvocationOnline:
         {
-            ParDirInvocOnl parDirInv = new ParDirInvocOnl();
+            FspGetParameterV2to4.ParDirInvocOnl parDirInv = new FspGetParameterV2to4.ParDirInvocOnl();
             parDirInv.setParameterName(new ParameterName(FSP_ParameterName.fspPN_directiveInvocationOnline.getCode()));
             switch (pGetParameterOperation.getDirectiveInvocationOnline())
             {
@@ -4136,7 +4100,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_bitLockRequired:
         {
-            ParBitLockRequired parBitLockReq = new ParBitLockRequired();
+            FspGetParameterV2to4.ParBitLockRequired parBitLockReq = new FspGetParameterV2to4.ParBitLockRequired();
             parBitLockReq.setParameterName(new ParameterName(FSP_ParameterName.fspPN_bitLockRequired.getCode()));
             switch (pGetParameterOperation.getBitLockRequired())
             {
@@ -4161,7 +4125,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_rfAvailableRequired:
         {
-            ParRfAvailableRequired parRfAvailReq = new ParRfAvailableRequired();
+            FspGetParameterV2to4.ParRfAvailableRequired parRfAvailReq = new FspGetParameterV2to4.ParRfAvailableRequired();
             parRfAvailReq.setParameterName(new ParameterName(FSP_ParameterName.fspPN_rfAvailableRequired.getCode()));
             switch (pGetParameterOperation.getRfAvailableRequired())
             {
@@ -4186,7 +4150,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_expectedDirectiveId:
         {
-            ParExpectDirectiveId parExpDirId = new ParExpectDirectiveId();
+            FspGetParameterV2to4.ParExpectDirectiveId parExpDirId = new FspGetParameterV2to4.ParExpectDirectiveId();
             parExpDirId.setParameterName(new ParameterName(FSP_ParameterName.fspPN_expectedDirectiveId.getCode()));
             parExpDirId.setParameterValue(new IntUnsignedLong(pGetParameterOperation.getExpectedDirectiveId()));
             eeaO.setParExpectDirectiveId(parExpDirId);
@@ -4194,7 +4158,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_expectedEventInvocationId:
         {
-            ParExpectEventInvId parExpEvInvId = new ParExpectEventInvId();
+            FspGetParameterV2to4.ParExpectEventInvId parExpEvInvId = new FspGetParameterV2to4.ParExpectEventInvId();
             parExpEvInvId.setParameterName(new ParameterName(FSP_ParameterName.fspPN_expectedEventInvocationId.getCode()));
             parExpEvInvId.setParameterValue(new IntUnsignedLong(pGetParameterOperation.getExpectedEventInvocationId()));
             eeaO.setParExpectEventInvId(parExpEvInvId);
@@ -4202,7 +4166,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_expectedSlduIdentification:
         {
-            ParExpectSlduId parExpSlduId = new ParExpectSlduId();
+            FspGetParameterV2to4.ParExpectSlduId parExpSlduId = new FspGetParameterV2to4.ParExpectSlduId();
             parExpSlduId.setParameterName(new ParameterName(FSP_ParameterName.fspPN_expectedSlduIdentification.getCode()));
             parExpSlduId.setParameterValue(new PacketIdentification(pGetParameterOperation.getExpectedSlduId()));
             eeaO.setParExpectSlduId(parExpSlduId);
@@ -4210,7 +4174,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_fopSlidingWindow:
         {
-            ParFopSlidWindow parFopSlidWind = new ParFopSlidWindow();
+            FspGetParameterV2to4.ParFopSlidWindow parFopSlidWind = new FspGetParameterV2to4.ParFopSlidWindow();
             parFopSlidWind.setParameterName(new ParameterName(FSP_ParameterName.fspPN_fopSlidingWindow.getCode()));
             parFopSlidWind.setParameterValue(new BerInteger(pGetParameterOperation.getFopSlidingWindow()));
             eeaO.setParFopSlidWindow(parFopSlidWind);
@@ -4218,7 +4182,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_fopState:
         {
-            ParFopState parFopState = new ParFopState();
+            FspGetParameterV2to4.ParFopState parFopState = new FspGetParameterV2to4.ParFopState();
             parFopState.setParameterName(new ParameterName(FSP_ParameterName.fspPN_fopState.getCode()));
             switch (pGetParameterOperation.getFopState())
             {
@@ -4263,7 +4227,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_mapList:
         {
-            ParMapList parMapList = new ParMapList();
+            FspGetParameterV2to4.ParMapList parMapList = new FspGetParameterV2to4.ParMapList();
             parMapList.setParameterName(new ParameterName(FSP_ParameterName.fspPN_mapList.getCode()));
             long[] list = pGetParameterOperation.getMapList();
             if (list.length != 0)
@@ -4287,49 +4251,16 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_mapMuxControl:
         {
-            ParMapMuxControl parMapMuxControl = new ParMapMuxControl();
+            FspGetParameterV2to4.ParMapMuxControl parMapMuxControl = new FspGetParameterV2to4.ParMapMuxControl();
             parMapMuxControl.setParameterName(new ParameterName(FSP_ParameterName.fspPN_mapMuxControl.getCode()));
-            FSP_AbsolutePriority[] priorityList = pGetParameterOperation.getMapPriorityList();
-            long[] pollingVector = pGetParameterOperation.getMapPollingVector();
-            if (priorityList != null)
-            {
-                MuxControl muxControl = new MuxControl();
-                MuxSchemeIsPriority elem = new MuxSchemeIsPriority();
-                for (FSP_AbsolutePriority i : priorityList)
-                {
-                    AbsolutePriority ap = new AbsolutePriority();
-                    ap.setVcOrMapId(new VcOrMapId(i.getMapOrVc()));
-                    ap.setPriority(new Priority(i.getPriority()));
-                    elem.getAbsolutePriority().add(ap);
-                }
-                muxControl.setMuxSchemeIsPriority(elem);
-                parMapMuxControl.setParameterValue(muxControl);
-            }
-            else if (pollingVector != null)
-            {
-                MuxControl muxControl = new MuxControl();
-                MuxSchemeIsVector elem = new MuxSchemeIsVector();
-                for (long i : pollingVector)
-                {
-                    VcOrMapId e = new VcOrMapId(i);
-                    elem.getVcOrMapId().add(e);
-                }
-                muxControl.setMuxSchemeIsVector(elem);
-                parMapMuxControl.setParameterValue(muxControl);
-            }
-            else
-            {
-            	// SLEAPIJ-80
-            	MuxControl muxSchemeFifo = new MuxControl();
-            	muxSchemeFifo.setMuxSchemeIsFifo(new BerNull());
-                parMapMuxControl.setParameterValue(muxSchemeFifo);
-            }
+            parMapMuxControl.setParameterValue(encodeMuxControl(pGetParameterOperation.getMapPriorityList(),
+                                                                 pGetParameterOperation.getMapPollingVector()));
             eeaO.setParMapMuxControl(parMapMuxControl);
             break;
         }
         case fspPN_mapMuxScheme:
         {
-            ParMapMuxScheme parMapMuxScheme = new ParMapMuxScheme();
+            FspGetParameterV2to4.ParMapMuxScheme parMapMuxScheme = new FspGetParameterV2to4.ParMapMuxScheme();
             parMapMuxScheme.setParameterName(new ParameterName(FSP_ParameterName.fspPN_mapMuxScheme.getCode()));
             switch (pGetParameterOperation.getMapMuxScheme())
             {
@@ -4359,7 +4290,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_maximumFrameLength:
         {
-            ParMaxFrameLength parmaxFrameLength = new ParMaxFrameLength();
+            FspGetParameterV2to4.ParMaxFrameLength parmaxFrameLength = new FspGetParameterV2to4.ParMaxFrameLength();
             parmaxFrameLength.setParameterName(new ParameterName(FSP_ParameterName.fspPN_maximumFrameLength.getCode()));
             parmaxFrameLength.setParameterValue(new BerInteger(pGetParameterOperation.getMaxFrameLength()));
             eeaO.setParMaxFrameLength(parmaxFrameLength);
@@ -4367,7 +4298,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_maximumPacketLength:
         {
-            ParMaxPacketLength parmaxPacketLength = new ParMaxPacketLength();
+            FspGetParameterV2to4.ParMaxPacketLength parmaxPacketLength = new FspGetParameterV2to4.ParMaxPacketLength();
             parmaxPacketLength.setParameterName(new ParameterName(FSP_ParameterName.fspPN_maximumPacketLength.getCode()));
             parmaxPacketLength.setParameterValue(new BerInteger(pGetParameterOperation.getMaxPacketLength()));
             eeaO.setParMaxPacketLength(parmaxPacketLength);
@@ -4375,7 +4306,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_permittedTransmissionMode:
         {
-            ParPermTransMode parPermTransMode = new ParPermTransMode();
+            FspGetParameterV2to4.ParPermTransMode parPermTransMode = new FspGetParameterV2to4.ParPermTransMode();
             parPermTransMode.setParameterName(new ParameterName(FSP_ParameterName.fspPN_permittedTransmissionMode.getCode()));
             switch (pGetParameterOperation.getPermittedTransmissionMode())
             {
@@ -4405,7 +4336,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_reportingCycle:
         {
-            ParReportingCycle parRepCycle = new ParReportingCycle();
+            FspGetParameterV2to4.ParReportingCycle parRepCycle = new FspGetParameterV2to4.ParReportingCycle();
             parRepCycle.setParameterName(new ParameterName(FSP_ParameterName.fspPN_reportingCycle.getCode()));
             long reportingCycle = pGetParameterOperation.getReportingCycle();
             if (reportingCycle == 0)
@@ -4425,7 +4356,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_returnTimeoutPeriod:
         {
-            ParReturnTimeout parRtnTo = new ParReturnTimeout();
+            FspGetParameterV2to4.ParReturnTimeout parRtnTo = new FspGetParameterV2to4.ParReturnTimeout();
             parRtnTo.setParameterName(new ParameterName(FSP_ParameterName.fspPN_returnTimeoutPeriod.getCode()));
             parRtnTo.setParameterValue(new TimeoutPeriod(pGetParameterOperation.getReturnTimeoutPeriod()));
             eeaO.setParReturnTimeout(parRtnTo);
@@ -4433,7 +4364,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_segmentHeader:
         {
-            ParSegmHeader parSegmHeader = new ParSegmHeader();
+            FspGetParameterV2to4.ParSegmHeader parSegmHeader = new FspGetParameterV2to4.ParSegmHeader();
             parSegmHeader.setParameterName(new ParameterName(FSP_ParameterName.fspPN_segmentHeader.getCode()));
             switch (pGetParameterOperation.getSegmentHeaderPresent())
             {
@@ -4458,7 +4389,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_timeoutType:
         {
-            ParTimeoutType parTOTime = new ParTimeoutType();
+            FspGetParameterV2to4.ParTimeoutType parTOTime = new FspGetParameterV2to4.ParTimeoutType();
             parTOTime.setParameterName(new ParameterName(FSP_ParameterName.fspPN_timeoutType.getCode()));
             switch (pGetParameterOperation.getTimeoutType())
             {
@@ -4483,7 +4414,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_timerInitial:
         {
-            ParTimerInitial parTimerInit = new ParTimerInitial();
+            FspGetParameterV2to4.ParTimerInitial parTimerInit = new FspGetParameterV2to4.ParTimerInitial();
             parTimerInit.setParameterName(new ParameterName(FSP_ParameterName.fspPN_timerInitial.getCode()));
             parTimerInit.setParameterValue(new IntPosLong(pGetParameterOperation.getTimerInitial()));
             eeaO.setParTimerInitial(parTimerInit);
@@ -4491,7 +4422,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_transmissionLimit:
         {
-            ParTransmissLimit parTransmLimit = new ParTransmissLimit();
+            FspGetParameterV2to4.ParTransmissLimit parTransmLimit = new FspGetParameterV2to4.ParTransmissLimit();
             parTransmLimit.setParameterName(new ParameterName(FSP_ParameterName.fspPN_transmissionLimit.getCode()));
             parTransmLimit.setParameterValue(new IntPosLong(pGetParameterOperation.getTransmissionLimit()));
             eeaO.setParTransmissLimit(parTransmLimit);
@@ -4499,7 +4430,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_transmitterFrameSequenceNumber:
         {
-            ParTrFrSeqNumber parTransmFrSeqNbr = new ParTrFrSeqNumber();
+            FspGetParameterV2to4.ParTrFrSeqNumber parTransmFrSeqNbr = new FspGetParameterV2to4.ParTrFrSeqNumber();
             parTransmFrSeqNbr.setParameterName(new ParameterName(FSP_ParameterName.fspPN_transmitterFrameSequenceNumber.getCode()));
             parTransmFrSeqNbr.setParameterValue(new IntPosLong(pGetParameterOperation.getTransmitterFrameSequenceNumber()));
             eeaO.setParTrFrSeqNumber(parTransmFrSeqNbr);
@@ -4507,46 +4438,16 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_vcMuxControl:
         {
-            ParVcMuxControl parVcMuxControl = new ParVcMuxControl();
+            FspGetParameterV2to4.ParVcMuxControl parVcMuxControl = new FspGetParameterV2to4.ParVcMuxControl();
             parVcMuxControl.setParameterName(new ParameterName(FSP_ParameterName.fspPN_vcMuxControl.getCode()));
-            FSP_AbsolutePriority[] priorityList = pGetParameterOperation.getVcPriorityList();
-            long[] pollingVector = pGetParameterOperation.getVcPollingVector();
-            if (priorityList.length != 0)
-            {
-                MuxControl muxControl = new MuxControl();
-                MuxSchemeIsPriority elem = new MuxSchemeIsPriority();
-                for (FSP_AbsolutePriority i : priorityList)
-                {
-                    AbsolutePriority ap = new AbsolutePriority();
-                    ap.setVcOrMapId(new VcOrMapId(i.getMapOrVc()));
-                    ap.setPriority(new Priority(i.getPriority()));
-                    elem.getAbsolutePriority().add(ap);
-                }
-                muxControl.setMuxSchemeIsPriority(elem);
-                parVcMuxControl.setParameterValue(muxControl);
-            }
-            else if (pollingVector.length != 0)
-            {
-                MuxControl muxControl = new MuxControl();
-                MuxSchemeIsVector elem = new MuxSchemeIsVector();
-                for (long i : pollingVector)
-                {
-                    VcOrMapId e = new VcOrMapId(i);
-                    elem.getVcOrMapId().add(e);
-                }
-                muxControl.setMuxSchemeIsVector(elem);
-                parVcMuxControl.setParameterValue(muxControl);
-            }
-            else
-            {
-                parVcMuxControl.setParameterValue(new MuxControl());
-            }
+            parVcMuxControl.setParameterValue(encodeMuxControl(pGetParameterOperation.getVcPriorityList(),
+                                                                 pGetParameterOperation.getVcPollingVector()));
             eeaO.setParVcMuxControl(parVcMuxControl);
             break;
         }
         case fspPN_vcMuxScheme:
         {
-            ParVcMuxScheme parvcMuxScheme = new ParVcMuxScheme();
+            FspGetParameterV2to4.ParVcMuxScheme parvcMuxScheme = new FspGetParameterV2to4.ParVcMuxScheme();
             parvcMuxScheme.setParameterName(new ParameterName(FSP_ParameterName.fspPN_vcMuxScheme.getCode()));
             parvcMuxScheme.setParameterValue(new MuxScheme(pGetParameterOperation.getVcMuxScheme().getCode()));
             eeaO.setParVcMuxScheme(parvcMuxScheme);
@@ -4554,7 +4455,7 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspPN_virtualChannel:
         {
-            ParVirtualChannel parVChannel = new ParVirtualChannel();
+            FspGetParameterV2to4.ParVirtualChannel parVChannel = new FspGetParameterV2to4.ParVirtualChannel();
             parVChannel.setParameterName(new ParameterName(FSP_ParameterName.fspPN_virtualChannel.getCode()));
             parVChannel.setParameterValue(new VcOrMapId(pGetParameterOperation.getVirtualChannel()));
             eeaO.setParVirtualChannel(parVChannel);
@@ -5480,40 +5381,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         {
             FspGetParameterV1.ParMapMuxControl parMapMuxControl = new FspGetParameterV1.ParMapMuxControl();
             parMapMuxControl.setParameterName(new ParameterName(FSP_ParameterName.fspPN_mapMuxControl.getCode()));
-            FSP_AbsolutePriority[] priorityList = pGetParameterOperation.getMapPriorityList();
-            long[] pollingVector = pGetParameterOperation.getMapPollingVector();
-            if (priorityList != null)
-            {
-                MuxControl muxControl = new MuxControl();
-                MuxSchemeIsPriority elem = new MuxSchemeIsPriority();
-                for (FSP_AbsolutePriority i : priorityList)
-                {
-                    AbsolutePriority ap = new AbsolutePriority();
-                    ap.setVcOrMapId(new VcOrMapId(i.getMapOrVc()));
-                    ap.setPriority(new Priority(i.getPriority()));
-                    elem.getAbsolutePriority().add(ap);
-                }
-                muxControl.setMuxSchemeIsPriority(elem);
-                parMapMuxControl.setParameterValue(muxControl);
-            }
-            else if (pollingVector != null)
-            {
-                MuxControl muxControl = new MuxControl();
-                MuxSchemeIsVector elem = new MuxSchemeIsVector();
-                for (long i : pollingVector)
-                {
-                    VcOrMapId e = new VcOrMapId(i);
-                    elem.getVcOrMapId().add(e);
-                }
-                muxControl.setMuxSchemeIsVector(elem);
-                parMapMuxControl.setParameterValue(muxControl);
-            }
-            else
-            {
-            	MuxControl muxControl = new MuxControl();
-            	muxControl.setMuxSchemeIsFifo(new BerNull());
-                parMapMuxControl.setParameterValue(muxControl);
-            }
+            parMapMuxControl.setParameterValue(encodeMuxControl(pGetParameterOperation.getMapPriorityList(),
+                                                                 pGetParameterOperation.getMapPollingVector()));
             eeaO.setParMapMuxControl(parMapMuxControl);
             break;
         }
@@ -5707,38 +5576,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         {
             FspGetParameterV1.ParVcMuxControl parVcMuxControl = new FspGetParameterV1.ParVcMuxControl();
             parVcMuxControl.setParameterName(new ParameterName(FSP_ParameterName.fspPN_vcMuxControl.getCode()));
-            FSP_AbsolutePriority[] priorityList = pGetParameterOperation.getVcPriorityList();
-            long[] pollingVector = pGetParameterOperation.getVcPollingVector();
-            if (priorityList.length != 0)
-            {
-                MuxControl muxControl = new MuxControl();
-                MuxSchemeIsPriority elem = new MuxSchemeIsPriority();
-                for (FSP_AbsolutePriority i : priorityList)
-                {
-                    AbsolutePriority ap = new AbsolutePriority();
-                    ap.setVcOrMapId(new VcOrMapId(i.getMapOrVc()));
-                    ap.setPriority(new Priority(i.getPriority()));
-                    elem.getAbsolutePriority().add(ap);
-                }
-                muxControl.setMuxSchemeIsPriority(elem);
-                parVcMuxControl.setParameterValue(muxControl);
-            }
-            else if (pollingVector.length != 0)
-            {
-                MuxControl muxControl = new MuxControl();
-                MuxSchemeIsVector elem = new MuxSchemeIsVector();
-                for (long i : pollingVector)
-                {
-                    VcOrMapId e = new VcOrMapId(i);
-                    elem.getVcOrMapId().add(e);
-                }
-                muxControl.setMuxSchemeIsVector(elem);
-                parVcMuxControl.setParameterValue(muxControl);
-            }
-            else
-            {
-                parVcMuxControl.setParameterValue(new MuxControl());
-            }
+            parVcMuxControl.setParameterValue(encodeMuxControl(pGetParameterOperation.getVcPriorityList(),
+                                                                 pGetParameterOperation.getVcPollingVector()));
             eeaO.setParVcMuxControl(parVcMuxControl);
             break;
         }
