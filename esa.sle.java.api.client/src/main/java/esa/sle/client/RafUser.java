@@ -1,13 +1,12 @@
 package esa.sle.client;
 
-import java.util.Objects;
+import java.util.OptionalLong;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
 
 import ccsds.sle.api.isle.iop.ISLE_ConfirmedOperation;
 import ccsds.sle.api.isle.iop.ISLE_Operation;
-import ccsds.sle.api.isle.iop.ISLE_Stop;
 import ccsds.sle.api.isle.it.SLE_ApplicationIdentifier;
+import ccsds.sle.api.isle.it.SLE_DiagnosticType;
 import ccsds.sle.api.isle.it.SLE_OpType;
 import ccsds.sle.api.isrv.iraf.IRAF_GetParameter;
 import ccsds.sle.api.isrv.iraf.IRAF_Start;
@@ -15,43 +14,18 @@ import ccsds.sle.api.isrv.iraf.IRAF_StatusReport;
 import ccsds.sle.api.isrv.iraf.IRAF_SyncNotify;
 import ccsds.sle.api.isrv.iraf.IRAF_TransferData;
 import ccsds.sle.api.isrv.iraf.types.RAF_AntennaIdFormat;
-import ccsds.sle.api.isrv.iraf.types.RAF_DeliveryMode;
 import ccsds.sle.api.isrv.iraf.types.RAF_FrameQuality;
-import ccsds.sle.api.isrv.iraf.types.RAF_LockStatus;
-import ccsds.sle.api.isrv.iraf.types.RAF_ProductionStatus;
 import ccsds.sle.api.isrv.iraf.types.RAF_RequestedFrameQuality;
 
 /**
  * Return All Frames, user side (CCSDS 911.1): BIND, START, frames and notifications, STOP,
- * UNBIND. Created by {@link SleUser#raf(RafInstance)}.
+ * UNBIND. Created by {@link SleUser#raf(InstanceConfig)}.
  */
-public final class RafUser extends SleServiceInstance
+public final class RafUser extends ReturnUser<Frame>
 {
-    private volatile Consumer<Frame> frameListener = frame -> {
-    };
-
-    private volatile Consumer<RafEvent> eventListener = event -> {
-    };
-
-    RafUser(SleUser owner, RafInstance instance)
+    RafUser(SleUser owner, InstanceConfig config)
     {
-        super(owner, SLE_ApplicationIdentifier.sleAI_rtnAllFrames, instance.version());
-        configure(instance.sii(), instance.peer(), instance.responderPort(), instance.returnTimeout(),
-                  instance.provisionStart(), instance.provisionStop(), admin -> {
-                      // nothing RAF specific on the user side
-                  });
-    }
-
-    /** Receives every frame, on the API's receiving thread, in the order of delivery. */
-    public void onFrame(Consumer<Frame> listener)
-    {
-        this.frameListener = Objects.requireNonNull(listener);
-    }
-
-    /** Receives notifications and status reports, in order with the frames. */
-    public void onEvent(Consumer<RafEvent> listener)
-    {
-        this.eventListener = Objects.requireNonNull(listener);
+        super(owner, SLE_ApplicationIdentifier.sleAI_rtnAllFrames, config);
     }
 
     public CompletableFuture<Void> start(RafStart start)
@@ -65,13 +39,12 @@ public final class RafUser extends SleServiceInstance
             {
                 op.setStopTime(CdsTimes.toTime(util(), start.stopTime()));
             }
-            op.setRequestedFrameQuality(apiQuality(start.quality()));
-        }).thenApply(ret -> null);
-    }
-
-    public CompletableFuture<Void> stop()
-    {
-        return invoke(ISLE_Stop.class, SLE_OpType.sleOT_stop, op -> {
+            op.setRequestedFrameQuality(switch (start.quality())
+            {
+            case GOOD_FRAMES_ONLY -> RAF_RequestedFrameQuality.rafRQ_goodFramesOnly;
+            case ERRED_FRAMES_ONLY -> RAF_RequestedFrameQuality.rafRQ_erredFramesOnly;
+            case ALL_FRAMES -> RAF_RequestedFrameQuality.rafRQ_allFrames;
+            });
         }).thenApply(ret -> null);
     }
 
@@ -82,68 +55,60 @@ public final class RafUser extends SleServiceInstance
     }
 
     @Override
-    void onServiceInvoke(ISLE_Operation op)
+    Frame data(ISLE_Operation op)
     {
-        switch (op.getOperationType())
+        IRAF_TransferData td = op.queryInterface(IRAF_TransferData.class);
+        boolean global = td.getAntennaIdFormat() == RAF_AntennaIdFormat.rafAF_global;
+        return new Frame(CdsTimes.toInstant(td.getEarthReceiveTime()),
+                         antenna(global, global ? td.getAntennaIdGFString() : null, td.getAntennaIdLF()),
+                         td.getDataLinkContinuity(), quality(td.getFrameQuality()), td.getData(),
+                         td.getPrivateAnnotation());
+    }
+
+    @Override
+    ReturnEvent notification(ISLE_Operation op)
+    {
+        IRAF_SyncNotify sn = op.queryInterface(IRAF_SyncNotify.class);
+        return switch (sn.getNotificationType())
         {
-        case sleOT_transferData -> this.frameListener.accept(frame(op.queryInterface(IRAF_TransferData.class)));
-        case sleOT_syncNotify -> this.eventListener.accept(notification(op.queryInterface(IRAF_SyncNotify.class)));
-        case sleOT_statusReport -> this.eventListener.accept(statusReport(op.queryInterface(IRAF_StatusReport.class)));
-        default -> {
-            // nothing else comes from a RAF provider
-        }
-        }
+        case rafNT_lossFrameSync -> lossOfFrameSync(sn.getLossOfLockTime(), sn.getCarrierDemodLock().getCode(),
+                                                    sn.getSubCarrierDemodLock().getCode(),
+                                                    sn.getSymbolSyncLock().getCode());
+        case rafNT_productionStatusChange -> new ReturnEvent.ProductionStatusChanged(production(sn.getProductionStatus()
+                .getCode()));
+        case rafNT_excessiveDataBacklog -> new ReturnEvent.DataDiscarded();
+        case rafNT_endOfData -> new ReturnEvent.EndOfData();
+        default -> throw new IllegalStateException("notification " + sn.getNotificationType());
+        };
+    }
+
+    @Override
+    ReturnEvent statusReport(ISLE_Operation op)
+    {
+        IRAF_StatusReport sr = op.queryInterface(IRAF_StatusReport.class);
+        return new ReturnEvent.StatusReport(sr.getNumFrames(), OptionalLong.of(sr.getNumErrorFreeFrames()),
+                                            OptionalLong.empty(), lock(sr.getFrameSyncLock().getCode()),
+                                            lock(sr.getCarrierDemodLock().getCode()),
+                                            lock(sr.getSubCarrierDemodLock().getCode()),
+                                            lock(sr.getSymbolSyncLock().getCode()),
+                                            production(sr.getProductionStatus().getCode()));
     }
 
     @Override
     String diagnostic(ISLE_ConfirmedOperation ret)
     {
-        if (ret.getDiagnosticType() == ccsds.sle.api.isle.it.SLE_DiagnosticType.sleDT_specificDiagnostics)
+        if (ret.getDiagnosticType() == SLE_DiagnosticType.sleDT_specificDiagnostics)
         {
-            IRAF_Start start = ret.queryInterface(IRAF_Start.class);
-            if (start != null)
+            if (ret.getOperationType() == SLE_OpType.sleOT_start)
             {
-                return String.valueOf(start.getStartDiagnostic());
+                return String.valueOf(ret.queryInterface(IRAF_Start.class).getStartDiagnostic());
             }
-            IRAF_GetParameter gp = ret.queryInterface(IRAF_GetParameter.class);
-            if (gp != null)
+            if (ret.getOperationType() == SLE_OpType.sleOT_getParameter)
             {
-                return String.valueOf(gp.getGetParameterDiagnostic());
+                return String.valueOf(ret.queryInterface(IRAF_GetParameter.class).getGetParameterDiagnostic());
             }
         }
         return super.diagnostic(ret);
-    }
-
-    // ---------------------------------------------------------------- conversions
-
-    private static Frame frame(IRAF_TransferData td)
-    {
-        String antenna = td.getAntennaIdFormat() == RAF_AntennaIdFormat.rafAF_global ? td.getAntennaIdGFString()
-                : new String(td.getAntennaIdLF(), java.nio.charset.StandardCharsets.ISO_8859_1);
-        return new Frame(CdsTimes.toInstant(td.getEarthReceiveTime()), antenna, td.getDataLinkContinuity(),
-                         quality(td.getFrameQuality()), td.getData(), td.getPrivateAnnotation());
-    }
-
-    private static RafEvent notification(IRAF_SyncNotify sn)
-    {
-        return switch (sn.getNotificationType())
-        {
-        case rafNT_lossFrameSync -> new RafEvent.LossOfFrameSync(CdsTimes.toInstant(sn.getLossOfLockTime()),
-                                                                 lock(sn.getCarrierDemodLock()),
-                                                                 lock(sn.getSubCarrierDemodLock()),
-                                                                 lock(sn.getSymbolSyncLock()));
-        case rafNT_productionStatusChange -> new RafEvent.ProductionStatusChanged(production(sn.getProductionStatus()));
-        case rafNT_excessiveDataBacklog -> new RafEvent.DataDiscarded();
-        case rafNT_endOfData -> new RafEvent.EndOfData();
-        default -> throw new IllegalStateException("notification " + sn.getNotificationType());
-        };
-    }
-
-    private static RafEvent statusReport(IRAF_StatusReport sr)
-    {
-        return new RafEvent.StatusReport(sr.getNumFrames(), sr.getNumErrorFreeFrames(), lock(sr.getFrameSyncLock()),
-                                         lock(sr.getCarrierDemodLock()), lock(sr.getSubCarrierDemodLock()),
-                                         lock(sr.getSymbolSyncLock()), production(sr.getProductionStatus()));
     }
 
     private static Frame.Quality quality(RAF_FrameQuality q)
@@ -153,48 +118,6 @@ public final class RafUser extends SleServiceInstance
         case rafFQ_good -> Frame.Quality.GOOD;
         case rafFQ_erred -> Frame.Quality.ERRED;
         default -> Frame.Quality.UNDETERMINED;
-        };
-    }
-
-    private static RafEvent.LockStatus lock(RAF_LockStatus s)
-    {
-        return switch (s)
-        {
-        case rafLS_inLock -> RafEvent.LockStatus.IN_LOCK;
-        case rafLS_outOfLock -> RafEvent.LockStatus.OUT_OF_LOCK;
-        case rafLS_notInUse -> RafEvent.LockStatus.NOT_IN_USE;
-        default -> RafEvent.LockStatus.UNKNOWN;
-        };
-    }
-
-    private static RafEvent.ProductionStatus production(RAF_ProductionStatus s)
-    {
-        return switch (s)
-        {
-        case rafPS_running -> RafEvent.ProductionStatus.RUNNING;
-        case rafPS_interrupted -> RafEvent.ProductionStatus.INTERRUPTED;
-        default -> RafEvent.ProductionStatus.HALTED;
-        };
-    }
-
-    static RafInstance.DeliveryMode deliveryMode(RAF_DeliveryMode mode)
-    {
-        return switch (mode)
-        {
-        case rafDM_timelyOnline -> RafInstance.DeliveryMode.TIMELY_ONLINE;
-        case rafDM_completeOnline -> RafInstance.DeliveryMode.COMPLETE_ONLINE;
-        case rafDM_offline -> RafInstance.DeliveryMode.OFFLINE;
-        default -> throw new IllegalStateException("delivery mode " + mode);
-        };
-    }
-
-    private static RAF_RequestedFrameQuality apiQuality(RafStart.RequestedQuality quality)
-    {
-        return switch (quality)
-        {
-        case GOOD_FRAMES_ONLY -> RAF_RequestedFrameQuality.rafRQ_goodFramesOnly;
-        case ERRED_FRAMES_ONLY -> RAF_RequestedFrameQuality.rafRQ_erredFramesOnly;
-        case ALL_FRAMES -> RAF_RequestedFrameQuality.rafRQ_allFrames;
         };
     }
 

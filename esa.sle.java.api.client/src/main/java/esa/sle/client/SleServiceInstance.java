@@ -1,7 +1,8 @@
 package esa.sle.client;
 
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.time.Duration;
-import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
@@ -43,9 +44,13 @@ import ccsds.sle.api.isle.iutl.ISLE_UtilFactory;
  * thread too, so dependent actions should use the {@code ...Async} methods of
  * {@link CompletableFuture} if they block.
  */
-public abstract sealed class SleServiceInstance implements AutoCloseable permits RafUser
+public abstract sealed class SleServiceInstance implements AutoCloseable permits ReturnUser
 {
+    private static final Logger LOG = System.getLogger("esa.sle.client");
+
     private final SleUser owner;
+
+    private final InstanceConfig config;
 
     private final ISLE_SIAdmin admin;
 
@@ -60,7 +65,7 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
 
     private final List<Pending<?>> pending = new CopyOnWriteArrayList<>();
 
-    private volatile Consumer<AssociationEvent> associationListener = event -> {
+    private volatile Consumer<? super AssociationEvent> associationListener = event -> {
     };
 
     private record Pending<T extends ISLE_ConfirmedOperation>(T invoked, Class<T> type, CompletableFuture<T> future)
@@ -91,38 +96,40 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
         }
     }
 
-    SleServiceInstance(SleUser owner, SLE_ApplicationIdentifier service, int version)
+    /**
+     * Creates the service instance in the API and configures it; on failure it is released again.
+     * The user side has nothing service specific to configure.
+     */
+    SleServiceInstance(SleUser owner, SLE_ApplicationIdentifier service, InstanceConfig config)
     {
         this.owner = owner;
-        this.admin = owner.createServiceInstance(service, version, this.inform);
+        this.config = config;
+        this.admin = owner.createServiceInstance(service, config.version(), this.inform);
         this.initiate = this.admin.queryInterface(ISLE_ServiceInitiate.class);
         this.ops = this.admin.queryInterface(ISLE_SIOpFactory.class);
-    }
-
-    /**
-     * Sets what every service instance needs, then the service specific values, and completes the
-     * configuration. On failure the service instance is released again.
-     */
-    final void configure(String sii, String peer, String responderPort, Duration returnTimeout, Instant provisionStart,
-                         Instant provisionStop, SetUp<ISLE_SIAdmin> specific)
-    {
         try
         {
             ISLE_SII id = util().createSII(ISLE_SII.class);
-            id.setAsciiForm(sii);
+            id.setAsciiForm(config.sii());
             this.admin.setServiceInstanceId(id);
-            this.admin.setPeerIdentifier(peer);
-            this.admin.setResponderPortIdentifier(responderPort);
-            this.admin.setReturnTimeout(Math.toIntExact(returnTimeout.toSeconds()));
-            this.admin.setProvisionPeriod(CdsTimes.toTime(util(), provisionStart), CdsTimes.toTime(util(), provisionStop));
-            specific.apply(this.admin);
+            this.admin.setPeerIdentifier(config.peer());
+            this.admin.setResponderPortIdentifier(config.responderPort());
+            this.admin.setReturnTimeout(Math.toIntExact(Math.max(1, config.returnTimeout().toSeconds())));
+            this.admin.setProvisionPeriod(CdsTimes.toTime(util(), config.provisionStart()),
+                                          CdsTimes.toTime(util(), config.provisionStop()));
             this.admin.configCompleted();
         }
         catch (SleApiException | RuntimeException e)
         {
             this.owner.release(this, this.admin);
-            throw failure("configuration of " + sii, e);
+            throw failure("configuration of " + config.sii(), e);
         }
+    }
+
+    /** The configuration, with the peer and responder port resolved. */
+    public InstanceConfig config()
+    {
+        return this.config;
     }
 
     /** What the API calls back; kept apart so the public type does not expose the interface. */
@@ -149,7 +156,7 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
         @Override
         public void provisionPeriodEnds()
         {
-            SleServiceInstance.this.associationListener.accept(new AssociationEvent.ProvisionPeriodEnded());
+            deliver(SleServiceInstance.this.associationListener, new AssociationEvent.ProvisionPeriodEnded());
         }
 
         @Override
@@ -157,7 +164,7 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
         {
             String text = diagnostic == null ? "unknown" : java.util.HexFormat.of().formatHex(diagnostic);
             associationEnded("PROTOCOL-ABORT", text);
-            SleServiceInstance.this.associationListener.accept(new AssociationEvent.ProtocolAborted(text));
+            deliver(SleServiceInstance.this.associationListener, new AssociationEvent.ProtocolAborted(text));
         }
 
         @SuppressWarnings("unchecked")
@@ -253,7 +260,7 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
     }
 
     /** Association events: aborts, protocol aborts, end of the provision period. */
-    public void onAssociationEvent(Consumer<AssociationEvent> listener)
+    public void onAssociationEvent(Consumer<? super AssociationEvent> listener)
     {
         this.associationListener = Objects.requireNonNull(listener);
     }
@@ -376,7 +383,7 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
             String originator = abort == null ? "peer" : String.valueOf(abort.getAbortOriginator());
             String diagnostic = abort == null ? "unknown" : String.valueOf(abort.getPeerAbortDiagnostic());
             associationEnded("PEER-ABORT", originator + ", " + diagnostic);
-            this.associationListener.accept(new AssociationEvent.Aborted(originator, diagnostic));
+            deliver(this.associationListener, new AssociationEvent.Aborted(originator, diagnostic));
             return;
         }
         onServiceInvoke(op);
@@ -391,6 +398,22 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
             this.pending.remove(entry);
             entry.future().completeExceptionally(new SleException(entry.invoked().getOperationType().toString(),
                                                                   how + " (" + detail + ")"));
+        }
+    }
+
+    /**
+     * Calls an application listener. What it throws is logged and dropped: it must not reach the
+     * API's receiving thread.
+     */
+    static <T> void deliver(Consumer<? super T> listener, T value)
+    {
+        try
+        {
+            listener.accept(value);
+        }
+        catch (RuntimeException e)
+        {
+            LOG.log(Level.WARNING, "listener failed on " + value, e);
         }
     }
 

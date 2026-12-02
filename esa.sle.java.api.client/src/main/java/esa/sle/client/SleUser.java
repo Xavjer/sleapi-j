@@ -24,11 +24,12 @@ import esa.sle.impl.eapi.bld.ESLE_APIBuilder;
  *
  * <pre>{@code
  * try (SleUser sle = SleUser.start(config);
- *      RafUser raf = sle.raf(RafInstance.builder()...build()))
+ *      RafUser raf = sle.raf("sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt1"))
  * {
- *     raf.onFrame(frame -> ...);
+ *     raf.onData(frame -> ...);
  *     raf.bind().join();
  *     raf.start(RafStart.allFrames()).join();
+ *     ...
  * }
  * }</pre>
  */
@@ -83,14 +84,52 @@ public final class SleUser implements AutoCloseable
         return new SleUser(config, files, builder);
     }
 
+    /** A RAF service instance with the defaults of {@link InstanceConfig#of(String)}; not yet bound. */
+    public RafUser raf(String sii)
+    {
+        return raf(InstanceConfig.of(sii));
+    }
+
     /** A RAF service instance; configured, not yet bound. */
-    public RafUser raf(RafInstance instance)
+    public RafUser raf(InstanceConfig config)
+    {
+        return add(new RafUser(this, resolve(config)));
+    }
+
+    /** An RCF service instance with the defaults of {@link InstanceConfig#of(String)}; not yet bound. */
+    public RcfUser rcf(String sii)
+    {
+        return rcf(InstanceConfig.of(sii));
+    }
+
+    /** An RCF service instance; configured, not yet bound. */
+    public RcfUser rcf(InstanceConfig config)
+    {
+        return add(new RcfUser(this, resolve(config)));
+    }
+
+    /** A ROCF service instance with the defaults of {@link InstanceConfig#of(String)}; not yet bound. */
+    public RocfUser rocf(String sii)
+    {
+        return rocf(InstanceConfig.of(sii));
+    }
+
+    /** A ROCF service instance; configured, not yet bound. Versions 1, 2, 4 and 5 exist. */
+    public RocfUser rocf(InstanceConfig config)
+    {
+        return add(new RocfUser(this, resolve(config)));
+    }
+
+    private InstanceConfig resolve(InstanceConfig config)
     {
         checkOpen();
-        requireKnown(instance.peer(), instance.responderPort());
-        RafUser raf = new RafUser(this, instance);
-        this.instances.add(raf);
-        return raf;
+        return config.resolvedIn(this.config);
+    }
+
+    private <T extends SleServiceInstance> T add(T instance)
+    {
+        this.instances.add(instance);
+        return instance;
     }
 
     public SleConfig config()
@@ -154,18 +193,6 @@ public final class SleUser implements AutoCloseable
         if (this.closed)
         {
             throw new IllegalStateException("closed");
-        }
-    }
-
-    private void requireKnown(String peer, String responderPort)
-    {
-        if (this.config.peer(peer).isEmpty())
-        {
-            throw new IllegalArgumentException("peer " + peer + " is not in the configuration");
-        }
-        if (this.config.responderPort(responderPort).isEmpty())
-        {
-            throw new IllegalArgumentException("responder port " + responderPort + " is not in the configuration");
         }
     }
 }

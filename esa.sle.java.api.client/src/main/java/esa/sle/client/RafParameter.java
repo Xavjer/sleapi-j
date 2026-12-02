@@ -19,8 +19,8 @@ public final class RafParameter<T>
     public static final RafParameter<Long> BUFFER_SIZE = new RafParameter<>(RAF_ParameterName.rafPN_bufferSize,
             IRAF_GetParameter::getTransferBufferSize);
 
-    public static final RafParameter<RafInstance.DeliveryMode> DELIVERY_MODE = new RafParameter<>(
-            RAF_ParameterName.rafPN_deliveryMode, gp -> RafUser.deliveryMode(gp.getDeliveryMode()));
+    public static final RafParameter<DeliveryMode> DELIVERY_MODE = new RafParameter<>(
+            RAF_ParameterName.rafPN_deliveryMode, gp -> ReturnUser.deliveryMode(gp.getDeliveryMode().getCode()));
 
     /** Zero for offline delivery. */
     public static final RafParameter<Duration> LATENCY_LIMIT = new RafParameter<>(RAF_ParameterName.rafPN_latencyLimit,
