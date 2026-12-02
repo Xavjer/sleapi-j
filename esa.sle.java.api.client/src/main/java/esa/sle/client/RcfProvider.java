@@ -117,8 +117,8 @@ public final class RcfProvider extends ReturnProvider<Frame, RcfStart>
     RcfStart startRequest(ISLE_Operation op)
     {
         IRCF_Start start = op.queryInterface(IRCF_Start.class);
-        return new RcfStart(start.getStartTime() == null ? null : CdsTimes.toInstant(start.getStartTime()),
-                            start.getStopTime() == null ? null : CdsTimes.toInstant(start.getStopTime()),
+        return new RcfStart(CdsTimes.toInstantOrNull(start.getStartTime()),
+                            CdsTimes.toInstantOrNull(start.getStopTime()),
                             RcfUser.gvcid(start.getGvcid()));
     }
 

@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.OptionalLong;
 
+import org.jspecify.annotations.Nullable;
+
 /** Notifications and status reports of an FSP provider. */
 public sealed interface FspEvent
 {
@@ -24,16 +26,16 @@ public sealed interface FspEvent
         NO_ALERT, LIMIT, LOCKOUT_DETECTED, SYNCH, INVALID_NR, CLCW, LOWER_LAYER_OUT_OF_SYNC, TERMINATE_AD
     }
 
-    record ProcessingStarted(long packetId, Instant productionStart) implements FspEvent
+    record ProcessingStarted(long packetId, @Nullable Instant productionStart) implements FspEvent
     {
     }
 
-    record Radiated(long packetId, Instant productionStart) implements FspEvent
+    record Radiated(long packetId, @Nullable Instant productionStart) implements FspEvent
     {
     }
 
     /** The spacecraft acknowledged the packet (sequence controlled only). */
-    record Acknowledged(long packetId, Instant productionStart, Instant productionStop) implements FspEvent
+    record Acknowledged(long packetId, @Nullable Instant productionStart, @Nullable Instant productionStop) implements FspEvent
     {
     }
 

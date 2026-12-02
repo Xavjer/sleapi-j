@@ -29,6 +29,8 @@ import ccsds.sle.api.isrv.icltu.types.CLTU_ProductionStatus;
 import ccsds.sle.api.isrv.icltu.types.CLTU_Status;
 import ccsds.sle.api.isrv.icltu.types.CLTU_UplinkStatus;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Forward CLTU, user side (CCSDS 912.1): BIND, START, CLTUs with their radiation reported as
  * {@link CltuEvent}s, THROW-EVENT, STOP, UNBIND. Created by {@link SleUser#cltu(InstanceConfig)}.
@@ -242,9 +244,9 @@ public final class CltuUser extends SleServiceInstance
                                           sr.getNumberOfCltusRadiated(), sr.getCltuBufferAvailable());
     }
 
-    private static java.time.Instant instant(ISLE_Time time)
+    private static java.time.@Nullable Instant instant(@Nullable ISLE_Time time)
     {
-        return time == null ? null : CdsTimes.toInstant(time);
+        return CdsTimes.toInstantOrNull(time);
     }
 
     static CltuEvent.ProductionStatus production(CLTU_ProductionStatus s)

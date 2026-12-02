@@ -8,6 +8,8 @@ import java.util.Objects;
 import java.util.OptionalInt;
 import java.util.Set;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * A space packet to transfer with FSP, with how and when. The client numbers the packets itself.
  *
@@ -19,7 +21,7 @@ import java.util.Set;
  * @param notifications which stages the provider reports with {@link FspEvent}s
  */
 public record FspPacket(byte[] data, TransmissionMode mode, OptionalInt mapId, boolean blocking,
-        Instant earliestProduction, Instant latestProduction, Duration delay, Set<Notification> notifications)
+        @Nullable Instant earliestProduction, @Nullable Instant latestProduction, Duration delay, Set<Notification> notifications)
 {
     public enum TransmissionMode
     {

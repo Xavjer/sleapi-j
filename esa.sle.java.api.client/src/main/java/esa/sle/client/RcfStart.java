@@ -3,11 +3,13 @@ package esa.sle.client;
 import java.time.Instant;
 import java.util.Objects;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Arguments of an RCF START: the channel wanted and, for offline delivery (online optional), the
  * period of earth receive times; {@code null} leaves an end open.
  */
-public record RcfStart(Instant startTime, Instant stopTime, Gvcid gvcid)
+public record RcfStart(@Nullable Instant startTime, @Nullable Instant stopTime, Gvcid gvcid)
 {
     public RcfStart
     {
@@ -23,7 +25,7 @@ public record RcfStart(Instant startTime, Instant stopTime, Gvcid gvcid)
         return new RcfStart(null, null, gvcid);
     }
 
-    public RcfStart between(Instant start, Instant stop)
+    public RcfStart between(@Nullable Instant start, @Nullable Instant stop)
     {
         return new RcfStart(start, stop, this.gvcid);
     }

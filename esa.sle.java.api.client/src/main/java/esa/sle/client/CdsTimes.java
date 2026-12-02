@@ -10,6 +10,8 @@ import ccsds.sle.api.isle.exception.SleApiException;
 import ccsds.sle.api.isle.iutl.ISLE_Time;
 import ccsds.sle.api.isle.iutl.ISLE_UtilFactory;
 
+import org.jspecify.annotations.Nullable;
+
 /** {@link Instant} to and from the CCSDS day segmented times of the API (epoch 1958-01-01, UTC). */
 final class CdsTimes
 {
@@ -19,12 +21,13 @@ final class CdsTimes
     {
     }
 
+    static @Nullable Instant toInstantOrNull(@Nullable ISLE_Time time)
+    {
+        return time == null ? null : toInstant(time);
+    }
+
     static Instant toInstant(ISLE_Time time)
     {
-        if (time == null)
-        {
-            return null;
-        }
         boolean pico = time.getPicosecondsResUsed();
         ByteBuffer cds = ByteBuffer.wrap(pico ? time.getCDSToPicosecondsRes() : time.getCDS());
         long days = Short.toUnsignedLong(cds.getShort());

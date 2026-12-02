@@ -53,6 +53,8 @@ import ccsds.sle.api.isrv.ifsp.types.FSP_TimeoutType;
 import ccsds.sle.api.isrv.ifsp.types.FSP_TransferDataDiagnostic;
 import ccsds.sle.api.isrv.ifsp.types.FSP_TransmissionMode;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Forward Space Packet, provider side (CCSDS 912.3). The provider checks that packets come in
  * sequence, are TC space packets of a permitted APID and fit the buffer it accounts for; the
@@ -835,9 +837,9 @@ public final class FspProvider extends ProviderInstance
         }
     }
 
-    private static Instant instant(ISLE_Time time)
+    private static @Nullable Instant instant(@Nullable ISLE_Time time)
     {
-        return time == null ? null : CdsTimes.toInstant(time);
+        return CdsTimes.toInstantOrNull(time);
     }
 
     private static FSP_TransferDataDiagnostic diagnostic(TransferRejection r)
@@ -884,8 +886,8 @@ public final class FspProvider extends ProviderInstance
         {
             notifications.add(FspPacket.Notification.ACKNOWLEDGED);
         }
-        Instant earliest = instant(td.getEarliestProdTime());
-        Instant latest = instant(td.getLatestProdTime());
+        @Nullable Instant earliest = instant(td.getEarliestProdTime());
+        @Nullable Instant latest = instant(td.getLatestProdTime());
         return new FspPacket(data, mode, td.getMapIdUsed() ? OptionalInt.of((int) td.getMapId()) : OptionalInt.empty(),
                              td.getBlocking() == SLE_YesNo.sleYN_Yes, earliest, latest,
                              Duration.ofNanos(Math.multiplyExact(td.getDelayTime(), 1_000L)), notifications);

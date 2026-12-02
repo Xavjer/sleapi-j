@@ -5,6 +5,8 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * A service instance as the provider agreed it: its identifier, the provider's peer id and
  * responder port (both from the {@link SleConfig}), the service version, the return timeout and
@@ -17,7 +19,7 @@ import java.util.Objects;
  * @param peer {@code null} for the only peer of the {@link SleConfig}
  * @param responderPort {@code null} for the only responder port of the {@link SleConfig}
  */
-public record InstanceConfig(String sii, String peer, String responderPort, int version, Duration returnTimeout,
+public record InstanceConfig(String sii, @Nullable String peer, @Nullable String responderPort, int version, Duration returnTimeout,
         Instant provisionStart, Instant provisionStop)
 {
     public InstanceConfig

@@ -129,8 +129,8 @@ public final class RafProvider extends ReturnProvider<Frame, RafStart>
     RafStart startRequest(ISLE_Operation op)
     {
         IRAF_Start start = op.queryInterface(IRAF_Start.class);
-        return new RafStart(start.getStartTime() == null ? null : CdsTimes.toInstant(start.getStartTime()),
-                            start.getStopTime() == null ? null : CdsTimes.toInstant(start.getStopTime()),
+        return new RafStart(CdsTimes.toInstantOrNull(start.getStartTime()),
+                            CdsTimes.toInstantOrNull(start.getStopTime()),
                             RafUser.requestedQuality(start.getRequestedFrameQuality().getCode()));
     }
 

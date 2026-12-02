@@ -32,6 +32,8 @@ import ccsds.sle.api.isrv.ifsp.types.FSP_PacketStatus;
 import ccsds.sle.api.isrv.ifsp.types.FSP_ProductionStatus;
 import ccsds.sle.api.isrv.ifsp.types.FSP_TransmissionMode;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Forward Space Packet, user side (CCSDS 912.3): BIND, START, packets with their progress
  * reported as {@link FspEvent}s, COP-1 directives, THROW-EVENT, STOP, UNBIND. Created by
@@ -319,9 +321,9 @@ public final class FspUser extends SleServiceInstance
                                          sr.getPacketBufferAvailable());
     }
 
-    private static java.time.Instant instant(ISLE_Time time)
+    private static java.time.@Nullable Instant instant(@Nullable ISLE_Time time)
     {
-        return time == null ? null : CdsTimes.toInstant(time);
+        return CdsTimes.toInstantOrNull(time);
     }
 
     static FspEvent.ProductionStatus production(FSP_ProductionStatus s)
