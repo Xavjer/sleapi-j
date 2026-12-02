@@ -77,9 +77,10 @@ public abstract sealed class ReturnUser<D> extends SleServiceInstance permits Ra
 
     // ------------------------------------------------- conversions; the codes are the same in all three services
 
-    static String antenna(boolean global, String globalForm, byte[] localForm)
+    /** Asking for the local form of a global antenna identifier fails an assertion of the core. */
+    static String localAntenna(byte[] localForm)
     {
-        return global ? globalForm : new String(localForm, StandardCharsets.ISO_8859_1);
+        return new String(localForm, StandardCharsets.ISO_8859_1);
     }
 
     static ReturnEvent.LossOfFrameSync lossOfFrameSync(ISLE_Time time, int carrier, int subcarrier, int symbol)

@@ -60,7 +60,7 @@ public final class RafUser extends ReturnUser<Frame>
         IRAF_TransferData td = op.queryInterface(IRAF_TransferData.class);
         boolean global = td.getAntennaIdFormat() == RAF_AntennaIdFormat.rafAF_global;
         return new Frame(CdsTimes.toInstant(td.getEarthReceiveTime()),
-                         antenna(global, global ? td.getAntennaIdGFString() : null, td.getAntennaIdLF()),
+                         global ? td.getAntennaIdGFString() : localAntenna(td.getAntennaIdLF()),
                          td.getDataLinkContinuity(), quality(td.getFrameQuality()), td.getData(),
                          td.getPrivateAnnotation());
     }

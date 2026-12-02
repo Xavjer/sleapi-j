@@ -453,8 +453,9 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
         {
             handling.run();
         }
-        catch (RuntimeException e)
+        catch (RuntimeException | AssertionError e)
         {
+            // AssertionError: the core checks its arguments with assert (CI runs with -ea)
             LOG.log(Level.WARNING, "handling " + op.getOperationType() + " failed", e);
         }
     }

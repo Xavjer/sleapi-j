@@ -69,7 +69,7 @@ public final class RocfUser extends ReturnUser<ControlWord>
         IROCF_TransferData td = op.queryInterface(IROCF_TransferData.class);
         boolean global = td.getAntennaIdFormat() == ROCF_AntennaIdFormat.rocfAF_global;
         return new ControlWord(CdsTimes.toInstant(td.getEarthReceiveTime()),
-                               antenna(global, global ? td.getAntennaIdGFString() : null, td.getAntennaIdLF()),
+                               global ? td.getAntennaIdGFString() : localAntenna(td.getAntennaIdLF()),
                                td.getDataLinkContinuity(), td.getData(), td.getPrivateAnnotation());
     }
 
