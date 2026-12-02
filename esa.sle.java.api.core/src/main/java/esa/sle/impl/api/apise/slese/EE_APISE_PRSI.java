@@ -1060,7 +1060,8 @@ public abstract class EE_APISE_PRSI extends EE_APISE_PSI
     	public RestartableTimer() {
     		this.lock = new ReentrantLock();
     		this.condition = lock.newCondition();
-    		this.timerThread = new Thread(this); // still safe publication, thread does not use this until Thread#start
+    		this.timerThread = new Thread(this, "SLE EE_APISE_PRSI.RestartableTimer"); // still safe publication, thread does not use this until Thread#start
+    		this.timerThread.setDaemon(true); // a timer must not keep the JVM alive (F9)
     		this.timeout = DEFAULT_TIMEOUT;
     		this.unit = TimeUnit.MINUTES;
     		this.terminate = new AtomicBoolean(false);

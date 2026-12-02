@@ -31,7 +31,10 @@ public class EE_ElapsedTimer
 
     public EE_ElapsedTimer()
     {
-        this.timer = new Timer();
+        // A daemon thread (F9): a timer of a service instance or association that is never
+        // cancelled, for example the return timer of an UNBIND still pending at shutdown, kept the
+        // JVM alive.
+        this.timer = new Timer("SLE EE_ElapsedTimer", true);
     }
 
     public void start(EE_Duration argexpiry, ISLE_TimeoutProcessor argtimeoutproc, int invocationId) throws SleApiException

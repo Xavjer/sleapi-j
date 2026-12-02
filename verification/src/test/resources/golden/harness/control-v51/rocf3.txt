@@ -336,7 +336,6 @@ Selection :
 ####   SLE EE_APIPX_TCPCommMng.ReceivingThread
 ####   SLE EE_APIPX_TCPCommMng.SendingThread
 ####   Thread-N
-####   Timer-N
 
 ## user
 SLE API Test Harness, trace high
