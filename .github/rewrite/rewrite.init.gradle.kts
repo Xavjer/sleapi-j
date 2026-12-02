@@ -5,7 +5,8 @@ initscript {
         gradlePluginPortal()
     }
     dependencies {
-        classpath("org.openrewrite:plugin:latest.release")
+        // 7.41.0 names a rewrite-bom that has not reached Maven Central yet
+        classpath("org.openrewrite:plugin:[7.0,7.41.0)")
     }
 }
 
