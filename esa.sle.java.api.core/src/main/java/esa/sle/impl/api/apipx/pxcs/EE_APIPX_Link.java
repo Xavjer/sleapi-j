@@ -284,7 +284,9 @@ public class EE_APIPX_Link
                 }
                 if (res != HRESULT.S_OK)
                 {
+                    // the link is gone: there is no data to read after the header
                     ipcClosed();
+                    return;
                 }
                 readHeader = false;
             }
@@ -296,9 +298,10 @@ public class EE_APIPX_Link
                 }
                 // read data
                 byte[] data = readData(dataToBeRead.getReference());
-                if (res != HRESULT.S_OK)
+                if (data == null)
                 {
                     ipcClosed();
+                    return;
                 }
                 if (LOG.isLoggable(Level.TRACE))
                 {
@@ -528,8 +531,11 @@ public class EE_APIPX_Link
             LOG.log(Level.TRACE, "Disconnect has been invoked on link " + this);
         }
 
-        // stop the receiving thread
-        this.recThread.cancel();
+        // stop the receiving thread, if it was started
+        if (this.recThread != null)
+        {
+            this.recThread.cancel();
+        }
 
         // close the client socket
         try

@@ -5,6 +5,7 @@
 package esa.sle.impl.api.apipx.pxcs.local;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -29,6 +30,9 @@ public class EE_APIPX_LocalWaitingCnx
     private ConnAcceptingThread connAccTh;
 
     private final String instanceId;
+
+    /** How long shutdown waits for the accepting thread, which ends at once when its socket closes. */
+    private static final Duration ACCEPTING_THREAD_END = Duration.ofSeconds(5);
 
     public EE_APIPX_LocalWaitingCnx(String instanceKey, String ipcAddress, boolean isDfl)
     {
@@ -81,6 +85,20 @@ public class EE_APIPX_LocalWaitingCnx
         {
             // No reason to log
         }
+
+        // The accepting thread ends now and disconnects what it accepted meanwhile. Wait for it, so
+        // that nothing of the communication server runs after its shutdown returned.
+        if (this.connAccTh != null && this.connAccTh != Thread.currentThread())
+        {
+            try
+            {
+                this.connAccTh.join(ACCEPTING_THREAD_END.toMillis());
+            }
+            catch (InterruptedException e)
+            {
+                Thread.currentThread().interrupt();
+            }
+        }
     }
 
     private HRESULT servListen()
@@ -120,11 +138,12 @@ public class EE_APIPX_LocalWaitingCnx
         EE_APIPX_Link pLink = new EE_APIPX_LocalLink(this.instanceId, socket, this.isDfl);
         synchronized (this)
         {
-            // add the link to the list
+            // add the link to the list and create the waiting thread message: shutdown disconnects
+            // the links of the list from another thread, and a link without its thread cannot be
+            // disconnected
             this.eeAPIPXLink.add(pLink);
+            pLink.waitMsg();
         }
-        // create the waiting thread message
-        pLink.waitMsg();
 
         return HRESULT.S_OK;
     }
