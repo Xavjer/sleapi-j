@@ -32,7 +32,8 @@ final class Transcripts
             .compile("[A-Z][a-z]{2} \\d{2}, \\d{4} \\d{1,2}:\\d{2}:\\d{2} [AP]M (.*)");
 
     /** A stack frame inside the JDK; its line number changes with every JDK update. */
-    private static final Pattern JDK_FRAME = Pattern.compile("^\\s+at (?:java|jdk)\\.[\\w.]+/");
+    /** A stack frame with a line number: line numbers change with every edit of the code, the frames do not. */
+    private static final Pattern NUMBERED_FRAME = Pattern.compile("^\\s+at .*\\.java:\\d+\\)$");
 
     private static final String SHUTDOWN_RACE = "Link disconnection detected";
 
@@ -164,8 +165,8 @@ final class Transcripts
                         .replaceAll("\\(([\\w.]+)@[^/)]+/", "($1/")
                         // hidden classes (lambda forms) carry their address in the name
                         .replaceAll("/0x[0-9a-f]+", "/<addr>")
-                        // line numbers inside the JDK change with every JDK update
-                        .replaceAll("\\(((?:java|jdk)\\.[\\w.]+/[\\w$]+\\.java):\\d+\\)", "($1)"));
+                        // line numbers change with every JDK update and every edit of the code
+                        .replaceAll("\\(([^():\\s]+\\.java):\\d+\\)", "($1)"));
             }
         }
         return out.isEmpty() ? "(no main thread in the dump)\n" : String.join("\n", out) + "\n";
@@ -207,7 +208,7 @@ final class Transcripts
                 // the stamp line of an API report; normalise() may have masked it already
                 l = "<time>";
             }
-            else if (JDK_FRAME.matcher(l).find())
+            else if (NUMBERED_FRAME.matcher(l).matches())
             {
                 l = l.replaceAll(":\\d+\\)$", ")");
             }
