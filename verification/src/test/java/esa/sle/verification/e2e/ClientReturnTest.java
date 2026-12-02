@@ -32,7 +32,6 @@ import ccsds.sle.api.isle.iop.ISLE_Stop;
 import ccsds.sle.api.isle.iop.ISLE_Unbind;
 import ccsds.sle.api.isle.it.SLE_ApplicationIdentifier;
 import ccsds.sle.api.isle.it.SLE_OpType;
-import ccsds.sle.api.isle.it.SLE_SIState;
 import ccsds.sle.api.isle.iutl.ISLE_Time;
 import ccsds.sle.api.isrv.iraf.IRAF_Start;
 import ccsds.sle.api.isrv.iraf.IRAF_TransferData;
@@ -63,6 +62,7 @@ import esa.sle.client.DeliveryMode;
 import esa.sle.client.Frame;
 import esa.sle.client.Gvcid;
 import esa.sle.client.InstanceConfig;
+import esa.sle.client.InstanceState;
 import esa.sle.client.RafParameter;
 import esa.sle.client.RafStart;
 import esa.sle.client.RafUser;
@@ -168,7 +168,7 @@ class ClientReturnTest
             CompletableFuture<Void> bound = raf.bind();
             accept(provider, ISLE_Bind.class, SLE_OpType.sleOT_bind);
             done(bound);
-            assertEquals(SLE_SIState.sleSIS_bound, raf.state());
+            assertEquals(InstanceState.BOUND, raf.state());
 
             CompletableFuture<Void> started = raf.start(RafStart.allFrames());
             accept(provider, IRAF_Start.class, SLE_OpType.sleOT_start);
@@ -215,7 +215,7 @@ class ClientReturnTest
             CompletableFuture<Void> unbound = raf.unbind(UnbindReason.SUSPEND);
             accept(provider, ISLE_Unbind.class, SLE_OpType.sleOT_unbind);
             done(unbound);
-            assertEquals(SLE_SIState.sleSIS_unbound, raf.state());
+            assertEquals(InstanceState.UNBOUND, raf.state());
 
             // a second association on the same service instance: both sides count from 1 again
             provider.restartCounting();

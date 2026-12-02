@@ -29,7 +29,6 @@ import ccsds.sle.api.isle.it.SLE_OpType;
 import ccsds.sle.api.isle.it.SLE_PeerAbortDiagnostic;
 import ccsds.sle.api.isle.it.SLE_ReportRequestType;
 import ccsds.sle.api.isle.it.SLE_Result;
-import ccsds.sle.api.isle.it.SLE_SIState;
 import ccsds.sle.api.isle.it.SLE_UnbindReason;
 import ccsds.sle.api.isle.iutl.ISLE_SII;
 import ccsds.sle.api.isle.iutl.ISLE_UtilFactory;
@@ -237,7 +236,7 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
     /** PEER-ABORT; the association ends at once, pending operations fail. */
     public void abort()
     {
-        if (state() == SLE_SIState.sleSIS_unbound)
+        if (state() == InstanceState.UNBOUND)
         {
             return;
         }
@@ -254,9 +253,18 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
         associationEnded("PEER-ABORT", "aborted by this application");
     }
 
-    public SLE_SIState state()
+    public InstanceState state()
     {
-        return this.initiate.getSIState();
+        return switch (this.initiate.getSIState())
+        {
+        case sleSIS_bindPending -> InstanceState.BIND_PENDING;
+        case sleSIS_bound -> InstanceState.BOUND;
+        case sleSIS_unbindPending -> InstanceState.UNBIND_PENDING;
+        case sleSIS_startPending -> InstanceState.START_PENDING;
+        case sleSIS_active -> InstanceState.ACTIVE;
+        case sleSIS_stopPending -> InstanceState.STOP_PENDING;
+        default -> InstanceState.UNBOUND;
+        };
     }
 
     /** Association events: aborts, protocol aborts, end of the provision period. */
