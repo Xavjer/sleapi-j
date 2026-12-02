@@ -132,6 +132,18 @@ public final class SleUser implements AutoCloseable
         return add(new CltuUser(this, resolve(config)));
     }
 
+    /** An FSP service instance with the defaults of {@link InstanceConfig#of(String)}; not yet bound. */
+    public FspUser fsp(String sii)
+    {
+        return fsp(InstanceConfig.of(sii));
+    }
+
+    /** An FSP service instance; configured, not yet bound. Versions 1, 2, 4 and 5 exist. */
+    public FspUser fsp(InstanceConfig config)
+    {
+        return add(new FspUser(this, resolve(config)));
+    }
+
     private InstanceConfig resolve(InstanceConfig config)
     {
         checkOpen();

@@ -83,7 +83,7 @@ class FspEndToEndTest
     }
 
     /** Provider configuration modelled on the harness procedure fsp1-provider. */
-    private static void configure(SleNode.ServiceInstance provider) throws SleApiException
+    static void configure(SleNode.ServiceInstance provider) throws SleApiException
     {
         IFSP_SIAdmin admin = provider.admin.queryInterface(IFSP_SIAdmin.class);
         admin.setMaximumFrameLength(1024);
@@ -114,7 +114,7 @@ class FspEndToEndTest
     }
 
     /** CCSDS space packet: TC, no secondary header, given APID, unsegmented. */
-    private static byte[] packet(int apid, int sequence)
+    static byte[] packet(int apid, int sequence)
     {
         byte[] p = new byte[16];
         p[0] = (byte) (0x10 | ((apid >> 8) & 0x07));

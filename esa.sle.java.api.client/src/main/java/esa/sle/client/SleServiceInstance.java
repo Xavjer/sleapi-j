@@ -44,7 +44,7 @@ import ccsds.sle.api.isle.iutl.ISLE_UtilFactory;
  * thread too, so dependent actions should use the {@code ...Async} methods of
  * {@link CompletableFuture} if they block.
  */
-public abstract sealed class SleServiceInstance implements AutoCloseable permits ReturnUser, CltuUser
+public abstract sealed class SleServiceInstance implements AutoCloseable permits ReturnUser, CltuUser, FspUser
 {
     private static final Logger LOG = System.getLogger("esa.sle.client");
 
