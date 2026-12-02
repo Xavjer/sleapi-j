@@ -1,7 +1,9 @@
 package esa.sle.client;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import ccsds.sle.api.isle.exception.SleApiException;
@@ -20,7 +22,7 @@ import ccsds.sle.api.isle.iutl.ISLE_UtilFactory;
  *
  * <pre>{@code
  * try (SleProvider sle = SleProvider.start(config);
- *      RafProvider raf = sle.raf(InstanceConfig.of(sii), RafProviderSettings.timelyOnline()))
+ *      RafProvider raf = sle.raf(InstanceConfig.of(sii), ReturnProviderSettings.timelyOnline()))
  * {
  *     raf.onStart(start -> Optional.empty());     // accept
  *     ... raf.transferData(frame) while the user is started ...
@@ -54,10 +56,36 @@ public final class SleProvider implements AutoCloseable
         return this.config;
     }
 
-    /** A RAF service instance, ready for the user's BIND. */
-    public RafProvider raf(InstanceConfig instance, RafProviderSettings settings)
+    /** A RAF service instance that permits all frame qualities, ready for the user's BIND. */
+    public RafProvider raf(InstanceConfig instance, ReturnProviderSettings settings)
     {
-        return add(new RafProvider(this, resolve(instance), Objects.requireNonNull(settings, "settings")));
+        return raf(instance, settings, EnumSet.allOf(RafStart.RequestedQuality.class));
+    }
+
+    /** A RAF service instance, ready for the user's BIND. */
+    public RafProvider raf(InstanceConfig instance, ReturnProviderSettings settings,
+                           Set<RafStart.RequestedQuality> permittedQualities)
+    {
+        return add(new RafProvider(this, resolve(instance), Objects.requireNonNull(settings, "settings"),
+                                   permittedQualities));
+    }
+
+    /** An RCF service instance for the given channels, ready for the user's BIND. */
+    public RcfProvider rcf(InstanceConfig instance, ReturnProviderSettings settings, Set<Gvcid> permittedChannels)
+    {
+        if (permittedChannels.isEmpty())
+        {
+            throw new IllegalArgumentException("no channel permitted");
+        }
+        return add(new RcfProvider(this, resolve(instance), Objects.requireNonNull(settings, "settings"),
+                                   Set.copyOf(permittedChannels)));
+    }
+
+    /** A ROCF service instance, ready for the user's BIND. */
+    public RocfProvider rocf(InstanceConfig instance, ReturnProviderSettings settings, RocfPermissions permissions)
+    {
+        return add(new RocfProvider(this, resolve(instance), Objects.requireNonNull(settings, "settings"),
+                                    Objects.requireNonNull(permissions, "permissions")));
     }
 
     /** Releases every service instance (aborting its association if any) and stops the API. */

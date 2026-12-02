@@ -10,7 +10,9 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.OptionalLong;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -24,14 +26,23 @@ import esa.sle.client.AssociationEvent;
 import esa.sle.client.Authentication;
 import esa.sle.client.BindRejection;
 import esa.sle.client.DeliveryMode;
+import esa.sle.client.ControlWord;
 import esa.sle.client.Frame;
+import esa.sle.client.Gvcid;
 import esa.sle.client.InstanceConfig;
 import esa.sle.client.InstanceState;
 import esa.sle.client.RafParameter;
 import esa.sle.client.RafProvider;
-import esa.sle.client.RafProviderSettings;
+import esa.sle.client.ReturnProviderSettings;
 import esa.sle.client.RafStart;
 import esa.sle.client.RafUser;
+import esa.sle.client.RcfProvider;
+import esa.sle.client.RcfStart;
+import esa.sle.client.RcfUser;
+import esa.sle.client.RocfPermissions;
+import esa.sle.client.RocfProvider;
+import esa.sle.client.RocfStart;
+import esa.sle.client.RocfUser;
 import esa.sle.client.ResponderPort;
 import esa.sle.client.ReturnEvent;
 import esa.sle.client.Secret;
@@ -39,11 +50,12 @@ import esa.sle.client.SleConfig;
 import esa.sle.client.SleException;
 import esa.sle.client.SleProvider;
 import esa.sle.client.SleUser;
+import esa.sle.client.StartRejection;
 import esa.sle.client.UnbindReason;
 
-/** Phase 5: RAF with both sides written against the client API. */
+/** Phase 5: the return services with both sides written against the client API. */
 @Timeout(120)
-class ClientProviderRafTest
+class ClientProviderReturnTest
 {
     private static final String SII = "sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt1";
 
@@ -101,7 +113,7 @@ class ClientProviderRafTest
              SleUser userSide = SleUser.start(userConfig(port)))
         {
             RafProvider provider = providerSide.raf(InstanceConfig.of(SII),
-                                                    RafProviderSettings.timelyOnline().transferBufferSize(2));
+                                                    ReturnProviderSettings.timelyOnline().transferBufferSize(2));
             List<AssociationEvent> association = new CopyOnWriteArrayList<>();
             AtomicReference<RafStart> started = new AtomicReference<>();
             List<String> stops = new CopyOnWriteArrayList<>();
@@ -181,7 +193,7 @@ class ClientProviderRafTest
         try (SleProvider providerSide = SleProvider.start(providerConfig(port));
              SleUser userSide = SleUser.start(userConfig(port)))
         {
-            RafProvider provider = providerSide.raf(InstanceConfig.of(SII), RafProviderSettings.timelyOnline()
+            RafProvider provider = providerSide.raf(InstanceConfig.of(SII), ReturnProviderSettings.timelyOnline()
                     .deliveryMode(DeliveryMode.COMPLETE_ONLINE).transferBufferSize(3));
             RafUser user = userSide.raf(SII);
             List<Frame> frames = new CopyOnWriteArrayList<>();
@@ -222,11 +234,11 @@ class ClientProviderRafTest
         try (SleProvider providerSide = SleProvider.start(providerConfig(port));
              SleUser userSide = SleUser.start(userConfig(port)))
         {
-            RafProvider provider = providerSide.raf(InstanceConfig.of(SII), RafProviderSettings.timelyOnline());
+            RafProvider provider = providerSide.raf(InstanceConfig.of(SII), ReturnProviderSettings.timelyOnline());
             provider.onBind(request -> request.version() < 5 ? Optional.of(BindRejection.VERSION_NOT_SUPPORTED)
                     : Optional.empty());
             provider.onStart(start -> start.startTime() == null ? Optional.empty()
-                    : Optional.of(RafProvider.StartRejection.INVALID_START_TIME));
+                    : Optional.of(StartRejection.INVALID_START_TIME));
 
             RafUser old = userSide.raf(InstanceConfig.builder(SII).version(4).build());
             CompletionException e = assertThrows(CompletionException.class, () -> old.bind().join());
@@ -241,6 +253,93 @@ class ClientProviderRafTest
             assertTrue(assertInstanceOf(SleException.class, s.getCause()).diagnostic().contains("start time"),
                        s.getCause().getMessage());
             done(user.start(RafStart.allFrames()));
+            done(user.stop());
+            done(user.unbind());
+        }
+    }
+
+    @Test
+    void rcf() throws Exception
+    {
+        int port = ConfigFiles.freePort();
+        String sii = "sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1";
+        Gvcid vc1 = Gvcid.virtualChannel(100, 0, 1);
+        try (SleProvider providerSide = SleProvider.start(providerConfig(port));
+             SleUser userSide = SleUser.start(userConfig(port)))
+        {
+            RcfProvider provider = providerSide.rcf(InstanceConfig.of(sii), ReturnProviderSettings.timelyOnline()
+                    .transferBufferSize(1), Set.of(Gvcid.masterChannel(100, 0), vc1));
+            AtomicReference<RcfStart> started = new AtomicReference<>();
+            provider.onStart(start -> {
+                started.set(start);
+                return Optional.empty();
+            });
+            RcfUser user = userSide.rcf(sii);
+            List<Frame> frames = new CopyOnWriteArrayList<>();
+            user.onData(frames::add);
+            done(user.bind());
+            assertEquals(Set.of(Gvcid.masterChannel(100, 0), vc1),
+                         done(user.getParameter(esa.sle.client.RcfParameter.PERMITTED_GVCIDS)));
+            // a channel that is not permitted: the API rejects it before the policy
+            CompletionException e = assertThrows(CompletionException.class,
+                    () -> user.start(RcfStart.of(Gvcid.virtualChannel(100, 0, 7))).join());
+            assertEquals("invalid GvcId", assertInstanceOf(SleException.class, e.getCause()).diagnostic());
+            assertEquals(InstanceState.BOUND, user.state());
+            done(user.start(RcfStart.of(vc1)));
+            assertEquals(vc1, started.get().gvcid());
+            provider.transferData(frame(1));
+            provider.transferData(frame(2));
+            await(frames, 2);
+            assertEquals(frame(2), frames.get(1));
+            done(user.stop());
+            done(user.unbind());
+        }
+    }
+
+    @Test
+    void rocf() throws Exception
+    {
+        int port = ConfigFiles.freePort();
+        String sii = "sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1";
+        Gvcid vc1 = Gvcid.virtualChannel(100, 0, 1);
+        try (SleProvider providerSide = SleProvider.start(providerConfig(port));
+             SleUser userSide = SleUser.start(userConfig(port)))
+        {
+            RocfProvider provider = providerSide.rocf(InstanceConfig.of(sii), ReturnProviderSettings.timelyOnline()
+                    .transferBufferSize(1), RocfPermissions.clcws(Set.of(vc1), Set.of(0, 1)));
+            AtomicReference<RocfStart> started = new AtomicReference<>();
+            provider.onStart(start -> {
+                started.set(start);
+                return start.updateMode() == RocfStart.UpdateMode.CHANGE_BASED
+                        ? Optional.of(StartRejection.INVALID_UPDATE_MODE) : Optional.empty();
+            });
+            RocfUser user = userSide.rocf(sii);
+            List<ControlWord> words = new CopyOnWriteArrayList<>();
+            List<ReturnEvent> events = new CopyOnWriteArrayList<>();
+            user.onData(words::add);
+            user.onEvent(events::add);
+            done(user.bind());
+            CompletionException e = assertThrows(CompletionException.class,
+                    () -> user.start(RocfStart.clcws(vc1, 1).changeBased()).join());
+            assertEquals("invalid update mode", assertInstanceOf(SleException.class, e.getCause()).diagnostic());
+            done(user.start(RocfStart.clcws(vc1, 1)));
+            assertEquals(OptionalInt.of(1), started.get().tcVirtualChannel());
+            byte[] clcw = { 0x01, 0x04, 0x00, 0x11 };
+            provider.framesProcessed(3);
+            provider.transferData(new ControlWord(Instant.parse("2026-12-01T12:00:00Z"), "1.2.3.4", 0, clcw, null));
+            await(words, 1);
+            assertArrayEquals(clcw, words.getFirst().data());
+            assertEquals("1.2.3.4", words.getFirst().antennaId());
+            provider.productionStatus(ReturnEvent.ProductionStatus.INTERRUPTED);
+            await(events, 1);
+            assertEquals(new ReturnEvent.ProductionStatusChanged(ReturnEvent.ProductionStatus.INTERRUPTED),
+                         events.getFirst());
+            done(user.statusReportNow());
+            await(events, 2);
+            ReturnEvent.StatusReport report = assertInstanceOf(ReturnEvent.StatusReport.class, events.get(1));
+            assertEquals(3, report.frames());
+            assertEquals(OptionalLong.of(1), report.controlWords());
+            assertEquals(ReturnEvent.ProductionStatus.INTERRUPTED, report.production());
             done(user.stop());
             done(user.unbind());
         }

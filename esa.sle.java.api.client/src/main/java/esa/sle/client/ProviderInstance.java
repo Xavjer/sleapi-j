@@ -34,7 +34,7 @@ import ccsds.sle.api.isle.iutl.ISLE_UtilFactory;
  * application may still reject it with {@link #onBind}. UNBIND is always accepted. Handlers and
  * listeners run on the API's receiving thread, the return is sent when they return.
  */
-public abstract sealed class ProviderInstance implements AutoCloseable permits RafProvider
+public abstract sealed class ProviderInstance implements AutoCloseable permits ReturnProvider
 {
     private static final Logger LOG = System.getLogger("esa.sle.client");
 
