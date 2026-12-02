@@ -156,12 +156,13 @@ class PublicApiTest
         }
         List<String> unexpected = found.stream().filter(s -> !s.contains(".unwrap uses ccsds.")).toList();
         assertEquals(List.of(), unexpected);
-        assertEquals(new TreeSet<>(List.of("esa.sle.client.SleServiceInstance.unwrap uses ccsds.sle.api.isle.iscm.IUnknown")),
+        assertEquals(new TreeSet<>(List.of("esa.sle.client.ProviderInstance.unwrap uses ccsds.sle.api.isle.iscm.IUnknown",
+                                           "esa.sle.client.SleServiceInstance.unwrap uses ccsds.sle.api.isle.iscm.IUnknown")),
                      new TreeSet<>(found));
-        // constructors of the services are not public: SleUser creates them
+        // constructors of the services are not public: SleUser and SleProvider create them
         for (Class<?> c : types)
         {
-            if (SleServiceInstance.class.isAssignableFrom(c))
+            if (SleServiceInstance.class.isAssignableFrom(c) || ProviderInstance.class.isAssignableFrom(c))
             {
                 for (Constructor<?> k : c.getDeclaredConstructors())
                 {

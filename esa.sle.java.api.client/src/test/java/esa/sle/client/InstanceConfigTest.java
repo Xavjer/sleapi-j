@@ -42,7 +42,7 @@ class InstanceConfigTest
         assertEquals(5, c.version());
         assertEquals(Duration.ofSeconds(30), c.returnTimeout());
         assertTrue(c.provisionStart().isBefore(Instant.now()));
-        assertTrue(c.provisionStop().isAfter(Instant.now().plus(Duration.ofDays(3600))));
+        assertTrue(c.provisionStop().isAfter(Instant.now().plus(Duration.ofDays(364))));
     }
 
     @Test

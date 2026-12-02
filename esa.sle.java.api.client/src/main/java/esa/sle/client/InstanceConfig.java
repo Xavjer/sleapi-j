@@ -135,7 +135,11 @@ public record InstanceConfig(String sii, String peer, String responderPort, int 
             return this;
         }
 
-        /** When the service instance may be bound; default from a minute ago for ten years. */
+        /**
+         * When the service instance may be bound; default from a minute ago for a year. A provider
+         * times the end of the period: the API takes at most 50 000 000 seconds (about 578 days)
+         * from now.
+         */
         public Builder provisionPeriod(Instant start, Instant stop)
         {
             this.provisionStart = start;
@@ -148,7 +152,7 @@ public record InstanceConfig(String sii, String peer, String responderPort, int 
             Instant now = Instant.now();
             return new InstanceConfig(this.sii, this.peer, this.responderPort, this.version, this.returnTimeout,
                                       this.provisionStart != null ? this.provisionStart : now.minus(1, ChronoUnit.MINUTES),
-                                      this.provisionStop != null ? this.provisionStop : now.plus(3653, ChronoUnit.DAYS));
+                                      this.provisionStop != null ? this.provisionStop : now.plus(365, ChronoUnit.DAYS));
         }
     }
 }

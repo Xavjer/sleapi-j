@@ -82,6 +82,61 @@ final class ConfigFiles implements AutoCloseable
         return new ConfigFiles(directory, se, proxy);
     }
 
+    static ConfigFiles provider(SleConfig config) throws IOException
+    {
+        Path directory = Files.createTempDirectory("sle-provider-");
+        Path se = Files.writeString(directory.resolve("service-element.txt"),
+                                    serviceElement().replace("APPLICATION_ROLE = USER", "APPLICATION_ROLE = PROVIDER"),
+                                    StandardCharsets.US_ASCII);
+        Path proxy = Files.writeString(directory.resolve("proxy.txt"), providerProxy(config), StandardCharsets.US_ASCII);
+        return new ConfigFiles(directory, se, proxy);
+    }
+
+    /**
+     * The responder side: the responder ports of the configuration are the ports this application
+     * listens on; host {@code *} listens on every interface.
+     */
+    static String providerProxy(SleConfig config)
+    {
+        int cs = LOCAL_ADDRESS.getAndAdd(2);
+        StringBuilder b = new StringBuilder();
+        b.append("PROXY_ROLE = RESPONDER\n");
+        b.append("AUTHENTICATION_DELAY = 600\n");
+        b.append("TRANSMIT_QUEUE_SIZE = 20\n");
+        b.append("CS_ADDRESS = LOCAL-").append(cs).append('\n');
+        b.append("DEFAULT_REPORTING_ADDRESS = LOCAL-").append(cs + 1).append('\n');
+        b.append("LOCAL_ID = ").append(token(config.localId())).append('\n');
+        b.append("LOCAL_PASSWORD = ").append(config.localPassword().toHex()).append('\n');
+        b.append("STARTUP_TIMER = 180\n");
+        b.append("NON_USEHEARTBEAT = TRUE\n");
+        b.append("MIN_HEARTBEAT = 1\n");
+        b.append("MAX_HEARTBEAT = 6000\n");
+        b.append("MIN_DEADFACTOR = 2\n");
+        b.append("MAX_DEADFACTOR = 10\n");
+        b.append("MAX_TRACE_LENGTH = 200\n");
+        b.append(SERVER_TYPES);
+        b.append("LOCAL_LOGICAL_PORTS = {\n");
+        for (ResponderPort port : config.responderPorts())
+        {
+            b.append("  PORT_NAME = ").append(token(port.name())).append('\n');
+            b.append("  IP_ADDRESS = {\n");
+            b.append("    ").append(token(port.host())).append(':').append(port.port()).append('\n');
+            b.append("  }\n");
+            b.append("  TCP_XMIT_BUFFER_SIZE = 65536\n");
+            b.append("  TCP_RECV_BUFFER_SIZE = 65536\n");
+        }
+        b.append("}\n");
+        b.append("REMOTE_PEERS = {\n");
+        for (Peer peer : config.peers())
+        {
+            b.append("  ID = ").append(token(peer.id())).append('\n');
+            b.append("  AUTHENTICATION_MODE = ").append(peer.authentication().name()).append('\n');
+            b.append("  PASSWORD = ").append(peer.password().toHex()).append('\n');
+        }
+        b.append("}\n");
+        return b.toString();
+    }
+
     static String serviceElement()
     {
         return """

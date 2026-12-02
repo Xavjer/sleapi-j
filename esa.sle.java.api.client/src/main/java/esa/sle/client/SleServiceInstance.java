@@ -252,7 +252,12 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
 
     public InstanceState state()
     {
-        return switch (this.initiate.getSIState())
+        return state(this.initiate.getSIState());
+    }
+
+    static InstanceState state(ccsds.sle.api.isle.it.SLE_SIState state)
+    {
+        return switch (state)
         {
         case sleSIS_bindPending -> InstanceState.BIND_PENDING;
         case sleSIS_bound -> InstanceState.BOUND;
@@ -343,9 +348,29 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
     {
         synchronized (this.sequence)
         {
-            this.initiate.initiateOpInvoke(op, this.nextSequenceCount);
+            try
+            {
+                this.initiate.initiateOpInvoke(op, this.nextSequenceCount);
+            }
+            catch (SleApiException e)
+            {
+                if (countUsed(e.getHResult()))
+                {
+                    this.nextSequenceCount++;
+                }
+                throw e;
+            }
             this.nextSequenceCount++;
         }
+    }
+
+    /**
+     * Whether the API used the sequence count of a failed call: its sequencer rejects with these
+     * codes before taking the count; every later failure leaves the count used.
+     */
+    static boolean countUsed(HRESULT rc)
+    {
+        return rc != HRESULT.SLE_E_SEQUENCE && rc != HRESULT.SLE_E_ABORTED && rc != HRESULT.SLE_E_UNBINDING;
     }
 
     private void restartCounting()

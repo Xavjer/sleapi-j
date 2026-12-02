@@ -17,4 +17,14 @@ public sealed interface AssociationEvent
     record ProvisionPeriodEnded() implements AssociationEvent
     {
     }
+
+    /** Provider side: a user's BIND was accepted. */
+    record Bound(String initiator, int version) implements AssociationEvent
+    {
+    }
+
+    /** Provider side: the user released the association with UNBIND. */
+    record Unbound(UnbindReason reason) implements AssociationEvent
+    {
+    }
 }
