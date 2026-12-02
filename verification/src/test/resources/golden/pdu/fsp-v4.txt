@@ -6710,18 +6710,18 @@
 
 == ASYNC-NOTIFY
 >> ASYNC-NOTIFY packet processing started (provider invoke)
-   pdu: ac2980008f0105a110020102800857fb024bc6b40000020100a10d020102800859690282b534007b020102
+   pdu: ac2e8000a006020101020102a110020102800857fb024bc6b40000020100a10d020102800859690282b534007b020102
    user decoded (invoke=true):
       
       Operation              : FSP - ASYNC-NOTIFY
       Version                : 4
       Confirmed Operation    : false
       Invoker Credentials    :
-      Notification type      : action list not completed
+      Notification type      : packet processing started
       Production status      : operational AD and BD
       Directive executed ID  : 0
-      Event thrown ID        : 5
-      Packet identification list: <not set>
+      Event thrown ID        : 0
+      Packet identification list: 1 2
       FOP alert              : invalid
       Packets processed      : true
       Packet last processed  : 2
@@ -6857,14 +6857,14 @@
       Packet last ok         : 2
       Production stop time   : 2020-09-01T11:42:00.500123Z
 >> ASYNC-NOTIFY no invoke directive capability on this VC (provider invoke)
-   pdu: ac2880009100a110020102800857fb024bc6b40000020100a10d020102800859690282b534007b020102
+   pdu: ac2880008700a110020102800857fb024bc6b40000020100a10d020102800859690282b534007b020102
    user decoded (invoke=true):
       
       Operation              : FSP - ASYNC-NOTIFY
       Version                : 4
       Confirmed Operation    : false
       Invoker Credentials    :
-      Notification type      : invoke directive capability on this VC
+      Notification type      : no invoke directive capability on this VC
       Production status      : operational AD and BD
       Directive executed ID  : 0
       Event thrown ID        : 0
@@ -7046,17 +7046,17 @@
       Packet last ok         : 2
       Production stop time   : 2020-09-01T11:42:00.500123Z
 >> ASYNC-NOTIFY event condition evaluated to false (provider invoke)
-   pdu: ac2880009100a110020102800857fb024bc6b40000020100a10d020102800859690282b534007b020102
+   pdu: ac298000900105a110020102800857fb024bc6b40000020100a10d020102800859690282b534007b020102
    user decoded (invoke=true):
       
       Operation              : FSP - ASYNC-NOTIFY
       Version                : 4
       Confirmed Operation    : false
       Invoker Credentials    :
-      Notification type      : invoke directive capability on this VC
+      Notification type      : event condition evaluated to false
       Production status      : operational AD and BD
       Directive executed ID  : 0
-      Event thrown ID        : 0
+      Event thrown ID        : 5
       Packet identification list: <not set>
       FOP alert              : invalid
       Packets processed      : true

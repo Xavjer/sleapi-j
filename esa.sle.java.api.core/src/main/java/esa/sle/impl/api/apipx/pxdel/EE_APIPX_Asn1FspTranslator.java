@@ -1908,7 +1908,6 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
      * @throws SleApiException
      * @throws IOException 
      */
-    @SuppressWarnings("fallthrough")
     private void encodeAsyncNotifyOp(IFSP_AsyncNotify pAsyncNotifyOperation, FspAsyncNotifyInvocationPdu eeaFspO) throws SleApiException, IOException
     {
         // the invoker credentials
@@ -1964,7 +1963,10 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspNT_packetProcessingStarted:
         {
-            eeaFspO.getFspNotification().setActionListNotCompleted(new EventInvocationId(pAsyncNotifyOperation.getEventThrownId()));
+            // F7: [0] packet identification list (was sent as [15] action list not completed)
+            PacketIdentificationList pil = new PacketIdentificationList();
+            encodePacketIdentificationList(pAsyncNotifyOperation, pil);
+            eeaFspO.getFspNotification().setPacketProcessingStarted(pil);
             break;
         }
         case fspNT_packetRadiated:
@@ -2000,7 +2002,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspNT_noInvokeDirectiveCapabilityOnThisVc:
         {
-            eeaFspO.getFspNotification().setInvokeDirectiveCapabilityOnthisVC(new BerNull());
+            // F7: [7] (was sent as [17], the opposite notification)
+            eeaFspO.getFspNotification().setNoInvokeDirectiveCapabilityOnthisVC(new BerNull());
             break;
         }
         case fspNT_positiveConfirmResponseToDirective:
@@ -2032,11 +2035,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         {
             EventInvocationId eiId = new EventInvocationId(pAsyncNotifyOperation.getEventThrownId());
             eeaFspO.getFspNotification().setEventConditionEvaluatedToFalse(eiId);
+            break;
         }
-        // Finding F14: no break above, so eventConditionEvFalse also sets this alternative (P3.0)
         case fspNT_invokeDirectiveCapabilityOnThisVC:
         {
             eeaFspO.getFspNotification().setInvokeDirectiveCapabilityOnthisVC(new BerNull());
+            break;
         }
         default:
         {
@@ -2097,7 +2101,6 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
      * @throws SleApiException
      * @throws IOException 
      */
-    @SuppressWarnings("fallthrough")
     private void encodeAsyncNotifyOpV1To4(IFSP_AsyncNotify pAsyncNotifyOperation, FspAsyncNotifyInvocationPduV1To4 eeaFspO) throws SleApiException, IOException
     {
         // the invoker credentials
@@ -2153,7 +2156,10 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspNT_packetProcessingStarted:
         {
-            eeaFspO.getFspNotification().setActionListNotCompleted(new EventInvocationId(pAsyncNotifyOperation.getEventThrownId()));
+            // F7: [0] packet identification list (was sent as [15] action list not completed)
+            PacketIdentificationList pil = new PacketIdentificationList();
+            encodePacketIdentificationList(pAsyncNotifyOperation, pil);
+            eeaFspO.getFspNotification().setPacketProcessingStarted(pil);
             break;
         }
         case fspNT_packetRadiated:
@@ -2186,7 +2192,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         }
         case fspNT_noInvokeDirectiveCapabilityOnThisVc:
         {
-            eeaFspO.getFspNotification().setInvokeDirectiveCapabilityOnthisVC(new BerNull());
+            // F7: [7] (was sent as [17], the opposite notification)
+            eeaFspO.getFspNotification().setNoInvokeDirectiveCapabilityOnthisVC(new BerNull());
             break;
         }
         case fspNT_positiveConfirmResponseToDirective:
@@ -2218,11 +2225,12 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
         {
             EventInvocationId eiId = new EventInvocationId(pAsyncNotifyOperation.getEventThrownId());
             eeaFspO.getFspNotification().setEventConditionEvaluatedToFalse(eiId);
+            break;
         }
-        // Finding F14: no break above, so eventConditionEvFalse also sets this alternative (P3.0)
         case fspNT_invokeDirectiveCapabilityOnThisVC:
         {
             eeaFspO.getFspNotification().setInvokeDirectiveCapabilityOnthisVC(new BerNull());
+            break;
         }
         default:
         {
@@ -3997,7 +4005,6 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
      * Fills the FSP Parameter of the Asn1 object of SLES V2 .. V4.
      * @throws IOException 
      */
-    @SuppressWarnings("fallthrough")
     private void encodeParameterV4(IFSP_GetParameter pGetParameterOperation, FspGetParameter eeaO) 
     {
         switch (pGetParameterOperation.getReturnedParameter())
@@ -4036,8 +4043,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             case fspAU_notPermitted:
             {
                 parBlockUsage.setParameterValue(new BlockingUsage(FSP_BlockingUsage.fspAU_notPermitted.getCode()));
+                break;
             }
-            // Finding F14: no break above, so notPermitted is sent as invalid (P3.0)
             default:
             {
                 parBlockUsage.setParameterValue(new BlockingUsage(FSP_BlockingUsage.fspAU_invalid.getCode()));
@@ -5256,7 +5263,6 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
      * Fills the FSP Parameter of the Asn1 object for FSP version 1.
      * @throws IOException 
      */
-    @SuppressWarnings("fallthrough")
     private void encodeParameterV1(IFSP_GetParameter pGetParameterOperation, FspGetParameterV1 eeaO) 
     {
         switch (pGetParameterOperation.getReturnedParameter())
@@ -5296,8 +5302,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             case fspAU_notPermitted:
             {
                 parBlockUsage.setParameterValue(new BlockingUsage(FSP_BlockingUsage.fspAU_notPermitted.getCode()));
+                break;
             }
-            // Finding F14: no break above, so notPermitted is sent as invalid (P3.0)
             default:
             {
                 parBlockUsage.setParameterValue(new BlockingUsage(FSP_BlockingUsage.fspAU_invalid.getCode()));

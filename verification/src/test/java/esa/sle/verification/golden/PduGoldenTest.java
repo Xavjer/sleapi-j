@@ -41,4 +41,16 @@ class PduGoldenTest
                             GoldenFile.check("pdu/" + service.name() + "-v" + version + ".txt", conversation.transcript());
                         })));
     }
+
+    /** Single cases kept out of the main transcripts, so adding them does not shift those. */
+    @TestFactory
+    Stream<DynamicTest> fspBlockingUsageNotPermitted()
+    {
+        return IntStream.rangeClosed(1, 5)
+                .mapToObj(version -> DynamicTest.dynamicTest("fsp v" + version, () -> {
+                    Conversation conversation = new Conversation(SLE_ApplicationIdentifier.sleAI_fwdTcSpacePkt, version);
+                    FspScript.blockingUsageNotPermitted(conversation);
+                    GoldenFile.check("pdu/fsp-v" + version + "-blocking-usage.txt", conversation.transcript());
+                }));
+    }
 }

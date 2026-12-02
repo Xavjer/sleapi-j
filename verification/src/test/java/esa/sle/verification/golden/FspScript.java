@@ -66,6 +66,20 @@ final class FspScript
         CommonSteps.closing(c);
     }
 
+    /** Finding F14: GET-PARAMETER blocking usage 'not permitted' was encoded as 'invalid'. */
+    static void blockingUsageNotPermitted(Conversation c)
+    {
+        CommonSteps.bind(c);
+        c.section("GET-PARAMETER blocking usage not permitted");
+        c.attempt("GET-PARAMETER blocking usage not permitted", () -> c.exchange(
+                "GET-PARAMETER fspPN_blockingUsage not permitted",
+                newGetParameter(c, FSP_ParameterName.fspPN_blockingUsage), op -> {
+                    op.queryInterface(IFSP_GetParameter.class).setBlockingUsage(FSP_BlockingUsage.fspAU_notPermitted);
+                    op.setPositiveResult();
+                }));
+        CommonSteps.closing(c);
+    }
+
     private static IFSP_Start newStart(Conversation c) throws SleApiException
     {
         IFSP_Start start = c.userOp(IFSP_Start.class, SLE_OpType.sleOT_start);
