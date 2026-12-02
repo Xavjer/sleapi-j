@@ -160,6 +160,19 @@ public class ESLE_Builder
         return builder;
     }
 
+    /**
+     * Makes a builder that shut down and is initialised again the one of its key again.
+     */
+    private static synchronized void register(ESLE_Builder builder)
+    {
+        builderMap.putIfAbsent(builder.instanceId, builder);
+    }
+
+    private static synchronized void unregister(ESLE_Builder builder)
+    {
+        builderMap.remove(builder.instanceId, builder);
+    }
+
     private void logRecord(SLE_LogMessageType msgType, long msgId, String... p)
     {
         if (this.pReporter == null)
@@ -191,6 +204,7 @@ public class ESLE_Builder
         {
             return HRESULT.SLE_E_STATE;
         }
+        register(this);
         this.pxConfigFilePath = proxyConfigFilePath;
         // without a reporter of the application, messages go to System.Logger (P3.1)
         this.pReporter = preporter != null ? preporter : new ESLE_LoggingReporter();
@@ -595,6 +609,10 @@ public class ESLE_Builder
         {
             this.pSleAdmin = null;
         }
+
+        // nothing of this instance stays in the registries (P3.4)
+        ESLE_InstanceRegistries.release(this.instanceId);
+        unregister(this);
         return HRESULT.S_OK;
     }
 

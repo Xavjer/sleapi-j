@@ -1023,16 +1023,16 @@ Message received from component: service element
    message: Stop status report requested
 
 java.lang.RuntimeException: Control file malformed: expected one of y, n, r, but got wait_event
-	at esa.sle.impl.tst.systst.EE_SYSTST_SIClient.rcvOpInvoke(EE_SYSTST_SIClient.java:523)
-	at esa.sle.impl.tst.systst.EE_SYSTST_SIClient.processSLECommand(EE_SYSTST_SIClient.java:1118)
-	at esa.sle.impl.tst.systst.EE_SYSTST_ROCFSIClient.getNextCommand(EE_SYSTST_ROCFSIClient.java:1377)
-	at esa.sle.impl.tst.systst.EE_SYSTST_ROCFSIClient.startUIF(EE_SYSTST_ROCFSIClient.java:158)
-	at esa.sle.impl.tst.systst.EE_SYSTST_SITestTool.startUIF(EE_SYSTST_SITestTool.java:127)
-	at esa.sle.impl.tst.systst.EE_SYSTST_Test.start(EE_SYSTST_Test.java:513)
-	at esa.sle.impl.tst.systst.THApiexe.main(THApiexe.java:205)
+	at esa.sle.impl.tst.systst.EE_SYSTST_SIClient.rcvOpInvoke(EE_SYSTST_SIClient.java)
+	at esa.sle.impl.tst.systst.EE_SYSTST_SIClient.processSLECommand(EE_SYSTST_SIClient.java)
+	at esa.sle.impl.tst.systst.EE_SYSTST_ROCFSIClient.getNextCommand(EE_SYSTST_ROCFSIClient.java)
+	at esa.sle.impl.tst.systst.EE_SYSTST_ROCFSIClient.startUIF(EE_SYSTST_ROCFSIClient.java)
+	at esa.sle.impl.tst.systst.EE_SYSTST_SITestTool.startUIF(EE_SYSTST_SITestTool.java)
+	at esa.sle.impl.tst.systst.EE_SYSTST_Test.start(EE_SYSTST_Test.java)
+	at esa.sle.impl.tst.systst.THApiexe.main(THApiexe.java)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java)
 	at java.base/java.lang.reflect.Method.invoke(Method.java)
-	at esa.sle.verification.harness.HarnessLauncher.main(HarnessLauncher.java:30)
+	at esa.sle.verification.harness.HarnessLauncher.main(HarnessLauncher.java)
 
 ## user stderr
 <log> esa.sle.impl.api.apipx.pxtml.EE_APIPX_InitiatingChannel tcpConnectReq

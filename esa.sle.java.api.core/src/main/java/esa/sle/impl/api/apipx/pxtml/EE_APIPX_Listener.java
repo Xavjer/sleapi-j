@@ -100,6 +100,14 @@ public class EE_APIPX_Listener implements ISLE_TraceControl
     }
 
     /**
+     * Forgets the listener of the communication server of an API instance that shut down (roadmap P3.4).
+     */
+    public static synchronized void release(String instanceKey)
+    {
+        instanceMap.remove(instanceKey);
+    }
+
+    /**
      * This method is called every time the EE_APIPX_Listener instance is needed
      * 
      * @return

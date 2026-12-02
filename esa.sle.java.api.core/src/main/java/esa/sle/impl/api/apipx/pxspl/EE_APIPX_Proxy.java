@@ -151,6 +151,14 @@ public class EE_APIPX_Proxy implements ISLE_Concurrent, ISLE_ProxyAdmin, ISLE_As
     }
 
     /**
+     * Forgets the proxy of an API instance that shut down (roadmap P3.4).
+     */
+    public static synchronized void release(String instanceKey)
+    {
+        pProxyInstanceMap.remove(instanceKey);
+    }
+
+    /**
      * This method is called every time the EE_APIPX_Proxy instance is needed
      * 
      * @return

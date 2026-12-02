@@ -173,6 +173,19 @@ public class ESLE_APIBuilder
     }
 
     /**
+     * Makes a builder that shut down and is initialised again the one of its key again.
+     */
+    private static synchronized void register(ESLE_APIBuilder builder)
+    {
+        apiBuilderMap.putIfAbsent(builder.instanceId, builder);
+    }
+
+    private static synchronized void unregister(ESLE_APIBuilder builder)
+    {
+        apiBuilderMap.remove(builder.instanceId, builder);
+    }
+
+    /**
      * Returns the Operation Factory interface (or NULL if not initialised),
      * used for creating operation objects.
      */
@@ -247,6 +260,7 @@ public class ESLE_APIBuilder
             logRecord(SLE_LogMessageType.sleLM_alarm, 1016, "Already initialised");
             return HRESULT.SLE_E_STATE;
         }
+        register(this);
         this.pxConfigFilePath = proxyConfigFilePath;
         // without a reporter of the application, messages go to System.Logger (P3.1)
         this.pReporter = preporter != null ? preporter : new ESLE_LoggingReporter();
@@ -616,6 +630,10 @@ public class ESLE_APIBuilder
         {
             this.pSeAdmin = null;
         }
+
+        // nothing of this instance stays in the registries (P3.4)
+        ESLE_InstanceRegistries.release(this.instanceId);
+        unregister(this);
 
         return HRESULT.S_OK;
 

@@ -95,6 +95,14 @@ public class EE_DCW_DownCallWrapper implements IDCW_EventQueue, IDCW_SIFactory, 
         return this.manages.get(pSI);
     }
 
+    /**
+     * Forgets the down call wrapper of an API instance that shut down (roadmap P3.4).
+     */
+    public static synchronized void release(String instanceKey)
+    {
+        pSingleMap.remove(instanceKey);
+    }
+
     public static synchronized EE_DCW_DownCallWrapper getDCW(String instanceKey)
     {
     	EE_DCW_DownCallWrapper pSingle = pSingleMap.get(instanceKey);

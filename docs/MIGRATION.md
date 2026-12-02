@@ -41,7 +41,7 @@ The manifests come from bnd and require `osgi.ee` JavaSE 25.
 - **Timers.** A return timeout no longer costs a thread: all timers share one scheduler thread.
 - **Credentials.** The random number of ISP1 credentials comes from `SecureRandom`; passwords are
   no longer logged in clear at debug level.
-- **Defects fixed.** Section 6a of the roadmap lists them (F1 to F33), each with a test. Most of them
+- **Defects fixed.** Section 6a of the roadmap lists them (F1 to F34), each with a test. Most of them
   turned a failure into the intended behaviour. Those an application may notice:
 
 | Finding | Before | Now |
@@ -60,6 +60,7 @@ The manifests come from bnd and require `osgi.ee` JavaSE 25.
 | F31 | `IEE_SLE_Operation.unlock()` overflowed the stack | Releases the lock |
 | F32 | An exception in an application callback left the service instance locked | Lock released, the failure logged |
 | F33 | `EE_IntegralEncoder` cut values too large for their bytes | Refused with `E_INVALIDARG` |
+| F34 | A builder shut down and initialised again under its key got the factories of its first life; every closed instance stayed reachable | A key used again starts from new objects; a closed instance leaves nothing behind |
 
 The fixes that change bytes on the wire (F2, F7, F11, F14, F17, F20, F25, F27) correct what 5.1.8
 sent against the CCSDS ASN.1; a peer running 5.1.8 may read some of these values differently

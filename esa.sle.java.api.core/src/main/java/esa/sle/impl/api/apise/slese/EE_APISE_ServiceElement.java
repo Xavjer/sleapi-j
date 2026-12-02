@@ -159,6 +159,14 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
     }
 
     /**
+     * Forgets the service element of an API instance that shut down (roadmap P3.4).
+     */
+    public static synchronized void release(String instanceKey)
+    {
+        uniqueInstanceMap.remove(instanceKey);
+    }
+
+    /**
      * This method is called every time the EE_APISE_ServiceElement instance is
      * needed
      * 
