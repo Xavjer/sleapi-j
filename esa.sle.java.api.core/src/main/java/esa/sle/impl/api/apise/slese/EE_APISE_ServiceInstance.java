@@ -2449,6 +2449,28 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
 
         traceOperation(poperation, " invocation is beeing passed to the proxy");
 
+        // F10: the return can arrive, on the proxy's receiving thread, before the proxy call below
+        // comes back. The pending remote return therefore has to be registered before the
+        // invocation leaves; registered afterwards, a fast return was discarded as unsolicited.
+        ReturnsPair pendingReturn = null;
+        if (cop != null)
+        {
+            pendingReturn = new ReturnsPair(cop, new EE_ElapsedTimer());
+            if (LOG.isLoggable(Level.FINEST))
+            {
+                LOG.finest("on insert on remoteReturns " + this.remoteReturns.size() + " " + cop.getOperationType());
+            }
+            this.remoteReturns.add(pendingReturn);
+            try
+            {
+                pendingReturn.getElapsTimer().start(new EE_Duration(this.returnTimeout), this, 0); // start return timer
+            }
+            catch (SleApiException e1)
+            {
+                LOG.log(Level.FINE, "SleApiException ", e1);
+            }
+        }
+
         if (LOG.isLoggable(Level.FINEST))
         {
             LOG.finest("before unlocking " + Thread.currentThread().threadId() + " objMutex="
@@ -2500,28 +2522,13 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
             }
         }
 
-        // SLEAPIJ-31 Only set the return timer if we are not unbound, which happens if we cannot connect for a BIND
-        if (rc != HRESULT.E_FAIL && cop != null && this.state != SLE_SIState.sleSIS_unbound)
+        // SLEAPIJ-31 No pending return (and no return timer) if the invocation failed or the service
+        // instance is unbound, which happens if we cannot connect for a BIND. If the return has already
+        // been processed, the pair is no longer in the list and its timer is cancelled.
+        if (pendingReturn != null && (rc == HRESULT.E_FAIL || this.state == SLE_SIState.sleSIS_unbound)
+            && this.remoteReturns.remove(pendingReturn))
         {
-            EE_ElapsedTimer et = new EE_ElapsedTimer();
-            ReturnsPair rr = new ReturnsPair(cop, et);
-
-            if (LOG.isLoggable(Level.FINEST))
-            {
-                LOG.finest("on insert on remoteReturns " + this.remoteReturns.size() + " " + cop.getOperationType());
-            }
-
-            this.remoteReturns.add(rr);
-            EE_Duration tmo = new EE_Duration(this.returnTimeout);
-            try
-            {
-                et.start(tmo, this, 0); // start return timer
-            }
-            catch (SleApiException e1)
-            {
-
-                LOG.log(Level.FINE, "SleApiException ", e1);
-            }
+            pendingReturn.getElapsTimer().cancel();
         }
 
         if (this.trace != null && this.traceLevel.getCode() >= SLE_TraceLevel.sleTL_medium.getCode())
