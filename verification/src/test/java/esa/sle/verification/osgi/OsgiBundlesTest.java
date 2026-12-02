@@ -31,9 +31,9 @@ import org.osgi.framework.wiring.BundleWire;
 import org.osgi.framework.wiring.BundleWiring;
 
 /**
- * The shipped jars as OSGi bundles (P1.3): installed into Equinox together with Felix SCR, every
- * bundle resolves and starts, the core finds its nested ASN.1 runtime, and the DS API comes from the
- * framework side.
+ * The shipped jars as OSGi bundles (P1.3): installed into Equinox together with the DS API bundle and
+ * Felix SCR, every bundle resolves and starts, the core finds its nested ASN.1 runtime, and the DS
+ * API comes from the framework side.
  */
 class OsgiBundlesTest
 {
@@ -107,11 +107,11 @@ class OsgiBundlesTest
             // the core imports nothing: everything it needs is inside the bundle
             assertTrue(importedPackages(core).isEmpty(), "core imports " + importedPackages(core));
 
-            // the DS bundles import the component API from SCR, not from a bundle of ours
+            // the DS bundles import the component API from the OSGi API bundle, not from a bundle of ours
             for (String name : List.of("esa.sle.osgi", "esa.sle.service.loader", "esa.sle.si.repository"))
             {
                 Map<String, String> imports = importedPackages(ours.get(name));
-                assertEquals("org.apache.felix.scr",
+                assertEquals("org.osgi.service.component",
                              imports.get("org.osgi.service.component"),
                              name + " imports " + imports);
                 assertFalse(imports.keySet().stream().anyMatch(p -> p.startsWith("esa.") || p.startsWith("ccsds.")),

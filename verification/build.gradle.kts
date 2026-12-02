@@ -39,8 +39,9 @@ dependencies {
     // ESA test harness (THApiexe), started in separate JVMs by the harness procedure tests
     testRuntimeOnly(files(repoRoot.file("esa.sle.java.api.core.test.harness/target/esa.sle.java.api.core.test.harness-$sleVersion.jar")))
 
-    // OSGi (P1.3): the bundles are installed into Equinox, with Felix SCR providing the DS API
+    // OSGi (P1.3): the bundles are installed into Equinox, with the DS API bundle and Felix SCR
     testImplementation("org.eclipse.platform:org.eclipse.osgi:3.24.100")
+    osgiRuntime("org.osgi:org.osgi.service.component:1.5.1")
     osgiRuntime("org.apache.felix:org.apache.felix.scr:2.2.18")
     osgiRuntime("org.osgi:org.osgi.util.promise:1.3.0")
     osgiRuntime("org.osgi:org.osgi.util.function:1.2.0")
