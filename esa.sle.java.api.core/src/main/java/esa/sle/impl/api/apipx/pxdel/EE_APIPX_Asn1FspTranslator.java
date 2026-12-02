@@ -1562,8 +1562,8 @@ public class EE_APIPX_Asn1FspTranslator extends EE_APIPX_Asn1SleTranslator
             eeaFspO.setMap(map);
         }
 
-        // blocking
-        if (pTransferDataOperation.getBlocking() == SLE_YesNo.sleYN_No)
+        // blocking: BlockingUsage permitted (0) or notPermitted (1)
+        if (pTransferDataOperation.getBlocking() == SLE_YesNo.sleYN_Yes)
         {
             eeaFspO.setBlocking(new BlockingUsage(0));
         }
