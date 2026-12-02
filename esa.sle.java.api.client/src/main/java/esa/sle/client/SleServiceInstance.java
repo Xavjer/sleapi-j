@@ -199,10 +199,7 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
         case OTHER -> SLE_UnbindReason.sleUBR_otherReason;
         };
         return invoke(ISLE_Unbind.class, SLE_OpType.sleOT_unbind, op -> op.setUnbindReason(apiReason))
-                .thenApply(ret -> {
-                    restartCounting();
-                    return null;
-                });
+                .thenApply(ret -> null);
     }
 
     /** One STATUS-REPORT now. */
@@ -326,6 +323,11 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
         catch (SleApiException e)
         {
             this.pending.remove(entry);
+            if (opType == SLE_OpType.sleOT_bind)
+            {
+                // the API resets its sequence check after a failed BIND
+                restartCounting();
+            }
             entry.future().completeExceptionally(failure(opType.toString(), e));
         }
         return entry.future();
@@ -372,6 +374,12 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
 
     private void onReturn(ISLE_ConfirmedOperation ret)
     {
+        // the API starts counting again after any UNBIND return and after a rejected BIND
+        if (ret.getOperationType() == SLE_OpType.sleOT_unbind
+            || ret.getOperationType() == SLE_OpType.sleOT_bind && ret.getResult() != SLE_Result.sleRES_positive)
+        {
+            restartCounting();
+        }
         returned(ret);
         for (Pending<?> entry : this.pending)
         {

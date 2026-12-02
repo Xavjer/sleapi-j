@@ -2707,6 +2707,26 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
      */
     protected HRESULT informAplOpInv(ISLE_Operation poperation)
     {
+        return informAplOpInv(poperation, -1);
+    }
+
+    /**
+     * The sequence count the next operation passed to the application gets. An operation that ends
+     * the association takes it before {@link #cleanup()} and is passed on after it (F22): the
+     * application may start the next association from its callback, which must then find the
+     * service instance clean.
+     */
+    protected long nextAplSeqCount()
+    {
+        return this.aplSeqCount + 1;
+    }
+
+    /**
+     * As {@link #informAplOpInv(ISLE_Operation)}; {@code seqCount} from {@link #nextAplSeqCount()},
+     * taken before a cleanup, or -1 for the next count.
+     */
+    protected HRESULT informAplOpInv(ISLE_Operation poperation, long seqCount)
+    {
         if (poperation.isConfirmed())
         {
             ISLE_ConfirmedOperation cop = poperation.queryInterface(ISLE_ConfirmedOperation.class);
@@ -2720,8 +2740,16 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
             this.aplOpSequencer.reset(HRESULT.SLE_E_ABORTED);
         }
 
-        this.aplSeqCount++;
-        long theAplSeqCount = this.aplSeqCount;
+        long theAplSeqCount;
+        if (seqCount < 0)
+        {
+            this.aplSeqCount++;
+            theAplSeqCount = this.aplSeqCount;
+        }
+        else
+        {
+            theAplSeqCount = seqCount;
+        }
 
         if (this.trace != null && this.traceLevel.getCode() >= SLE_TraceLevel.sleTL_medium.getCode())
         {
@@ -2783,6 +2811,15 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
      */
     protected HRESULT informAplOpRtn(ISLE_ConfirmedOperation poperation)
     {
+        return informAplOpRtn(poperation, -1);
+    }
+
+    /**
+     * As {@link #informAplOpRtn(ISLE_ConfirmedOperation)}; {@code seqCount} from
+     * {@link #nextAplSeqCount()}, taken before a cleanup, or -1 for the next count.
+     */
+    protected HRESULT informAplOpRtn(ISLE_ConfirmedOperation poperation, long seqCount)
+    {
         // If an UNBIND-RETURN is passed to the apl, the apl-sequencer has to be
         // informed, the pxy sequence as well:
         SLE_OpType optype = poperation.getOperationType();
@@ -2808,9 +2845,16 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
             }
         }
 
-        this.aplSeqCount++;
-
-        long theAplSeqCount = this.aplSeqCount;
+        long theAplSeqCount;
+        if (seqCount < 0)
+        {
+            this.aplSeqCount++;
+            theAplSeqCount = this.aplSeqCount;
+        }
+        else
+        {
+            theAplSeqCount = seqCount;
+        }
 
         if (this.trace != null && this.traceLevel.getCode() >= SLE_TraceLevel.sleTL_medium.getCode())
         {

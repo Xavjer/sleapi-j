@@ -31,6 +31,7 @@ import ccsds.sle.api.isle.iop.ISLE_ConfirmedOperation;
 import ccsds.sle.api.isle.iop.ISLE_Stop;
 import ccsds.sle.api.isle.iop.ISLE_Unbind;
 import ccsds.sle.api.isle.it.SLE_ApplicationIdentifier;
+import ccsds.sle.api.isle.it.SLE_BindDiagnostic;
 import ccsds.sle.api.isle.it.SLE_OpType;
 import ccsds.sle.api.isle.iutl.ISLE_Time;
 import ccsds.sle.api.isrv.iraf.IRAF_Start;
@@ -258,6 +259,35 @@ class ClientReturnTest
                 CompletionException unknown = assertThrows(CompletionException.class,
                         () -> raf.getParameter(RafParameter.MINIMUM_REPORTING_CYCLE).join());
                 assertInstanceOf(SleException.class, unknown.getCause());
+            }
+        }
+    }
+
+    @Test
+    void aRejectedBindCanBeRetried() throws Exception
+    {
+        int port = ConfigFiles.freePort();
+        try (SleNode providerNode = SleNode.provider(this.dir, port);
+             SleUser sle = SleUser.start(config(port)))
+        {
+            SleNode.ServiceInstance provider = RafEndToEndTest.providerInstance(providerNode, 5);
+            try (RafUser raf = sle.raf(provider.sii()))
+            {
+                CompletableFuture<Void> first = raf.bind();
+                ISLE_Bind bind = provider.events.expectInvoke(ISLE_Bind.class, SLE_OpType.sleOT_bind);
+                bind.setBindDiagnostic(SLE_BindDiagnostic.sleBD_outOfService);
+                provider.respond(bind);
+                CompletionException e = assertThrows(CompletionException.class, first::join);
+                assertEquals(SLE_BindDiagnostic.sleBD_outOfService.toString(),
+                             assertInstanceOf(SleException.class, e.getCause()).diagnostic());
+
+                // both sides count from 1 again
+                provider.restartCounting();
+                CompletableFuture<Void> second = raf.bind();
+                accept(provider, ISLE_Bind.class, SLE_OpType.sleOT_bind);
+                done(second);
+                assertEquals(InstanceState.BOUND, raf.state());
+                done(raf.statusReportNow());
             }
         }
     }

@@ -185,8 +185,10 @@ public abstract class EE_APISE_USI extends EE_APISE_ServiceInstance
                     {
                         stateTransition(SLE_SIState.sleSIS_unbound);
                     }
-                    rc = informAplOpRtn(cop);
+                    // clean before the application hears of it: it may bind again at once (F22)
+                    long seqCount = nextAplSeqCount();
                     cleanup();
+                    rc = informAplOpRtn(cop, seqCount);
                     return rc;
                 }
                 return protocolError(event, originator, state);
@@ -219,8 +221,9 @@ public abstract class EE_APISE_USI extends EE_APISE_ServiceInstance
                 else
                 {
                     stateTransition(SLE_SIState.sleSIS_unbound);
-                    rc = informAplOpInv(poperation);
+                    long seqCount = nextAplSeqCount();
                     cleanup();
+                    rc = informAplOpInv(poperation, seqCount);
                     return HRESULT.S_OK;
                 }
             } // end PeerAbortInv
@@ -268,8 +271,9 @@ public abstract class EE_APISE_USI extends EE_APISE_ServiceInstance
                 {
                     stateTransition(SLE_SIState.sleSIS_unbound);
                     rc = initiatePxyOpInv(poperation, false);
-                    rc = informAplOpInv(poperation);
+                    long seqCount = nextAplSeqCount();
                     cleanup();
+                    rc = informAplOpInv(poperation, seqCount);
                 }
                 return HRESULT.S_OK; // for other states ignore, as N/A
             } // end PeerAbortInv

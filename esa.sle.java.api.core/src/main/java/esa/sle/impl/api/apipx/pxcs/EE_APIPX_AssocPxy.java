@@ -87,7 +87,11 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
      */
     private final EE_APIPX_Database eeAPIPXDatabase;
 
-    private EE_APIPX_Link eeAPIPXLink;
+    /**
+     * Set by the thread that registers the association, cleared by the threads that release or
+     * abort it; methods that use it after a check read it once (F21).
+     */
+    private volatile EE_APIPX_Link eeAPIPXLink;
 
     private final EE_APIPX_PDUTranslator eeAPIPXPDUTranslator;
 
@@ -392,7 +396,8 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
     public void rcvPeerAbort(int diagnostic, boolean originatorIsLocal)
     {
         this.normalStop = true;
-        if (this.eeAPIPXLink == null)
+        EE_APIPX_Link link = this.eeAPIPXLink;
+        if (link == null)
         {
             // the first received pdu is not a bind
             if (this.ieeChannelInitiate != null)
@@ -432,7 +437,7 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
             // send the message
             sendMessageNoWait(data);
             
-            this.eeAPIPXLink.setAssocPxy(null); // SLEAPIJ-75
+            link.setAssocPxy(null); // SLEAPIJ-75
         }
     }
 
@@ -444,7 +449,8 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
     {
         this.normalStop = true;
 
-        if (this.eeAPIPXLink == null)
+        EE_APIPX_Link link = this.eeAPIPXLink;
+        if (link == null)
         {
             // receive a protocol abort before a BIND pdu !!
             // do not report : done by TML
@@ -480,7 +486,7 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
             // send the message
             sendMessageNoWait(data);
             
-            this.eeAPIPXLink.setAssocPxy(null); // SLEAPIJ-18
+            link.setAssocPxy(null); // SLEAPIJ-18
         }
     }
 
@@ -612,9 +618,11 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
      */
     public void threadMain()
     {
-        waitForWrite(this.eeAPIPXLink);
+        EE_APIPX_Link link = this.eeAPIPXLink;
+        waitForWrite(link);
 
-        if (this.channelComplete || this.eeAPIPXLink == null || this.eeAPIPXLink.isClosed())
+        link = this.eeAPIPXLink;
+        if (this.channelComplete || link == null || link.isClosed())
         {
             this.writingTh.terminate();
         }
@@ -640,11 +648,12 @@ public class EE_APIPX_AssocPxy extends EE_APIPX_LinkAdapter implements IEE_Chann
         this.channelComplete = true;
         this.ieeChannelInitiate.dispose();
         // release the reference to the link
-        if (this.eeAPIPXLink != null)
+        EE_APIPX_Link link = this.eeAPIPXLink;
+        if (link != null)
         {
             // don't set linkClosed otherwise the last pdu is not transmitted
             // over the link !!
-            this.eeAPIPXLink.setAssocPxy(null);
+            link.setAssocPxy(null);
             this.eeAPIPXLink = null;
         }
 

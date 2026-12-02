@@ -46,7 +46,8 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
 
     private IEE_ChannelInform ieeChannelInform;
 
-    private EE_APIPX_Link eeAPIPXLink;
+    /** Cleared by the thread that closes the link; read once where it is checked and used (F21). */
+    private volatile EE_APIPX_Link eeAPIPXLink;
 
     private final WritingThread writingTh;
 
@@ -421,12 +422,13 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
     @Override
     public void startTrace(ISLE_Trace trace, SLE_TraceLevel level, boolean forward) throws SleApiException
     {
-        if (this.eeAPIPXLink == null)
+        EE_APIPX_Link link = this.eeAPIPXLink;
+        if (link == null)
         {
             throw new SleApiException(HRESULT.E_FAIL);
         }
 
-        IEE_APIPX_LoggerAdapter pLoggerAdapter = this.eeAPIPXLink.getLoggerAdapter();
+        IEE_APIPX_LoggerAdapter pLoggerAdapter = link.getLoggerAdapter();
         if (pLoggerAdapter == null)
         {
             throw new SleApiException(HRESULT.E_FAIL);
@@ -441,12 +443,13 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
     @Override
     public void stopTrace() throws SleApiException
     {
-        if (this.eeAPIPXLink == null)
+        EE_APIPX_Link link = this.eeAPIPXLink;
+        if (link == null)
         {
             throw new SleApiException(HRESULT.E_FAIL);
         }
 
-        IEE_APIPX_LoggerAdapter pLoggerAdapter = this.eeAPIPXLink.getLoggerAdapter();
+        IEE_APIPX_LoggerAdapter pLoggerAdapter = link.getLoggerAdapter();
         if (pLoggerAdapter == null)
         {
             throw new SleApiException(HRESULT.E_FAIL);
@@ -474,11 +477,8 @@ public class EE_APIPX_ChannelPxy extends IEE_APIPX_LoggerAdapter implements IEE_
         	// SLEAPIJ-26 wait for the transmission and resume the channel inform instance 
             waitForWriteAndResumeXmit(this.eeAPIPXLink, this.ieeChannelInform);
             
-            if (this.eeAPIPXLink == null)
-            {
-                break;
-            }
-            if (this.eeAPIPXLink.isClosed())
+            EE_APIPX_Link link = this.eeAPIPXLink;
+            if (link == null || link.isClosed())
             {
                 break;
             }
