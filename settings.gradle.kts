@@ -20,6 +20,7 @@ dependencyResolutionManagement {
 rootProject.name = "sleapi-j"
 
 include(
+    "esa.sle.java.api.client",
     "esa.sle.java.api.core",
     "esa.sle.java.api.core.test.harness",
     "esa.sle.java.api.si.config",

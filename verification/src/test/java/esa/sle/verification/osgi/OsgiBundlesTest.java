@@ -40,7 +40,8 @@ class OsgiBundlesTest
     private static final Set<String> SHIPPED = Set.of("esa.sle.java.api.core",
                                                       "esa.sle.java.api.core.test.harness",
                                                       "esa.sle.java.api.si.config",
-                                                      "esa.sle.java.api.osgi");
+                                                      "esa.sle.java.api.osgi",
+                                                      "esa.sle.java.api.client");
 
     @Test
     void bundlesResolveAndStart(@TempDir Path storage) throws Exception

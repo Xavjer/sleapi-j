@@ -88,6 +88,12 @@ final class SleNode implements AutoCloseable
             this.initiate.initiateOpReturn(op, this.seq++);
         }
 
+        /** After UNBIND or an abort the API expects the next association to count from 1 again. */
+        void restartCounting()
+        {
+            this.seq = 1;
+        }
+
         SLE_SIState state()
         {
             return this.initiate.getSIState();

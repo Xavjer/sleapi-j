@@ -41,6 +41,7 @@ fun shippedJars(name: String, vararg projects: String): Configuration = configur
 val shippedBundles = shippedJars(
     "shippedBundles",
     ":esa.sle.java.api.core", ":esa.sle.java.api.core.test.harness", ":esa.sle.java.api.si.config", ":esa.sle.java.api.osgi",
+    ":esa.sle.java.api.client",
 )
 val coreJar = shippedJars("coreJar", ":esa.sle.java.api.core")
 
@@ -52,6 +53,8 @@ val osgiRuntime = configurations.create("osgiRuntime") {
 
 dependencies {
     testImplementation(project(":esa.sle.java.api.core"))
+    // Phase 4: the client API, tested against an in-JVM provider of the core
+    testImplementation(project(":esa.sle.java.api.client"))
     // ESA test harness (THApiexe), started in separate JVMs by the harness procedure tests
     testRuntimeOnly(project(":esa.sle.java.api.core.test.harness"))
 

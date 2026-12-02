@@ -15,6 +15,7 @@ The SLE API package supports the following SLE transfer services:
 
 | Module | Content |
 |---|---|
+| `esa.sle.java.api.client` | Simplified client API (`esa.sle.client`), user side: typed configuration, futures, records; in progress, see Phase 4 of the roadmap |
 | `esa.sle.java.api.core` | CCSDS SLE API interfaces, ESA implementation, ASN.1 classes generated at build time |
 | `esa.sle.java.api.si.config` | Service instance descriptors and their file parser |
 | `esa.sle.java.api.osgi` | Optional OSGi integration: library instance and service loader as DS components, service instance repository |
