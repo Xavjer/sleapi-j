@@ -5,8 +5,8 @@
 | Fork | `Xavjer/sleapi-j` |
 | Upstream | `esa/sleapi-j`, branch `5.1` |
 | Base commit | `d683093` (Release 5.1.8, 2026-06-11) |
-| Status | Decisions D1 to D6 taken; **Phase 0 in progress** |
-| Last update | 2026-12-01 |
+| Status | Phases 0 to 5 done except P3.2, P3.4 and step B of P4.2; Phase 6 optional; Phase 7 in progress |
+| Last update | 2026-12-02 |
 
 This file is the working plan. Every step has an ID (`P2.3` etc.), one branch and one pull request. A step is only ticked off when its acceptance criteria are met on CI.
 
@@ -153,9 +153,10 @@ Size: S = up to one day of work, M = a few days, L = a week or more.
 
 Purpose: be able to prove later that nothing changed.
 
-- [ ] **P0.1 Repository setup** (S)
+- [x] **P0.1 Repository setup** (S)
   Branch model per D6, decisions recorded in this roadmap, contributor notice in `CHANGELOG`, remove nothing yet. The fork base is commit `d683093`; a tag `upstream-5.1.8` is optional and has to be pushed by the owner (tag pushes are blocked from the cloud workspace).
   *Accept:* `main` exists and is the default branch (owner sets it in the repository settings); `5.1` equals `upstream/5.1`.
+  *Done as:* `main` is the default branch since 2026-12-02; `5.1` is at `d683093`, as `upstream/5.1`. The tag `upstream-5.1.8` is still optional.
 
 - [x] **P0.2 Baseline CI** (M)
   GitHub Actions workflow that runs the **current** build unchanged (Tycho 2.7.0, Temurin 11, Maven 3.8.8 as documented upstream), runs the 28 unit tests and uploads jars and test reports as artifacts.
@@ -350,6 +351,7 @@ Built only on `ccsds.sle.api.*`; no implementation changes needed. Lives in its 
 
 - [ ] **P7.1 Publishing** (S): GitHub Packages on tag, signed tags, SBOM attached, release notes generated from `CHANGELOG`.
 - [ ] **P7.2 Documentation** (M): README quick start, migration guide 5.1.x to 6.x, architecture overview (layers: wire, CCSDS API, client API), Javadoc.
+  *Progress:* README quick start (user and provider side, testing), [docs/MIGRATION.md](docs/MIGRATION.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) are in. Open: published Javadoc, which goes with P7.1; the guide names the new version once P7.1 has decided it.
 - [ ] **P7.3 Upstream contributions** (S): offer small, uncontroversial fixes found on the way back to `esa/sleapi-j` via pull request, as their `CONTRIBUTING.md` asks.
 
 ---
