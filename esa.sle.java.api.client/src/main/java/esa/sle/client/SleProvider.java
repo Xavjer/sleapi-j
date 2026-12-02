@@ -94,6 +94,12 @@ public final class SleProvider implements AutoCloseable
         return add(new CltuProvider(this, resolve(instance), Objects.requireNonNull(settings, "settings")));
     }
 
+    /** An FSP service instance, ready for the user's BIND. */
+    public FspProvider fsp(InstanceConfig instance, FspProviderSettings settings)
+    {
+        return add(new FspProvider(this, resolve(instance), Objects.requireNonNull(settings, "settings")));
+    }
+
     /** Releases every service instance (aborting its association if any) and stops the API. */
     @Override
     public void close()

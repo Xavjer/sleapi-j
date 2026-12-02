@@ -25,6 +25,7 @@ import esa.sle.client.CltuProvider;
 import esa.sle.client.CltuProviderSettings;
 import esa.sle.client.CltuReceipt;
 import esa.sle.client.CltuUser;
+import esa.sle.client.EventResult;
 import esa.sle.client.Gvcid;
 import esa.sle.client.InstanceConfig;
 import esa.sle.client.ResponderPort;
@@ -33,6 +34,7 @@ import esa.sle.client.SleConfig;
 import esa.sle.client.SleException;
 import esa.sle.client.SleProvider;
 import esa.sle.client.SleUser;
+import esa.sle.client.ThrowEventRejection;
 
 /** Phase 5: CLTU with both sides written against the client API. */
 @Timeout(120)
@@ -92,7 +94,7 @@ class ClientProviderCltuTest
                 return Optional.empty();
             });
             provider.onThrowEvent(e -> e.eventId() == 5 ? Optional.empty()
-                    : Optional.of(CltuProvider.ThrowEventRejection.NO_SUCH_EVENT));
+                    : Optional.of(ThrowEventRejection.NO_SUCH_EVENT));
 
             CltuUser user = userSide.cltu(SII);
             List<CltuEvent> events = new CopyOnWriteArrayList<>();
@@ -137,7 +139,7 @@ class ClientProviderCltuTest
             CompletionException noEvent = assertThrows(CompletionException.class,
                     () -> user.throwEvent(6, new byte[] { 1 }).join());
             assertEquals("no such Event", assertInstanceOf(SleException.class, noEvent.getCause()).diagnostic());
-            provider.eventCompleted(0, CltuProvider.EventResult.COMPLETED);
+            provider.eventCompleted(0, EventResult.COMPLETED);
             await(events, 6);
             assertEquals(new CltuEvent.ActionListCompleted(0), events.get(5));
 

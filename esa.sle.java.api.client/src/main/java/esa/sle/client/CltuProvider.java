@@ -60,22 +60,12 @@ public final class CltuProvider extends ProviderInstance
         INVALID_DELAY_TIME, CLTU_ERROR
     }
 
-    public enum ThrowEventRejection
-    {
-        OPERATION_NOT_SUPPORTED, OUT_OF_SEQUENCE, NO_SUCH_EVENT
-    }
-
     public enum Failure
     {
         /** Not radiated before its latest radiation time. */
         EXPIRED,
         /** Production was interrupted. */
         INTERRUPTED
-    }
-
-    public enum EventResult
-    {
-        COMPLETED, NOT_COMPLETED, CONDITION_FALSE
     }
 
     /** A CLTU as the user sent it, after the sequence and buffer checks. */
@@ -113,21 +103,6 @@ public final class CltuProvider extends ProviderInstance
         public String toString()
         {
             return "ReceivedCltu[" + this.id + ", " + this.data.length + " bytes]";
-        }
-    }
-
-    /** A THROW-EVENT of the user. */
-    public record ThrownEvent(long invocationId, int eventId, byte[] qualifier)
-    {
-        public ThrownEvent
-        {
-            qualifier = qualifier == null ? new byte[0] : qualifier.clone();
-        }
-
-        @Override
-        public byte[] qualifier()
-        {
-            return this.qualifier.clone();
         }
     }
 
@@ -302,17 +277,8 @@ public final class CltuProvider extends ProviderInstance
             }
             available = available();
         }
-        try
-        {
-            update().cltuNotStarted(id, reason == Failure.EXPIRED ? CLTU_Failure.cltuF_expired
-                    : CLTU_Failure.cltuF_interrupted, available, true);
-        }
-        catch (SleApiException e)
-        {
-            throw new SleException("ASYNC-NOTIFY", e.getHResult().toString()
-                                                   + (reason == Failure.INTERRUPTED ? " (production not interrupted?)" : ""),
-                                   e);
-        }
+        update("not radiated", () -> update().cltuNotStarted(id, reason == Failure.EXPIRED ? CLTU_Failure.cltuF_expired
+                : CLTU_Failure.cltuF_interrupted, available, notify));
     }
 
     /** A new production status; the user is notified. */
@@ -323,14 +289,7 @@ public final class CltuProvider extends ProviderInstance
         {
             available = available();
         }
-        try
-        {
-            update().productionStatusChange(production(status), available, true);
-        }
-        catch (SleApiException e)
-        {
-            throw new SleException("ASYNC-NOTIFY", e.getHResult().toString(), e);
-        }
+        update("production status", () -> update().productionStatusChange(production(status), available, true));
     }
 
     /** The uplink status, for status reports and notifications that follow. */
@@ -342,12 +301,13 @@ public final class CltuProvider extends ProviderInstance
     /** The actions of an accepted THROW-EVENT are done; the user is notified. */
     public void eventCompleted(long invocationId, EventResult result)
     {
-        update().eventProcCompleted(invocationId, switch (result)
+        CLTU_EventResult r = switch (result)
         {
         case COMPLETED -> CLTU_EventResult.cltuER_completed;
         case NOT_COMPLETED -> CLTU_EventResult.cltuER_notCompleted;
         case CONDITION_FALSE -> CLTU_EventResult.cltuER_conditionFalse;
-        }, true);
+        };
+        update("event completed", () -> update().eventProcCompleted(invocationId, r, true));
     }
 
     @Override

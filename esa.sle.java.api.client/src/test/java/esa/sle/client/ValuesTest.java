@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.OptionalInt;
 import java.util.Set;
 
@@ -94,5 +95,30 @@ class ValuesTest
         assertEquals(ReturnEvent.LockStatus.UNKNOWN, ReturnUser.lock(3));
         assertEquals(ReturnEvent.ProductionStatus.INTERRUPTED, ReturnUser.production(1));
         assertThrows(IllegalStateException.class, () -> ReturnUser.deliveryMode(-1));
+    }
+
+    @Test
+    void providerSettings()
+    {
+        FspProviderSettings fsp = FspProviderSettings.defaults(List.of(1, 2));
+        assertEquals(List.of(), fsp.maps());
+        assertEquals(fsp, fsp.toBuilder().build());
+        assertEquals(List.of(3), fsp.toBuilder().maps(List.of(3)).build().maps());
+        assertThrows(IllegalArgumentException.class, () -> FspProviderSettings.defaults(List.of()));
+        assertThrows(IllegalArgumentException.class, () -> FspProviderSettings.defaults(List.of(2048)));
+        assertThrows(IllegalArgumentException.class,
+                     () -> FspProviderSettings.builder(List.of(1)).buffer(100, 99).build());
+        assertThrows(IllegalArgumentException.class,
+                     () -> FspProviderSettings.builder(List.of(1)).blocking(Duration.ZERO).build());
+        assertThrows(IllegalArgumentException.class, () -> new FspProviderSettings.Fop(FspParameter.FopState.ACTIVE,
+                10, Duration.ofSeconds(1), 3, FspDirective.TimeoutType.SUSPEND_AD, 0));
+
+        CltuProviderSettings cltu = CltuProviderSettings.defaults();
+        assertEquals(64, cltu.buffer(64, 100).maximumCltuLength());
+        assertThrows(IllegalArgumentException.class, () -> cltu.buffer(100, 64));
+
+        ThrownEvent event = new ThrownEvent(1, 2, new byte[] { 3 });
+        assertEquals(event, new ThrownEvent(1, 2, new byte[] { 3 }));
+        assertArrayEquals(new byte[0], new ThrownEvent(1, 2, null).qualifier());
     }
 }

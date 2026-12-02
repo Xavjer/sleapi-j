@@ -34,7 +34,7 @@ import ccsds.sle.api.isle.iutl.ISLE_UtilFactory;
  * application may still reject it with {@link #onBind}. UNBIND is always accepted. Handlers and
  * listeners run on the API's receiving thread, the return is sent when they return.
  */
-public abstract sealed class ProviderInstance implements AutoCloseable permits ReturnProvider, CltuProvider
+public abstract sealed class ProviderInstance implements AutoCloseable permits ReturnProvider, CltuProvider, FspProvider
 {
     private static final Logger LOG = System.getLogger("esa.sle.client");
 
@@ -310,6 +310,32 @@ public abstract sealed class ProviderInstance implements AutoCloseable permits R
         // by default nothing waits
     }
 
+    /** A call of the API's update interface. */
+    @FunctionalInterface
+    interface UpdateCall
+    {
+        void run() throws SleApiException;
+    }
+
+    /**
+     * Calls the API's update interface. Success codes pass, and so does 'state': the API applies
+     * an update while no user is bound and only has nobody to notify.
+     */
+    static void update(String what, UpdateCall call)
+    {
+        try
+        {
+            call.run();
+        }
+        catch (SleApiException e)
+        {
+            if (!isSuccess(e.getHResult()) && e.getHResult() != HRESULT.SLE_E_STATE)
+            {
+                throw new SleException(what, describe(e.getHResult()), e);
+            }
+        }
+    }
+
     static boolean isSuccess(HRESULT rc)
     {
         return rc == HRESULT.S_OK || rc.name().startsWith("SLE_S_");
@@ -321,6 +347,7 @@ public abstract sealed class ProviderInstance implements AutoCloseable permits R
         {
         case SLE_E_STATE -> "not allowed in the current state of the service instance";
         case SLE_E_SEQUENCE -> "out of sequence";
+        case SLE_E_INCONSISTENT -> "inconsistent with the production status";
         default -> result.toString();
         };
     }
