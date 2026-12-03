@@ -25,6 +25,7 @@ FROM CCSDS-SLE-TRANSFER-SERVICE-RCF-INCOMING-PDUS
 ,       RcfStatusReportInvocation
 ,       RcfStatusReportInvocationV1
 ,       RcfGetParameterReturn
+,       RcfGetParameterReturnV6
 ,       RcfGetParameterReturnV2To4
 ,       RcfGetParameterReturnV1
 FROM CCSDS-SLE-TRANSFER-SERVICE-RCF-OUTGOING-PDUS
@@ -38,6 +39,7 @@ RcfScheduleStatusReportInvocationPdu ::= --$ PDU RCF -- [4] SleScheduleStatusRep
 RcfScheduleStatusReportReturnPdu     ::= --$ PDU RCF -- [5] SleScheduleStatusReportReturn
 RcfGetParameterInvocationPdu         ::= --$ PDU RCF -- [6] RcfGetParameterInvocation
 RcfGetParameterReturnPdu             ::= --$ PDU RCF -- [7] RcfGetParameterReturn
+RcfGetParameterReturnPduV6           ::= --$ PDU RCF -- [7] RcfGetParameterReturnV6
 RcfGetParameterReturnPduV2To4        ::= --$ PDU RCF -- [7] RcfGetParameterReturnV2To4
 RcfGetParameterReturnV1Pdu           ::= --$ PDU RCF -- [7] RcfGetParameterReturnV1
 RcfTransferBufferPdu                 ::= --$ PDU RCF -- [8] RcfTransferBuffer

@@ -55,6 +55,7 @@ import esa.sle.impl.ifs.gen.EE_MessageRepository;
 import esa.sle.impl.ifs.time.EE_Duration;
 import esa.sle.impl.ifs.time.EE_ElapsedTimer;
 import esa.sle.impl.ifs.time.EE_Time;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 
 /**
  * The class EE_APISE_ServiceInstance provides the functionality of the
@@ -1627,7 +1628,7 @@ public abstract class EE_APISE_ServiceInstance implements ISLE_TraceControl, ISL
 
         // check for supported version (new for V2 of SLE API)
         int vn = bindOp.getOpVersionNumber();
-        if (vn < 1 || vn > 5)
+        if (!EE_SLE_ServiceVersions.isSupported(this.serviceType, vn))
         {
             bindOp.setBindDiagnostic(SLE_BindDiagnostic.sleBD_versionNotSupported);
             throw new SleApiException(HRESULT.E_FAIL);

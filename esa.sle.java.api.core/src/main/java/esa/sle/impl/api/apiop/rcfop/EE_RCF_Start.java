@@ -22,6 +22,7 @@ import ccsds.sle.api.isrv.ircf.types.RCF_ChannelType;
 import ccsds.sle.api.isrv.ircf.types.RCF_Gvcid;
 import ccsds.sle.api.isrv.ircf.types.RCF_StartDiagnostic;
 import esa.sle.impl.api.apiop.sleop.IEE_SLE_ConfirmedOperation;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 
 /**
  * The class implements the RCF specific Start operation
@@ -223,6 +224,21 @@ public class EE_RCF_Start extends IEE_SLE_ConfirmedOperation implements IRCF_Sta
         else if (this.gvcid.getVersion() == 1)
         {
             if ((this.gvcid.getScid() < 0) || (this.gvcid.getScid() > 255))
+            {
+                throw new SleApiException(HRESULT.SLE_E_INVALIDID);
+            }
+            if (this.gvcid.getType() == RCF_ChannelType.rcfCT_VirtualChannel)
+            {
+                if ((this.gvcid.getVcid() < 0) || (this.gvcid.getVcid() > 63))
+                {
+                    throw new SleApiException(HRESULT.SLE_E_INVALIDID);
+                }
+            }
+        }
+        // USLP channel: version 6 only (P8.1)
+        else if (this.gvcid.getVersion() == 12 && EE_SLE_ServiceVersions.hasUslp(getOpVersionNumber()))
+        {
+            if ((this.gvcid.getScid() < 0) || (this.gvcid.getScid() > 65535))
             {
                 throw new SleApiException(HRESULT.SLE_E_INVALIDID);
             }

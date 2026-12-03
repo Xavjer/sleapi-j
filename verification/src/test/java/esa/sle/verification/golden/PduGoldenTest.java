@@ -14,7 +14,7 @@ import esa.sle.verification.support.GoldenFile;
 /**
  * Roadmap P0.4: what goes over the wire, and what the peer understands, must not change.
  * <p>
- * One transcript per service and SLE version (1 to 5). Versions a service does not support are
+ * One transcript per service and SLE version (1 to 6). Versions a service does not support are
  * kept as well: the rejection is behaviour too.
  */
 class PduGoldenTest
@@ -34,7 +34,7 @@ class PduGoldenTest
     Stream<DynamicTest> transcripts()
     {
         return SERVICES.stream()
-                .flatMap(service -> IntStream.rangeClosed(1, 5)
+                .flatMap(service -> IntStream.rangeClosed(1, 6)
                         .mapToObj(version -> DynamicTest.dynamicTest(service.name() + " v" + version, () -> {
                             Conversation conversation = new Conversation(service.id(), version);
                             service.script().accept(conversation);
@@ -46,7 +46,7 @@ class PduGoldenTest
     @TestFactory
     Stream<DynamicTest> fspBlockingOff()
     {
-        return IntStream.rangeClosed(1, 5)
+        return IntStream.rangeClosed(1, 6)
                 .mapToObj(version -> DynamicTest.dynamicTest("fsp v" + version, () -> {
                     Conversation conversation = new Conversation(SLE_ApplicationIdentifier.sleAI_fwdTcSpacePkt, version);
                     FspScript.blockingOff(conversation);
@@ -54,10 +54,45 @@ class PduGoldenTest
                 }));
     }
 
+    /** USLP channels (P8.1): carried from version 6 on, refused by version 5. */
+    @TestFactory
+    Stream<DynamicTest> uslpChannels()
+    {
+        return SERVICES.stream()
+                .filter(service -> List.of("rcf", "rocf", "cltu").contains(service.name()))
+                .flatMap(service -> IntStream.rangeClosed(5, 6)
+                        .mapToObj(version -> DynamicTest.dynamicTest(service.name() + " v" + version, () -> {
+                            Conversation conversation = new Conversation(service.id(), version);
+                            switch (service.name())
+                            {
+                            case "rcf" -> UslpScript.rcf(conversation);
+                            case "rocf" -> UslpScript.rocf(conversation);
+                            default -> UslpScript.cltu(conversation);
+                            }
+                            GoldenFile.check("pdu/" + service.name() + "-v" + version + "-uslp.txt",
+                                             conversation.transcript());
+                        })));
+    }
+
+    /**
+     * F41, F42: ROCF 'undefined' requested values, which only versions 1 to 4 have (from version 5
+     * on the provider reports the first permitted values, see {@code e2e/requested-before-start.txt}).
+     */
+    @TestFactory
+    Stream<DynamicTest> rocfUndefinedRequestedValues()
+    {
+        return IntStream.of(1, 2, 4)
+                .mapToObj(version -> DynamicTest.dynamicTest("rocf v" + version, () -> {
+                    Conversation conversation = new Conversation(SLE_ApplicationIdentifier.sleAI_rtnChOcf, version);
+                    RocfScript.undefinedRequestedValues(conversation);
+                    GoldenFile.check("pdu/rocf-v" + version + "-undefined.txt", conversation.transcript());
+                }));
+    }
+
     @TestFactory
     Stream<DynamicTest> cltuPicosecondTimes()
     {
-        return IntStream.rangeClosed(1, 5)
+        return IntStream.rangeClosed(1, 6)
                 .mapToObj(version -> DynamicTest.dynamicTest("cltu v" + version, () -> {
                     Conversation conversation = new Conversation(SLE_ApplicationIdentifier.sleAI_fwdCltu, version);
                     CltuScript.picosecondTimes(conversation);

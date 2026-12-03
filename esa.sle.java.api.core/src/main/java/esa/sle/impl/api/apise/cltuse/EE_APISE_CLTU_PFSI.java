@@ -32,6 +32,7 @@ import ccsds.sle.api.isrv.icltu.ICLTU_StatusReport;
 import ccsds.sle.api.isrv.icltu.ICLTU_ThrowEvent;
 import ccsds.sle.api.isrv.icltu.ICLTU_TransferData;
 import ccsds.sle.api.isrv.icltu.types.CLTU_ClcwGvcId;
+import ccsds.sle.api.isrv.icltu.types.CLTU_ConfType;
 import ccsds.sle.api.isrv.icltu.types.CLTU_ClcwPhysicalChannel;
 import ccsds.sle.api.isrv.icltu.types.CLTU_EventResult;
 import ccsds.sle.api.isrv.icltu.types.CLTU_Failure;
@@ -48,6 +49,7 @@ import ccsds.sle.api.isrv.icltu.types.CLTU_UplinkStatus;
 import esa.sle.impl.api.apise.slese.EE_APISE_PConfiguration;
 import esa.sle.impl.api.apise.slese.EE_APISE_PFSI;
 import esa.sle.impl.api.apise.slese.EE_APISE_ParameterVersions;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 import esa.sle.impl.api.apise.slese.types.EE_TI_SLESE_Event;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
 
@@ -1032,6 +1034,15 @@ public class EE_APISE_CLTU_PFSI extends EE_APISE_PFSI implements ICLTU_SIAdmin, 
      * operation.. When the value has been set, it passes the operation to the
      * interface ISLE_SrvProxyInitiate for transmission to the user.
      */
+    /** Whether the configured CLCW channel is a USLP channel and the bound version predates USLP. */
+    private boolean clcwIsUslpForOlderPeer()
+    {
+        CLTU_ClcwGvcId clcw = this.config.getClcwGlobalVcid();
+        return clcw != null && clcw.getCltuGvcId() != null
+               && EE_SLE_ServiceVersions.isUslpChannel(clcw.getCltuGvcId().getVersion())
+               && !EE_SLE_ServiceVersions.hasUslp(getVersion());
+    }
+
     @Override
     protected HRESULT doGetParameter(ISLE_Operation poperation)
     {
@@ -1062,6 +1073,21 @@ public class EE_APISE_CLTU_PFSI extends EE_APISE_PFSI implements ICLTU_SIAdmin, 
         else
         {
             rc = this.config.setUpGetParameter(gp);
+            if (rc == HRESULT.S_OK && pname == CLTU_ParameterName.cltuPN_clcwGlobalVcid)
+            {
+                if (clcwIsUslpForOlderPeer())
+                {
+                    // a peer before version 6 cannot name a USLP channel (P8.1)
+                    gp.setClcwGlobalVcid(new CLTU_ClcwGvcId());
+                }
+                if (getVersion() < 5
+                    && gp.getClcwGlobalVcid().getConfigType() != CLTU_ConfType.cltuCT_configured)
+                {
+                    // before version 5 a channel must be named; 'not configured' came with
+                    // version 5: rejected rather than left unanswered (F40)
+                    rc = HRESULT.SLE_E_UNKNOWN;
+                }
+            }
         }
 
         if (rc != HRESULT.S_OK)

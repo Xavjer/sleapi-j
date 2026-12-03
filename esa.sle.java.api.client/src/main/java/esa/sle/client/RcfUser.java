@@ -30,6 +30,7 @@ public final class RcfUser extends ReturnUser<Frame>
 
     public CompletableFuture<Void> start(RcfStart start)
     {
+        requireVersionFor(start.gvcid());
         return invoke(IRCF_Start.class, SLE_OpType.sleOT_start, op -> {
             if (start.startTime() != null)
             {

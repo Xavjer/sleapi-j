@@ -443,14 +443,14 @@ public final class ServiceInstanceFile
             if (type.startsWith("R-AF-TS"))
             {
                 g.known(RETURN_KEYS, Set.of("permitted-frame-quality"));
-                return new Raf(g.common(), g.returnSettings(), g.list("permitted-frame-quality", Group::quality)
+                return new Raf(g.common(6), g.returnSettings(), g.list("permitted-frame-quality", Group::quality)
                         .map(EnumSet::copyOf)
                         .orElse(EnumSet.allOf(RafStart.RequestedQuality.class)));
             }
             if (type.startsWith("R-CF-TS"))
             {
                 g.known(RETURN_KEYS, Set.of("permitted-vcids"));
-                return new Rcf(g.common(), g.returnSettings(), g.gvcids("permitted-vcids"));
+                return new Rcf(g.common(6), g.returnSettings(), g.gvcids("permitted-vcids"));
             }
             if (type.startsWith("R-OCF-TS"))
             {
@@ -466,18 +466,18 @@ public final class ServiceInstanceFile
                 Set<RocfStart.UpdateMode> modes = g.list("permitted-update-modes", Group::updateMode)
                         .map(EnumSet::copyOf)
                         .orElse(EnumSet.allOf(RocfStart.UpdateMode.class));
-                return new Rocf(g.common(), g.returnSettings(), g.build("permitted-vcids",
+                return new Rocf(g.common(6), g.returnSettings(), g.build("permitted-vcids",
                                                                          () -> new RocfPermissions(gvcids, words,
                                                                                                    tcvcids, modes)));
             }
             if (type.startsWith("F-CLTU-TS"))
             {
                 g.known(CLTU_KEYS, Set.of());
-                return new Cltu(g.common(), g.cltuSettings());
+                return new Cltu(g.common(6), g.cltuSettings());
             }
             if (type.startsWith("F-SP-TS"))
             {
-                return new Fsp(g.common());
+                return new Fsp(g.common(5));
             }
             throw error(begin.line(), "no service known by the group name " + begin.value());
         }
@@ -513,7 +513,8 @@ public final class ServiceInstanceFile
                 }
             }
 
-            Common common()
+            /** The values every group has; the highest version is 6 for RAF, RCF, ROCF and CLTU, 5 for FSP. */
+            Common common(int highestVersion)
             {
                 Map<String, String> values = new LinkedHashMap<>();
                 this.statements.values().forEach(s -> values.put(s.key(), s.value()));
@@ -524,7 +525,7 @@ public final class ServiceInstanceFile
                 }
                 return new Common(this.begin.value(), required("service-instance-id"), required("initiator-id"),
                                   required("responder-id"), required("responder-port-id"),
-                                  number("service-version-number", 1, 5).orElse(5),
+                                  number("service-version-number", 1, highestVersion).orElse(5),
                                   Duration.ofSeconds(number("return-timeout-period", 1, 600).orElse(30)),
                                   optionalTime("service-instance-start-time"),
                                   optionalTime("service-instance-stop-time"), values);

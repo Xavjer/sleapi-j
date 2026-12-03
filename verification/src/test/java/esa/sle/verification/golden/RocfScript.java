@@ -129,6 +129,37 @@ final class RocfScript
         }
     }
 
+    /**
+     * F41, F42: the requested values a provider reports before START in versions 1 to 4
+     * ('undefined'); the TC VCID is the same 'undefined' there.
+     */
+    static void undefinedRequestedValues(Conversation c)
+    {
+        CommonSteps.bind(c);
+        c.section("GET-PARAMETER before START");
+        c.attempt("GVCID", () -> c.exchange("GET-PARAMETER requested GVCID undefined",
+                newGetParameter(c, ROCF_ParameterName.rocfPN_requestedGvcid), op -> {
+                    op.queryInterface(IROCF_GetParameter.class).setRequestedGvcid(null);
+                    op.setPositiveResult();
+                }));
+        c.attempt("control word type", () -> c.exchange("GET-PARAMETER requested control word type undefined",
+                newGetParameter(c, ROCF_ParameterName.rocfPN_requestedControlWordType), op -> {
+                    op.queryInterface(IROCF_GetParameter.class)
+                            .setRequestedControlWordType(ROCF_ControlWordType.rocfCWT_invalid);
+                    op.setPositiveResult();
+                }));
+        c.attempt("TC VCID", () -> c.exchange("GET-PARAMETER requested TC VCID none",
+                newGetParameter(c, ROCF_ParameterName.rocfPN_requestedTcVcid), op -> {
+                    ((esa.sle.impl.api.apiop.rocfop.EE_ROCF_GetParameter) op).setNoRequestedTcVcid();
+                    op.setPositiveResult();
+                }));
+        c.attempt("update mode", () -> c.exchange("GET-PARAMETER requested update mode undefined",
+                newGetParameter(c, ROCF_ParameterName.rocfPN_requestedUpdateMode), op -> {
+                    op.queryInterface(IROCF_GetParameter.class).setRequestedUpdateMode(ROCF_UpdateMode.rocfUM_invalid);
+                    op.setPositiveResult();
+                }));
+    }
+
     private static void getParameter(Conversation c)
     {
         c.section("GET-PARAMETER");

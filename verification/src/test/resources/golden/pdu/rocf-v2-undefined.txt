@@ -1,0 +1,253 @@
+# RCOCF version 2
+
+== BIND
+>> BIND (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201040201023051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b7004030102311a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - BIND
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 2
+      Bind Diagnostic        : invalid
+<< BIND (provider return)
+   pdu: bf651080001a0970726f766964657231800102
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - BIND
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 1
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rocf=onlt1
+      Service Type           : RCOCF
+      Version                : 2
+      Bind Diagnostic        : invalid
+
+== GET-PARAMETER before START
+>> GET-PARAMETER requested GVCID undefined (user invoke)
+   pdu: a608800002010202011c
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 2
+      Performer Credentials  :
+      Requested parameter     : requested global VCID
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER requested GVCID undefined (provider return)
+   pdu: a70e8000020102a007a80502011c8100
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 2
+      Performer Credentials  :
+      Requested parameter     : requested global VCID
+      Returned parameter      : requested global VCID
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER requested control word type undefined (user invoke)
+   pdu: a6088000020103020168
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 3
+      Performer Credentials  :
+      Requested parameter     : requested control word type
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER requested control word type undefined (provider return)
+   pdu: a70f8000020103a008a906020168020103
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 3
+      Performer Credentials  :
+      Requested parameter     : requested control word type
+      Returned parameter      : requested control word type
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER requested TC VCID none (user invoke)
+   pdu: a6088000020104020169
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 4
+      Performer Credentials  :
+      Requested parameter     : requested TC VCID
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER requested TC VCID none (provider return)
+   pdu: a70e8000020104a007aa050201698100
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 4
+      Performer Credentials  :
+      Requested parameter     : requested TC VCID
+      Returned parameter      : requested TC VCID
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+>> GET-PARAMETER requested update mode undefined (user invoke)
+   pdu: a608800002010502016a
+   provider decoded (invoke=true):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 5
+      Performer Credentials  :
+      Requested parameter     : requested update mode
+      Returned parameter      : invalid
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0
+<< GET-PARAMETER requested update mode undefined (provider return)
+   pdu: a70f8000020105a008ab0602016a020103
+   user decoded (invoke=false):
+      
+      Operation              : RCOCF - GET-PARAMETER
+      Version                : 2
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 5
+      Performer Credentials  :
+      Requested parameter     : requested update mode
+      Returned parameter      : requested update mode
+      Delivery mode           : invalid
+      Latency limit           : 0
+      Transfer buffer size    : 0
+      Global VC               :
+      Req. control word type  : invalid
+      Requested TC VCID       :
+      Requested update mode   : invalid
+      Reporting cycle         : 0
+      Return timeout period   : 0
+      Get parameter diag.     : invalid
+      Minimum reporting cycle : 0

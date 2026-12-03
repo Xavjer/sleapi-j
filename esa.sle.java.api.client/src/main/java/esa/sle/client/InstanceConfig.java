@@ -7,6 +7,9 @@ import java.util.Objects;
 
 import org.jspecify.annotations.Nullable;
 
+import ccsds.sle.api.isle.it.SLE_ApplicationIdentifier;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
+
 /**
  * A service instance as the provider agreed it: its identifier, the provider's peer id and
  * responder port (both from the {@link SleConfig}), the service version, the return timeout and
@@ -28,9 +31,9 @@ public record InstanceConfig(String sii, @Nullable String peer, @Nullable String
         Objects.requireNonNull(returnTimeout, "returnTimeout");
         Objects.requireNonNull(provisionStart, "provisionStart");
         Objects.requireNonNull(provisionStop, "provisionStop");
-        if (version < 1 || version > 5)
+        if (version < 1 || version > 6)
         {
-            throw new IllegalArgumentException("version " + version + " (1 to 5)");
+            throw new IllegalArgumentException("version " + version + " (1 to 6)");
         }
         if (returnTimeout.isNegative() || returnTimeout.isZero())
         {
@@ -39,6 +42,24 @@ public record InstanceConfig(String sii, @Nullable String peer, @Nullable String
         if (!provisionStart.isBefore(provisionStop))
         {
             throw new IllegalArgumentException("provision period ends before it starts");
+        }
+    }
+
+    /** Whether the service has this version: FSP has no version 6, ROCF and FSP no version 3. */
+    static void checkVersion(SLE_ApplicationIdentifier service, int version)
+    {
+        if (!EE_SLE_ServiceVersions.isSupported(service, version))
+        {
+            String name = switch (service)
+            {
+            case sleAI_rtnAllFrames -> "RAF";
+            case sleAI_rtnChFrames -> "RCF";
+            case sleAI_rtnChOcf -> "ROCF";
+            case sleAI_fwdCltu -> "CLTU";
+            case sleAI_fwdTcSpacePkt -> "FSP";
+            default -> service.toString();
+            };
+            throw new IllegalArgumentException(name + " has no version " + version);
         }
     }
 
@@ -123,7 +144,10 @@ public record InstanceConfig(String sii, @Nullable String peer, @Nullable String
             return this;
         }
 
-        /** SLE version, 1 to 5 as the service has them; default 5. */
+        /**
+         * SLE version as the service has it: 1 to 6 for RAF, RCF, ROCF (no 3) and CLTU, 1 to 5 for FSP
+         * (no 3); default 5. Version 6 (2023 issues of the books) is the one with USLP channels.
+         */
         public Builder version(int version)
         {
             this.version = version;

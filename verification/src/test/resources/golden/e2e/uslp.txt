@@ -1,0 +1,441 @@
+
+== RCF version 6
+provider received BIND:
+   Operation              : RCF - BIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 6
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : RCF - BIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 6
+   Bind Diagnostic        : invalid
+user received GET-PARAMETER permitted global VcId Set:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Requested parameter    : permitted global VcId Set
+   Returned parameter     : permitted global VcId Set
+   Delivery mode          : invalid
+   Global VC              :
+   Permitted VC list      :
+   Permitted VC type         : master channel
+   Permitted VC scId         : 40000
+   Permitted VC version      : 12
+   Permitted VC channel ID   : 0
+   Permitted VC type         : virtual channel
+   Permitted VC scId         : 40000
+   Permitted VC version      : 12
+   Permitted VC channel ID   : 1
+   Permitted VC type         : virtual channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 1
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER requested global VcId:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter    : requested global VcId
+   Returned parameter     : requested global VcId
+   Delivery mode          : invalid
+   Global VC type         : master channel
+   Global VC scId         : 40000
+   Global VC version      : 12
+   Global VC channel ID   : 0
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+provider received START:
+   Operation              : RCF - START
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 40000
+   Version number         : 12
+   Virtual channel id     : 1
+user received START return:
+   Operation              : RCF - START
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Start time             :
+   Stop time              :
+   Start diagnostic       : invalid
+   Type                   : virtual channel
+   Spacecraft identifier  : 40000
+   Version number         : 12
+   Virtual channel id     : 1
+user received TRANSFER-DATA:
+   Operation              : RCF - TRANSFER-DATA
+   Version                : 6
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-03T10:00:00.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3032
+   Data Link Continuity   : 0
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 48
+   Data                    : c9c402030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f
+user received GET-PARAMETER requested global VcId:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter    : requested global VcId
+   Returned parameter     : requested global VcId
+   Delivery mode          : invalid
+   Global VC type         : virtual channel
+   Global VC scId         : 40000
+   Global VC version      : 12
+   Global VC channel ID   : 1
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+provider received STOP:
+   Operation              : RCF - STOP
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+user received STOP return:
+   Operation              : RCF - STOP
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+provider received UNBIND:
+   Operation              : RCF - UNBIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : RCF - UNBIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== RCF version 5
+provider received BIND:
+   Operation              : RCF - BIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 5
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : RCF - BIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 5
+   Bind Diagnostic        : invalid
+user received GET-PARAMETER permitted global VcId Set:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Requested parameter    : permitted global VcId Set
+   Returned parameter     : permitted global VcId Set
+   Delivery mode          : invalid
+   Global VC              :
+   Permitted VC list      :
+   Permitted VC type         : virtual channel
+   Permitted VC scId         : 100
+   Permitted VC version      : 0
+   Permitted VC channel ID   : 1
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user received GET-PARAMETER requested global VcId:
+   Operation              : RCF - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter    : requested global VcId
+   Returned parameter     : requested global VcId
+   Delivery mode          : invalid
+   Global VC type         : virtual channel
+   Global VC scId         : 100
+   Global VC version      : 0
+   Global VC channel ID   : 1
+   Latency limit          : 0
+   Transfer buffer size   : 0
+   Reporting cycle        : 0
+   Return timeout period  : 0
+   Get parameter diag.    : invalid
+   Minimum reporting cycle: 0
+user START with a USLP channel refused before sending: SLE_E_INVALIDID
+provider received UNBIND:
+   Operation              : RCF - UNBIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : RCF - UNBIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== CLTU version 6
+provider received BIND:
+   Operation              : FCLTU - BIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+   Service Type           : FCLTU
+   Version                : 6
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : FCLTU - BIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+   Service Type           : FCLTU
+   Version                : 6
+   Bind Diagnostic        : invalid
+user received GET-PARAMETER clcw-global-VCID:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Requested parameter         : clcw global vcid
+   Returned parameter          : clcw global vcid
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC type         : virtual channel
+   CLCW Global VC scid         : 40000
+   CLCW Global VC version      : 12
+   CLCW Global VC channel ID   : 1
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+provider received UNBIND:
+   Operation              : FCLTU - UNBIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : FCLTU - UNBIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+== CLTU version 5
+provider received BIND:
+   Operation              : FCLTU - BIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+   Service Type           : FCLTU
+   Version                : 5
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : FCLTU - BIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+   Service Type           : FCLTU
+   Version                : 5
+   Bind Diagnostic        : invalid
+user received GET-PARAMETER clcw-global-VCID:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   Requested parameter         : clcw global vcid
+   Returned parameter          : clcw global vcid
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+provider received UNBIND:
+   Operation              : FCLTU - UNBIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+user received UNBIND return:
+   Operation              : FCLTU - UNBIND
+   Version                : 5
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end

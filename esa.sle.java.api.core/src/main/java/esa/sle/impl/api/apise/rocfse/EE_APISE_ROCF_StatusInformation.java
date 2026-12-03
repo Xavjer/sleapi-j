@@ -13,6 +13,7 @@ import ccsds.sle.api.isrv.irocf.types.ROCF_LockStatus;
 import ccsds.sle.api.isrv.irocf.types.ROCF_ParameterName;
 import ccsds.sle.api.isrv.irocf.types.ROCF_ProductionStatus;
 import ccsds.sle.api.isrv.irocf.types.ROCF_UpdateMode;
+import esa.sle.impl.api.apiop.rocfop.EE_ROCF_GetParameter;
 import esa.sle.impl.api.apise.slese.EE_APISE_MTSStatusInformation;
 
 /**
@@ -160,6 +161,11 @@ public class EE_APISE_ROCF_StatusInformation extends EE_APISE_MTSStatusInformati
             if (this.tcVcidUsed)
             {
                 prm.setRequestedTcVcid(this.reqTcVcid);
+            }
+            else if (prm instanceof EE_ROCF_GetParameter op)
+            {
+                // no TC virtual channel: the 'null' value, not channel 0 (F42)
+                op.setNoRequestedTcVcid();
             }
             else
             {

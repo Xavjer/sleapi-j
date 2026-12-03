@@ -57,7 +57,8 @@ public class RCF_Gvcid
      */
     public void setScid(int scid)
     {
-        assert (scid >= 0 && scid <= 1023) : "scid is not in the interval " + scid;
+        // 0 .. 1023 for TM, 0 .. 255 for AOS, 0 .. 65535 for USLP (version 6, P8.1)
+        assert (scid >= 0 && scid <= 65535) : "scid is not in the interval " + scid;
         this.scid = scid;
     }
 
@@ -68,7 +69,8 @@ public class RCF_Gvcid
      */
     public void setVersion(int version)
     {
-        assert (version >= 0 && version <= 3) : "version is not in the interval " + version;
+        // transfer frame version number: 0 TM, 1 AOS, 12 USLP (version 6, P8.1)
+        assert ((version >= 0 && version <= 3) || version == 12) : "version is not in the interval " + version;
         this.version = version;
     }
 

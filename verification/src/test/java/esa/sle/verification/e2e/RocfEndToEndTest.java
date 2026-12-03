@@ -35,7 +35,7 @@ class RocfEndToEndTest
 {
     private static final SLE_ApplicationIdentifier ROCF = SLE_ApplicationIdentifier.sleAI_rtnChOcf;
 
-    private static final int[] VERSIONS = { 1, 2, 4, 5 };
+    private static final int[] VERSIONS = { 1, 2, 4, 5, 6 };
 
     private static final int OCFS = 4;
 

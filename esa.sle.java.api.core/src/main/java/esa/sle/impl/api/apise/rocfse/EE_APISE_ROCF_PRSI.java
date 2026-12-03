@@ -1,5 +1,6 @@
 package esa.sle.impl.api.apise.rocfse;
 
+import java.util.Arrays;
 import java.util.concurrent.locks.ReentrantLock;
 import java.lang.System.Logger.Level;
 import java.lang.System.Logger;
@@ -42,6 +43,7 @@ import ccsds.sle.api.isrv.irocf.types.ROCF_UpdateMode;
 import esa.sle.impl.api.apise.slese.EE_APISE_PConfiguration;
 import esa.sle.impl.api.apise.slese.EE_APISE_PRSI;
 import esa.sle.impl.api.apise.slese.EE_APISE_ParameterVersions;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 import esa.sle.impl.api.apise.slese.types.EE_TI_SLESE_Event;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
 
@@ -556,9 +558,12 @@ public class EE_APISE_ROCF_PRSI extends EE_APISE_PRSI implements ISLE_SIOpFactor
         }
         for (ROCF_Gvcid element : permGvcIdList)
         {
+            // USLP channels (P8.1): 16-bit spacecraft ID; offered to version 6 peers only
+            boolean uslp = EE_SLE_ServiceVersions.isUslpChannel(element.getVersion());
             if (element.getType() == ROCF_ChannelType.rocfCT_invalid
-                || element.getScid() > EE_APISE_ROCF_Limits.getGvcIdMaxScId()
-                || element.getVersion() > EE_APISE_ROCF_Limits.getGvcIdMaxVersion()
+                || element.getScid() > (uslp ? EE_SLE_ServiceVersions.USLP_MAX_SCID
+                                             : EE_APISE_ROCF_Limits.getGvcIdMaxScId())
+                || (!uslp && element.getVersion() > EE_APISE_ROCF_Limits.getGvcIdMaxVersion())
                 || element.getVcid() > EE_APISE_ROCF_Limits.getGvcIdMaxVcId())
             {
                 logRecord(SLE_LogMessageType.sleLM_alarm,
@@ -807,13 +812,22 @@ public class EE_APISE_ROCF_PRSI extends EE_APISE_PRSI implements ISLE_SIOpFactor
         else
         {
             rc = this.config.setUpGetParameter(gp);
+            if (rc == HRESULT.S_OK && pname == ROCF_ParameterName.rocfPN_permittedGvcidSet)
+            {
+                gp.setPermittedGvcidSet(permittedForVersion());
+            }
         }
 
         if (rc != HRESULT.S_OK)
         {
             this.statusInfo.lock();
             rc = this.statusInfo.setUpGetParameter(gp);
+            boolean started = this.statusInfo.getReqGlobalVcId() != null;
             this.statusInfo.unlock();
+            if (rc == HRESULT.S_OK && !started && getVersion() >= 5)
+            {
+                firstPermittedBeforeStart(gp, pname);
+            }
         }
         if (rc == HRESULT.S_OK)
         {
@@ -1290,6 +1304,66 @@ public class EE_APISE_ROCF_PRSI extends EE_APISE_PRSI implements ISLE_SIOpFactor
         }
 
         return false;
+    }
+
+    /**
+     * From version 5 on the requested values have no 'undefined': until a START sets them the
+     * provider reports the first element of each permitted set (CCSDS 911.5-B-4, table 3-11). The
+     * GVCID did not encode (NullPointerException, no return), control word type and update mode went
+     * out as -1 (F41). The TC VCID is the 'null' value if no TC virtual channel is permitted.
+     */
+    private void firstPermittedBeforeStart(IROCF_GetParameter gp, ROCF_ParameterName pname)
+    {
+        switch (pname)
+        {
+        case rocfPN_requestedGvcid -> {
+            ROCF_Gvcid[] permitted = permittedForVersion();
+            if (permitted != null && permitted.length > 0)
+            {
+                gp.setRequestedGvcid(permitted[0]);
+            }
+        }
+        case rocfPN_requestedControlWordType -> {
+            ROCF_ControlWordType[] permitted = this.config.getPermittedControlWordTypeSet();
+            if (permitted != null && permitted.length > 0)
+            {
+                gp.setRequestedControlWordType(permitted[0]);
+            }
+        }
+        case rocfPN_requestedTcVcid -> {
+            long[] permitted = this.config.getPermittedTcVcidSet();
+            if (permitted != null && permitted.length > 0)
+            {
+                gp.setRequestedTcVcid(permitted[0]);
+            }
+        }
+        case rocfPN_requestedUpdateMode -> {
+            ROCF_UpdateMode[] permitted = this.config.getPermittedUpdateModeSet();
+            if (permitted != null && permitted.length > 0)
+            {
+                gp.setRequestedUpdateMode(permitted[0]);
+            }
+        }
+        default -> {
+            // not a requested value
+        }
+        }
+    }
+
+    /**
+     * The permitted channels a peer of the bound version can name: USLP channels only from version
+     * 6 on (P8.1).
+     */
+    private ROCF_Gvcid[] permittedForVersion()
+    {
+        ROCF_Gvcid[] all = this.config.getPermittedGvcIdSet();
+        if (all == null || EE_SLE_ServiceVersions.hasUslp(getVersion()))
+        {
+            return all;
+        }
+        return Arrays.stream(all)
+                .filter(id -> !EE_SLE_ServiceVersions.isUslpChannel(id.getVersion()))
+                .toArray(ROCF_Gvcid[]::new);
     }
 
     @Override

@@ -107,3 +107,43 @@ provider in a unit test.
 Checked when the configuration is built: identifiers have 3 to 16 characters and passwords 6 to
 16 octets, as the API's configuration files require. A responder port may list several addresses;
 the user connects to all of them at once and keeps the first connection.
+
+## From 6.0 to 6.1: SLE version 6
+
+Version 6.1.0 adds version 6 of RAF, RCF, ROCF and CLTU, defined by the 2023 issues of the books
+(CCSDS 911.1-B-5, 911.2-B-4, 911.5-B-4, 912.1-B-5). Version 6 brings USLP channels: transfer frame
+version number 12 with a 16-bit spacecraft ID. FSP stays at version 5. Nothing changes until a
+service instance asks for version 6; the default stays 5. [SLE6-USLP-CSTS.md](SLE6-USLP-CSTS.md)
+has what the books changed.
+
+- **Proxy file.** A version is accepted or offered only if `SRV_VERSION` of the service lists it.
+  Add `6` under RAF, RCF, ROCF and CLTU; a provider whose file stops at 5 rejects a version 6 BIND
+  with 'version not supported'. The client API writes its configuration with 6 already.
+- **CCSDS API.** `createServiceInstance(..., 6, ...)` for a user; a provider takes the version from
+  the BIND as before. `RCF_Gvcid`, `ROCF_Gvcid` and `CLTU_GvcId` take version 12 and spacecraft IDs
+  up to 65535. START and GET-PARAMETER check a channel against the version of the service
+  instance: a USLP channel is refused below version 6 (`SLE_E_INVALIDID`), a TM or AOS channel
+  keeps its ranges in version 6.
+- **Wire.** Besides the BIND version, one PDU differs: RCF GET-PARAMETER `requested-GVCID` is a
+  plain GVCID in version 6, without the 'undefined' choice, so before START the provider reports
+  the first permitted channel. RAF version 6 reports the first permitted frame quality before
+  START instead of 'undefined'.
+- **Providers with USLP channels.** A permitted GVCID set may mix TM, AOS and USLP channels. A
+  user of version 6 sees all of them, a user of an older version the channels it can name. A USLP
+  CLCW channel is 'not configured' for a CLTU user of version 5; before version 5 the request is
+  rejected as unknown.
+
+Three defects of every version were found on the way (section 6a of the roadmap); an application
+may notice them:
+
+| Finding | Before | Now |
+|---|---|---|
+| F40 | CLTU `clcw-global-VCID` 'not configured': the user aborted the association; a provider without CLCW channel did not answer | Read as not configured; reported when no channel is set (rejected as unknown before version 5) |
+| F41 | ROCF requested values before START: the provider aborted (versions 1 to 4) or did not answer (5) | 'undefined' in versions 1 to 4, the first permitted values from version 5 |
+| F42 | ROCF requested TC VCID without TC virtual channel read as channel 0; a 'null' from another provider made the user abort | The 'null' value both ways (`IROCF_GetParameter.getTcVcidUsed()` is false) |
+
+On the client API: `InstanceConfig.builder(sii).version(6)`, `Gvcid.uslpVirtualChannel(scid, vc)`
+and `Gvcid.uslpMasterChannel(scid)`. `SleUser` and `SleProvider` refuse a version the service does
+not have (FSP 6, ROCF 3) with `IllegalArgumentException`; a USLP channel in a START of an instance
+below version 6 is refused the same way, before anything is sent. `ServiceInstanceFile` reads
+`service-version-number = 6` and USLP channels such as `(40000,12,1)` in `permitted-vcids`.

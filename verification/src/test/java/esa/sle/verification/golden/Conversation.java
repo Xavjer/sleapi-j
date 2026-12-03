@@ -214,6 +214,32 @@ final class Conversation
         return pdu == null ? null : decode(this.userTx, pdu, this.service, "user");
     }
 
+    /**
+     * Runs the argument check the service instance runs before it sends an invoke ({@code invoke})
+     * or a return. Returns whether the operation passed.
+     */
+    boolean check(String label, ISLE_Operation op, boolean invoke)
+    {
+        try
+        {
+            if (invoke)
+            {
+                op.verifyInvocationArguments();
+            }
+            else
+            {
+                op.queryInterface(ISLE_ConfirmedOperation.class).verifyReturnArguments();
+            }
+            line("   check " + label + ": accepted");
+            return true;
+        }
+        catch (SleApiException | RuntimeException e)
+        {
+            line("   check " + label + ": rejected: " + describe(e));
+            return false;
+        }
+    }
+
     /** Invoke followed by a return, the common case for confirmed operations. */
     void exchange(String label, ISLE_Operation invoke, Outcome outcome)
     {

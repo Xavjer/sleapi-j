@@ -33,6 +33,7 @@ public final class RocfUser extends ReturnUser<ControlWord>
 
     public CompletableFuture<Void> start(RocfStart start)
     {
+        requireVersionFor(start.gvcid());
         return invoke(IROCF_Start.class, SLE_OpType.sleOT_start, op -> {
             if (start.startTime() != null)
             {

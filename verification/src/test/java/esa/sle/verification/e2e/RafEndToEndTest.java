@@ -67,7 +67,7 @@ class RafEndToEndTest
         try (SleNode provider = SleNode.provider(this.dir, port);
              SleNode user = SleNode.user(this.dir, port, ConfigFiles.USER_PASSWORD))
         {
-            for (int version = 1; version <= 5; version++)
+            for (int version = 1; version <= 6; version++)
             {
                 t.section("RAF version " + version);
                 lifecycle(t, provider, user, version);

@@ -182,7 +182,7 @@ public class EE_APISE_RCF_StatusInformation extends EE_APISE_MTSStatusInformatio
                 {
                     prm.setRequestedGvcid(this.reqGlobalVcId);
                 }
-                else
+                else if (permGvcIdList != null && permGvcIdList.length > 0)
                 {
                     prm.setRequestedGvcid(permGvcIdList[0]);
                 }

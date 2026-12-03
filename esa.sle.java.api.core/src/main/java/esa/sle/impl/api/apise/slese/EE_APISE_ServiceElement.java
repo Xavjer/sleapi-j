@@ -50,6 +50,7 @@ import esa.sle.impl.api.apise.rocfse.EE_APISE_ROCF_URSI;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
 import esa.sle.impl.ifs.gen.EE_MessageRepository;
 import esa.sle.impl.ifs.gen.EE_ConfigSource;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 
 /**
  * The Service Element class implements the interfaces exported by the component
@@ -473,7 +474,7 @@ public class EE_APISE_ServiceElement implements ISLE_SEAdmin, ISLE_TraceControl,
         {
             throw new SleApiException(HRESULT.SLE_E_INVALIDID);
         }
-        else if (role == SLE_AppRole.sleAR_user && version > 5)
+        else if (role == SLE_AppRole.sleAR_user && version > EE_SLE_ServiceVersions.highest(srvType))
         {
             throw new SleApiException(HRESULT.E_NOTIMPL);
         }

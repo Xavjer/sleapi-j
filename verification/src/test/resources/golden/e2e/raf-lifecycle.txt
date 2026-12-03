@@ -1306,3 +1306,295 @@ provider received UNBIND:
    Common Diagnostics     : invalid
    Invocation Identifier  : 0
    Unbind Reason          : end
+
+== RAF version 6
+provider received BIND:
+   Operation              : RAF - BIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : null
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt1
+   Service Type           : RAF
+   Version                : 6
+   Bind Diagnostic        : invalid
+user received BIND return:
+   Operation              : RAF - BIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.raf=onlt1
+   Service Type           : RAF
+   Version                : 6
+   Bind Diagnostic        : invalid
+provider received START:
+   Operation              : RAF - START
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   First Frame Delivered :
+   Last Frame Delivered   :
+   Start Diagnostic       : invalid
+   Requested Frame Quality: all frames
+user received TRANSFER-DATA 0:
+   Operation              : RAF - TRANSFER-DATA
+   Version                : 6
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T12:00:00.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3031
+   Data Link Continuity   : 0
+   Frame Quality          : good
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 64
+   Data                    : 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f
+user received TRANSFER-DATA 1:
+   Operation              : RAF - TRANSFER-DATA
+   Version                : 6
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T12:00:01.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3031
+   Data Link Continuity   : 0
+   Frame Quality          : good
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 64
+   Data                    : 101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f
+user received TRANSFER-DATA 2:
+   Operation              : RAF - TRANSFER-DATA
+   Version                : 6
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T12:00:02.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3031
+   Data Link Continuity   : 0
+   Frame Quality          : good
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 64
+   Data                    : 202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f
+user received TRANSFER-DATA 3:
+   Operation              : RAF - TRANSFER-DATA
+   Version                : 6
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T12:00:03.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3031
+   Data Link Continuity   : 0
+   Frame Quality          : good
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 64
+   Data                    : 303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f
+user received TRANSFER-DATA 4:
+   Operation              : RAF - TRANSFER-DATA
+   Version                : 6
+   Confirmed Operation    : false
+   Earth Receive Time     : 2026-12-01T12:00:04.000000Z
+   Antenna Format         : local
+   Antenna ID             : 414e542d3031
+   Data Link Continuity   : 0
+   Frame Quality          : good
+   Private Annotation Len : 0
+   Private Annotation     :
+   Data Length             : 64
+   Data                    : 404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f
+user received GET-PARAMETER buffer size:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   Requested parameter     : buffer size
+   Returned parameter      : buffer size
+   Delivery mode           : invalid
+   Requested frame quality : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 3
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 0
+user received GET-PARAMETER delivery mode:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   Requested parameter     : delivery mode
+   Returned parameter      : delivery mode
+   Delivery mode           : timely online
+   Requested frame quality : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 0
+user received GET-PARAMETER latency limit:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Requested parameter     : latency limit
+   Returned parameter      : latency limit
+   Delivery mode           : invalid
+   Requested frame quality : invalid
+   Latency limit           : 1
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 0
+user received GET-PARAMETER reporting cycle:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter     : reporting cycle
+   Returned parameter      : reporting cycle
+   Delivery mode           : invalid
+   Requested frame quality : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 0
+user received GET-PARAMETER request frame quality:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter     : request frame quality
+   Returned parameter      : request frame quality
+   Delivery mode           : invalid
+   Requested frame quality : all frames
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 0
+user received GET-PARAMETER return timeout period:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter     : return timeout period
+   Returned parameter      : return timeout period
+   Delivery mode           : invalid
+   Requested frame quality : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 30
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 0
+user received GET-PARAMETER minimum reporting cycle:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter     : minimum reporting cycle
+   Returned parameter      : minimum reporting cycle
+   Delivery mode           : invalid
+   Requested frame quality : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Permitted frame quality :
+   Minimum reporting cycle : 8
+user received GET-PARAMETER permitted frame quality:
+   Operation              : RAF - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Requested parameter     : permitted frame quality
+   Returned parameter      : permitted frame quality
+   Delivery mode           : invalid
+   Requested frame quality : invalid
+   Latency limit           : 0
+   Transfer buffer size    : 0
+   Reporting cycle         : 0
+   Return timeout period   : 0
+   Get parameter diag.     : invalid
+   Permitted frame quality : 0 1 2
+   Minimum reporting cycle : 0
+user received invoke STATUS-REPORT:
+   Operation              : RAF - STATUS-REPORT
+   Version                : 6
+   Confirmed Operation    : false
+   Num  error free frames : 5
+   Number of frames       : 5
+   Frame sync lock        : in lock
+   Symbol sync lock       : in lock
+   Carrier demod lock     : in lock
+   Subcarrier demod lock  : in lock
+   Production status      : running
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : RAF - SCHEDULE-STATUS-REPORT
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+provider received UNBIND:
+   Operation              : RAF - UNBIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : invalid
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end

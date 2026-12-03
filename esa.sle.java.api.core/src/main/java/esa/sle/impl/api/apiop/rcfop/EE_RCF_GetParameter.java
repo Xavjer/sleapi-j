@@ -20,6 +20,7 @@ import ccsds.sle.api.isrv.ircf.types.RCF_GetParameterDiagnostic;
 import ccsds.sle.api.isrv.ircf.types.RCF_Gvcid;
 import ccsds.sle.api.isrv.ircf.types.RCF_ParameterName;
 import esa.sle.impl.api.apiop.sleop.IEE_SLE_ConfirmedOperation;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 
 /**
  * @NameRAF GetParameter Operation@EndName
@@ -341,13 +342,23 @@ public class EE_RCF_GetParameter extends IEE_SLE_ConfirmedOperation implements I
             {
                 throw new SleApiException(HRESULT.SLE_E_INCONSISTENT);
             }
+            // USLP channels exist from version 6 on (P8.1)
+            for (RCF_Gvcid id : this.gvcidList)
+            {
+                if (EE_SLE_ServiceVersions.isUslpChannel(id.getVersion())
+                    && !EE_SLE_ServiceVersions.hasUslp(getOpVersionNumber()))
+                {
+                    throw new SleApiException(HRESULT.SLE_E_INVALIDID);
+                }
+            }
             break;
         case rcfPN_reportingCycle:
             break;
         case rcfPN_requestedGvcid:
             if (!(this.gvcid != null))
             {
-                if (getOpVersionNumber() < 2)
+                // version 1 and version 6 have no 'undefined' choice for the requested GVCID
+                if (getOpVersionNumber() < 2 || EE_SLE_ServiceVersions.hasUslp(getOpVersionNumber()))
                 {
                     throw new SleApiException(HRESULT.SLE_E_INCONSISTENT);
                 }
@@ -375,6 +386,21 @@ public class EE_RCF_GetParameter extends IEE_SLE_ConfirmedOperation implements I
                 else if (this.gvcid.getVersion() == 1)
                 {
                     if ((this.gvcid.getScid() < 0) || (this.gvcid.getScid() > 255))
+                    {
+                        throw new SleApiException(HRESULT.SLE_E_INVALIDID);
+                    }
+                    if (this.gvcid.getType() == RCF_ChannelType.rcfCT_VirtualChannel)
+                    {
+                        if ((this.gvcid.getVcid() < 0) || (this.gvcid.getVcid() > 63))
+                        {
+                            throw new SleApiException(HRESULT.SLE_E_INVALIDID);
+                        }
+                    }
+                }
+                // USLP channel: version 6 only (P8.1)
+                else if (this.gvcid.getVersion() == 12 && EE_SLE_ServiceVersions.hasUslp(getOpVersionNumber()))
+                {
+                    if ((this.gvcid.getScid() < 0) || (this.gvcid.getScid() > 65535))
                     {
                         throw new SleApiException(HRESULT.SLE_E_INVALIDID);
                     }

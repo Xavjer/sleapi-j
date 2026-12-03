@@ -164,7 +164,8 @@ public class EE_APISE_CLTU_Configuration extends EE_APISE_PConfiguration
         }
         case cltuPN_clcwGlobalVcid:
         {
-            prm.setClcwGlobalVcid(this.clcwGlobalVcid);
+            // none set: not configured (F40)
+            prm.setClcwGlobalVcid(this.clcwGlobalVcid != null ? this.clcwGlobalVcid : new CLTU_ClcwGvcId());
             return HRESULT.S_OK;
         }
         case cltuPN_clcwPhysicalChannel:

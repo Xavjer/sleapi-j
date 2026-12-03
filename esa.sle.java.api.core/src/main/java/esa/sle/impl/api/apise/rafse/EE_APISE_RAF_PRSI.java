@@ -754,6 +754,18 @@ public class EE_APISE_RAF_PRSI extends EE_APISE_PRSI implements IRAF_SIAdmin, IR
             this.statusInfo.unlock();
         }
 
+        // Version 6 has no 'undefined' frame quality: until a START sets it, the first permitted one
+        // (CCSDS 911.1-B-5, table 3-11). Versions 1 to 5 keep ESA's 'undefined' (3).
+        if (rc == HRESULT.S_OK && pname == RAF_ParameterName.rafPN_requestFrameQuality && getVersion() >= 6
+            && gp.getRequestedFrameQuality() == RAF_ParFrameQuality.rafPQ_undefined)
+        {
+            RAF_ParFrameQuality[] permitted = this.config.getPermittedFrameQuality();
+            if (permitted != null && permitted.length > 0)
+            {
+                gp.setRequestedFrameQuality(permitted[0]);
+            }
+        }
+
         if (rc == HRESULT.S_OK)
         {
             gp.setPositiveResult();

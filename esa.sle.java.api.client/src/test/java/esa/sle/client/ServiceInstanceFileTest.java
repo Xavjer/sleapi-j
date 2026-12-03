@@ -251,6 +251,41 @@ class ServiceInstanceFileTest
         assertError("sicf:77: text after END_OBJECT", SICF + "VERSION = 2;\n");
     }
 
+    /** P8.1: version 6 groups name USLP channels (frame version 12, 16-bit spacecraft ID). */
+    @Test
+    void aVersionSixGroupNamesUslpChannels()
+    {
+        ServiceInstanceFile.Rcf rcf = ServiceInstanceFile.parse("sicf", SICF
+                .replace("permitted-vcids = \"(42,0,7).(42,0,0).(42,0,*)\";",
+                         "permitted-vcids = \"(40000,12,1).(40000,12,*).(42,0,0)\";\nservice-version-number = 6;"))
+                .instance("sagr=7.spack=PASS42.rsl-fg=1.rcf=onlc1", ServiceInstanceFile.Rcf.class);
+        assertEquals(6, rcf.forUser().version());
+        assertEquals(Set.of(Gvcid.uslpVirtualChannel(40000, 1), Gvcid.uslpMasterChannel(40000),
+                            Gvcid.virtualChannel(42, 0, 0)),
+                     rcf.permittedChannels());
+        assertError("sicf:53: permitted-vcids: (40000,0,1): spacecraft id 40000",
+                    SICF.replace("(42,0,7).(42,0,0)", "(40000,0,1).(42,0,0)"));
+    }
+
+    @Test
+    void fspHasNoVersionSix()
+    {
+        String fsp = """
+                BEGIN_OBJECT = SLE-SI-CONFIGURATION;
+                BEGIN_GROUP = F-SP-TS-P$1;
+                service-instance-id = "sagr=7.spack=PASS42.fsl-fg=1.fsp=fsp1";
+                initiator-id = "MCS_USER";
+                responder-id = "STATION";
+                responder-port-id = "PORT_TC1";
+                service-version-number = 6;
+                END_GROUP = F-SP-TS-P$1;
+                END_OBJECT = SLE-SI-CONFIGURATION;
+                """;
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+                                                  () -> ServiceInstanceFile.parse("fsp", fsp));
+        assertTrue(e.getMessage().startsWith("fsp:7: service-version-number"), e.getMessage());
+    }
+
     @Test
     void anFspGroupGivesItsCommonValues()
     {

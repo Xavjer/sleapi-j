@@ -94,8 +94,8 @@ FrameSyncLockStatus     ::=   LockStatus
 )
 
 GvcId             ::= --$ Id RocfGvcId -- SEQUENCE
-{  spacecraftId         INTEGER (0 .. 1023)  
-,  versionNumber        INTEGER (0 .. 3)
+{  spacecraftId         INTEGER (0 .. 65535)
+,  versionNumber        INTEGER (0 .. 12)
 ,  vcId                 CHOICE
    {  masterChannel     [0]   NULL
    ,  virtualChannel    [1]   VcId
@@ -106,6 +106,8 @@ GvcId             ::= --$ Id RocfGvcId -- SEQUENCE
 -- TM Transfer Frames and AOS Transfer Frames are supported. 
 -- In case of TM the permissible range is 0 to 1023 (10 bits).
 -- In case of AOS the permissible range is 0 to 255 (8 bits).
+-- Version 6 (911.5-B-4) adds USLP: versionNumber 12 ('1100'B), spacecraftId 0 to 65535
+-- (16 bits); the versionNumber is then 0, 1 or 12. Versions 1 to 5 keep 0 to 3 and 0 to 1023.
 
 GvcIdSet          ::= --$ Id RocfGvcIdSet -- SET OF MasterChannelComposition
 
@@ -126,8 +128,8 @@ LockStatusReport     ::= --$ Id RocfLockStatusReport -- SEQUENCE
 }
 
 MasterChannelComposition   ::= --$ Id MasterChannelComposition -- SEQUENCE
-{  spacecraftId            INTEGER (0 .. 1023)
-,  versionNumber           INTEGER (0 .. 3)
+{  spacecraftId            INTEGER (0 .. 65535)  -- as GvcId
+,  versionNumber           INTEGER (0 .. 12)     -- as GvcId
 ,  mcOrVcList              CHOICE
    {  masterChannel  [0]   NULL
    ,  vcList         [1]   SET OF VcId
@@ -369,6 +371,6 @@ VcId              ::=   INTEGER (0 .. 63)
 -- The actual permissible range depends on version number of the associated 
 -- GVCID
 -- In case of TM the permissible range is 0 to 7 (3 bits).
--- In case of AOS the permissible range is 0 to 63 (6 bits).
+-- In case of AOS and USLP the permissible range is 0 to 63 (6 bits).
 
 END

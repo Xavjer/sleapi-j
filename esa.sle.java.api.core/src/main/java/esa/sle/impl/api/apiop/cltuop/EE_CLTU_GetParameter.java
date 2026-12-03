@@ -28,6 +28,7 @@ import ccsds.sle.api.isrv.icltu.types.CLTU_PlopInEffect;
 import ccsds.sle.api.isrv.icltu.types.CLTU_ProtocolAbortMode;
 import esa.sle.impl.api.apiop.sleop.IEE_SLE_ConfirmedOperation;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 
 /**
  * The class implements the CLTU specific GetParameter operation.
@@ -652,6 +653,15 @@ public class EE_CLTU_GetParameter extends IEE_SLE_ConfirmedOperation implements 
                                                        EE_LogMsg.EE_OP_LM_InvalidID.getCode(),
                                                        "Global VCID type"));
                 }
+                // 'not configured' names no channel; it exists from version 5 on (F40)
+                if (this.clcwGlobalVcid.getConfigType() == CLTU_ConfType.cltuCT_notConfigured)
+                {
+                    if (getOpVersionNumber() < 5)
+                    {
+                        throw new SleApiException(HRESULT.SLE_E_INCONSISTENT);
+                    }
+                    break;
+                }
                 if(this.clcwGlobalVcid.getCltuGvcId() == null)
                 {
                 	throw new SleApiException(logAlarm(HRESULT.SLE_E_INVALIDPDU,
@@ -688,6 +698,28 @@ public class EE_CLTU_GetParameter extends IEE_SLE_ConfirmedOperation implements 
                                                            EE_LogMsg.EE_OP_LM_Range.getCode(),
                                                            "Spacecraft ID",
                                                            "0..255"));
+                    }
+                    if (this.clcwGlobalVcid.getCltuGvcId().getType() == CLTU_ChannelType.cltuCT_VirtualChannel)
+                    {
+                        if ((this.clcwGlobalVcid.getCltuGvcId().getVcid() < 0) || (this.clcwGlobalVcid.getCltuGvcId().getVcid() > 63))
+                        {
+                            throw new SleApiException(logAlarm(HRESULT.SLE_E_RANGE,
+                                                               EE_LogMsg.EE_OP_LM_Range.getCode(),
+                                                               "VC ID",
+                                                               "0..63"));
+                        }
+                    }
+                }
+                // USLP channel: version 6 only (P8.1)
+                else if (this.clcwGlobalVcid.getCltuGvcId().getVersion() == 12 && EE_SLE_ServiceVersions.hasUslp(getOpVersionNumber()))
+                {
+                    // USLP: 16-bit spacecraft ID
+                    if ((this.clcwGlobalVcid.getCltuGvcId().getScid() < 0) || (this.clcwGlobalVcid.getCltuGvcId().getScid() > 65535))
+                    {
+                        throw new SleApiException(logAlarm(HRESULT.SLE_E_RANGE,
+                                                           EE_LogMsg.EE_OP_LM_Range.getCode(),
+                                                           "Spacecraft ID",
+                                                           "0..65535"));
                     }
                     if (this.clcwGlobalVcid.getCltuGvcId().getType() == CLTU_ChannelType.cltuCT_VirtualChannel)
                     {

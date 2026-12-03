@@ -117,6 +117,10 @@ import ccsds.sle.transfer.service.rcf.structures.SymbolLockStatus;
 import ccsds.sle.transfer.service.rcf.structures.TimeoutPeriod;
 import ccsds.sle.transfer.service.rocf.structures.RequestedGvcIdV1To4;
 import esa.sle.impl.ifs.gen.EE_Reference;
+import ccsds.sle.transfer.service.rcf.outgoing.pdus.RcfGetParameterReturnV6;
+import ccsds.sle.transfer.service.rcf.structures.RcfGetParameterV6;
+import isp1.rcf.pdus.RcfGetParameterReturnPduV6;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 
 /**
  * The class encodes and decodes RCF PDU's. When decoding, the decoded RCF
@@ -265,6 +269,12 @@ public class EE_APIPX_Asn1RcfTranslator extends EE_APIPX_Asn1SleTranslator
                     {
                     	RcfGetParameterReturnPduV2To4 obj = new RcfGetParameterReturnPduV2To4();
                         encodeGetParameterReturnOpV2To4(pOp, obj);
+                        obj.encode(berBAOStream, true);
+                    }
+                    else if (EE_SLE_ServiceVersions.hasUslp(this.sleVersionNumber))
+                    {
+                        RcfGetParameterReturnPduV6 obj = new RcfGetParameterReturnPduV6();
+                        encodeGetParameterReturnOp(pOp, obj);
                         obj.encode(berBAOStream, true);
                     }
                     else
@@ -494,6 +504,12 @@ public class EE_APIPX_Asn1RcfTranslator extends EE_APIPX_Asn1SleTranslator
                 RcfGetParameterReturnPduV2To4 obj = new RcfGetParameterReturnPduV2To4();
                 obj.decode(is, false);
                 pOp = decodeGetParameterReturnOpV2To4(obj);
+            }
+            else if (EE_SLE_ServiceVersions.hasUslp(this.sleVersionNumber))
+            {
+                RcfGetParameterReturnPduV6 obj = new RcfGetParameterReturnPduV6();
+                obj.decode(is, false);
+                pOp = decodeGetParameterReturnOp(obj);
             }
             else
             {
@@ -2558,6 +2574,304 @@ public class EE_APIPX_Asn1RcfTranslator extends EE_APIPX_Asn1SleTranslator
         else if (eeaO.getParReqGvcId() != null)
         {
             pGetParameterOperation.setRequestedGvcid(decodeGvcid(eeaO.getParReqGvcId().getParameterValue().getGvcid()));
+        }
+        else if (eeaO.getParReturnTimeout() != null)
+        {
+            pGetParameterOperation.setReturnTimeoutPeriod(eeaO.getParReturnTimeout().getParameterValue().value.longValue());
+        }
+        else if (eeaO.getParMinReportingCycle() != null)
+        {
+            pGetParameterOperation.setMinimumReportingCycle(eeaO.getParMinReportingCycle().getParameterValue().value.longValue());
+        }
+    }
+
+    /**
+     * Version 6 (CCSDS 911.2-B-4, P8.1): as for version 5, with the requested GVCID as a plain
+     * GvcId.
+     * <p>
+     * Fills the object used for the encoding of Rcf GetParameter return
+     * operation for version 5 and later. S_OK The RCF GetParameter operation has been
+     * encoded. E_FAIL Unable to encode the RCF GetParameter operation.
+     * 
+     * @throws SleApiException
+     * @throws IOException 
+     */
+    private void encodeGetParameterReturnOp(IRCF_GetParameter pGetParameterOperation, 
+    											 RcfGetParameterReturnPduV6 eeaRcfO) throws SleApiException, IOException
+    {																					   
+        // the performer credentials
+        ISLE_Credentials pCredentials = null;
+        pCredentials = pGetParameterOperation.getPerformerCredentials();
+        eeaRcfO.setPerformerCredentials(encodeCredentials(pCredentials));
+
+        // the invoke id
+        eeaRcfO.setInvokeId(new InvokeId(pGetParameterOperation.getInvokeId()));
+
+        // the result
+        if (pGetParameterOperation.getResult() == SLE_Result.sleRES_positive)
+        {
+            // positive result
+            RcfGetParameterReturnV6.Result positiveResult = new RcfGetParameterReturnV6.Result();
+            positiveResult.setPositiveResult(new RcfGetParameterV6());
+            encodeParameter(pGetParameterOperation, positiveResult.getPositiveResult());
+            eeaRcfO.setResult(positiveResult);
+        }
+        else
+        {
+            RcfGetParameterReturnV6.Result negResult = new RcfGetParameterReturnV6.Result();
+
+            if (pGetParameterOperation.getDiagnosticType() == SLE_DiagnosticType.sleDT_specificDiagnostics)
+            {
+                DiagnosticRcfGet repSpecific = new DiagnosticRcfGet();
+
+                switch (pGetParameterOperation.getGetParameterDiagnostic())
+                {
+                case rcfGP_unknownParameter:
+                {
+                    repSpecific.setSpecific(new BerInteger(RCF_GetParameterDiagnostic.rcfGP_unknownParameter.getCode()));
+                    break;
+                }
+                default:
+                {
+                    repSpecific.setSpecific(new BerInteger(RCF_GetParameterDiagnostic.rcfGP_invalid.getCode()));
+                    break;
+                }
+                }
+
+                negResult.setNegativeResult(repSpecific);
+            }
+            else
+            {
+                // common diagnostic
+                DiagnosticRcfGet repCommon = new DiagnosticRcfGet();
+                repCommon.setSpecific (null);
+                repCommon.setCommon(new Diagnostics(pGetParameterOperation.getDiagnostics().getCode()));
+                negResult.setNegativeResult(repCommon);
+            }
+
+            eeaRcfO.setResult(negResult);
+        }
+    }
+    /**
+     * Version 6 (CCSDS 911.2-B-4, P8.1): as for version 5, with the requested GVCID as a plain
+     * GvcId.
+     * <p>
+     * Fills the RCF GET-PARAMETER return operation from the object for version
+     * 1. S_OK The RCF GetParameter operation has been decoded. E_FAIL Unable to
+     * decode the RCF GetParameter operation.
+     * 
+     * @throws SleApiException
+     */
+    private IRCF_GetParameter decodeGetParameterReturnOp(RcfGetParameterReturnPduV6 eeaRcfO) throws SleApiException
+    {
+        IRCF_GetParameter pGetParameterOperation = null;
+        ISLE_Operation pOperation = null;
+        SLE_OpType opType = SLE_OpType.sleOT_getParameter;
+
+        pOperation = this.pduTranslator.getReturnOp(eeaRcfO.getInvokeId(), opType);
+        if (pOperation != null)
+        {
+            pGetParameterOperation = pOperation.queryInterface(IRCF_GetParameter.class);
+            if (pGetParameterOperation != null)
+            {
+                // the performer credentials
+                ISLE_Credentials pCredentials = null;
+                pCredentials = decodeCredentials(eeaRcfO.getPerformerCredentials());
+                if (pCredentials != null)
+                {
+                    pGetParameterOperation.putPerformerCredentials(pCredentials);
+                }
+
+                // the invoke id
+                pGetParameterOperation.setInvokeId(eeaRcfO.getInvokeId().value.intValue());
+
+                // the result
+                if (eeaRcfO.getResult().getPositiveResult() != null)
+                {
+                    decodeParameter(eeaRcfO.getResult().getPositiveResult(), pGetParameterOperation);
+                    pGetParameterOperation.setPositiveResult();
+                }
+                else
+                {
+                    // negative result
+                    if (eeaRcfO.getResult().getNegativeResult().getSpecific() != null)
+                    {
+                        int specValue = eeaRcfO.getResult().getNegativeResult().getSpecific().value.intValue();
+                        pGetParameterOperation.setGetParameterDiagnostic(RCF_GetParameterDiagnostic
+                                .getGetParamDiagByCode(specValue));
+                    }
+                    else
+                    {
+                        // common diagnostic
+                        int commValue = eeaRcfO.getResult().getNegativeResult().getCommon().value.intValue();
+                        pGetParameterOperation.setDiagnostics(SLE_Diagnostics.getDiagnosticsByCode(commValue));
+                    }
+                }
+            }
+            else
+            {
+                throw new SleApiException(HRESULT.E_FAIL);
+            }
+        }
+
+        return pGetParameterOperation;
+    }
+    /**
+     * Version 6 (CCSDS 911.2-B-4, P8.1): as for version 5, with the requested GVCID as a plain
+     * GvcId.
+     * <p>
+     * Fills the RCF Parameter of the Asn1 object for SLE version V5 and later.
+     * @throws IOException 
+     */
+    private void encodeParameter(IRCF_GetParameter pGetParameterOperation, RcfGetParameterV6 eeaO) throws IOException
+    {
+        switch (pGetParameterOperation.getReturnedParameter())
+        {
+        case rcfPN_bufferSize:
+        {
+            RcfGetParameterV6.ParBufferSize bufferSize = new RcfGetParameterV6.ParBufferSize();
+            bufferSize.setParameterName(new ParameterName(RCF_ParameterName.rcfPN_bufferSize.getCode()));
+            bufferSize.setParameterValue(new IntPosShort(pGetParameterOperation.getTransferBufferSize()));
+            eeaO.setParBufferSize(bufferSize);
+            break;
+        }
+        case rcfPN_deliveryMode:
+        {
+            RcfGetParameterV6.ParDeliveryMode parDeliveryMode = new RcfGetParameterV6.ParDeliveryMode();
+            parDeliveryMode.setParameterName(new ParameterName(RCF_ParameterName.rcfPN_deliveryMode.getCode()));
+            parDeliveryMode.setParameterValue(new RcfDeliveryMode(pGetParameterOperation.getDeliveryMode().getCode()));
+            eeaO.setParDeliveryMode(parDeliveryMode);
+            break;
+        }
+        case rcfPN_latencyLimit:
+        {
+            int latencyLimit = pGetParameterOperation.getLatencyLimit();
+            RcfGetParameterV6.ParLatencyLimit parLatencyLimit = new RcfGetParameterV6.ParLatencyLimit();
+            parLatencyLimit.setParameterName(new ParameterName(RCF_ParameterName.rcfPN_latencyLimit.getCode()));
+            if (latencyLimit == 0)
+            {
+                parLatencyLimit.setParameterValue(new RcfGetParameterV6.ParLatencyLimit.ParameterValue());
+            }
+            else
+            {
+            	RcfGetParameterV6.ParLatencyLimit.ParameterValue pv = new RcfGetParameterV6.ParLatencyLimit.ParameterValue();
+            	pv.setOnline(new IntPosShort(latencyLimit));
+                parLatencyLimit.setParameterValue(pv);
+            }
+            eeaO.setParLatencyLimit(parLatencyLimit);
+            break;
+        }
+        case rcfPN_permittedGvcidSet:
+        {
+            RcfGetParameterV6.ParPermittedGvcidSet parPermittedGvcidSet = new RcfGetParameterV6.ParPermittedGvcidSet();
+            parPermittedGvcidSet.setParameterName(new ParameterName(RCF_ParameterName.rcfPN_permittedGvcidSet.getCode()));
+            GvcIdSet parSet = new GvcIdSet();
+            encodeGvcidSet(pGetParameterOperation, parSet);
+            parPermittedGvcidSet.setParameterValue(parSet);
+            eeaO.setParPermittedGvcidSet(parPermittedGvcidSet);
+            break;
+        }
+        case rcfPN_reportingCycle:
+        {
+            long reportingCycle = pGetParameterOperation.getReportingCycle();
+            RcfGetParameterV6.ParReportingCycle parReportingCycle = new RcfGetParameterV6.ParReportingCycle();
+            parReportingCycle.setParameterName(new ParameterName(RCF_ParameterName.rcfPN_reportingCycle.getCode()));
+            if (reportingCycle == 0)
+            {
+            	CurrentReportingCycle crc = new CurrentReportingCycle();
+            	crc.setPeriodicReportingOff(new BerNull());
+                parReportingCycle.setParameterValue(crc);
+            }
+            else
+            {
+                //parReportingCycle.setParameterValue(new CurrentReportingCycle(null, new ReportingCycle(reportingCycle));
+            	CurrentReportingCycle crc = new CurrentReportingCycle();
+            	crc.setPeriodicReportingOn(new ReportingCycle(reportingCycle));
+            	parReportingCycle.setParameterValue(crc);
+            }
+            eeaO.setParReportingCycle(parReportingCycle);
+            break;
+        }
+        case rcfPN_requestedGvcid:
+        {
+            RcfGetParameterV6.ParReqGvcId parReqGvcid = new RcfGetParameterV6.ParReqGvcId();
+            parReqGvcid.setParameterName(new ParameterName(RCF_ParameterName.rcfPN_requestedGvcid.getCode()));
+            // version 6: a plain GvcId (911.2-B-4)
+            parReqGvcid.setParameterValue(encodeGvcid(pGetParameterOperation.getRequestedGvcid()));
+            eeaO.setParReqGvcId(parReqGvcid);
+            break;
+        }
+        case rcfPN_returnTimeoutPeriod:
+        {
+            RcfGetParameterV6.ParReturnTimeout parRetTimeout = new RcfGetParameterV6.ParReturnTimeout();
+            parRetTimeout.setParameterName(new ParameterName(RCF_ParameterName.rcfPN_returnTimeoutPeriod.getCode()));
+            parRetTimeout.setParameterValue(new TimeoutPeriod(pGetParameterOperation.getReturnTimeoutPeriod()));
+            eeaO.setParReturnTimeout(parRetTimeout);
+            break;
+        }
+        case rcfPN_minReportingCycle:
+        {
+        	// SLE parameter id 301 - RF parameter id 7
+        	RcfGetParameterV6.ParMinReportingCycle parMinRepCycle = new RcfGetParameterV6.ParMinReportingCycle();
+            parMinRepCycle.setParameterName(new ParameterName(RCF_ParameterName.rcfPN_minReportingCycle.getCode()));
+            parMinRepCycle.setParameterValue(new IntPosShort(pGetParameterOperation.getMinimumReportingCycle()));
+            eeaO.setParMinReportingCycle(parMinRepCycle);
+            break;
+        }
+        default:
+        {
+            break;
+        }
+        }
+    }
+    /**
+     * Version 6 (CCSDS 911.2-B-4, P8.1): as for version 5, with the requested GVCID as a plain
+     * GvcId.
+     * <p>
+     * Fills the parameter of the GetParameter Return operation from the Asn1
+     * object for version >=5.
+     */
+    private void decodeParameter(RcfGetParameterV6 eeaO, IRCF_GetParameter pGetParameterOperation)
+    {
+        if (eeaO.getParBufferSize() != null)
+        {
+            pGetParameterOperation.setTransferBufferSize(eeaO.getParBufferSize().getParameterValue().value.longValue());
+        }
+        else if (eeaO.getParDeliveryMode() != null)
+        {
+            pGetParameterOperation.setDeliveryMode(RCF_DeliveryMode
+                    .getRCFDelModeByCode(eeaO.getParDeliveryMode().getParameterValue().value.intValue()));
+        }
+        else if (eeaO.getParLatencyLimit() != null)
+        {
+            if (eeaO.getParLatencyLimit().getParameterValue().getOnline() != null)
+            {
+                pGetParameterOperation.setLatencyLimit(eeaO.getParLatencyLimit().getParameterValue().getOnline().value.intValue());
+            }
+            else
+            {
+                pGetParameterOperation.setLatencyLimit(0);
+            }
+        }
+        else if (eeaO.getParReportingCycle() != null)
+        {
+            if (eeaO.getParReportingCycle().getParameterValue().getPeriodicReportingOn() != null)
+            {
+                pGetParameterOperation
+                        .setReportingCycle(eeaO.getParReportingCycle().getParameterValue().getPeriodicReportingOn().value.longValue());
+            }
+            else
+            {
+                pGetParameterOperation.setReportingCycle(0);
+            }
+        }
+        else if (eeaO.getParPermittedGvcidSet() != null)
+        {
+            decodeGvcidSet(eeaO.getParPermittedGvcidSet().getParameterValue(), pGetParameterOperation);
+        }
+        else if (eeaO.getParReqGvcId() != null)
+        {
+            pGetParameterOperation.setRequestedGvcid(decodeGvcid(eeaO.getParReqGvcId().getParameterValue()));
         }
         else if (eeaO.getParReturnTimeout() != null)
         {

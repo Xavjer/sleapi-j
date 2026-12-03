@@ -2,8 +2,10 @@ package esa.sle.client;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -24,6 +26,20 @@ class ValuesTest
         assertThrows(IllegalArgumentException.class, () -> Gvcid.virtualChannel(100, 0, 64));
         assertThrows(IllegalArgumentException.class, () -> Gvcid.virtualChannel(1024, 0, 1));
         assertThrows(IllegalArgumentException.class, () -> Gvcid.masterChannel(1, 4));
+    }
+
+    /** P8.1: USLP channels have frame version 12 and a 16-bit spacecraft ID; TM and AOS keep theirs. */
+    @Test
+    void uslpChannels()
+    {
+        assertEquals(new Gvcid(65535, 12, Gvcid.Channel.VIRTUAL, 63), Gvcid.uslpVirtualChannel(65535, 63));
+        assertEquals(Gvcid.masterChannel(40000, Gvcid.USLP), Gvcid.uslpMasterChannel(40000));
+        assertTrue(Gvcid.uslpMasterChannel(1).isUslp());
+        assertFalse(Gvcid.masterChannel(1, 0).isUslp());
+        assertThrows(IllegalArgumentException.class, () -> Gvcid.uslpVirtualChannel(65536, 1));
+        assertThrows(IllegalArgumentException.class, () -> Gvcid.uslpVirtualChannel(1, 64));
+        assertThrows(IllegalArgumentException.class, () -> Gvcid.virtualChannel(40000, 0, 1));
+        assertThrows(IllegalArgumentException.class, () -> Gvcid.masterChannel(1, 11));
     }
 
     @Test

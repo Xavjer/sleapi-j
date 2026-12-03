@@ -52,9 +52,12 @@ class ParameterVersionsTest
     {
     }
 
-    private static final int[] ALL = { 1, 2, 3, 4, 5 };
+    private static final int[] ALL = { 1, 2, 3, 4, 5, 6 };
 
-    private static final int[] NO_V3 = { 1, 2, 4, 5 };
+    private static final int[] NO_V3 = { 1, 2, 4, 5, 6 };
+
+    /** FSP has no version 6 (P8.1). */
+    private static final int[] FSP = { 1, 2, 4, 5 };
 
     private static final List<Service<?>> SERVICES = List.of(
             new Service<>("raf", SLE_ApplicationIdentifier.sleAI_rtnAllFrames, ALL, RAF_ParameterName.class,
@@ -73,7 +76,7 @@ class ParameterVersionsTest
                     CltuScript::newGetParameter,
                     (op, n) -> CltuScript.answer(op.queryInterface(ICLTU_GetParameter.class), n),
                     EE_APISE_ParameterVersions::isDefined),
-            new Service<>("fsp", SLE_ApplicationIdentifier.sleAI_fwdTcSpacePkt, NO_V3, FSP_ParameterName.class,
+            new Service<>("fsp", SLE_ApplicationIdentifier.sleAI_fwdTcSpacePkt, FSP, FSP_ParameterName.class,
                     FspScript::newGetParameter,
                     (op, n) -> FspScript.answer(op.queryInterface(IFSP_GetParameter.class), n),
                     EE_APISE_ParameterVersions::isDefined));

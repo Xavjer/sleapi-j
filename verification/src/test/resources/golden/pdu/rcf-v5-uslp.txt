@@ -1,0 +1,1091 @@
+# RCF version 5
+
+== BIND
+>> BIND (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201020201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b70040301022e1a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND (provider return)
+   pdu: bf651080001a0970726f766964657231800105
+   user decoded (invoke=false):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 1
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid
+
+== USLP channels
+   note: START USLP master channel
+   check invoke: rejected: SleApiException SLE_E_INVALIDID (HRESULT = SLE_E_INVALIDID)
+   note: START USLP virtual channel 63
+   check invoke: rejected: SleApiException SLE_E_INVALIDID (HRESULT = SLE_E_INVALIDID)
+   note: START TM channel with a 16-bit spacecraft ID
+   check invoke: rejected: SleApiException SLE_E_INVALIDID (HRESULT = SLE_E_INVALIDID)
+   note: GET-PARAMETER requested GVCID
+   check invoke: accepted
+>> GET-PARAMETER requested GVCID (user invoke)
+   pdu: a608800002010202011c
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 2
+      Performer Credentials  :
+      Requested parameter    : requested global VcId
+      Returned parameter     : invalid
+      Delivery mode          : invalid
+      Global VC              :
+      Latency limit          : 0
+      Transfer buffer size   : 0
+      Reporting cycle        : 0
+      Return timeout period  : 0
+      Get parameter diag.    : invalid
+      Minimum reporting cycle: 0
+<< GET-PARAMETER requested GVCID (provider return)
+   check return: rejected: SleApiException SLE_E_INVALIDID (HRESULT = SLE_E_INVALIDID)
+   setting the result failed: SleApiException SLE_E_INVALIDID (HRESULT = SLE_E_INVALIDID)
+   note: GET-PARAMETER permitted GVCID set
+   check invoke: accepted
+>> GET-PARAMETER permitted GVCID set (user invoke)
+   pdu: a6088000020103020118
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 3
+      Performer Credentials  :
+      Requested parameter    : permitted global VcId Set
+      Returned parameter     : invalid
+      Delivery mode          : invalid
+      Global VC              :
+      Latency limit          : 0
+      Transfer buffer size   : 0
+      Reporting cycle        : 0
+      Return timeout period  : 0
+      Get parameter diag.    : invalid
+      Minimum reporting cycle: 0
+<< GET-PARAMETER permitted GVCID set (provider return)
+   check return: rejected: SleApiException SLE_E_INVALIDID (HRESULT = SLE_E_INVALIDID)
+   setting the result failed: SleApiException SLE_E_INVALIDID (HRESULT = SLE_E_INVALIDID)
+   note: GET-PARAMETER permitted GVCID set, all 64 virtual channels of a USLP master channel
+   check invoke: accepted
+>> GET-PARAMETER permitted GVCID set, all 64 virtual channels of a USLP master channel (user invoke)
+   pdu: a6088000020104020118
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - GET-PARAMETER
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 4
+      Performer Credentials  :
+      Requested parameter    : permitted global VcId Set
+      Returned parameter     : invalid
+      Delivery mode          : invalid
+      Global VC              :
+      Latency limit          : 0
+      Transfer buffer size   : 0
+      Reporting cycle        : 0
+      Return timeout period  : 0
+      Get parameter diag.    : invalid
+      Minimum reporting cycle: 0
+<< GET-PARAMETER permitted GVCID set, all 64 virtual channels of a USLP master channel (provider return)
+   check return: rejected: SleApiException SLE_E_INVALIDID (HRESULT = SLE_E_INVALIDID)
+   setting the result failed: SleApiException SLE_E_INVALIDID (HRESULT = SLE_E_INVALIDID)
+
+== SCHEDULE-STATUS-REPORT
+>> SCHEDULE-STATUS-REPORT immediately (user invoke)
+   pdu: a40780000201058000
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 5
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT immediately (provider return)
+   pdu: a50780000201058000
+   user decoded (invoke=false):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 5
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT periodically (user invoke)
+   pdu: a4088000020106810114
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 6
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT periodically (provider return)
+   pdu: a50780000201068000
+   user decoded (invoke=false):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 6
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT stop (user invoke)
+   pdu: a40780000201078200
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 7
+      Performer Credentials  :
+      Report Request Type    : stop
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT stop (provider return)
+   pdu: a50780000201078000
+   user decoded (invoke=false):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 7
+      Performer Credentials  :
+      Report Request Type    : stop
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT rejected not supported in this delivery mode (user invoke)
+   pdu: a4088000020108810114
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 8
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected not supported in this delivery mode (provider return)
+   pdu: a50a8000020108a103810100
+   user decoded (invoke=false):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 8
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : not supported in this delivery mode
+>> SCHEDULE-STATUS-REPORT rejected already stopped (user invoke)
+   pdu: a4088000020109810114
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 9
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected already stopped (provider return)
+   pdu: a50a8000020109a103810101
+   user decoded (invoke=false):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 9
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : already stopped
+>> SCHEDULE-STATUS-REPORT rejected invalid reporting cycle (user invoke)
+   pdu: a408800002010a810114
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 10
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected invalid reporting cycle (provider return)
+   pdu: a50a800002010aa103810102
+   user decoded (invoke=false):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 10
+      Performer Credentials  :
+      Report Request Type    : periodically
+      Reporting Cycle        : 20 seconds
+      SSR Diagnostic         : invalid reporting cycle
+>> SCHEDULE-STATUS-REPORT rejected duplicate invoke id (user invoke)
+   pdu: a407800002010b8000
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 11
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected duplicate invoke id (provider return)
+   pdu: a50a800002010ba103800164
+   user decoded (invoke=false):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 11
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+>> SCHEDULE-STATUS-REPORT rejected other reason (user invoke)
+   pdu: a407800002010c8000
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 12
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+<< SCHEDULE-STATUS-REPORT rejected other reason (provider return)
+   pdu: a50a800002010ca10380017f
+   user decoded (invoke=false):
+      
+      Operation              : RCF - SCHEDULE-STATUS-REPORT
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 12
+      Performer Credentials  :
+      Report Request Type    : immediately
+      Reporting Cycle        : 0 seconds
+      SSR Diagnostic         : invalid
+
+== STOP
+>> STOP (user invoke)
+   pdu: a205800002010d
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - STOP
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 13
+      Performer Credentials  :
+<< STOP (provider return)
+   pdu: a307800002010d8000
+   user decoded (invoke=false):
+      
+      Operation              : RCF - STOP
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 13
+      Performer Credentials  :
+>> STOP rejected duplicate invoke id (user invoke)
+   pdu: a205800002010e
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - STOP
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 14
+      Performer Credentials  :
+<< STOP rejected duplicate invoke id (provider return)
+   pdu: a308800002010e810164
+   user decoded (invoke=false):
+      
+      Operation              : RCF - STOP
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : duplicate invoke id
+      Invocation Identifier  : 14
+      Performer Credentials  :
+>> STOP rejected other reason (user invoke)
+   pdu: a205800002010f
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - STOP
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 15
+      Performer Credentials  :
+<< STOP rejected other reason (provider return)
+   pdu: a308800002010f81017f
+   user decoded (invoke=false):
+      
+      Operation              : RCF - STOP
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : common diagnostics
+      Common Diagnostics     : other reason
+      Invocation Identifier  : 15
+      Performer Credentials  :
+
+== UNBIND
+>> UNBIND end (user invoke)
+   pdu: bf66058000020100
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : end
+<< UNBIND end (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : RCF - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 16
+      Performer Credentials  :
+      Unbind Reason          : end
+>> UNBIND suspend (user invoke)
+   pdu: bf66058000020101
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : suspend
+<< UNBIND suspend (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : RCF - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 17
+      Performer Credentials  :
+      Unbind Reason          : suspend
+>> UNBIND version not supported (user invoke)
+   pdu: bf66058000020102
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : version not supported
+<< UNBIND version not supported (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : RCF - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 18
+      Performer Credentials  :
+      Unbind Reason          : version not supported
+>> UNBIND other reason (user invoke)
+   pdu: bf6605800002017f
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Unbind Reason          : other reason
+<< UNBIND other reason (provider return)
+   pdu: bf670480008000
+   user decoded (invoke=false):
+      
+      Operation              : RCF - UNBIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : positive
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 19
+      Performer Credentials  :
+      Unbind Reason          : other reason
+
+== BIND rejections
+>> BIND rejected access denied (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201020201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b70040301022e1a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected access denied (provider return)
+   pdu: bf651080001a0970726f766964657231810100
+   user decoded (invoke=false):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 20
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : access denied
+>> BIND rejected service type not supported (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201020201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b70040301022e1a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected service type not supported (provider return)
+   pdu: bf651080001a0970726f766964657231810101
+   user decoded (invoke=false):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 21
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : service type not supported
+>> BIND rejected version not supported (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201020201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b70040301022e1a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected version not supported (provider return)
+   pdu: bf651080001a0970726f766964657231810102
+   user decoded (invoke=false):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 22
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : version not supported
+>> BIND rejected no such service instance (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201020201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b70040301022e1a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected no such service instance (provider return)
+   pdu: bf651080001a0970726f766964657231810103
+   user decoded (invoke=false):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 23
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : no such service instance
+>> BIND rejected already bound (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201020201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b70040301022e1a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected already bound (provider return)
+   pdu: bf651080001a0970726f766964657231810104
+   user decoded (invoke=false):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 24
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : already bound
+>> BIND rejected service instance not accessible to this initiator (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201020201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b70040301022e1a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected service instance not accessible to this initiator (provider return)
+   pdu: bf651080001a0970726f766964657231810105
+   user decoded (invoke=false):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 25
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : service instance not accessible to this initiator
+>> BIND rejected inconsistent service type (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201020201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b70040301022e1a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected inconsistent service type (provider return)
+   pdu: bf651080001a0970726f766964657231810106
+   user decoded (invoke=false):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 26
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : inconsistent service type
+>> BIND rejected invalid time (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201020201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b70040301022e1a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected invalid time (provider return)
+   pdu: bf651080001a0970726f766964657231810107
+   user decoded (invoke=false):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 27
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid time
+>> BIND rejected out of service (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201020201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b70040301022e1a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected out of service (provider return)
+   pdu: bf651080001a0970726f766964657231810108
+   user decoded (invoke=false):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 28
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : out of service
+>> BIND rejected other reason (user invoke)
+   pdu: bf647480001a07746573746572311a0e4861726e6573735f506f72745f310201020201053051310e300c06072b7004030102341a0133311b301906072b7004030102351a0e666163696c6974792d5041535331310e300c06072b7004030102261a01313112301006072b70040301022e1a056f6e6c7431
+   provider decoded (invoke=true):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : invalid
+      Diagnostic Type        : no diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 0
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : null
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : invalid
+<< BIND rejected other reason (provider return)
+   pdu: bf651080001a0970726f76696465723181017f
+   user decoded (invoke=false):
+      
+      Operation              : RCF - BIND
+      Version                : 5
+      Confirmed Operation    : true
+      Invoker Credentials    :
+      Operation Result       : negative
+      Diagnostic Type        : specific diagnostics
+      Common Diagnostics     : invalid
+      Invocation Identifier  : 29
+      Performer Credentials  :
+      Initiator Identifier   : tester1
+      Responder Identifier   : provider1
+      Rsp Port Identifier    : Harness_Port_1
+      Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+      Service Type           : RCF
+      Version                : 5
+      Bind Diagnostic        : other reason
+
+== PEER-ABORT
+>> PEER-ABORT access denied (user invoke)
+   wire code: 0
+   provider decoded:
+      
+      Operation              : RCF - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : access denied
+>> PEER-ABORT unexpected responder id (user invoke)
+   wire code: 1
+   provider decoded:
+      
+      Operation              : RCF - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : unexpected responder id
+>> PEER-ABORT operational requirement (user invoke)
+   wire code: 2
+   provider decoded:
+      
+      Operation              : RCF - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : operational requirement
+>> PEER-ABORT protocol error (user invoke)
+   wire code: 3
+   provider decoded:
+      
+      Operation              : RCF - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : protocol error
+>> PEER-ABORT communications failure (user invoke)
+   wire code: 4
+   provider decoded:
+      
+      Operation              : RCF - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : communications failure
+>> PEER-ABORT encoding-decoding error (user invoke)
+   wire code: 5
+   provider decoded:
+      
+      Operation              : RCF - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : encoding-decoding error
+>> PEER-ABORT return timeout (user invoke)
+   wire code: 6
+   provider decoded:
+      
+      Operation              : RCF - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : return timeout
+>> PEER-ABORT end of service provision period (user invoke)
+   wire code: 7
+   provider decoded:
+      
+      Operation              : RCF - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : end of service provision period
+>> PEER-ABORT unsolicited invocation id (user invoke)
+   wire code: 8
+   provider decoded:
+      
+      Operation              : RCF - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : unsolicited invocation id
+>> PEER-ABORT other reason (user invoke)
+   wire code: 127
+   provider decoded:
+      
+      Operation              : RCF - PEER-ABORT
+      Version                : 5
+      Confirmed Operation    : false
+      Invoker Credentials    :
+      Abort Originator       : peer system
+      Abort Diagnostic       : other reason

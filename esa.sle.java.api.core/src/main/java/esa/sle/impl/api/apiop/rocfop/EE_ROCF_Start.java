@@ -25,6 +25,7 @@ import ccsds.sle.api.isrv.irocf.types.ROCF_StartDiagnostic;
 import ccsds.sle.api.isrv.irocf.types.ROCF_UpdateMode;
 import esa.sle.impl.api.apiop.sleop.IEE_SLE_ConfirmedOperation;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 
 /**
  * @NameROCF Start Operation@EndName
@@ -299,6 +300,27 @@ public class EE_ROCF_Start extends IEE_SLE_ConfirmedOperation implements IROCF_S
                                                    EE_LogMsg.EE_OP_LM_Range.getCode(),
                                                    "Spacecraft ID",
                                                    "0..255"));
+            }
+            if (this.gvcid.getType() == ROCF_ChannelType.rocfCT_VirtualChannel)
+            {
+                if ((this.gvcid.getVcid() < 0) || (this.gvcid.getVcid() > 63))
+                {
+                    throw new SleApiException(logAlarm(HRESULT.SLE_E_RANGE,
+                                                       EE_LogMsg.EE_OP_LM_Range.getCode(),
+                                                       "Virtual channel ID",
+                                                       "0..63"));
+                }
+            }
+        }
+        // USLP channel: version 6 only (P8.1)
+        else if (this.gvcid.getVersion() == 12 && EE_SLE_ServiceVersions.hasUslp(getOpVersionNumber()))
+        {
+            if ((this.gvcid.getScid() < 0) || (this.gvcid.getScid() > 65535))
+            {
+                throw new SleApiException(logAlarm(HRESULT.SLE_E_RANGE,
+                                                   EE_LogMsg.EE_OP_LM_Range.getCode(),
+                                                   "Spacecraft ID",
+                                                   "0..65535"));
             }
             if (this.gvcid.getType() == ROCF_ChannelType.rocfCT_VirtualChannel)
             {

@@ -1,5 +1,6 @@
 package esa.sle.impl.api.apise.rcfse;
 
+import java.util.Arrays;
 import java.util.concurrent.locks.ReentrantLock;
 import java.lang.System.Logger.Level;
 import java.lang.System.Logger;
@@ -41,6 +42,7 @@ import ccsds.sle.api.isrv.ircf.types.RCF_StartDiagnostic;
 import esa.sle.impl.api.apise.slese.EE_APISE_PConfiguration;
 import esa.sle.impl.api.apise.slese.EE_APISE_PRSI;
 import esa.sle.impl.api.apise.slese.EE_APISE_ParameterVersions;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 import esa.sle.impl.api.apise.slese.types.EE_TI_SLESE_Event;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
 
@@ -178,6 +180,22 @@ public class EE_APISE_RCF_PRSI extends EE_APISE_PRSI implements ISLE_SIOpFactory
             return;
         }
         this.config.setMinimumReportingCycle(mrc);
+    }
+
+    /**
+     * The permitted channels a peer of the bound version can name: USLP channels only from version
+     * 6 on (P8.1).
+     */
+    private RCF_Gvcid[] permittedForVersion()
+    {
+        RCF_Gvcid[] all = this.config.getPermittedGvcIdSet();
+        if (all == null || EE_SLE_ServiceVersions.hasUslp(getVersion()))
+        {
+            return all;
+        }
+        return Arrays.stream(all)
+                .filter(id -> !EE_SLE_ServiceVersions.isUslpChannel(id.getVersion()))
+                .toArray(RCF_Gvcid[]::new);
     }
 
     @Override
@@ -497,9 +515,12 @@ public class EE_APISE_RCF_PRSI extends EE_APISE_PRSI implements ISLE_SIOpFactory
         {
             for (RCF_Gvcid element : permGvcIdList)
             {
+                // USLP channels (P8.1): 16-bit spacecraft ID; offered to version 6 peers only
+                boolean uslp = EE_SLE_ServiceVersions.isUslpChannel(element.getVersion());
                 if (element.getType() == RCF_ChannelType.rcfCT_invalid
-                    || element.getScid() > EE_APISE_RCF_Limits.getGvcIdMaxScId()
-                    || element.getVersion() > EE_APISE_RCF_Limits.getGvcIdMaxVersion()
+                    || element.getScid() > (uslp ? EE_SLE_ServiceVersions.USLP_MAX_SCID
+                                                 : EE_APISE_RCF_Limits.getGvcIdMaxScId())
+                    || (!uslp && element.getVersion() > EE_APISE_RCF_Limits.getGvcIdMaxVersion())
                     || element.getVcid() > EE_APISE_RCF_Limits.getGvcIdMaxVcId())
                 {
                     logRecord(SLE_LogMessageType.sleLM_alarm,
@@ -672,11 +693,15 @@ public class EE_APISE_RCF_PRSI extends EE_APISE_PRSI implements ISLE_SIOpFactory
         else
         {
             rc = this.config.setUpGetParameter(gp);
+            if (rc == HRESULT.S_OK && pname == RCF_ParameterName.rcfPN_permittedGvcidSet)
+            {
+                gp.setPermittedGvcidSet(permittedForVersion());
+            }
         }
         if (rc != HRESULT.S_OK)
         {
             this.statusInfo.lock();
-            rc = this.statusInfo.setUpGetParameter(gp, this.config.getPermittedGvcIdSet());
+            rc = this.statusInfo.setUpGetParameter(gp, permittedForVersion());
             this.statusInfo.unlock();
         }
 

@@ -11,6 +11,7 @@ import ccsds.sle.api.isle.exception.SleApiException;
 import ccsds.sle.api.isle.it.SLE_ApplicationIdentifier;
 import esa.sle.impl.ifs.gen.EE_Database;
 import esa.sle.impl.ifs.gen.EE_Reference;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 
 /**
  * The class EE_APIPX_SrvType holds the information needed in the database for
@@ -237,8 +238,8 @@ public class EE_APIPX_SrvType extends EE_APIPX_LoadableElement
                 case sleAI_rtnAllFrames:
                 case sleAI_rtnChFrames:
                 case sleAI_fwdCltu:
-                    // the old services can have versions 1 or 2 or 3 or 4
-                    if (version > 5)
+                    // versions 1 to 6 (6: USLP, P8.1)
+                    if (version > EE_SLE_ServiceVersions.highest(this.serviceType))
                     {
                         db.setCurrentError("version is too high. " + value);
                         return false;
@@ -246,8 +247,8 @@ public class EE_APIPX_SrvType extends EE_APIPX_LoadableElement
                     break;
                 case sleAI_rtnChOcf:
                 case sleAI_fwdTcSpacePkt:
-                    // the new services can have version 1 or 2 or 4 // SLEAPIJ-49
-                    if (version != 1 && version != 2 && version != 4 && version != 5)
+                    // ROCF 1, 2, 4, 5, 6; FSP 1, 2, 4, 5 // SLEAPIJ-49, P8.1
+                    if (!EE_SLE_ServiceVersions.isSupported(this.serviceType, version))
                     {
                         db.setCurrentError("version is not supported " + value);
                         return false;

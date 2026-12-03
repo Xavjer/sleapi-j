@@ -29,10 +29,10 @@ final class ConfigFiles
     private static final AtomicInteger LOCAL_ADDRESS = new AtomicInteger(21000);
 
     private static final String SERVER_TYPES = "SERVER_TYPES = {\n"
-            + serverType("RAF", 1, 2, 3, 4, 5)
-            + serverType("RCF", 1, 2, 3, 4, 5)
-            + serverType("ROCF", 1, 2, 4, 5)
-            + serverType("CLTU", 1, 2, 3, 4, 5)
+            + serverType("RAF", 1, 2, 3, 4, 5, 6)
+            + serverType("RCF", 1, 2, 3, 4, 5, 6)
+            + serverType("ROCF", 1, 2, 4, 5, 6)
+            + serverType("CLTU", 1, 2, 3, 4, 5, 6)
             + serverType("FSP", 1, 2, 4, 5)
             + "}\n";
 

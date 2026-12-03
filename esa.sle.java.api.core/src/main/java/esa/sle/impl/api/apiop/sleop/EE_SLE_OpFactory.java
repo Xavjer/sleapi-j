@@ -43,6 +43,7 @@ import esa.sle.impl.api.apiop.rocfop.EE_ROCF_Start;
 import esa.sle.impl.api.apiop.rocfop.EE_ROCF_StatusReport;
 import esa.sle.impl.api.apiop.rocfop.EE_ROCF_SyncNotify;
 import esa.sle.impl.api.apiop.rocfop.EE_ROCF_TransferData;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 
 /**
  * The class EE_SLE_OpFactory implements the interface ISLE_OperationFactory
@@ -505,28 +506,7 @@ public class EE_SLE_OpFactory implements ISLE_OperationFactory
      */
     private boolean isSupported(SLE_ApplicationIdentifier srvType, int version)
     {
-        switch (srvType)
-        {
-        case sleAI_rtnAllFrames:
-        case sleAI_rtnChFrames:
-        case sleAI_fwdCltu:
-            if (version == 1 || version == 2 || version == 3 || version == 4 || version == 5)
-            {
-                return true;
-            }
-            break;
-        case sleAI_rtnChOcf:
-        case sleAI_fwdTcSpacePkt:
-            if (version == 1 || version == 2 || version == 4 || version == 5)
-            {
-                return true;
-            }
-            break;
-        default:
-            break;
-        }
-
-        return false;
+        return EE_SLE_ServiceVersions.isSupported(srvType, version);
     }
 
     /**

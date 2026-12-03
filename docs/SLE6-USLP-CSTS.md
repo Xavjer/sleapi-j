@@ -69,7 +69,8 @@ https://ccsds.org/Pubs/922x27o1.pdf).
 - Version negotiation (3.2.2.8.3 to 3.2.2.8.6): the responder accepts the proposed version, or
   proposes a lower one in the return if it supports negotiation, or rejects with 'version not
   supported'; an initiator that cannot use the proposed version unbinds. This API does not
-  negotiate today: the provider accepts 1 to 5 and rejects anything else.
+  negotiate: since P8.1 the provider accepts 1 to 6 (FSP 1 to 5, ROCF and FSP without 3) as far
+  as its proxy file lists them, and rejects anything else.
 - Only the `*-STRUCTURES` module of each service moves to `version-six(6)`. The common modules
   (COMMON-TYPES, BIND-TYPES, COMMON-PDUS, SERVICE-INSTANCE-ID) and the `*-INCOMING-PDUS` and
   `*-OUTGOING-PDUS` modules keep their OIDs. PDU CHOICE tags are unchanged.
@@ -83,8 +84,9 @@ https://ccsds.org/Pubs/922x27o1.pdf).
   the USLP Frame Validation Check Procedure without check c) (header values consistent with the
   spacecraft's features).
 - Our ESA module has `undefined (3)` in `parReqFrameQuality`; the standard has only 0 to 2. Keep
-  it for versions 1 to 5, do not send it in version 6. **Open:** what the provider reports for
-  requested frame quality before START in version 6.
+  it for versions 1 to 5, do not send it in version 6. Before a successful START the requested
+  frame quality is the first element of permitted-frame-quality-set (table 3-11); since P8.1 the
+  provider reports that in version 6.
 
 ### RCF (911.2-B-4)
 
@@ -111,6 +113,10 @@ https://ccsds.org/Pubs/922x27o1.pdf).
   `GvcId` in version 5; `TcVcid`, `TcVcidSet`, control word and update mode types and the START
   diagnostics are unchanged; `RocfGetParameter` tags [0] to [13] are unchanged.
 - The OCF can come from a USLP frame (OCF flag set). CLCW delivery rules are unchanged.
+- Before a successful START the requested GVCID, control word type, TC VCID and update mode are
+  the first elements of their permitted sets (table 3-11); the TC VCID is 'null' in the active
+  state when no TC virtual channel was selected. ESA's provider did neither, in version 5 already
+  (F41, F42 in the roadmap, fixed with P8.1).
 
 ### CLTU (912.1-B-5)
 
@@ -149,6 +155,9 @@ Primary header, not truncated:
   Length, e) FECF. The SLE books exclude c) from the frame quality.
 
 ## 4. What to change in this repository
+
+Done in P8.1 (the roadmap says how), except item 7, which is P8.2, and item 8: there are no
+`control-v6` harness procedures.
 
 1. **Version cap 5 to 6.** `EE_APISE_ServiceInstance` (BIND check, 'version not supported'),
    `EE_APISE_ServiceElement` (user service instances), `EE_APIPX_SrvType` (`SRV_VERSION` in the
@@ -231,7 +240,7 @@ PDFs above are needed as files.
 Not recommended now. Enhanced Forward CLTU (912.11-O-1, 2012) points to the CSTS frame services
 as its successors; Forward Frame covers its use. Return CFDP PDU (922.27-O-1) is experimental.
 
-## 7. Proposed decisions
+## 7. Decisions (agreed 2026-12-03)
 
 - **D9** SLE version 6 in the core, opt in per service instance; default version stays 5.
 - **D10** CSTS through a fork of esa/cstsapi-j (option A).

@@ -101,6 +101,7 @@ import ccsds.sle.transfer.service.rocf.structures.Notification;
 import ccsds.sle.transfer.service.rocf.structures.RequestedControlWordTypeNumber;
 import ccsds.sle.transfer.service.rocf.structures.RequestedGvcId;
 import ccsds.sle.transfer.service.rocf.structures.RequestedTcVcid;
+import esa.sle.impl.api.apiop.rocfop.EE_ROCF_GetParameter;
 import ccsds.sle.transfer.service.rocf.structures.RequestedTcVcidV1To4;
 import ccsds.sle.transfer.service.rocf.structures.RequestedUpdateMode;
 import ccsds.sle.transfer.service.rocf.structures.RequestedUpdateModeV1To4;
@@ -137,6 +138,9 @@ import esa.sle.impl.ifs.gen.EE_Reference;
  */
 public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
 {
+    /** 'undefined' of the requested control word type and update mode in versions 1 to 4. */
+    private static final int UNDEFINED_V1_TO_4 = 3;
+
     /**
      * Constructor of the class which takes the ASNSDK context object as
      * parameter.
@@ -1598,6 +1602,39 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
         }
     }
 
+    /** 'undefined' (3) of versions 1 to 4 for a control word type no START has set yet (F41). */
+    private static int codeV1To4(ROCF_ControlWordType type)
+    {
+        return type == null || type == ROCF_ControlWordType.rocfCWT_invalid ? UNDEFINED_V1_TO_4 : type.getCode();
+    }
+
+    /** 'undefined' (3) of versions 1 to 4 for an update mode no START has set yet (F41). */
+    private static int codeV1To4(ROCF_UpdateMode mode)
+    {
+        return mode == null || mode == ROCF_UpdateMode.rocfUM_invalid ? UNDEFINED_V1_TO_4 : mode.getCode();
+    }
+
+    private static ROCF_ControlWordType controlWordTypeV1To4(long code)
+    {
+        ROCF_ControlWordType type = ROCF_ControlWordType.getControlWordTypeByCode(code);
+        return type == null ? ROCF_ControlWordType.rocfCWT_invalid : type;
+    }
+
+    private static ROCF_UpdateMode updateModeV1To4(long code)
+    {
+        ROCF_UpdateMode mode = ROCF_UpdateMode.getROCFUpdateModeByCode(code);
+        return mode == null ? ROCF_UpdateMode.rocfUM_invalid : mode;
+    }
+
+    /** The 'null' requested TC VCID, which the CCSDS interface cannot set (F42). */
+    private static void noRequestedTcVcid(IROCF_GetParameter op)
+    {
+        if (op instanceof EE_ROCF_GetParameter impl)
+        {
+            impl.setNoRequestedTcVcid();
+        }
+    }
+
     private void encodeRequestedTcVcidV1To4(IROCF_GetParameter pGetParameterOperation, RequestedTcVcidV1To4 eeaO)
     {
         if (pGetParameterOperation.getTcVcidUsed())
@@ -1807,8 +1844,8 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
         {
         	RocfGetParameterV1To4.ParReqControlWordType parReqControlWordType = new RocfGetParameterV1To4.ParReqControlWordType();
             parReqControlWordType.setParameterName(new ParameterName(ROCF_ParameterName.rocfPN_requestedControlWordType.getCode()));
-            parReqControlWordType.setParameterValue(new RequestedControlWordTypeNumberV1To4(pGetParameterOperation
-                    .getRequestedControlWordType().getCode()));
+            parReqControlWordType.setParameterValue(new RequestedControlWordTypeNumberV1To4(
+                    codeV1To4(pGetParameterOperation.getRequestedControlWordType())));
             eeaO.setParReqControlWordType(parReqControlWordType);
             break;
         }
@@ -1826,8 +1863,8 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
         {
         	RocfGetParameterV1To4.ParReqUpdateMode parReqUpdateMode = new RocfGetParameterV1To4.ParReqUpdateMode();
             parReqUpdateMode.setParameterName(new ParameterName(ROCF_ParameterName.rocfPN_requestedUpdateMode.getCode()));
-            parReqUpdateMode.setParameterValue(new RequestedUpdateModeV1To4(pGetParameterOperation.getRequestedUpdateMode()
-                    .getCode()))	;
+            parReqUpdateMode.setParameterValue(new RequestedUpdateModeV1To4(
+                    codeV1To4(pGetParameterOperation.getRequestedUpdateMode())))	;
             eeaO.setParReqUpdateMode(parReqUpdateMode);
             break;
         }
@@ -2081,26 +2118,28 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (eeaO.getParReqControlWordType() != null)
         {
-            ROCF_ControlWordType rocfControlWordType = ROCF_ControlWordType
-                    .getControlWordTypeByCode(eeaO.getParReqControlWordType().getParameterValue().value.intValue());
+            ROCF_ControlWordType rocfControlWordType = controlWordTypeV1To4(
+                    eeaO.getParReqControlWordType().getParameterValue().value.intValue());
             pGetParameterOperation.setRequestedControlWordType(rocfControlWordType);
         }
         else if (eeaO.getParReqTcVcid() != null)
         {
-            if (eeaO.getParReqTcVcid().getParameterValue().getTcVcid() != null)
+            VcId vcid = eeaO.getParReqTcVcid().getParameterValue().getTcVcid() == null ? null
+                    : eeaO.getParReqTcVcid().getParameterValue().getTcVcid().getTcVcid();
+            if (vcid != null)
             {
-                //TcVcid tcVcid = eeaO.getParReqTcVcid().getParameterValue().getTcVcid();
-                VcId vcid = eeaO.getParReqTcVcid().getParameterValue().getTcVcid().getTcVcid();
-                if (vcid != null)
-                {
-                    pGetParameterOperation.setRequestedTcVcid(vcid.value.longValue());
-                }
+                pGetParameterOperation.setRequestedTcVcid(vcid.value.longValue());
+            }
+            else
+            {
+                // 'undefined' or 'noTcVC': no TC virtual channel (F42)
+                noRequestedTcVcid(pGetParameterOperation);
             }
         }
         else if (eeaO.getParReqUpdateMode() != null)
         {
-            pGetParameterOperation.setRequestedUpdateMode(ROCF_UpdateMode
-                    .getROCFUpdateModeByCode(eeaO.getParReqUpdateMode().getParameterValue().value.longValue()));
+            pGetParameterOperation.setRequestedUpdateMode(updateModeV1To4(
+                    eeaO.getParReqUpdateMode().getParameterValue().value.longValue()));
         }
         else if (eeaO.getParReturnTimeout() != null)
         {
@@ -2182,14 +2221,15 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
         }
         else if (eeaO.getParReqTcVcid() != null)
         {
-            if (eeaO.getParReqTcVcid().getParameterValue().getTcVcid() != null)
+            VcId tcVcid = eeaO.getParReqTcVcid().getParameterValue().getTcVcid();
+            if (tcVcid != null)
             {
-                //TcVcid tcVcid = eeaO.getParReqTcVcid().getParameterValue().getTcVcid();
-                VcId tcVcid = eeaO.getParReqTcVcid().getParameterValue().getTcVcid();
-                if (tcVcid != null)
-                {
-                    pGetParameterOperation.setRequestedTcVcid(tcVcid.value.longValue());
-                }
+                pGetParameterOperation.setRequestedTcVcid(tcVcid.value.longValue());
+            }
+            else
+            {
+                // 'noTcVC': no TC virtual channel (F42)
+                noRequestedTcVcid(pGetParameterOperation);
             }
         }
         else if (eeaO.getParReqUpdateMode() != null)
@@ -2563,6 +2603,11 @@ public class EE_APIPX_Asn1RocfTranslator extends EE_APIPX_Asn1SleTranslator
             }
             }   
             eeaO.setGvcid(gVcid);
+        }
+        else
+        {
+            // no START yet: 'undefined'; the CHOICE was left empty and the provider aborted (F41)
+            eeaO.setUndefined(new BerNull());
         }
     }
 

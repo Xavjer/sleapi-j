@@ -25,6 +25,7 @@ IMPORTS     Credentials
 ,           LockStatus
 ,           Notification
 ,           RcfGetParameter
+,           RcfGetParameterV6
 ,           RcfGetParameterV2To4
 ,           RcfGetParameterV1 
 ,           RcfProductionStatus
@@ -72,6 +73,16 @@ RcfGetParameterReturn           ::= SEQUENCE
 ,   invokeId                            InvokeId
 ,   result                              CHOICE
     {   positiveResult                      [0] RcfGetParameter
+    ,   negativeResult                      [1] DiagnosticRcfGet
+    }
+}
+
+-- version 6 (911.2-B-4, P8.1)
+RcfGetParameterReturnV6         ::= SEQUENCE
+{   performerCredentials                Credentials
+,   invokeId                            InvokeId
+,   result                              CHOICE
+    {   positiveResult                      [0] RcfGetParameterV6
     ,   negativeResult                      [1] DiagnosticRcfGet
     }
 }

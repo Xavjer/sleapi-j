@@ -97,9 +97,10 @@ try (CltuUser cltu = sle.cltu("sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1")
 
 `sle.rcf(...)`, `sle.rocf(...)` and `sle.fsp(...)` work the same way. A rejected operation fails its
 future with `SleException`, which carries the SLE diagnostic; `getParameter(RafParameter.BUFFER_SIZE)`
-and its siblings return typed values. `InstanceConfig.builder(sii)` sets the version (default 5),
-the peer and responder port (needed when the configuration has several), the return timeout and the
-provision period. `unwrap(Class)` gives the underlying `ISLE_*` interfaces for anything the client
+and its siblings return typed values. `InstanceConfig.builder(sii)` sets the version (default 5;
+version 6 for USLP channels such as `Gvcid.uslpVirtualChannel(40000, 1)`, RAF, RCF, ROCF and CLTU
+only), the peer and responder port (needed when the configuration has several), the return timeout
+and the provision period. `unwrap(Class)` gives the underlying `ISLE_*` interfaces for anything the client
 API does not cover.
 
 Threads: listeners and future completions run on the API's receiving thread, in the order the

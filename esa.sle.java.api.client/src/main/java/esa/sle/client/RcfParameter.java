@@ -41,7 +41,7 @@ public final class RcfParameter<T>
     public static final RcfParameter<Duration> REPORTING_CYCLE = new RcfParameter<>(
             RCF_ParameterName.rcfPN_reportingCycle, gp -> Duration.ofSeconds(gp.getReportingCycle()));
 
-    /** Empty before the first START. */
+    /** Before the first START: empty in versions 2 and 3, the first permitted channel in the others. */
     public static final RcfParameter<Optional<Gvcid>> REQUESTED_GVCID = new RcfParameter<>(
             RCF_ParameterName.rcfPN_requestedGvcid, gp -> Optional.ofNullable(gp.getRequestedGvcid()).map(RcfUser::gvcid));
 

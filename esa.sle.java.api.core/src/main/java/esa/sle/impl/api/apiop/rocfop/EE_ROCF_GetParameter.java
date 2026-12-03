@@ -26,6 +26,7 @@ import ccsds.sle.api.isrv.irocf.types.ROCF_ParameterName;
 import ccsds.sle.api.isrv.irocf.types.ROCF_UpdateMode;
 import esa.sle.impl.api.apiop.sleop.IEE_SLE_ConfirmedOperation;
 import esa.sle.impl.ifs.gen.EE_LogMsg;
+import esa.sle.impl.api.apiut.EE_SLE_ServiceVersions;
 
 /**
  * The class implements the ROCF specific GetParameter operation.
@@ -453,6 +454,18 @@ public class EE_ROCF_GetParameter extends IEE_SLE_ConfirmedOperation implements 
         this.tcVcidUsed = true;
     }
 
+    /**
+     * The requested TC VCID is the 'null' value: no TC virtual channel selected ('undefined' before
+     * version 5, 'noTcVC' from version 5 on). The CCSDS interface has no setter for it, so a
+     * provider could not report it and a user could not read it (F42).
+     */
+    public synchronized void setNoRequestedTcVcid()
+    {
+        this.returnedParam = ROCF_ParameterName.rocfPN_requestedTcVcid;
+        this.requestedTcVcid = 0;
+        this.tcVcidUsed = false;
+    }
+
     @Override
     public synchronized void setPermittedTcVcidSet(long[] idSet)
     {
@@ -621,6 +634,27 @@ public class EE_ROCF_GetParameter extends IEE_SLE_ConfirmedOperation implements 
                         }
                     }
                 }
+                // USLP channel: version 6 only (P8.1)
+                else if (this.gvcid.getVersion() == 12 && EE_SLE_ServiceVersions.hasUslp(getOpVersionNumber()))
+                {
+                    if ((this.gvcid.getScid() < 0) || (this.gvcid.getScid() > 65535))
+                    {
+                        throw new SleApiException(logAlarm(HRESULT.SLE_E_RANGE,
+                                                           EE_LogMsg.EE_OP_LM_Range.getCode(),
+                                                           "Spacecraft ID",
+                                                           "0..65535"));
+                    }
+                    if (this.gvcid.getType() == ROCF_ChannelType.rocfCT_VirtualChannel)
+                    {
+                        if ((this.gvcid.getVcid() < 0) || (this.gvcid.getVcid() > 63))
+                        {
+                            throw new SleApiException(logAlarm(HRESULT.SLE_E_RANGE,
+                                                               EE_LogMsg.EE_OP_LM_Range.getCode(),
+                                                               "VC ID",
+                                                               "0..63"));
+                        }
+                    }
+                }
                 else
                 {
                     throw new SleApiException(logAlarm(HRESULT.SLE_E_INVALIDID,
@@ -636,6 +670,15 @@ public class EE_ROCF_GetParameter extends IEE_SLE_ConfirmedOperation implements 
                 throw new SleApiException(logAlarm(HRESULT.SLE_E_MISSINGARG,
                                                    EE_LogMsg.EE_OP_LM_MissingArg.getCode(),
                                                    "permitted global VCID set"));
+            }
+            // USLP channels exist from version 6 on (P8.1)
+            for (ROCF_Gvcid id : this.gvcidList)
+            {
+                if (EE_SLE_ServiceVersions.isUslpChannel(id.getVersion())
+                    && !EE_SLE_ServiceVersions.hasUslp(getOpVersionNumber()))
+                {
+                    throw new SleApiException(HRESULT.SLE_E_INVALIDID);
+                }
             }
             break;
 

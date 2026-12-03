@@ -336,6 +336,53 @@ class ClientProviderReturnTest
         }
     }
 
+    /**
+     * P8.1: one provider with TM and USLP channels. A version 6 user starts a USLP channel; a version
+     * 5 user is offered the TM channel only and cannot name the USLP one.
+     */
+    @Test
+    void rcfVersionSixUslp() throws Exception
+    {
+        int port = ConfigFiles.freePort();
+        String sii = "sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1";
+        Gvcid tm = Gvcid.virtualChannel(100, 0, 1);
+        Gvcid uslp = Gvcid.uslpVirtualChannel(40000, 1);
+        try (SleProvider providerSide = SleProvider.start(providerConfig(port));
+             SleUser userSide = SleUser.start(userConfig(port)))
+        {
+            RcfProvider provider = providerSide.rcf(InstanceConfig.of(sii), ReturnProviderSettings.timelyOnline()
+                    .transferBufferSize(1), Set.of(uslp, tm));
+            AtomicReference<RcfStart> started = new AtomicReference<>();
+            provider.onStart(start -> {
+                started.set(start);
+                return Optional.empty();
+            });
+
+            RcfUser v6 = userSide.rcf(InstanceConfig.builder(sii).version(6).build());
+            List<Frame> frames = new CopyOnWriteArrayList<>();
+            v6.onData(frames::add);
+            done(v6.bind());
+            assertEquals(Set.of(uslp, tm), done(v6.getParameter(esa.sle.client.RcfParameter.PERMITTED_GVCIDS)));
+            done(v6.start(RcfStart.of(uslp)));
+            assertEquals(uslp, started.get().gvcid());
+            provider.transferData(frame(1));
+            await(frames, 1);
+            assertEquals(frame(1), frames.getFirst());
+            assertEquals(java.util.Optional.of(uslp), done(v6.getParameter(esa.sle.client.RcfParameter.REQUESTED_GVCID)));
+            done(v6.stop());
+            done(v6.unbind(esa.sle.client.UnbindReason.SUSPEND)); // the provider serves the next user
+            v6.close();
+
+            RcfUser v5 = userSide.rcf(InstanceConfig.builder(sii).version(5).build());
+            done(v5.bind());
+            assertEquals(Set.of(tm), done(v5.getParameter(esa.sle.client.RcfParameter.PERMITTED_GVCIDS)));
+            IllegalArgumentException refused = assertThrows(IllegalArgumentException.class,
+                                                            () -> v5.start(RcfStart.of(uslp)));
+            assertTrue(refused.getMessage().contains("needs version 6"), refused.getMessage());
+            done(v5.unbind());
+        }
+    }
+
     @Test
     void rocf() throws Exception
     {

@@ -74,22 +74,28 @@ public final class RocfParameter<T>
     public static final RocfParameter<Duration> REPORTING_CYCLE = new RocfParameter<>(
             ROCF_ParameterName.rocfPN_reportingCycle, gp -> Duration.ofSeconds(gp.getReportingCycle()));
 
-    /** Empty before the first START. */
+    /**
+     * Before the first START: empty in versions 1 to 4, the first permitted channel from version 5
+     * on (the provider reports it so).
+     */
     public static final RocfParameter<Optional<Gvcid>> REQUESTED_GVCID = new RocfParameter<>(
             ROCF_ParameterName.rocfPN_requestedGvcid,
             gp -> Optional.ofNullable(gp.getRequestedGvcid()).map(RocfUser::gvcid));
 
-    /** Empty before the first START. */
+    /** Before the first START: empty in versions 1 to 4, the first permitted type from version 5 on. */
     public static final RocfParameter<Optional<RocfStart.ControlWords>> REQUESTED_CONTROL_WORDS = new RocfParameter<>(
             ROCF_ParameterName.rocfPN_requestedControlWordType,
             gp -> RocfUser.controlWords(gp.getRequestedControlWordType()));
 
-    /** Empty when no TC virtual channel was requested. */
+    /**
+     * Empty when no TC virtual channel was requested; before the first START also in versions 1 to
+     * 4, the first permitted one from version 5 on.
+     */
     public static final RocfParameter<OptionalInt> REQUESTED_TC_VIRTUAL_CHANNEL = new RocfParameter<>(
             ROCF_ParameterName.rocfPN_requestedTcVcid,
             gp -> gp.getTcVcidUsed() ? OptionalInt.of(Math.toIntExact(gp.getRequestedTcVcid())) : OptionalInt.empty());
 
-    /** Empty before the first START. */
+    /** Before the first START: empty in versions 1 to 4, the first permitted mode from version 5 on. */
     public static final RocfParameter<Optional<RocfStart.UpdateMode>> REQUESTED_UPDATE_MODE = new RocfParameter<>(
             ROCF_ParameterName.rocfPN_requestedUpdateMode, gp -> RocfUser.updateMode(gp.getRequestedUpdateMode()));
 

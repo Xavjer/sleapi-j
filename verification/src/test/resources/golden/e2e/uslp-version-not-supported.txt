@@ -1,0 +1,15 @@
+user received BIND return:
+   Operation              : RCF - BIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : negative
+   Diagnostic Type        : specific diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.rsl-fg=1.rcf=onlt1
+   Service Type           : RCF
+   Version                : 6
+   Bind Diagnostic        : version not supported

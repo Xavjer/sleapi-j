@@ -177,6 +177,16 @@ final class SleNode implements AutoCloseable
                            EE_ConfigSource.text(name + " proxy", proxyText));
     }
 
+    /** A provider whose proxy file offers versions 1 to 5 only, as before version 6 existed (P8.1). */
+    static SleNode providerUpToVersionFive(Path dir, int port) throws IOException
+    {
+        String name = "e2e-provider-" + INSTANCES.incrementAndGet();
+        Path se = ConfigFiles.serviceElement(dir, name, true);
+        Path proxy = ConfigFiles.providerProxy(dir, name, port);
+        Files.writeString(proxy, Files.readString(proxy).replace("    6\n", ""));
+        return new SleNode(name, SLE_AppRole.sleAR_provider, se, proxy);
+    }
+
     static SleNode user(Path dir, int port, String ownPassword)
     {
         String name = "e2e-user-" + INSTANCES.incrementAndGet();

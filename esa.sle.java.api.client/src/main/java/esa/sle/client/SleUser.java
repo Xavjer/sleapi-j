@@ -152,6 +152,7 @@ public final class SleUser implements AutoCloseable
 
     ISLE_SIAdmin createServiceInstance(SLE_ApplicationIdentifier service, int version, ISLE_ServiceInform inform)
     {
+        InstanceConfig.checkVersion(service, version);
         try
         {
             return this.api.builder.getSIFactory()

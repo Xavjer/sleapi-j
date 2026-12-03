@@ -6,8 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
+
+import ccsds.sle.api.isle.it.SLE_ApplicationIdentifier;
 
 class InstanceConfigTest
 {
@@ -65,10 +68,31 @@ class InstanceConfigTest
                      () -> InstanceConfig.builder(SII).responderPort("NOPE").build().resolvedIn(one()));
     }
 
+    /** P8.1: version 6 (USLP) for RAF, RCF, ROCF and CLTU; FSP stays at 5, ROCF and FSP have no 3. */
+    @Test
+    void versionsPerService()
+    {
+        assertEquals(6, InstanceConfig.builder(SII).version(6).build().version());
+        for (SLE_ApplicationIdentifier service : List.of(SLE_ApplicationIdentifier.sleAI_rtnAllFrames,
+                                                         SLE_ApplicationIdentifier.sleAI_rtnChFrames,
+                                                         SLE_ApplicationIdentifier.sleAI_rtnChOcf,
+                                                         SLE_ApplicationIdentifier.sleAI_fwdCltu))
+        {
+            InstanceConfig.checkVersion(service, 6);
+        }
+        IllegalArgumentException fsp = assertThrows(IllegalArgumentException.class,
+                () -> InstanceConfig.checkVersion(SLE_ApplicationIdentifier.sleAI_fwdTcSpacePkt, 6));
+        assertEquals("FSP has no version 6", fsp.getMessage());
+        assertThrows(IllegalArgumentException.class,
+                     () -> InstanceConfig.checkVersion(SLE_ApplicationIdentifier.sleAI_rtnChOcf, 3));
+        InstanceConfig.checkVersion(SLE_ApplicationIdentifier.sleAI_fwdTcSpacePkt, 5);
+    }
+
     @Test
     void invalidValues()
     {
-        assertThrows(IllegalArgumentException.class, () -> InstanceConfig.builder(SII).version(6).build());
+        assertThrows(IllegalArgumentException.class, () -> InstanceConfig.builder(SII).version(0).build());
+        assertThrows(IllegalArgumentException.class, () -> InstanceConfig.builder(SII).version(7).build());
         assertThrows(IllegalArgumentException.class, () -> InstanceConfig.builder(SII).returnTimeout(Duration.ZERO).build());
         Instant now = Instant.now();
         assertThrows(IllegalArgumentException.class,

@@ -467,8 +467,8 @@ EventInvocationId             ::=   IntUnsignedLong
 
 -- GvcId                         ::= SEQUENCE
 GvcId                         ::= --$ Id CltuGvcId -- SEQUENCE
-{ spacecraftId INTEGER (0 .. 1023)
-, versionNumber INTEGER (0 .. 3)
+{ spacecraftId INTEGER (0 .. 65535)
+, versionNumber INTEGER (0 .. 12)
 , vcId CHOICE
     { masterChannel [0] NULL
     , virtualChannel [1] VcId
@@ -479,6 +479,8 @@ GvcId                         ::= --$ Id CltuGvcId -- SEQUENCE
 -- PTM and AOS frames are supported.
 -- In case of AOS the permissible range is 0 to 255 (8 bits).
 -- In case of PTM the permissible range is 0 to 1023 (10 bits).
+-- Version 6 (912.1-B-5) adds USLP: versionNumber 12 ('1100'B), spacecraftId 0 to 65535
+-- (16 bits); the versionNumber is then 0, 1 or 12. Versions 1 to 5 keep 0 to 3 and 0 to 1023.
 
 -- either the subcarrier frequency, or, 
 -- in case of direct modulation, the bit rate, measured in 1/10 Hz

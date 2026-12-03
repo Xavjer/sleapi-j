@@ -25,6 +25,7 @@ record ApiConfigText(String serviceElementConfig, String proxyConfig)
                 3
                 4
                 5
+                6
               }
               SRV_ID = RCF
               SRV_VERSION = {
@@ -33,6 +34,7 @@ record ApiConfigText(String serviceElementConfig, String proxyConfig)
                 3
                 4
                 5
+                6
               }
               SRV_ID = ROCF
               SRV_VERSION = {
@@ -40,6 +42,7 @@ record ApiConfigText(String serviceElementConfig, String proxyConfig)
                 2
                 4
                 5
+                6
               }
               SRV_ID = CLTU
               SRV_VERSION = {
@@ -48,6 +51,7 @@ record ApiConfigText(String serviceElementConfig, String proxyConfig)
                 3
                 4
                 5
+                6
               }
               SRV_ID = FSP
               SRV_VERSION = {
