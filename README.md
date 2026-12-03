@@ -70,7 +70,11 @@ try (SleUser sle = SleUser.start(config);
 
 The configuration comes from code as above, from a property map (`SleConfig.fromProperties`, for
 example from environment variables or a configuration service) or from a proxy file of 5.1.x
-(`SleConfig.fromProxyFile`). The API takes it from memory: nothing is written to disk. Any number
+(`SleConfig.fromProxyFile`). The API takes it from memory: nothing is written to disk. The service
+instances can come from a service instance file (`ServiceInstanceFile.read(path)`):
+`sle.raf(sicf.instance(sii).forUser())` on the user side,
+`station.raf(sicf.instance(sii, ServiceInstanceFile.Raf.class))` with the group's settings on the
+provider side. Any number
 of `SleUser` and `SleProvider` instances can run side by side in one JVM; each is an API instance
 of its own, and a provider needs a TCP port of its own.
 

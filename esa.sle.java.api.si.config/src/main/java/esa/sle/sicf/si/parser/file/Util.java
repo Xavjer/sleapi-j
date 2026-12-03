@@ -5,9 +5,9 @@ public class Util
 
     protected static String prepareValue(String value)
     {
-        if (value == null)
+        if (value == null || value.isEmpty())
         {
-            return null;
+            return value;
         }
         if (value.charAt(0) == '"' && value.charAt(value.length() - 2) == '"')
         {

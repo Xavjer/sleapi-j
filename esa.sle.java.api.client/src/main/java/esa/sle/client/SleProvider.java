@@ -100,6 +100,30 @@ public final class SleProvider implements AutoCloseable
         return add(new FspProvider(this, resolve(instance), Objects.requireNonNull(settings, "settings")));
     }
 
+    /** A RAF service instance as a service instance file describes it. */
+    public RafProvider raf(ServiceInstanceFile.Raf instance)
+    {
+        return raf(instance.forProvider(), instance.settings(), instance.permittedQualities());
+    }
+
+    /** An RCF service instance as a service instance file describes it. */
+    public RcfProvider rcf(ServiceInstanceFile.Rcf instance)
+    {
+        return rcf(instance.forProvider(), instance.settings(), instance.permittedChannels());
+    }
+
+    /** A ROCF service instance as a service instance file describes it. */
+    public RocfProvider rocf(ServiceInstanceFile.Rocf instance)
+    {
+        return rocf(instance.forProvider(), instance.settings(), instance.permissions());
+    }
+
+    /** A CLTU service instance as a service instance file describes it. */
+    public CltuProvider cltu(ServiceInstanceFile.Cltu instance)
+    {
+        return cltu(instance.forProvider(), instance.settings());
+    }
+
     /** Releases every service instance (aborting its association if any) and stops the API. */
     @Override
     public void close()

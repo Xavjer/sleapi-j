@@ -149,6 +149,20 @@ public record InstanceConfig(String sii, @Nullable String peer, @Nullable String
             return this;
         }
 
+        /** When the provision period begins, the end left as it is; default a minute ago. */
+        public Builder provisionStart(Instant start)
+        {
+            this.provisionStart = start;
+            return this;
+        }
+
+        /** When the provision period ends, the beginning left as it is; default a year from now. */
+        public Builder provisionStop(Instant stop)
+        {
+            this.provisionStop = stop;
+            return this;
+        }
+
         public InstanceConfig build()
         {
             Instant now = Instant.now();

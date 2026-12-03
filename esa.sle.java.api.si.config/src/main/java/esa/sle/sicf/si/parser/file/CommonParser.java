@@ -25,7 +25,9 @@ public abstract class CommonParser
 
     private BufferedReader br = null;
 
-    protected Map<String, ValueProcessor> processors = new TreeMap<>();
+    // F39: the keys are compared ignoring case. The lines are lower-cased before the lookup, so
+    // "clcw-global-VCID" was never found and the file ended in a NullPointerException.
+    protected Map<String, ValueProcessor> processors = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
 
     private boolean startTime = false;
 
@@ -168,6 +170,18 @@ public abstract class CommonParser
     {
         String key = getKey(line).toLowerCase();
         String value = getValue(line);
+        // F39: a blank line or a key without a processor (one of the commented-out ones, for
+        // example minimum-reporting-cycle) ended the parse in a NullPointerException
+        if (key.isEmpty())
+        {
+            return false;
+        }
+        ValueProcessor processor = this.processors.get(key);
+        if (processor == null || (value == null && !key.equals(this.END_GROUP)))
+        {
+            LOG.log(Level.WARNING, "service instance file: ignored line \"" + line.trim() + "\"");
+            return false;
+        }
         value = Util.prepareValue(value);
         if (key.equalsIgnoreCase("service-instance-start-time"))
         {
@@ -178,7 +192,7 @@ public abstract class CommonParser
             value = value.toUpperCase();
         }
 
-        return this.processors.get(key).processValue(value, result);
+        return processor.processValue(value, result);
     }
 
     protected abstract SIDescriptor createSIDescription();
