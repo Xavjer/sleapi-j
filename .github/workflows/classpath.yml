@@ -1,0 +1,32 @@
+# temporary: prints the client's test class path (jars) so it can be compiled elsewhere
+name: classpath
+on:
+  push:
+    branches: [p0.6-jsle-fork]
+jobs:
+  cp:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Class path
+        run: |
+          cat > /tmp/cp.gradle <<'G'
+          allprojects {
+            if (path == ":esa.sle.java.api.client") {
+              tasks.register("printCp") {
+                dependsOn(":esa.sle.java.api.core:jar")
+                doLast {
+                  new File("/tmp/cp.txt").text = configurations.getByName("testRuntimeClasspath").files.join("\n")
+                }
+              }
+            }
+          }
+          G
+          ./gradlew -q --no-configuration-cache -I /tmp/cp.gradle :esa.sle.java.api.client:printCp
+          cat /tmp/cp.txt
+          tar -czf /tmp/cp.tgz -T /tmp/cp.txt 2>/dev/null || tar -czf /tmp/cp.tgz $(cat /tmp/cp.txt)
+          base64 -w 120 /tmp/cp.tgz | sed 's/^/@@CP /'
