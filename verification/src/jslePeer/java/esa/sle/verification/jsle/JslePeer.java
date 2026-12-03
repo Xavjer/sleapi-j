@@ -192,26 +192,35 @@ public final class JslePeer
         r.sleService = switch (this.service)
         {
         case "raf" -> new RafServiceProvider(new Frames());
-        case "rcf" -> rcfProvider();
-        case "cltu" -> cltuProvider();
+        case "rcf" -> rcfProvider(this.version);
+        case "cltu" -> cltuProvider(this.version);
         default -> throw new IllegalArgumentException(this.service);
         };
         return r;
     }
 
+    /**
+     * Virtual channel 1 of spacecraft 100 (TM frames), from SLE version 6 of spacecraft 40000 (USLP
+     * frames).
+     */
+    private static GVCID channel(int version)
+    {
+        return version >= 6 ? new GVCID(12, 40000, 1) : new GVCID(0, 100, 1);
+    }
+
     /** Permits the virtual channel the user requests, which the permitted GVCID set then lists. */
-    private static RcfServiceProvider rcfProvider()
+    private static RcfServiceProvider rcfProvider(int version)
     {
         RcfServiceProvider rsp = new RcfServiceProvider(new Frames());
-        rsp.getParameters().addPermittedGvcid(new GVCID(0, 100, 1));
+        rsp.getParameters().addPermittedGvcid(channel(version));
         return rsp;
     }
 
     /** With the CLCW parameters configured: versions 2 to 4 have no 'not configured' for them. */
-    private static CltuServiceProvider cltuProvider()
+    private static CltuServiceProvider cltuProvider(int version)
     {
         CltuServiceProvider csp = new CltuServiceProvider(new Uplink());
-        csp.getParameters().setClcwGlobalVcId(new GVCID(0, 100, 1));
+        csp.getParameters().setClcwGlobalVcId(channel(version));
         csp.getParameters().setClcwPhysicalChannel("S-band 1");
         return csp;
     }
@@ -365,7 +374,7 @@ public final class JslePeer
             }
             case "rcf" -> {
                 RcfServiceUserHandler rcf = (RcfServiceUserHandler) handler;
-                step("START", rcf.start(new GVCID(0, 100, 1)));
+                step("START", rcf.start(channel(this.version)));
                 awaitFrames(frames);
                 for (ParameterName p : RCF_PARAMETERS)
                 {

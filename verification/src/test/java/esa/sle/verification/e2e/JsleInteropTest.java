@@ -71,9 +71,10 @@ import esa.sle.verification.support.GoldenFile;
  * Interoperability with an independent implementation, jsle (roadmap P0.6): the fork {@code Xavjer/jsle},
  * which has the fixes of the jsle defects these tests found (J1 to J7).
  * <p>
- * Both directions for RAF, RCF and CLTU: this library as user against a jsle provider (jsle accepts
- * SLE versions 2 to 4) and a jsle user against this library as provider (versions 2 to 5). Each case
- * has one golden transcript with what this library's side saw and, separately, what jsle saw.
+ * Both directions for RAF, RCF and CLTU in SLE versions 2 to 6 (jsle 1.2.0-xavjer.3 binds as
+ * provider with versions 5 and 6 too, J10). Version 6 sessions use a USLP channel (frame version 12,
+ * spacecraft 40000). Each case has one golden transcript with what this library's side saw and,
+ * separately, what jsle saw.
  */
 class JsleInteropTest
 {
@@ -86,12 +87,12 @@ class JsleInteropTest
 
     static Stream<Arguments> jsleProviderCases()
     {
-        return cases(2, 4);
+        return cases(2, 6);
     }
 
     static Stream<Arguments> jsleUserCases()
     {
-        return cases(2, 5);
+        return cases(2, 6);
     }
 
     private static Stream<Arguments> cases(int from, int to)
@@ -194,7 +195,7 @@ class JsleInteropTest
         }
         case "rcf" -> {
             IRCF_Start start = user.op(IRCF_Start.class, SLE_OpType.sleOT_start);
-            start.setGvcid(virtualChannel1());
+            start.setGvcid(virtualChannel1(version));
             user.invoke(start);
             if (!records(t, user, 1 + FRAMES))
             {
@@ -418,7 +419,7 @@ class JsleInteropTest
             rcf.setDeliveryMode(RCF_DeliveryMode.rcfDM_timelyOnline);
             rcf.setLatencyLimit(1);
             rcf.setTransferBufferSize(FRAMES);
-            rcf.setPermittedGvcidSet(new RCF_Gvcid[] { virtualChannel1() });
+            rcf.setPermittedGvcidSet(new RCF_Gvcid[] { virtualChannel1(version) });
             rcf.setInitialProductionStatus(RCF_ProductionStatus.rcfPS_running);
             rcf.setInitialFrameSyncLock(RCF_LockStatus.rcfLS_inLock);
             rcf.setInitialCarrierDemodLock(RCF_LockStatus.rcfLS_inLock);
@@ -526,12 +527,15 @@ class JsleInteropTest
         };
     }
 
-    /** Spacecraft 100, version 1 frames, virtual channel 1: the channel the jsle user asks for. */
-    private static RCF_Gvcid virtualChannel1()
+    /**
+     * Virtual channel 1 of spacecraft 100 (TM frames), from SLE version 6 of spacecraft 40000 (USLP
+     * frames): the channel the jsle user asks for.
+     */
+    private static RCF_Gvcid virtualChannel1(int version)
     {
         RCF_Gvcid id = new RCF_Gvcid();
-        id.setScid(100);
-        id.setVersion(0);
+        id.setScid(version >= 6 ? 40000 : 100);
+        id.setVersion(version >= 6 ? 12 : 0);
         id.setType(RCF_ChannelType.rcfCT_VirtualChannel);
         id.setVcid(1);
         return id;

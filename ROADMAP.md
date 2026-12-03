@@ -5,7 +5,7 @@
 | Fork | `Xavjer/sleapi-j` |
 | Upstream | `esa/sleapi-j`, branch `5.1` |
 | Base commit | `d683093` (Release 5.1.8, 2026-06-11) |
-| Status | Phases 0 to 5 done; Phase 6: Spring Boot starter dropped, JPMS and JFR open; Phase 7: 6.0.0 released (2026-12-03); Phase 8 (SLE version 6, CSTS): P8.1 done, 6.1.0 prepared |
+| Status | Phases 0 to 5 done; Phase 6: Spring Boot starter dropped, JPMS and JFR open; Phase 7: 6.0.0 released (2026-12-03); Phase 8 (SLE version 6, CSTS): P8.1 and P8.2 done, 6.1.0 prepared |
 | Last update | 2026-12-03 |
 
 This file is the working plan. Every step has an ID (`P2.3` etc.), one branch and one pull request. A step is only ticked off when its acceptance criteria are met on CI.
@@ -370,7 +370,8 @@ Research: [docs/SLE6-USLP-CSTS.md](docs/SLE6-USLP-CSTS.md) (sources, wire change
 
 - [x] **P8.1 SLE version 6** (M): RAF 911.1-B-5, RCF 911.2-B-4, ROCF 911.5-B-4, CLTU 912.1-B-5. BIND version 6, USLP channels (TFVN 12, 16-bit spacecraft ID), RCF requested GVCID as a plain GVCID; opt in per service instance, default stays 5. Golden PDUs, end to end sessions, version mismatch.
   *Done as:* `EE_SLE_ServiceVersions` holds which service has which version (RAF, RCF, ROCF and CLTU up to 6, FSP up to 5, ROCF and FSP without 3) for the operation factory, the service element and the proxy file (`SRV_VERSION` may list 6). The RCF ASN.1 has a version 6 GET-PARAMETER return (`RcfGetParameterReturnPduV6`) whose requested GVCID is a plain `GvcId`; this is the only change on the wire besides the BIND version (`pdu/rcf-v6.txt` differs from `pdu/rcf-v5.txt` in that one PDU). The RCF, ROCF and CLTU structures carry the version 6 ranges as comments, since BER does not encode them. START and GET-PARAMETER of RCF, ROCF and CLTU accept a USLP channel (frame version 12, spacecraft ID up to 65535, VC 0 to 63) in version 6 only; TM and AOS channels keep their ranges. A provider may list USLP channels in its permitted sets in any version: a user of version 6 sees them, a user of version 5 or older sees the other channels only, and a USLP CLCW channel is 'not configured' for a CLTU user of version 5 (rejected as unknown before version 5, which has no 'not configured'). Before START, RAF version 6 reports the first permitted frame quality, not ESA's 'undefined' (911.1-B-5, table 3-11). Client API: `InstanceConfig` takes 1 to 6, `SleUser` and `SleProvider` refuse a version the service does not have (FSP 6, ROCF 3) with the reason, `Gvcid.uslpVirtualChannel(...)`/`uslpMasterChannel(...)`, a USLP START on an instance below version 6 fails with the reason before anything is sent, `ServiceInstanceFile` reads `service-version-number = 6` and USLP channels such as `(40000,12,1)`. Tests: PDU transcripts of all services in version 6 (`pdu/*-v6*.txt`, FSP v6 is a rejection as FSP v3), USLP channels in RCF, ROCF and CLTU versions 5 and 6 with the argument checks the service instance runs (`pdu/*-v5-uslp.txt`, `pdu/*-v6-uslp.txt`, including a master channel with all 64 VCs), version 6 sessions in the four lifecycle tests, `UslpEndToEndTest` (one provider with TM and USLP channels serving users of version 6 and 5; a provider whose proxy file stops at 5 rejects a version 6 BIND with 'version not supported'), `ClientProviderReturnTest.rcfVersionSixUslp`, unit tests in core and client. F40 to F42 were found on the way and fixed.
-- [ ] **P8.2 jsle version 6** (S): J10 in the fork Xavjer/jsle (BIND 6, RCF GET-PARAMETER encoding); the interop test runs version 6.
+- [x] **P8.2 jsle version 6** (S): J10 in the fork Xavjer/jsle (BIND 6, RCF GET-PARAMETER encoding); the interop test runs version 6.
+  *Done as:* J10 in `Xavjer/jsle` 1.2.0-xavjer.3. `JsleInteropTest` runs RAF, RCF and CLTU in versions 2 to 6 in both directions (30 cases, 21 before): jsle as provider in versions 5 and 6 is new. Version 6 sessions use a USLP channel (frame version 12, spacecraft 40000) for the RCF START, the RCF permitted GVCID set and the CLTU CLCW channel; both sides read the version 6 RCF requested GVCID. The transcripts of versions 2 to 5 did not change.
 - [ ] **P8.3 CSTS base** (M): fork esa/cstsapi-j (framework 921.1-B-1 and B-2, Monitored Data); Gradle, Java 25, pinned dependencies, CI.
 - [ ] **P8.4 Tracking Data** (M): 922.2-B-2 on the fork. Needs the ASN.1 annexes of the book as a file.
 - [ ] **P8.5 Forward Frame** (L): 922.3-B-1 on the fork. Needs the ASN.1 annexes of the book as a file.
@@ -428,7 +429,7 @@ Frozen as current behaviour in the golden files. Each fix is its own step (P3.0)
 
 ## 6b. Defects of the interop counterpart (jsle)
 
-Found with jsle 1.1.2 (J1 to J7) and with the first fork release (J8, J9). They are fixed in the fork `Xavjer/jsle`, one commit and test per defect, released as `1.2.0-xavjer.2`; the interop test uses that release and no longer avoids any operation. Whether to offer the fixes to `yamcs/jsle` is the owner's decision.
+Found with jsle 1.1.2 (J1 to J7) and with the first fork release (J8, J9); J10 is version 6 (P8.2). They are fixed in the fork `Xavjer/jsle`, one commit and test per defect, released as `1.2.0-xavjer.2` (J1 to J9) and `1.2.0-xavjer.3` (J10); the interop test uses the latest release and no longer avoids any operation. Whether to offer the fixes to `yamcs/jsle` is the owner's decision.
 
 | ID | Defect in jsle 1.1.2 | Fix in the fork |
 |---|---|---|
@@ -441,6 +442,7 @@ Found with jsle 1.1.2 (J1 to J7) and with the first fork release (J8, J9). They 
 | J7 | RAF and RCF provider: negative START returns had no invoke id and no result and were dropped. | Complete returns. |
 | J8 | RAF and RCF provider: the status reports said 0 frames delivered whatever was sent; the counters were never increased (visible in every interop transcript). | Counted since BIND, error-free frames too (RAF). |
 | J9 | RCF provider (1.2.0-xavjer.1): with no permitted GVCID configured, GET-PARAMETER returned an empty permitted set, which is no valid answer; this library's user aborted on it. | 'other reason' while none is configured; the interop peer configures the GVCID it is asked for. |
+| J10 | Version 6 (1.2.0-xavjer.2): the provider rejected BIND versions above 4 (5 as well, although it had the version 5 parameters); RCF GET-PARAMETER had no version 6 encoding of the requested GVCID. | BIND 2 to 6; `RcfGetParameterReturnPduV6` with the requested GVCID as a GvcId, converted on both sides; before START the first permitted GVCID in version 6. Tests: `BindVersionTest`, `RcfGetParameterTest.versionSix`. |
 
 ## 7. Client API (as built in Phase 4)
 
@@ -564,3 +566,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-03 | P7 | 6.0.0 released; `examples`: one pass on the CCSDS API as with 5.1.x and on the client API, run by `BeforeAfterTest`; `docs/BEFORE-AFTER.md` |
 | 2026-12-03 | P8 (research) | SLE version 6 (USLP) and CSTS: books found and read, wire changes, places to change and test plan in `docs/SLE6-USLP-CSTS.md` |
 | 2026-12-03 | P8.1, F40 to F42 | SLE version 6 for RAF, RCF, ROCF and CLTU with USLP channels, opt in per service instance; version 6.1.0 prepared; CLTU 'not configured' CLCW channel and ROCF requested values before START fixed |
+| 2026-12-03 | P8.2 (J10) | jsle fork 1.2.0-xavjer.3 with SLE version 6; interop test in versions 2 to 6 both ways, USLP channels in version 6 |

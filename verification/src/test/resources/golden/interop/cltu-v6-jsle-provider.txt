@@ -1,0 +1,874 @@
+## this library as user
+user received return BIND positive no diagnostics:
+   Operation              : FCLTU - BIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Initiator Identifier   : SLE-USER
+   Responder Identifier   : SLE-PROVIDER
+   Rsp Port Identifier    : E2E_Port
+   Service Instance Id    : sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+   Service Type           : FCLTU
+   Version                : 6
+   Bind Diagnostic        : invalid
+user received return START positive no diagnostics:
+   Operation              : FCLTU - START
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 1
+   First CLTU used        : true
+   First CLTUID           : 0
+   Start production time  : <now>
+   Stop production time  :
+   Start diagnostic       : invalid
+user received invoke ASYNC-NOTIFY:
+   Operation              : FCLTU - ASYNC-NOTIFY
+   Version                : 6
+   Confirmed Operation    : false
+   Notification type      : radiated
+   Event thrown id        : 0
+   CLTUs processed        : true
+   CLTU last processed    : 0
+   Radiation start time   : 2020-06-01T00:00:00.000000Z
+   CLTU status            : radiated
+   CLTU radiated          : true
+   Last CLTU OK           : 0
+   Radiation stop time    : 2020-06-01T00:00:01.000000Z
+   Production status      : operational
+   Uplink status          : not available
+user received invoke ASYNC-NOTIFY:
+   Operation              : FCLTU - ASYNC-NOTIFY
+   Version                : 6
+   Confirmed Operation    : false
+   Notification type      : buffer empty
+   Event thrown id        : 0
+   CLTUs processed        : true
+   CLTU last processed    : 0
+   Radiation start time   : 2020-06-01T00:00:00.000000Z
+   CLTU status            : radiated
+   CLTU radiated          : true
+   Last CLTU OK           : 0
+   Radiation stop time    : 2020-06-01T00:00:01.000000Z
+   Production status      : operational
+   Uplink status          : not available
+user received return TRANSFER-DATA positive no diagnostics:
+   Operation              : FCLTU - TRANSFER-DATA
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 2
+   CLTU ID                : 0
+   Expected CLTU ID       : 1
+   Earliest Radiation time:
+   Latest Radiation time  :
+   Delay time             : 0
+   Radiation Notification : Sldu, produce notification
+   Data                   : 434c54552d302d46524f4d2d534c454150492d4a
+   Cltu Buffer Available : 1048556
+   Transfer Diagnostic   : invalid
+user received invoke ASYNC-NOTIFY:
+   Operation              : FCLTU - ASYNC-NOTIFY
+   Version                : 6
+   Confirmed Operation    : false
+   Notification type      : radiated
+   Event thrown id        : 0
+   CLTUs processed        : true
+   CLTU last processed    : 1
+   Radiation start time   : 2020-06-01T00:00:00.000000Z
+   CLTU status            : radiated
+   CLTU radiated          : true
+   Last CLTU OK           : 1
+   Radiation stop time    : 2020-06-01T00:00:01.000000Z
+   Production status      : operational
+   Uplink status          : not available
+user received invoke ASYNC-NOTIFY:
+   Operation              : FCLTU - ASYNC-NOTIFY
+   Version                : 6
+   Confirmed Operation    : false
+   Notification type      : buffer empty
+   Event thrown id        : 0
+   CLTUs processed        : true
+   CLTU last processed    : 1
+   Radiation start time   : 2020-06-01T00:00:00.000000Z
+   CLTU status            : radiated
+   CLTU radiated          : true
+   Last CLTU OK           : 1
+   Radiation stop time    : 2020-06-01T00:00:01.000000Z
+   Production status      : operational
+   Uplink status          : not available
+user received return TRANSFER-DATA positive no diagnostics:
+   Operation              : FCLTU - TRANSFER-DATA
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 3
+   CLTU ID                : 1
+   Expected CLTU ID       : 2
+   Earliest Radiation time:
+   Latest Radiation time  :
+   Delay time             : 0
+   Radiation Notification : Sldu, produce notification
+   Data                   : 434c54552d312d46524f4d2d534c454150492d4a
+   Cltu Buffer Available : 1048556
+   Transfer Diagnostic   : invalid
+user received return THROW-EVENT positive no diagnostics:
+   Operation              : FCLTU - THROW-EVENT
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 4
+   Event identifier       : 5
+   Event invocation ID    : 0
+   Expected evt invoke id : 0
+   Throw Event Diagnostic : invalid
+   Event Qualifier        : 010203
+GET-PARAMETER bit lock required
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 5
+   Requested parameter         : bit lock required
+   Returned parameter          : bit lock required
+   Bit lock required           : no
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER delivery mode
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 6
+   Requested parameter         : delivery mode
+   Returned parameter          : delivery mode
+   Bit lock required           : invalid YN field
+   Delivery mode               : online
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER expected event invocation id
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 7
+   Requested parameter         : expected event invocation id
+   Returned parameter          : expected event invocation id
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 1
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER expected Sldu identification
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 8
+   Requested parameter         : expected Sldu identification
+   Returned parameter          : expected Sldu identification
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 2
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER maximum Sldu length
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 9
+   Requested parameter         : maximum Sldu length
+   Returned parameter          : maximum Sldu length
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 4096
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER modulation frequency
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 10
+   Requested parameter         : modulation frequency
+   Returned parameter          : modulation frequency
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 160000
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER modulation index
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 11
+   Requested parameter         : modulation index
+   Returned parameter          : modulation index
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 1000
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER plop in effect
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 12
+   Requested parameter         : plop in effect
+   Returned parameter          : plop in effect
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : plop 1
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER reporting cycle
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 13
+   Requested parameter         : reporting cycle
+   Returned parameter          : reporting cycle
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER return timeout period
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 14
+   Requested parameter         : return timeout period
+   Returned parameter          : return timeout period
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 30
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER rf available required
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 15
+   Requested parameter         : rf available required
+   Returned parameter          : rf available required
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : no
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER sub carrier to bit rate ratio
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 16
+   Requested parameter         : sub carrier to bit rate ratio
+   Returned parameter          : sub carrier to bit rate ratio
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 8
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER acquisition sequence length
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 17
+   Requested parameter         : acquisition sequence length
+   Returned parameter          : acquisition sequence length
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 16
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER plop 1 idle sequence length
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 18
+   Requested parameter         : plop 1 idle sequence length
+   Returned parameter          : plop 1 idle sequence length
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 0
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER protocol abort mode
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 19
+   Requested parameter         : protocol abort mode
+   Returned parameter          : protocol abort mode
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : abort
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER notification mode
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 20
+   Requested parameter         : notification mode
+   Returned parameter          : notification mode
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : immediate
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER clcw global vcid
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 21
+   Requested parameter         : clcw global vcid
+   Returned parameter          : clcw global vcid
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC type         : virtual channel
+   CLCW Global VC scid         : 40000
+   CLCW Global VC version      : 12
+   CLCW Global VC channel ID   : 1
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER clcw physical channel
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 22
+   Requested parameter         : clcw physical channel
+   Returned parameter          : clcw physical channel
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : S-band 1
+   Minimum Delay Time          : 0
+GET-PARAMETER minimun delay time
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 23
+   Requested parameter         : minimun delay time
+   Returned parameter          : minimun delay time
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 0
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+GET-PARAMETER minimum reporting cycle
+user received return GET-PARAMETER positive no diagnostics:
+   Operation              : FCLTU - GET-PARAMETER
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 24
+   Requested parameter         : minimum reporting cycle
+   Returned parameter          : minimum reporting cycle
+   Bit lock required           : invalid YN field
+   Delivery mode               : invalid
+   Expected CLTUID             : 0
+   Expected evt invoke id      : 0
+   Maximum Sldu length         : 0
+   Minimum Reporting Cycle     : 2
+   Modulation frequency        : 0
+   Modulation index            : 0
+   PLOP in effect              : invalid
+   Reporting cycle             : 0
+   Return timeout period       : 0
+   Rf Available required       : invalid YN field
+   SubCarr. bitrate ratio      : 0
+   Parameter diagnostic        : invalid
+   Acquisition Sequence Length : 65535
+   Plop1 Idle Sequence Length  : 65535
+   Protocol Abort Mode         : invalid
+   Notification Mode           : invalid
+   CLCW Global VC              : Not initialised
+   CLCW Physical Channel       : Not configured
+   Minimum Delay Time          : 0
+user received invoke STATUS-REPORT:
+   Operation              : FCLTU - STATUS-REPORT
+   Version                : 6
+   Confirmed Operation    : false
+   CLTU Last Processed    : 1
+   Radiation start time   : 2020-06-01T00:00:00.000000Z
+   CLTU status            : radiated
+   CLTU Last OK           : 1
+   Radiation stop time    : 2020-06-01T00:00:01.000000Z
+   Production status       : operational
+   Uplink status           : not available
+   Num. of cltus received  : 2
+   Num. of cltus processed : 2
+   Num. of cltus radiated  : 2
+   CLTU buffer available   : 1048576
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 25
+   Report Request Type    : immediately
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+user received invoke STATUS-REPORT:
+   Operation              : FCLTU - STATUS-REPORT
+   Version                : 6
+   Confirmed Operation    : false
+   CLTU Last Processed    : 1
+   Radiation start time   : 2020-06-01T00:00:00.000000Z
+   CLTU status            : radiated
+   CLTU Last OK           : 1
+   Radiation stop time    : 2020-06-01T00:00:01.000000Z
+   Production status       : operational
+   Uplink status           : not available
+   Num. of cltus received  : 2
+   Num. of cltus processed : 2
+   Num. of cltus radiated  : 2
+   CLTU buffer available   : 1048576
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 26
+   Report Request Type    : periodically
+   Reporting Cycle        : 60 seconds
+   SSR Diagnostic         : invalid
+user received return SCHEDULE-STATUS-REPORT positive no diagnostics:
+   Operation              : FCLTU - SCHEDULE-STATUS-REPORT
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 27
+   Report Request Type    : stop
+   Reporting Cycle        : 0 seconds
+   SSR Diagnostic         : invalid
+user received return STOP positive no diagnostics:
+   Operation              : FCLTU - STOP
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 28
+user received return UNBIND positive no diagnostics:
+   Operation              : FCLTU - UNBIND
+   Version                : 6
+   Confirmed Operation    : true
+   Operation Result       : positive
+   Diagnostic Type        : no diagnostics
+   Common Diagnostics     : invalid
+   Invocation Identifier  : 0
+   Unbind Reason          : end
+
+## jsle (exit 0)
+jsle listening
+jsle connected
+jsle authentication requested for SLE-USER
+jsle BIND from SLE-USER to port E2E_Port, fwdCltu, sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1
+jsle state READY
+jsle CLTU START
+jsle uplink 434c54552d302d46524f4d2d534c454150492d4a
+jsle uplink 434c54552d312d46524f4d2d534c454150492d4a
+jsle THROW-EVENT 5 010203
+jsle CLTU STOP
+jsle state UNBOUND
+jsle disconnected
+jsle done

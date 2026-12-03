@@ -57,7 +57,7 @@ https://ccsds.org/Pubs/922x27o1.pdf).
   Data. No Tracking Data, no Forward Frame. Java 8, Maven, jASN1 1.11, its own copy of the ISP1
   proxy (`esa.egos.proxy`). Licence: ESA-PL Weak Copyleft (Type 2) v2.4, the same as this fork.
 - **jsle** (our fork Xavjer/jsle, 1.2.0-xavjer.2): version is a number, `version >= 5` selects
-  the version 5 encodings; no USLP, no version 6.
+  the version 5 encodings; no USLP, no version 6. Version 6 came with 1.2.0-xavjer.3 (J10, P8.2).
 - **esa/sleapi-j** upstream (branch 5.1): no version 6.
 - **dariol83/ccsds**: implements RAF B-4, RCF B-3, ROCF B-3, CLTU B-4, ISP1 B-2; no version 6.
 
@@ -156,8 +156,8 @@ Primary header, not truncated:
 
 ## 4. What to change in this repository
 
-Done in P8.1 (the roadmap says how), except item 7, which is P8.2, and item 8: there are no
-`control-v6` harness procedures.
+Done in P8.1 and P8.2 (the roadmap says how), except item 8: there are no `control-v6` harness
+procedures.
 
 1. **Version cap 5 to 6.** `EE_APISE_ServiceInstance` (BIND check, 'version not supported'),
    `EE_APISE_ServiceElement` (user service instances), `EE_APIPX_SrvType` (`SRV_VERSION` in the
