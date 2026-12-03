@@ -13,7 +13,12 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     repositories {
-        mavenCentral()
+        mavenCentral {
+            // The own modules are projects of this build and never on Maven Central. Without this, a
+            // failed version lookup of esa.sle.java (429 Too Many Requests) disabled the repository
+            // for every other module of the build.
+            content { excludeGroup("esa.sle.java") }
+        }
         // The interop counterpart (verification, P0.6): the fork Xavjer/jsle with the fixes of J1 to J7,
         // from the assets of its GitHub releases, and from nowhere else
         exclusiveContent {
