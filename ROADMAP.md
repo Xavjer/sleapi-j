@@ -5,7 +5,7 @@
 | Fork | `Xavjer/sleapi-j` |
 | Upstream | `esa/sleapi-j`, branch `5.1` |
 | Base commit | `d683093` (Release 5.1.8, 2026-06-11) |
-| Status | Phases 0 to 5 done; Phase 6: Spring Boot starter dropped, JPMS and JFR open; Phase 7: 6.0.0 ready to tag |
+| Status | Phases 0 to 5 done; Phase 6: Spring Boot starter dropped, JPMS and JFR open; Phase 7: 6.0.0 released (2026-12-03) |
 | Last update | 2026-12-02 |
 
 This file is the working plan. Every step has an ID (`P2.3` etc.), one branch and one pull request. A step is only ticked off when its acceptance criteria are met on CI.
@@ -544,3 +544,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | F21, F22 | Abort race on a released link; rebinding right after UNBIND no longer hangs; F23 recorded |
 | 2026-12-02 | P0.6 (J1 to J9, F38) | jsle defects fixed in the fork `Xavjer/jsle` 1.2.0-xavjer.2; the interop test uses it and runs every operation; F38 found and fixed on the way |
 | 2026-12-03 | P4.2 (SICF), F39 | Service instance files for the client API (`ServiceInstanceFile`), checked on the REFASIM file; ESA's parser reads the CLCW channel, blank lines and unknown keys |
+| 2026-12-03 | P7 | 6.0.0 released; `examples`: one pass on the CCSDS API as with 5.1.x and on the client API, run by `BeforeAfterTest`; `docs/BEFORE-AFTER.md` |

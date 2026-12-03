@@ -46,5 +46,6 @@ include(
     "esa.sle.java.api.si.config",
     "esa.sle.java.api.testing",
     "esa.sle.java.api.osgi",
+    "examples",
     "verification",
 )

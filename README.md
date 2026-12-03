@@ -5,7 +5,8 @@ It is not endorsed by ESA. [ROADMAP.md](ROADMAP.md) lists what changes here and 
 Java 25, and a simpler way to use the library.
 
 Coming from 5.1.x: [docs/MIGRATION.md](docs/MIGRATION.md) lists what changes for existing code and how
-the CCSDS API maps to the simplified one. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows the layers.
+the CCSDS API maps to the simplified one. [docs/BEFORE-AFTER.md](docs/BEFORE-AFTER.md) shows one pass
+(RAF and CLTU) written both ways. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows the layers.
 
 The SLE API package supports the following SLE transfer services:
 - the Return All Frames (RAF) service specified in [CCSDS 911.1];
@@ -170,6 +171,7 @@ void archivesFrames() throws Exception
 | `esa.sle.java.api.si.config` | Service instance descriptors and their file parser |
 | `esa.sle.java.api.osgi` | Optional OSGi integration: library instance and service loader as DS components, service instance repository |
 | `esa.sle.java.api.core.test.harness` | ESA's test harness `THApiexe` and the control procedures in `procedures/` |
+| `examples` | One pass written on the CCSDS API as with 5.1.x and on the client API, and a test that runs both; not shipped |
 | `verification` | Tests of the jars above (golden PDUs, end to end sessions, interop with jsle (the fork Xavjer/jsle), harness procedures, OSGi resolution); not shipped |
 
 All other jars are OSGi bundles. Documents of the original release (reference manual, release notes, test
