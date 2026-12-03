@@ -687,7 +687,7 @@ public final class ServiceInstanceFile
             {
                 return value(key, v -> {
                     List<T> result = new ArrayList<>();
-                    for (String e : v.split("\\."))
+                    for (String e : v.split("\\.", -1))
                     {
                         result.add(element.apply(e.strip()));
                     }
