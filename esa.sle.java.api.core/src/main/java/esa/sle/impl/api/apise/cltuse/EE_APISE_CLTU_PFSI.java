@@ -1029,11 +1029,6 @@ public class EE_APISE_CLTU_PFSI extends EE_APISE_PFSI implements ICLTU_SIAdmin, 
 
     }
 
-    /**
-     * Performs setting of the required parameter to the supplied GetParameter
-     * operation.. When the value has been set, it passes the operation to the
-     * interface ISLE_SrvProxyInitiate for transmission to the user.
-     */
     /** Whether the configured CLCW channel is a USLP channel and the bound version predates USLP. */
     private boolean clcwIsUslpForOlderPeer()
     {
@@ -1043,6 +1038,11 @@ public class EE_APISE_CLTU_PFSI extends EE_APISE_PFSI implements ICLTU_SIAdmin, 
                && !EE_SLE_ServiceVersions.hasUslp(getVersion());
     }
 
+    /**
+     * Performs setting of the required parameter to the supplied GetParameter
+     * operation.. When the value has been set, it passes the operation to the
+     * interface ISLE_SrvProxyInitiate for transmission to the user.
+     */
     @Override
     protected HRESULT doGetParameter(ISLE_Operation poperation)
     {

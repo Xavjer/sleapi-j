@@ -97,10 +97,6 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
         }
     }
 
-    /**
-     * Creates the service instance in the API and configures it; on failure it is released again.
-     * The user side has nothing service specific to configure.
-     */
     /** USLP channels exist from version 6 on (P8.1); refused here, with the reason, before the API does. */
     void requireVersionFor(Gvcid gvcid)
     {
@@ -111,6 +107,10 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
         }
     }
 
+    /**
+     * Creates the service instance in the API and configures it; on failure it is released again.
+     * The user side has nothing service specific to configure.
+     */
     SleServiceInstance(SleUser owner, SLE_ApplicationIdentifier service, InstanceConfig config)
     {
         this.owner = owner;
