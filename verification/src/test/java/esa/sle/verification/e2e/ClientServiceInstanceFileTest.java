@@ -112,7 +112,7 @@ class ClientServiceInstanceFileTest
             assertEquals(80000L, done(cltu.getParameter(CltuParameter.MODULATION_FREQUENCY)));
             assertEquals(900, done(cltu.getParameter(CltuParameter.MODULATION_INDEX)));
             assertEquals(CltuParameter.Plop.PLOP_2, done(cltu.getParameter(CltuParameter.PLOP_IN_EFFECT)));
-            assertEquals(Duration.ofSeconds(120), done(cltu.getParameter(CltuParameter.RETURN_TIMEOUT)));
+            assertEquals(Duration.ofMinutes(2), done(cltu.getParameter(CltuParameter.RETURN_TIMEOUT)));
             done(cltu.unbind());
 
             RafUser raf = userSide.raf(sicf.instance(RAF).forUser());

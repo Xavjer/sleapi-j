@@ -158,7 +158,7 @@ class ServiceInstanceFileTest
                      raf.permittedQualities());
         assertEquals(Optional.of(Instant.parse("2026-12-03T10:00:00Z")), raf.common().provisionStart());
         assertEquals(Optional.of(Instant.parse("2026-12-03T22:30:00Z")), raf.common().provisionStop());
-        assertEquals(Duration.ofSeconds(120), raf.common().returnTimeout());
+        assertEquals(Duration.ofMinutes(2), raf.common().returnTimeout());
     }
 
     @Test
@@ -196,7 +196,7 @@ class ServiceInstanceFileTest
         InstanceConfig user = raf.forUser();
         assertEquals("STATION", user.peer());
         assertEquals("PORT_TM1", user.responderPort());
-        assertEquals(Duration.ofSeconds(120), user.returnTimeout());
+        assertEquals(Duration.ofMinutes(2), user.returnTimeout());
         assertEquals(5, user.version());
     }
 
