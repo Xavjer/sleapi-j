@@ -1671,7 +1671,7 @@ Latency limit           : 0
 Transfer buffer size    : 0
 Global VC               :
 Req. control word type  : invalid
-Requested TC VCID       : 0
+Requested TC VCID       :
 Requested update mode   : invalid
 Reporting cycle         : 0
 Return timeout period   : 0
