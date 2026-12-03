@@ -5,7 +5,7 @@
 | Fork | `Xavjer/sleapi-j` |
 | Upstream | `esa/sleapi-j`, branch `5.1` |
 | Base commit | `d683093` (Release 5.1.8, 2026-06-11) |
-| Status | Phases 0 to 5 done; Phase 6: Spring Boot starter dropped, JPMS and JFR open; Phase 7: 6.0.0 released (2026-12-03) |
+| Status | Phases 0 to 5 done; Phase 6: Spring Boot starter dropped, JPMS and JFR open; Phase 7: 6.0.0 released (2026-12-03); Phase 8 (SLE version 6, CSTS) proposed |
 | Last update | 2026-12-02 |
 
 This file is the working plan. Every step has an ID (`P2.3` etc.), one branch and one pull request. A step is only ticked off when its acceptance criteria are met on CI.
@@ -361,6 +361,16 @@ Built only on `ccsds.sle.api.*`; no implementation changes needed. Lives in its 
   *Progress:* README quick start (user and provider side, testing), [docs/MIGRATION.md](docs/MIGRATION.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) are in; the guide is for 6.0. Javadoc jars are built and published with P7.1; doclint checks the comments of the new modules (`all,-missing`), the code from 5.1.8 is documented as it is.
 - [ ] ~~**P7.3 Upstream contributions** (S): offer small, uncontroversial fixes found on the way back to `esa/sleapi-j` via pull request, as their `CONTRIBUTING.md` asks.~~ Dropped (D8).
 
+### Phase 8: SLE version 6 (USLP) and CSTS (proposed)
+
+Research: [docs/SLE6-USLP-CSTS.md](docs/SLE6-USLP-CSTS.md) (sources, wire changes, places to change, test plan, open points). Proposed decisions D9 to D11 there.
+
+- [ ] **P8.1 SLE version 6** (M): RAF 911.1-B-5, RCF 911.2-B-4, ROCF 911.5-B-4, CLTU 912.1-B-5. BIND version 6, USLP channels (TFVN 12, 16-bit spacecraft ID), RCF requested GVCID as a plain GVCID; opt in per service instance, default stays 5. Golden PDUs, end to end sessions, version mismatch.
+- [ ] **P8.2 jsle version 6** (S): J10 in the fork Xavjer/jsle (BIND 6, RCF GET-PARAMETER encoding); the interop test runs version 6.
+- [ ] **P8.3 CSTS base** (M): fork esa/cstsapi-j (framework 921.1-B-1 and B-2, Monitored Data); Gradle, Java 25, pinned dependencies, CI.
+- [ ] **P8.4 Tracking Data** (M): 922.2-B-2 on the fork. Needs the ASN.1 annexes of the book as a file.
+- [ ] **P8.5 Forward Frame** (L): 922.3-B-1 on the fork. Needs the ASN.1 annexes of the book as a file.
+
 ---
 
 ## 6a. Defects found by the safety net
@@ -545,3 +555,4 @@ Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` in
 | 2026-12-02 | P0.6 (J1 to J9, F38) | jsle defects fixed in the fork `Xavjer/jsle` 1.2.0-xavjer.2; the interop test uses it and runs every operation; F38 found and fixed on the way |
 | 2026-12-03 | P4.2 (SICF), F39 | Service instance files for the client API (`ServiceInstanceFile`), checked on the REFASIM file; ESA's parser reads the CLCW channel, blank lines and unknown keys |
 | 2026-12-03 | P7 | 6.0.0 released; `examples`: one pass on the CCSDS API as with 5.1.x and on the client API, run by `BeforeAfterTest`; `docs/BEFORE-AFTER.md` |
+| 2026-12-03 | P8 (research) | SLE version 6 (USLP) and CSTS: books found and read, wire changes, places to change and test plan in `docs/SLE6-USLP-CSTS.md` |
