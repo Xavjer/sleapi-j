@@ -56,6 +56,7 @@ https://ccsds.org/Pubs/922x27o1.pdf).
   6 October 2026. Implements the framework, issues 1 and 2, with every procedure, and Monitored
   Data. No Tracking Data, no Forward Frame. Java 8, Maven, jASN1 1.11, its own copy of the ISP1
   proxy (`esa.egos.proxy`). Licence: ESA-PL Weak Copyleft (Type 2) v2.4, the same as this fork.
+  Our fork Xavjer/cstsapi-j (P8.3) builds it with Gradle on Java 25 and fixes C1 to C3.
 - **jsle** (our fork Xavjer/jsle, 1.2.0-xavjer.2): version is a number, `version >= 5` selects
   the version 5 encodings; no USLP, no version 6. Version 6 came with 1.2.0-xavjer.3 (J10, P8.2).
 - **esa/sleapi-j** upstream (branch 5.1): no version 6.
