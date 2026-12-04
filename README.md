@@ -17,7 +17,7 @@ The SLE API package supports the following SLE transfer services:
 
 ### Getting it
 
-Version 6.1.0 is published to GitHub Packages of this repository. GitHub Packages asks for a
+Version 6.2.0 is published to GitHub Packages of this repository. GitHub Packages asks for a
 token even to read: a personal access token with `read:packages`, in `~/.gradle/gradle.properties`
 as `gpr.user` and `gpr.key`.
 
@@ -33,8 +33,8 @@ repositories {
 }
 
 dependencies {
-    implementation("esa.sle.java:esa.sle.java.api.client:6.1.0")
-    testImplementation("esa.sle.java:esa.sle.java.api.testing:6.1.0")
+    implementation("esa.sle.java:esa.sle.java.api.client:6.2.0")
+    testImplementation("esa.sle.java:esa.sle.java.api.testing:6.2.0")
 }
 ```
 
@@ -197,7 +197,7 @@ The harness procedures take long and are not part of `build`; one control folder
 ### Releasing
 
 The version is in `gradle.properties`. A tag `v<version>` on `main` (from the GitHub release page,
-or `git tag -s v6.1.0 && git push origin v6.1.0`) starts the workflow `release`: it builds and
+or `git tag -s v6.2.0 && git push origin v6.2.0`) starts the workflow `release`: it builds and
 tests, publishes the modules to GitHub Packages and attaches the jars, sources, Javadoc and SBOMs
 to the GitHub release, with `docs/releases/<version>.md` as its notes. A tag that does not match
 the version stops it.
