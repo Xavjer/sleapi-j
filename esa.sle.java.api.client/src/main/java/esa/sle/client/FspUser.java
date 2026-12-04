@@ -237,20 +237,20 @@ public final class FspUser extends SleServiceInstance
     }
 
     @Override
-    String diagnostic(ISLE_ConfirmedOperation ret)
+    Diagnosis diagnosis(ISLE_ConfirmedOperation ret)
     {
         if (ret.getDiagnosticType() == SLE_DiagnosticType.sleDT_specificDiagnostics)
         {
-            @Nullable String specific = switch (ret.getOperationType())
+            @Nullable Diagnosis specific = switch (ret.getOperationType())
             {
-            case sleOT_start -> String.valueOf(ret.queryInterface(IFSP_Start.class).getStartDiagnostic());
-            case sleOT_transferData -> String.valueOf(ret.queryInterface(IFSP_TransferData.class)
+            case sleOT_start -> Diagnosis.fspStart(ret.queryInterface(IFSP_Start.class).getStartDiagnostic());
+            case sleOT_transferData -> Diagnosis.fspTransfer(ret.queryInterface(IFSP_TransferData.class)
                     .getTransferDataDiagnostic());
-            case sleOT_invokeDirective -> String.valueOf(ret.queryInterface(IFSP_InvokeDirective.class)
+            case sleOT_invokeDirective -> Diagnosis.fspDirective(ret.queryInterface(IFSP_InvokeDirective.class)
                     .getInvokeDirectiveDiagnostic());
-            case sleOT_throwEvent -> String.valueOf(ret.queryInterface(IFSP_ThrowEvent.class)
+            case sleOT_throwEvent -> Diagnosis.fspThrowEvent(ret.queryInterface(IFSP_ThrowEvent.class)
                     .getThrowEventDiagnostic());
-            case sleOT_getParameter -> String.valueOf(ret.queryInterface(IFSP_GetParameter.class)
+            case sleOT_getParameter -> Diagnosis.fspParameter(ret.queryInterface(IFSP_GetParameter.class)
                     .getGetParameterDiagnostic());
             default -> null;
             };
@@ -259,7 +259,7 @@ public final class FspUser extends SleServiceInstance
                 return specific;
             }
         }
-        return super.diagnostic(ret);
+        return super.diagnosis(ret);
     }
 
     // ---------------------------------------------------------------- conversions

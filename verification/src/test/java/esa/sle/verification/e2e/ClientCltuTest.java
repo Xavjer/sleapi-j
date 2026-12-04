@@ -45,6 +45,7 @@ import esa.sle.client.Authentication;
 import esa.sle.client.Cltu;
 import esa.sle.client.CltuEvent;
 import esa.sle.client.CltuParameter;
+import esa.sle.client.CltuProvider;
 import esa.sle.client.CltuReceipt;
 import esa.sle.client.CltuUser;
 import esa.sle.client.Secret;
@@ -163,6 +164,7 @@ class ClientCltuTest
                 CompletionException rejected = assertThrows(CompletionException.class, sent.get(3)::join);
                 SleException e = assertInstanceOf(SleException.class, rejected.getCause());
                 assertEquals(CLTU_TransferDataDiagnostic.cltuXFD_unableToStore.toString(), e.diagnostic());
+                assertEquals(Optional.of(CltuProvider.TransferRejection.UNABLE_TO_STORE), e.rejection());
 
                 // sent again with the identification the provider expects
                 CompletableFuture<CltuReceipt> again = cltu.transferData(cltu(3));

@@ -105,20 +105,21 @@ public final class RocfUser extends ReturnUser<ControlWord>
     }
 
     @Override
-    String diagnostic(ISLE_ConfirmedOperation ret)
+    Diagnosis diagnosis(ISLE_ConfirmedOperation ret)
     {
         if (ret.getDiagnosticType() == SLE_DiagnosticType.sleDT_specificDiagnostics)
         {
             if (ret.getOperationType() == SLE_OpType.sleOT_start)
             {
-                return String.valueOf(ret.queryInterface(IROCF_Start.class).getStartDiagnostic());
+                return Diagnosis.rocfStart(ret.queryInterface(IROCF_Start.class).getStartDiagnostic());
             }
             if (ret.getOperationType() == SLE_OpType.sleOT_getParameter)
             {
-                return String.valueOf(ret.queryInterface(IROCF_GetParameter.class).getGetParameterDiagnostic());
+                return Diagnosis.rocfParameter(ret.queryInterface(IROCF_GetParameter.class)
+                        .getGetParameterDiagnostic());
             }
         }
-        return super.diagnostic(ret);
+        return super.diagnosis(ret);
     }
 
     static Gvcid gvcid(ROCF_Gvcid id)

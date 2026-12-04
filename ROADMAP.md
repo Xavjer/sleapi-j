@@ -339,6 +339,10 @@ Built only on `ccsds.sle.api.*`; no implementation changes needed. Lives in its 
   Documented: which thread calls callbacks, what happens when a consumer is slow, how the transfer buffer maps to back pressure.
   *Done as:* the README states it for both sides. User side: listeners and future completions run on the API's receiving thread in the order the provider sent; a slow listener is back pressure in complete online delivery and discarded data (`ReturnEvent.DataDiscarded`) in timely online delivery; listener exceptions are logged. Provider side: policies and listeners run on the receiving thread and the return goes out when the policy returns; `transferData` blocks while the user's buffer is full in complete online delivery (`ClientProviderReturnTest.completeOnlineLosesNothing`, 300 frames to a slow user); reporting calls are thread safe.
 
+- [x] **P4.9 Typed diagnostics** (S)
+  A user that reacts to a rejection (retry an association that is already bound, give up on one it may not bind) should not compare text.
+  *Done as:* `SleException.rejection()` and `rejection(Class)` give the diagnostic of a negative return as a value of the sealed `Rejection`: the enums the provider side already rejects with (`BindRejection`, `StartRejection`, `ThrowEventRejection`, `CltuProvider.StartRejection` and `TransferRejection`, `FspProvider.StartRejection`, `TransferRejection` and `DirectiveRejection`) and three new ones (`CommonRejection`, `ParameterRejection`, `StatusReportRejection`). Empty when the API refused the operation, the association ended first or the diagnostic could not be decoded. The text is unchanged. `DiagnosisTest` maps every diagnostic of every service and checks that each rejection can arrive; the end-to-end tests check the rejection next to the text.
+
 *Phase acceptance:* README quick start under 30 lines for a RAF user and a CLTU user; the end-to-end scenarios from P0.5 also exist in a version written against the new API and pass.
 
 ### Phase 5: provider side and test support
@@ -532,7 +536,7 @@ fsp.invokeDirective(new FspDirective.SetVs(0)).join();
 | CLTU | `CltuUser` | first CLTU id | `Cltu` in, `CltuReceipt` out | `CltuEvent` | `CltuParameter` |
 | FSP | `FspUser` | first packet id | `FspPacket` in, `FspReceipt` out | `FspEvent` | `FspParameter` |
 
-Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` instead of CDS byte arrays, records and sealed types for data and events, `AutoCloseable` everywhere, thread safe. Failures are `SleException` with the operation and the SLE diagnostic as text.
+Principles: no files required, no `HRESULT`, no `queryInterface`, `java.time` instead of CDS byte arrays, records and sealed types for data and events, `AutoCloseable` everywhere, thread safe. Failures are `SleException` with the operation and the SLE diagnostic as text and, for a rejection by the provider, as a typed `Rejection` (P4.9).
 
 ---
 

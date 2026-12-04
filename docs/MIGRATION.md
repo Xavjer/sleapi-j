@@ -147,3 +147,14 @@ and `Gvcid.uslpMasterChannel(scid)`. `SleUser` and `SleProvider` refuse a versio
 not have (FSP 6, ROCF 3) with `IllegalArgumentException`; a USLP channel in a START of an instance
 below version 6 is refused the same way, before anything is sent. `ServiceInstanceFile` reads
 `service-version-number = 6` and USLP channels such as `(40000,12,1)` in `permitted-vcids`.
+
+## From 6.1 to 6.2: typed diagnostics
+
+Nothing to change. `SleException` keeps its text, and `rejection()` adds the provider's diagnostic as
+a value: a code that compared `diagnostic()` with a string can switch over the `Rejection` instead.
+
+| Before | Now |
+|---|---|
+| `e.diagnostic().equals("already bound")` | `e.rejection(BindRejection.class).orElse(null) == BindRejection.ALREADY_BOUND` |
+| `e.diagnostic().contains("start time")` | `e.rejection(StartRejection.class)` is `INVALID_START_TIME` |
+| no way to tell a rejection from an ended association | `e.rejection()` is empty when the provider did not reject |

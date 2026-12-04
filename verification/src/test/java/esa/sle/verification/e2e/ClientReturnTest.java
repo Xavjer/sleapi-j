@@ -13,6 +13,7 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.OptionalLong;
 import java.util.Set;
@@ -58,12 +59,14 @@ import ccsds.sle.api.isrv.irocf.types.ROCF_LockStatus;
 import ccsds.sle.api.isrv.irocf.types.ROCF_ProductionStatus;
 import ccsds.sle.api.isrv.irocf.types.ROCF_UpdateMode;
 import esa.sle.client.Authentication;
+import esa.sle.client.BindRejection;
 import esa.sle.client.ControlWord;
 import esa.sle.client.DeliveryMode;
 import esa.sle.client.Frame;
 import esa.sle.client.Gvcid;
 import esa.sle.client.InstanceConfig;
 import esa.sle.client.InstanceState;
+import esa.sle.client.ParameterRejection;
 import esa.sle.client.RafParameter;
 import esa.sle.client.RafStart;
 import esa.sle.client.RafUser;
@@ -78,6 +81,7 @@ import esa.sle.client.Secret;
 import esa.sle.client.SleConfig;
 import esa.sle.client.SleException;
 import esa.sle.client.SleUser;
+import esa.sle.client.StartRejection;
 import esa.sle.client.UnbindReason;
 import esa.sle.verification.support.CdsTime;
 
@@ -254,11 +258,13 @@ class ClientReturnTest
                 SleException rejected = assertInstanceOf(SleException.class, e.getCause());
                 assertEquals(SLE_OpType.sleOT_start.toString(), rejected.operation());
                 assertEquals(RAF_StartDiagnostic.rafSD_invalidStopTime.toString(), rejected.diagnostic());
+                assertEquals(Optional.of(StartRejection.INVALID_STOP_TIME), rejected.rejection());
 
                 // minimum reporting cycle is a version 5 parameter (F3)
                 CompletionException unknown = assertThrows(CompletionException.class,
                         () -> raf.getParameter(RafParameter.MINIMUM_REPORTING_CYCLE).orTimeout(10, TimeUnit.SECONDS).join());
-                assertInstanceOf(SleException.class, unknown.getCause());
+                assertEquals(Optional.of(ParameterRejection.UNKNOWN_PARAMETER),
+                             assertInstanceOf(SleException.class, unknown.getCause()).rejection());
             }
         }
     }
@@ -280,6 +286,7 @@ class ClientReturnTest
                 CompletionException e = assertThrows(CompletionException.class, () -> first.orTimeout(10, TimeUnit.SECONDS).join());
                 assertEquals(SLE_BindDiagnostic.sleBD_outOfService.toString(),
                              assertInstanceOf(SleException.class, e.getCause()).diagnostic());
+                assertEquals(Optional.of(BindRejection.OUT_OF_SERVICE), ((SleException) e.getCause()).rejection());
 
                 // both sides count from 1 again
                 provider.restartCounting();

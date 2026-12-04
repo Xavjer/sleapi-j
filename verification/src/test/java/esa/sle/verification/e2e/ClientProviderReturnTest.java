@@ -283,6 +283,8 @@ class ClientProviderReturnTest
             RafUser old = userSide.raf(InstanceConfig.builder(SII).version(4).build());
             CompletionException e = assertThrows(CompletionException.class, () -> old.bind().orTimeout(10, TimeUnit.SECONDS).join());
             assertEquals("version not supported", assertInstanceOf(SleException.class, e.getCause()).diagnostic());
+            assertEquals(Optional.of(BindRejection.VERSION_NOT_SUPPORTED),
+                         assertInstanceOf(SleException.class, e.getCause()).rejection());
             old.close();
 
             RafUser user = userSide.raf(SII);
@@ -292,6 +294,8 @@ class ClientProviderReturnTest
                     () -> user.start(RafStart.allFrames().between(now.minusSeconds(60), now)).orTimeout(10, TimeUnit.SECONDS).join());
             assertTrue(assertInstanceOf(SleException.class, s.getCause()).diagnostic().contains("start time"),
                        s.getCause().getMessage());
+            assertEquals(Optional.of(StartRejection.INVALID_START_TIME),
+                         ((SleException) s.getCause()).rejection(StartRejection.class));
             done(user.start(RafStart.allFrames()));
             done(user.stop());
             done(user.unbind());
@@ -324,6 +328,7 @@ class ClientProviderReturnTest
             CompletionException e = assertThrows(CompletionException.class,
                     () -> user.start(RcfStart.of(Gvcid.virtualChannel(100, 0, 7))).orTimeout(10, TimeUnit.SECONDS).join());
             assertEquals("invalid GvcId", assertInstanceOf(SleException.class, e.getCause()).diagnostic());
+            assertEquals(Optional.of(StartRejection.INVALID_GVCID), ((SleException) e.getCause()).rejection());
             assertEquals(InstanceState.BOUND, user.state());
             done(user.start(RcfStart.of(vc1)));
             assertEquals(vc1, started.get().gvcid());
@@ -409,6 +414,7 @@ class ClientProviderReturnTest
             CompletionException e = assertThrows(CompletionException.class,
                     () -> user.start(RocfStart.clcws(vc1, 1).changeBased()).orTimeout(10, TimeUnit.SECONDS).join());
             assertEquals("invalid update mode", assertInstanceOf(SleException.class, e.getCause()).diagnostic());
+            assertEquals(Optional.of(StartRejection.INVALID_UPDATE_MODE), ((SleException) e.getCause()).rejection());
             done(user.start(RocfStart.clcws(vc1, 1)));
             assertEquals(OptionalInt.of(1), started.get().tcVirtualChannel());
             byte[] clcw = { 0x01, 0x04, 0x00, 0x11 };

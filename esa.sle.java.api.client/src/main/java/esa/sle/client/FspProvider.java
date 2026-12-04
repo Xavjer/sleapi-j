@@ -66,12 +66,12 @@ import org.jspecify.annotations.Nullable;
  */
 public final class FspProvider extends ProviderInstance
 {
-    public enum StartRejection
+    public enum StartRejection implements Rejection
     {
         OUT_OF_SERVICE, UNABLE_TO_COMPLY, PRODUCTION_TIME_EXPIRED
     }
 
-    public enum TransferRejection
+    public enum TransferRejection implements Rejection
     {
         UNABLE_TO_PROCESS, UNABLE_TO_STORE, OUT_OF_SEQUENCE, DUPLICATE_PACKET_ID, INCONSISTENT_TIME_RANGE,
         INVALID_TIME, CONFLICTING_PRODUCTION_TIME_INTERVALS, LATE_PACKET, INVALID_DELAY_TIME,
@@ -79,7 +79,7 @@ public final class FspProvider extends ProviderInstance
         UNSUPPORTED_PACKET_VERSION, INCORRECT_PACKET_TYPE, INVALID_PACKET_APID
     }
 
-    public enum DirectiveRejection
+    public enum DirectiveRejection implements Rejection
     {
         NOT_ALLOWED, OUT_OF_SEQUENCE, DIRECTIVE_ERROR
     }

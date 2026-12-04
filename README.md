@@ -96,7 +96,11 @@ try (CltuUser cltu = sle.cltu("sagr=3.spack=facility-PASS1.fsl-fg=1.cltu=cltu1")
 ```
 
 `sle.rcf(...)`, `sle.rocf(...)` and `sle.fsp(...)` work the same way. A rejected operation fails its
-future with `SleException`, which carries the SLE diagnostic; `getParameter(RafParameter.BUFFER_SIZE)`
+future with `SleException`, which carries the SLE diagnostic as text and, when the provider rejected
+the operation, as a value to act on: `e.rejection(BindRejection.class)` tells an association that is
+already bound (try later) from one that may not be bound at all, `StartRejection`,
+`CltuProvider.TransferRejection` and the other `Rejection` types do the same for the other
+operations; `getParameter(RafParameter.BUFFER_SIZE)`
 and its siblings return typed values. `InstanceConfig.builder(sii)` sets the version (default 5;
 version 6 for USLP channels such as `Gvcid.uslpVirtualChannel(40000, 1)`, RAF, RCF, ROCF and CLTU
 only), the peer and responder port (needed when the configuration has several), the return timeout

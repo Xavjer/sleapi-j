@@ -51,12 +51,12 @@ import org.jspecify.annotations.Nullable;
  */
 public final class CltuProvider extends ProviderInstance
 {
-    public enum StartRejection
+    public enum StartRejection implements Rejection
     {
         OUT_OF_SERVICE, UNABLE_TO_COMPLY, PRODUCTION_TIME_EXPIRED, INVALID_CLTU_ID
     }
 
-    public enum TransferRejection
+    public enum TransferRejection implements Rejection
     {
         UNABLE_TO_PROCESS, UNABLE_TO_STORE, OUT_OF_SEQUENCE, INCONSISTENT_TIME_RANGE, INVALID_TIME, LATE_CLTU,
         INVALID_DELAY_TIME, CLTU_ERROR

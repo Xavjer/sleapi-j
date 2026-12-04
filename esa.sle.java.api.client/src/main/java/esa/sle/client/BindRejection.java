@@ -1,7 +1,7 @@
 package esa.sle.client;
 
 /** Why a provider rejects a BIND (CCSDS 913.1 bind diagnostics). */
-public enum BindRejection
+public enum BindRejection implements Rejection
 {
     ACCESS_DENIED, SERVICE_TYPE_NOT_SUPPORTED, VERSION_NOT_SUPPORTED, NO_SUCH_SERVICE_INSTANCE, ALREADY_BOUND,
     NOT_ACCESSIBLE_TO_THIS_INITIATOR, INCONSISTENT_SERVICE_TYPE, INVALID_TIME, OUT_OF_SERVICE, OTHER_REASON

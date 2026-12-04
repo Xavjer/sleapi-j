@@ -82,7 +82,7 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
                    || ret.getInvokeId() == this.invoked.getInvokeId();
         }
 
-        void complete(ISLE_ConfirmedOperation ret, Function<ISLE_ConfirmedOperation, String> diagnostic)
+        void complete(ISLE_ConfirmedOperation ret, Function<ISLE_ConfirmedOperation, Diagnosis> diagnosis)
         {
             if (ret.getResult() == SLE_Result.sleRES_positive)
             {
@@ -91,8 +91,9 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
             }
             else
             {
-                this.future.completeExceptionally(new SleException(ret.getOperationType().toString(),
-                                                                   diagnostic.apply(ret)));
+                Diagnosis why = diagnosis.apply(ret);
+                this.future.completeExceptionally(new SleException(ret.getOperationType().toString(), why.text(),
+                                                                   why.rejection()));
             }
         }
     }
@@ -423,7 +424,7 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
             if (entry.answeredBy(ret))
             {
                 this.pending.remove(entry);
-                entry.complete(ret, this::diagnostic);
+                entry.complete(ret, this::diagnosis);
                 return;
             }
         }
@@ -499,22 +500,22 @@ public abstract sealed class SleServiceInstance implements AutoCloseable permits
     abstract void onServiceInvoke(ISLE_Operation op);
 
     /** The diagnostic of a negative return, service specific ones included. */
-    String diagnostic(ISLE_ConfirmedOperation ret)
+    Diagnosis diagnosis(ISLE_ConfirmedOperation ret)
     {
         if (ret.getDiagnosticType() == SLE_DiagnosticType.sleDT_commonDiagnostics)
         {
-            return String.valueOf(ret.getDiagnostics());
+            return Diagnosis.common(ret.getDiagnostics());
         }
         if (ret.getOperationType() == SLE_OpType.sleOT_bind)
         {
             ISLE_Bind bind = ret.queryInterface(ISLE_Bind.class);
-            return bind == null ? "rejected" : String.valueOf(bind.getBindDiagnostic());
+            return bind == null ? Diagnosis.REJECTED : Diagnosis.bind(bind.getBindDiagnostic());
         }
         if (ret.getOperationType() == SLE_OpType.sleOT_scheduleStatusReport)
         {
             ISLE_ScheduleStatusReport ssr = ret.queryInterface(ISLE_ScheduleStatusReport.class);
-            return ssr == null ? "rejected" : String.valueOf(ssr.getSSRDiagnostic());
+            return ssr == null ? Diagnosis.REJECTED : Diagnosis.statusReport(ssr.getSSRDiagnostic());
         }
-        return "rejected";
+        return Diagnosis.REJECTED;
     }
 }

@@ -95,20 +95,20 @@ public final class RafUser extends ReturnUser<Frame>
     }
 
     @Override
-    String diagnostic(ISLE_ConfirmedOperation ret)
+    Diagnosis diagnosis(ISLE_ConfirmedOperation ret)
     {
         if (ret.getDiagnosticType() == SLE_DiagnosticType.sleDT_specificDiagnostics)
         {
             if (ret.getOperationType() == SLE_OpType.sleOT_start)
             {
-                return String.valueOf(ret.queryInterface(IRAF_Start.class).getStartDiagnostic());
+                return Diagnosis.rafStart(ret.queryInterface(IRAF_Start.class).getStartDiagnostic());
             }
             if (ret.getOperationType() == SLE_OpType.sleOT_getParameter)
             {
-                return String.valueOf(ret.queryInterface(IRAF_GetParameter.class).getGetParameterDiagnostic());
+                return Diagnosis.rafParameter(ret.queryInterface(IRAF_GetParameter.class).getGetParameterDiagnostic());
             }
         }
-        return super.diagnostic(ret);
+        return super.diagnosis(ret);
     }
 
     private static Frame.Quality quality(RAF_FrameQuality q)

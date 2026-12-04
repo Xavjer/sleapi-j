@@ -185,20 +185,20 @@ public final class CltuUser extends SleServiceInstance
     }
 
     @Override
-    String diagnostic(ISLE_ConfirmedOperation ret)
+    Diagnosis diagnosis(ISLE_ConfirmedOperation ret)
     {
         if (ret.getDiagnosticType() == SLE_DiagnosticType.sleDT_specificDiagnostics)
         {
             try
             {
-                @Nullable String specific = switch (ret.getOperationType())
+                @Nullable Diagnosis specific = switch (ret.getOperationType())
                 {
-                case sleOT_start -> String.valueOf(ret.queryInterface(ICLTU_Start.class).getStartDiagnostic());
-                case sleOT_transferData -> String.valueOf(ret.queryInterface(ICLTU_TransferData.class)
+                case sleOT_start -> Diagnosis.cltuStart(ret.queryInterface(ICLTU_Start.class).getStartDiagnostic());
+                case sleOT_transferData -> Diagnosis.cltuTransfer(ret.queryInterface(ICLTU_TransferData.class)
                         .getTransferDataDiagnostic());
-                case sleOT_throwEvent -> String.valueOf(ret.queryInterface(ICLTU_ThrowEvent.class)
+                case sleOT_throwEvent -> Diagnosis.cltuThrowEvent(ret.queryInterface(ICLTU_ThrowEvent.class)
                         .getThrowEventDiagnostic());
-                case sleOT_getParameter -> String.valueOf(ret.queryInterface(ICLTU_GetParameter.class)
+                case sleOT_getParameter -> Diagnosis.cltuParameter(ret.queryInterface(ICLTU_GetParameter.class)
                         .getGetParameterDiagnostic());
                 default -> null;
                 };
@@ -209,10 +209,10 @@ public final class CltuUser extends SleServiceInstance
             }
             catch (SleApiException e)
             {
-                return "rejected";
+                return Diagnosis.REJECTED;
             }
         }
-        return super.diagnostic(ret);
+        return super.diagnosis(ret);
     }
 
     // ---------------------------------------------------------------- conversions

@@ -44,6 +44,7 @@ import esa.sle.client.FspDirective;
 import esa.sle.client.FspEvent;
 import esa.sle.client.FspPacket;
 import esa.sle.client.FspParameter;
+import esa.sle.client.FspProvider;
 import esa.sle.client.FspReceipt;
 import esa.sle.client.FspUser;
 import esa.sle.client.MuxControl;
@@ -181,6 +182,8 @@ class ClientFspTest
                 CompletionException rejected = assertThrows(CompletionException.class, () -> second.orTimeout(10, TimeUnit.SECONDS).join());
                 assertEquals(FSP_InvokeDirectiveDiagnostic.fspID_directiveInvocationNotAllowed.toString(),
                              assertInstanceOf(SleException.class, rejected.getCause()).diagnostic());
+                assertEquals(Optional.of(FspProvider.DirectiveRejection.NOT_ALLOWED),
+                             ((SleException) rejected.getCause()).rejection());
 
                 // answered by the provider API itself
                 assertEquals(Long.valueOf(500), done(fsp.getParameter(FspParameter.MAXIMUM_PACKET_LENGTH)));
