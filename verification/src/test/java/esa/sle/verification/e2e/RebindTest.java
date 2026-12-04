@@ -1,7 +1,9 @@
 package esa.sle.verification.e2e;
 
 import java.nio.file.Path;
+import java.time.Duration;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.io.TempDir;
@@ -40,7 +42,7 @@ class RebindTest
             for (int round = 0; round < ROUNDS; round++)
             {
                 user.invoke(user.op(ISLE_Bind.class, SLE_OpType.sleOT_bind));
-                ISLE_Bind bind = provider.events.expectInvoke(ISLE_Bind.class, SLE_OpType.sleOT_bind);
+                ISLE_Bind bind = bindAtProvider(provider, user, round);
                 bind.setPositiveResult();
                 provider.respond(bind);
                 user.events.expectReturn(SLE_OpType.sleOT_bind);
@@ -56,6 +58,24 @@ class RebindTest
                 provider.restartCounting();
                 user.restartCounting();
             }
+        }
+    }
+
+    /**
+     * The BIND at the provider. F43: once in CI (virtual threads) it never arrived, with nothing in
+     * the log; a failure now says what the user side saw meanwhile.
+     */
+    private static ISLE_Bind bindAtProvider(SleNode.ServiceInstance provider, SleNode.ServiceInstance user, int round)
+    {
+        try
+        {
+            return provider.events.expectInvoke(ISLE_Bind.class, SLE_OpType.sleOT_bind);
+        }
+        catch (AssertionError e)
+        {
+            String seen = user.events.poll(Duration.ZERO).map(EventSink::details).orElse("nothing");
+            return Assertions.fail(e.getMessage() + "\nround " + round + ", user state " + user.state()
+                                   + ", user side saw: " + seen, e);
         }
     }
 }
