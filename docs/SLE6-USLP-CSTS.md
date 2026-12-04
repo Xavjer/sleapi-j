@@ -56,7 +56,8 @@ https://ccsds.org/Pubs/922x27o1.pdf).
   6 October 2026. Implements the framework, issues 1 and 2, with every procedure, and Monitored
   Data. No Tracking Data, no Forward Frame. Java 8, Maven, jASN1 1.11, its own copy of the ISP1
   proxy (`esa.egos.proxy`). Licence: ESA-PL Weak Copyleft (Type 2) v2.4, the same as this fork.
-  Our fork Xavjer/cstsapi-j (P8.3) builds it with Gradle on Java 25 and fixes C1 to C3.
+  Our fork Xavjer/cstsapi-j builds it with Gradle on Java 25 (P8.3), adds Tracking Data (P8.4)
+  and Forward Frame (P8.5) and fixes C1 to C22 (ROADMAP, section 6c).
 - **jsle** (our fork Xavjer/jsle, 1.2.0-xavjer.2): version is a number, `version >= 5` selects
   the version 5 encodings; no USLP, no version 6. Version 6 came with 1.2.0-xavjer.3 (J10, P8.2).
 - **esa/sleapi-j** upstream (branch 5.1): no version 6.
@@ -210,8 +211,8 @@ procedures.
   (prime, derived from Buffered Data Delivery) and Information Query. Each TRANSFER-DATA carries
   one TDM atomic segment (503.0-B-2); the START return carries the TDM header; real time
   (latency limit, stale data may be dropped) and complete (from the recording buffer) delivery.
-  **Open:** the book gives both 1 and 2 as the version of its prime procedure (3.2.8 against
-  table 3-1).
+  The book gives both 1 and 2 as the version of its prime procedure (3.2.8 against table 3-1);
+  the fork uses version 1 on framework issue 1 (922.2-B-1) and 2 on issue 2.
 - **Forward Frame (922.3-B-1):** prime procedure either Sequence-Controlled Frame Data
   Processing or Buffered Frame Data Processing; optional Master Throw Event; plus Association
   Control, Cyclic Report, Notification and Information Query. Data units: TC frames and
@@ -231,10 +232,9 @@ procedures.
 
 ### Still missing
 
-The Tracking Data and Forward Frame ASN.1 modules (922.2 annexes C to E, 922.3 annexes B to F)
-and the framework's modules for comparison with esa/cstsapi-j. The tool used for this research
-returns summaries, not the text of the books, and this workspace has no internet access: the
-PDFs above are needed as files.
+Nothing for P8.4 and P8.5: the books came as files (2026-12-04); the ASN.1 modules of Tracking
+Data and Forward Frame are in the fork, taken from the books with the corrections listed at the
+top of each file.
 
 ## 6. Experimental services
 
